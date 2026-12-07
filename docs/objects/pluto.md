@@ -77,18 +77,13 @@ hide:
 
 <section class="obj-source">
   <h2>数据来源</h2>
-  <p>数据来源：<a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html" target="_blank" rel="noopener">NASA NSSDC · Pluto Fact Sheet</a>；核对日期：2026-10-18。数值整理自 NASA NSSDC / JPL / Wikipedia 等公开天文资料。发现错误请到 <a href="https://github.com/yufengwolf/astro-blog/issues">GitHub Issues</a> 反馈。</p>
+  <p><span class="src-badge" data-en="Authority">权威机构</span> 数据来源：<a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html" target="_blank" rel="noopener">NASA NSSDC · Pluto Fact Sheet</a>；核对日期：2026-10-18。数值整理自 NASA NSSDC / JPL / Wikipedia 等公开天文资料。发现错误请到 <a href="https://github.com/yufengwolf/astro-blog/issues">GitHub Issues</a> 反馈。</p>
 </section>
 
-<section class="obj-articles">
-  <h2>相关文章</h2>
-  <ul class="astro-article-list">
-    <li><a href="#article-pluto">冥王星比月球还小，当年凭什么是第九大行星？</a></li>
-  </ul>
-</section>
-
-<section class="obj-article" id="article-pluto">
-  <h2>延伸阅读：冥王星比月球还小，当年凭什么是第九大行星？</h2>
+<details class="obj-article" id="article-pluto">
+  <summary data-en="Further reading">延伸阅读</summary>
+<div class="obj-article-body">
+  <h2>冥王星比月球还小，当年凭什么是第九大行星？</h2>
 
 冥王星直径仅约2370公里，比月球更小，体积只有地球的约1/150，质量仅地球的0.0022倍。它能维持76年“第九大行星”身份，不是因为个头大，而是当年人类对柯伊伯带一无所知。2006年国际天文联合会投票，把它重新归类为矮行星。
 
@@ -155,7 +150,8 @@ A：表层主要是氮冰、甲烷冰；水冰埋藏在更深处，构成冥王�
 
 同轨道区域其他天体的总质量数倍于冥王星，它无力清除周边物质，这是它无法回到行星行列的硬性事实。
 
-</section>
+</div>
+</details>
 
 <p class="obj-nav">← 上一颗：<a href="../neptune/">海王星</a></p>
 <p class="obj-nav">下一颗：<a href="../ceres/">谷神星</a> →</p>

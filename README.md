@@ -1,6 +1,6 @@
 # 星野笔记 · 天体数据库
 
-基于 MkDocs + Material for MkDocs 的**静态天体数据工具站**：**223 个天体、12 类**（恒星 73 / 聚星系统 8 / 卫星 33 / 行星 32 / 星系 18 / 星云 16 / 黑洞 10 / 星团 11 / 矮行星 9 / 大尺度结构 7 / 小行星 5 / 彗星 1）的结构化数据（质量 / 半径 / 密度 / 温度 / 轨道 / 卫星 / 光谱型等），覆盖太阳系天体到恒星、星云、星系、黑洞；首页支持搜索、分类筛选、按任意数值排序；每个天体有独立详情页（完整数据表 + 可选科普文章）；另有独立 `/compare/` 对比页做多天体尺寸/参数对比。
+基于 MkDocs + Material for MkDocs 的**静态天体数据库**：**223 个精档天体、12 类**（恒星 73 / 聚星系统 8 / 卫星 33 / 行星 32 / 星系 18 / 星云 16 / 黑洞 10 / 星团 11 / 矮行星 9 / 大尺度结构 7 / 小行星 5 / 彗星 1）的结构化数据（质量 / 半径 / 密度 / 温度 / 轨道 / 卫星 / 光谱型等），**外加 8,870 颗 HYG v3.7 肉眼亮星目录级条目**（独立详情页 `/catalog/hip_*/`，权威星表字段 + 程序化示意图）。覆盖太阳系天体到恒星、星云、星系、黑洞；首页支持搜索、分类筛选、按任意数值排序；每个天体有独立详情页（完整数据表 + 底部「延伸阅读」，笔记为附属）；另有独立 `/compare/` 对比页做多天体尺寸/参数对比。
 
 > **维护者看这里**：[维护指南.md](维护指南.md) —— 自助维护全流程（AI 录入 / 图片编排 / NASA 真图 / 数据校验 / 收尾构建），含端到端流程图与命令速查，每条都是可直接复制的命令。**任何代码改动都必须同步更新该指南与本文档**（见文末「文档维护约定」）。
 
@@ -37,7 +37,9 @@
 │  ├─ fetch_astro_data.py# 太阳系权威核查: status/--propose/--apply
 │  ├─ nasa_image.py      # NASA 真实影像: <id> <url> 手动安装 / --search / --auto-batch
 │  ├─ lint_data.py       # 数据 lint: 结构+派生量校验（不过则阻断）
-│  ├─ gen_pages.py       # 页面生成器 v1.9（--check 校验同步；HTML 参数表 + 双列 grid；直径口径/单位统一唯一实现；详情页 3D 块按 viz-manifest 条件嵌入；产出 i18n-data.js 的 names/cats/taglines/fields 四表）
+│  ├─ gen_pages.py       # 页面生成器 v1.9（--check 校验同步；HTML 参数表 + 双列 grid；直径口径/单位统一唯一实现；详情页 3D 块按 viz-manifest 条件嵌入；产出 i18n-data.js 的 names/cats/taglines/fields 四表；同时生成 8870 个目录级独立页）
+│  ├─ import_hyg.py      # 【目录级数据】HYG v3.7 → docs/data/catalog-hyg.json（mag≤6.5 + 唯一 HIP；--check 校验同步）
+│  ├─ gen_catalog_images.py # 【目录级图片】9 张光谱型模板 → docs/assets/catalog/*.webp（需 .venv 的 numpy/Pillow）
 │  ├─ gen_viz_manifest.py # 生成 viz-manifest.json（消费 scripts/solar3d_links.json 快照；go.html?body=<id>&embed=1 透传；--sync 刷新快照；size-of-space 待接入）
 │  ├─ universe_merge.py   # 【宇宙层级】骨架 + astro.json → universe-tree.json（按英文 id 双向 1:1 唯一关联 + 镜像/类型/词表/归属校验；non_structure 单独校验、跳过归属冲突）
 │  ├─ build_universe_html.py # 【宇宙层级】universe-tree.json → docs/universe-hierarchy.md（中文/EN 切换、按 category 着色、双语搜索；非结构·宇宙学现象独立区块）
@@ -139,10 +141,21 @@ nohup mkdocs serve -a 0.0.0.1:8001 > mkdocs.log 2>&1 &
 
 ## 五、数据源与许可
 
+### 5.1 精档天体（223 个，`docs/data/astro.json`）
+
 - **数值数据**：太阳系天体整理自 NASA NSSDC Planetary/Satellite Fact Sheets、NASA/JPL SBDB API（美国政府作品，公共领域）；恒星/星系/星云/黑洞等经 `add_object.py`（AI 编排层）录入——`--name` 模式把名字发给豆包/本地模型，**由 LLM 凭训练记忆给出知名天体的最佳近似真值**（`llm_doubao` / `llm_local` 来源，**不查权威 API、无对拍闸，建议人工校验**）；`--facts` 可喂检索文本、`--json` 可直接录入权威值。
 - **星球影像**：行星/卫星多为 NASA 真实影像（公共领域，详情页署名可溯源 PIA 编号，`image_source=nasa`）；恒星为豆包 AI 模板（`doubao_template`）；黑洞为程序化示意图（`programmatic`）；星云/星系/星团/结构及行星/矮行星/卫星/小行星/彗星默认由**豆包 AI 生成**（`doubao`，失败回退程序化 `programmatic`）。网页署名面向访客只显示短文案：「AI 生成」/「程序化示意图」。
 - **一句话简介**为本站原创。
 - 每个天体详情页标注来源标识与核对日期；数据错误欢迎到 GitHub Issues 反馈。
+
+### 5.2 目录级亮星（8,870 颗，`docs/data/catalog-hyg.json`）
+
+- **数据源**：HYG Database v3.7（astronexus/HYG-Database，**CC BY-SA 4.0**），原始 TSV 存于 3D 仓 `astro-solar-3d/data/raw/hyg_v37.csv.gz`。
+- **导入**：`python scripts/import_hyg.py`（`--source` 可指定路径、`--check` 校验同步）。取 `mag ≤ 6.5` 且有唯一 HIP 编号的恒星，id 命名空间 `hip_<HIP>`，**与精档 223 完全隔离，禁止名称模糊匹配合并**。
+- **字段**：视星等 / 绝对星等 / 距离（pc→光年）/ 光谱型 / 光度 / 色指数 / 赤经赤纬 / 星座（IAU 88 标准中文译名显式映射）。**质量 / 半径 / 温度该星表未提供 → 留空**（准确性铁律）。
+- **示意图**：`python scripts/gen_catalog_images.py`（需 `.venv` 的 numpy/Pillow）从 9 张光谱型 AI 模板裁成统一圆盘（r=210 / 圆外透明 / 无光晕），**9 张共享图服务 8,870 页**，不生成 8,870 张图片。
+- **署名**：页脚统一声明（NASA/HYG CC BY-SA 4.0）+ 每条数据「来源角标」（精档按 `data_source` 分级：权威机构 / 权威星表 / 人工核对 / AI 提取·待核；目录级为「权威星表 · HYG v3.7」）。
+- **规模**：全量生成 8,870 个独立详情页 + 223 精档 = 9,098 页，`mkdocs build --strict` 约 5.5 分钟（Cloudflare Pages 可接受）。`HYG_LIMIT=n` 环境变量仅供试点，正式产物必须全量。
 
 ---
 

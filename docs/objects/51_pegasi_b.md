@@ -59,7 +59,7 @@ hide:
 
 <section class="obj-source">
   <h2>数据来源</h2>
-  <p>数据来源：<a href="https://en.wikipedia.org/wiki/51_Pegasi_b" target="_blank" rel="noopener">Wikipedia · 51 Pegasi b</a>；核对日期：2026-10-27。数值整理自 NASA NSSDC / JPL / Wikipedia 等公开天文资料。发现错误请到 <a href="https://github.com/yufengwolf/astro-blog/issues">GitHub Issues</a> 反馈。</p>
+  <p><span class="src-badge" data-en="AI-assisted">AI 提取·待核</span> 数据来源：<a href="https://en.wikipedia.org/wiki/51_Pegasi_b" target="_blank" rel="noopener">Wikipedia · 51 Pegasi b</a>；核对日期：2026-10-27。数值整理自 NASA NSSDC / JPL / Wikipedia 等公开天文资料。发现错误请到 <a href="https://github.com/yufengwolf/astro-blog/issues">GitHub Issues</a> 反馈。</p>
 </section>
 
 <p class="obj-nav">← 上一颗：<a href="../gaia_bh1/">盖亚BH1</a></p>

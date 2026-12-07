@@ -77,18 +77,13 @@ hide:
 
 <section class="obj-source">
   <h2>数据来源</h2>
-  <p>数据来源：<a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html" target="_blank" rel="noopener">NASA NSSDC · Saturn Fact Sheet</a>；核对日期：2026-10-18。数值整理自 NASA NSSDC / JPL / Wikipedia 等公开天文资料。发现错误请到 <a href="https://github.com/yufengwolf/astro-blog/issues">GitHub Issues</a> 反馈。</p>
+  <p><span class="src-badge" data-en="Authority">权威机构</span> 数据来源：<a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html" target="_blank" rel="noopener">NASA NSSDC · Saturn Fact Sheet</a>；核对日期：2026-10-18。数值整理自 NASA NSSDC / JPL / Wikipedia 等公开天文资料。发现错误请到 <a href="https://github.com/yufengwolf/astro-blog/issues">GitHub Issues</a> 反馈。</p>
 </section>
 
-<section class="obj-articles">
-  <h2>相关文章</h2>
-  <ul class="astro-article-list">
-    <li><a href="#article-saturn">土星环宽达28万公里，为什么却只有几十米厚？</a></li>
-  </ul>
-</section>
-
-<section class="obj-article" id="article-saturn">
-  <h2>延伸阅读：土星环宽达28万公里，为什么却只有几十米厚？</h2>
+<details class="obj-article" id="article-saturn">
+  <summary data-en="Further reading">延伸阅读</summary>
+<div class="obj-article-body">
+  <h2>土星环宽达28万公里，为什么却只有几十米厚？</h2>
 
 土星环的横向跨度可达282000公里，足以放下22个地球并排，但主环垂直厚度大多仅10到20米。这是太阳系最极致的尺度反差，也是土星最标志性的奇观。它不是固态圆盘，而是无数独立绕转的冰与岩石碎块，每一块碎片都相当于微型卫星。
 
@@ -151,7 +146,8 @@ A：高速自转产生离心力，赤道区域物质向外凸起，两极方向�
 
 土星环的物质总量并不高，全部质量加起来，只相当于一颗小型卫星。宏大外观与微薄质量的强烈反差，让这道宇宙冰环，成为太阳系最迷人的结构。
 
-</section>
+</div>
+</details>
 
 <p class="obj-nav">← 上一颗：<a href="../jupiter/">木星</a></p>
 <p class="obj-nav">下一颗：<a href="../uranus/">天王星</a> →</p>

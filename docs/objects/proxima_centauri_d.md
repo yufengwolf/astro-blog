@@ -52,14 +52,7 @@ hide:
 
 <section class="obj-source">
   <h2>数据来源</h2>
-  <p>数据来源：<a href="https://exoplanetarchive.ipac.caltech.edu/" target="_blank" rel="noopener">系外行星星表/文献值（NASA Exoplanet Archive 等）</a>；核对日期：2026-11-12。数值整理自 NASA NSSDC / JPL / Wikipedia 等公开天文资料。发现错误请到 <a href="https://github.com/yufengwolf/astro-blog/issues">GitHub Issues</a> 反馈。</p>
-</section>
-
-<section class="obj-articles">
-  <h2>相关文章</h2>
-  <ul class="astro-article-list">
-    <li><a href="#article-proxima_centauri_d">proxima_centauri_d</a></li>
-  </ul>
+  <p><span class="src-badge" data-en="Catalogue">权威星表</span> 数据来源：<a href="https://exoplanetarchive.ipac.caltech.edu/" target="_blank" rel="noopener">系外行星星表/文献值（NASA Exoplanet Archive 等）</a>；核对日期：2026-11-12。数值整理自 NASA NSSDC / JPL / Wikipedia 等公开天文资料。发现错误请到 <a href="https://github.com/yufengwolf/astro-blog/issues">GitHub Issues</a> 反馈。</p>
 </section>
 
 <p class="obj-nav">← 上一颗：<a href="../proxima_centauri_c/">比邻星c</a></p>

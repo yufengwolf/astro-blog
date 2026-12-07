@@ -76,18 +76,13 @@ hide:
 
 <section class="obj-source">
   <h2>数据来源</h2>
-  <p>数据来源：<a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html" target="_blank" rel="noopener">NASA NSSDC · Mercury Fact Sheet</a>；核对日期：2026-10-18。数值整理自 NASA NSSDC / JPL / Wikipedia 等公开天文资料。发现错误请到 <a href="https://github.com/yufengwolf/astro-blog/issues">GitHub Issues</a> 反馈。</p>
+  <p><span class="src-badge" data-en="Authority">权威机构</span> 数据来源：<a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html" target="_blank" rel="noopener">NASA NSSDC · Mercury Fact Sheet</a>；核对日期：2026-10-18。数值整理自 NASA NSSDC / JPL / Wikipedia 等公开天文资料。发现错误请到 <a href="https://github.com/yufengwolf/astro-blog/issues">GitHub Issues</a> 反馈。</p>
 </section>
 
-<section class="obj-articles">
-  <h2>相关文章</h2>
-  <ul class="astro-article-list">
-    <li><a href="#article-mercury">水星离太阳最近，为何不是最热行星？</a></li>
-  </ul>
-</section>
-
-<section class="obj-article" id="article-mercury">
-  <h2>延伸阅读：水星离太阳最近，为何不是最热行星？</h2>
+<details class="obj-article" id="article-mercury">
+  <summary data-en="Further reading">延伸阅读</summary>
+<div class="obj-article-body">
+  <h2>水星离太阳最近，为何不是最热行星？</h2>
 
 水星距离太阳最近，但它并不是太阳系最热行星。它拥有太阳系行星里最悬殊的昼夜温差，迷你体型、极短的公转周期和超长太阳日叠加在一起，造就了这颗冰火并存的奇特星球。
 ![水星与月球大小对比示意图，水星直径4879公里，月球3474公里，白底简约科学示意图](../assets/mercury-1.jpg)
@@ -145,7 +140,8 @@ A：外观很像，但水星坑底物质成分、撞击演化历史和月球存�
 
 水星的轨道共振，让它的昼夜节律完全脱离地球认知。在近日点时，水星地表的太阳亮度会翻倍，在漫长白昼烘烤岩石，而极地阴影坑，始终安静封存着远古的冰。
 
-</section>
+</div>
+</details>
 
 <p class="obj-nav">← 上一颗：<a href="../sun/">太阳</a></p>
 <p class="obj-nav">下一颗：<a href="../venus/">金星</a> →</p>

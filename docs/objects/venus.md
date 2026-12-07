@@ -77,18 +77,13 @@ hide:
 
 <section class="obj-source">
   <h2>数据来源</h2>
-  <p>数据来源：<a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html" target="_blank" rel="noopener">NASA NSSDC · Venus Fact Sheet</a>；核对日期：2026-10-18。数值整理自 NASA NSSDC / JPL / Wikipedia 等公开天文资料。发现错误请到 <a href="https://github.com/yufengwolf/astro-blog/issues">GitHub Issues</a> 反馈。</p>
+  <p><span class="src-badge" data-en="Authority">权威机构</span> 数据来源：<a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html" target="_blank" rel="noopener">NASA NSSDC · Venus Fact Sheet</a>；核对日期：2026-10-18。数值整理自 NASA NSSDC / JPL / Wikipedia 等公开天文资料。发现错误请到 <a href="https://github.com/yufengwolf/astro-blog/issues">GitHub Issues</a> 反馈。</p>
 </section>
 
-<section class="obj-articles">
-  <h2>相关文章</h2>
-  <ul class="astro-article-list">
-    <li><a href="#article-venus">金星：地球姊妹星，为何是西升东落的地狱？</a></li>
-  </ul>
-</section>
-
-<section class="obj-article" id="article-venus">
-  <h2>延伸阅读：金星：地球姊妹星，为何是西升东落的地狱？</h2>
+<details class="obj-article" id="article-venus">
+  <summary data-en="Further reading">延伸阅读</summary>
+<div class="obj-article-body">
+  <h2>金星：地球姊妹星，为何是西升东落的地狱？</h2>
 
 ## 看似是地球姊妹，实则是高温地狱
 金星直径约12104公里，约为地球的0.95倍，体积、质量都和地球最接近，被称作地球的姊妹星。但这只是视觉与尺度上的假象，地表环境完全是生命禁区。
@@ -136,7 +131,8 @@ A：不能，它是地内行星，只能在日出前或日落后短暂出现，�
 
 金星没有液态水海洋，二氧化碳被锁在大气中，最终演化成失控温室的极端环境。它和地球的巨大反差，展示了两颗尺度相近行星，完全不同的演化结局。
 
-</section>
+</div>
+</details>
 
 <p class="obj-nav">← 上一颗：<a href="../mercury/">水星</a></p>
 <p class="obj-nav">下一颗：<a href="../earth/">地球</a> →</p>

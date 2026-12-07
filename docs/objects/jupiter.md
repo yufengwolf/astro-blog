@@ -77,18 +77,13 @@ hide:
 
 <section class="obj-source">
   <h2>数据来源</h2>
-  <p>数据来源：<a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html" target="_blank" rel="noopener">NASA NSSDC · Jupiter Fact Sheet</a>；核对日期：2026-10-18。数值整理自 NASA NSSDC / JPL / Wikipedia 等公开天文资料。发现错误请到 <a href="https://github.com/yufengwolf/astro-blog/issues">GitHub Issues</a> 反馈。</p>
+  <p><span class="src-badge" data-en="Authority">权威机构</span> 数据来源：<a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html" target="_blank" rel="noopener">NASA NSSDC · Jupiter Fact Sheet</a>；核对日期：2026-10-18。数值整理自 NASA NSSDC / JPL / Wikipedia 等公开天文资料。发现错误请到 <a href="https://github.com/yufengwolf/astro-blog/issues">GitHub Issues</a> 反馈。</p>
 </section>
 
-<section class="obj-articles">
-  <h2>相关文章</h2>
-  <ul class="astro-article-list">
-    <li><a href="#article-jupiter">木星体积能装1300个地球，为何被称作地球守护神？</a></li>
-  </ul>
-</section>
-
-<section class="obj-article" id="article-jupiter">
-  <h2>延伸阅读：木星体积能装1300个地球，为何被称作地球守护神？</h2>
+<details class="obj-article" id="article-jupiter">
+  <summary data-en="Further reading">延伸阅读</summary>
+<div class="obj-article-body">
+  <h2>木星体积能装1300个地球，为何被称作地球守护神？</h2>
 
 木星能容纳约1300个地球，凭借太阳系行星里最强的引力，长期清理太阳系内的彗星、小行星，减少小天体撞击内行星的概率，这就是“地球守护神”说法的来源。但它并非万能盾牌，也会把部分天体甩向内侧轨道。
 
@@ -148,7 +143,8 @@ hide:
 
 木星的引力作用，改变了太阳系早期行星的分布格局。在太阳系形成初期，木星的迁移影响了小行星带的形成，阻止大量岩石物质聚集形成另一颗行星。这一远古时期的引力扰动，也间接塑造了后来内行星的环境。
 
-</section>
+</div>
+</details>
 
 <p class="obj-nav">← 上一颗：<a href="../mars/">火星</a></p>
 <p class="obj-nav">下一颗：<a href="../saturn/">土星</a> →</p>

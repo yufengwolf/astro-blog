@@ -292,11 +292,14 @@ def dash(v):
     return v if v is not None else "—"
 
 
-def table_html(rows, en_map=None):
+def table_html(rows, en_map=None, head_en=None, row_head_en=None):
     """两列参数表 → 裸 HTML <table> 行列表。
 
     en_map: {单元格中文原文: 英文译稿}，由调用方按天体 id + 字段从
     docs/data/i18n_fields.json 构造，只做精确整串查找，不做名称归一化。
+    head_en: (中文表头, 英文表头) 覆盖默认「参数 / 数值」，供目录页等
+    不走 i18n_fields.json 的表使用 data-en 精确翻译。
+    row_head_en: {中文行名: 英文行名}，同上，精确匹配。
 
     空值行（None / "" / "—"）直接不渲染：稀疏天体不再出现整列破折号，
     太阳的轨道表从 7 行缩到实际有值的 2 行。全空时返回空列表，
@@ -309,10 +312,12 @@ def table_html(rows, en_map=None):
     kept = [(k, v) for k, v in rows if v is not None and v != "" and v != "—"]
     if not kept:
         return []
-    out = ["<table>", "<thead><tr><th>参数</th><th>数值</th></tr></thead>", "<tbody>"]
+    out = ["<table>", "<thead><tr><th%s>参数</th><th%s>数值</th></tr></thead>" % (
+        en_attr((head_en or ("", ""))[0]), en_attr((head_en or ("", ""))[1])), "<tbody>"]
     for k, v in kept:
         en = (en_map or {}).get(v) if isinstance(v, str) else None
-        out.append(f'<tr><th scope="row">{k}</th><td{en_attr(en)}>{v}</td></tr>')
+        k_en = (row_head_en or {}).get(k)
+        out.append(f'<tr><th scope="row"{en_attr(k_en)}>{k}</th><td{en_attr(en)}>{v}</td></tr>')
     out += ["</tbody>", "</table>"]
     return out
 
@@ -405,7 +410,6 @@ def build_index(data):
     L.append('<div class="astro-hero">')
     L.append("  <h1>天体数据库</h1>")
     L.append(f'  <p class="astro-hero-sub">{n} 个天体的质量、直径、密度、温度</p>')
-    L.append(f'  <p class="astro-hero-links"><a href="#articles">科普文章</a></p>')
     L.append("</div>")
     L.append("")
     L.append('<div class="astro-toolbar">')
@@ -474,21 +478,6 @@ def build_index(data):
     L.append("</div>")
     L.append('<p class="astro-empty" id="astro-empty" hidden>没有匹配的天体，换个关键词或分类试试。</p>')
     L.append("")
-    articles = [o for o in objs if o.get("article")]
-    if articles:
-        L.append('<section class="astro-articles" id="articles">')
-        L.append("  <h2>科普文章</h2>")
-        L.append("  <p>每颗天体的数据页之下，附一篇深度科普：</p>")
-        L.append('  <ul class="astro-article-list">')
-        for o in articles:
-            # 中文形态「水星（Mercury）」是复合串，无法整串命中译表；
-            # 用 data-en 按 id 精确给出英文名（不做名称匹配）。
-            en = html_escape(str(o["name_en"]), quote=True)
-            L.append(f'    <li><a href="objects/{o["id"]}/" data-en="{en}">'
-                     f'{o["name"]}（{o["name_en"]}）</a></li>')
-        L.append("  </ul>")
-        L.append("</section>")
-        L.append("")
     meta = data["meta"]
     L.append('<section class="astro-note">')
     L.append("  <h2>数据说明</h2>")
@@ -850,7 +839,14 @@ def build_object(root, o, by_id, order, registry=None):
         else:
             links.append(s)
     srcs = "、".join(links) if links else "—"
-    L.append(f'  <p>数据来源：{srcs}；核对日期：{o.get("verified") or "—"}。'
+    tier = {"authority": "权威机构", "exo_catalog": "权威星表", "manual": "人工核对",
+            "llm_doubao": "AI 提取·待核", "llm_local": "AI 提取·待核"}.get(
+        o.get("data_source"), o.get("data_source") or "—")
+    tier_en = {"authority": "Authority", "exo_catalog": "Catalogue", "manual": "Curated",
+               "llm_doubao": "AI-assisted", "llm_local": "AI-assisted"}.get(
+        o.get("data_source"), o.get("data_source") or "—")
+    L.append(f'  <p><span class="src-badge" data-en="{html_escape(tier_en, quote=True)}">'
+             f'{html_escape(tier)}</span> 数据来源：{srcs}；核对日期：{o.get("verified") or "—"}。'
              f'数值整理自 NASA NSSDC / JPL / Wikipedia 等公开天文资料。'
              f'发现错误请到 <a href="{REPO_URL}/issues">GitHub Issues</a> 反馈。</p>')
     L.append("</section>")
@@ -858,24 +854,19 @@ def build_object(root, o, by_id, order, registry=None):
 
     entries = article_entries(root, o)
     if entries:
-        L.append('<section class="obj-articles">')
-        L.append("  <h2>相关文章</h2>")
-        L.append('  <ul class="astro-article-list">')
-        for slug, title in entries:
-            L.append(f'    <li><a href="#article-{slug}">{title}</a></li>')
-        L.append("  </ul>")
-        L.append("</section>")
-        L.append("")
         for slug, title in entries:
             _, art_body = article_body(root, slug)
             if not art_body:
                 continue
-            L.append(f'<section class="obj-article" id="article-{slug}">')
-            L.append(f'  <h2>延伸阅读：{title}</h2>')
+            L.append(f'<details class="obj-article" id="article-{slug}">')
+            L.append('  <summary data-en="Further reading">延伸阅读</summary>')
+            L.append('<div class="obj-article-body">')
+            L.append(f'  <h2>{title}</h2>')
             L.append("")
             L.append(art_body)
             L.append("")
-            L.append("</section>")
+            L.append("</div>")
+            L.append("</details>")
             L.append("")
 
     idx = order.index(oid)
@@ -995,6 +986,89 @@ def build_i18n_data(data):
             + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n")
 
 
+def build_catalog_object(s, meta):
+    """目录级恒星详情页（HYG v3.7，独立 URL /catalog/<id>/）。
+
+    与 223 精档刻意分开：id 命名空间 hip_*、独立来源角标、只列星表实测字段。
+    质量/半径/温度星表没有 → 不出这些行（准确性铁律：真未知留空）。
+    双语用 data-en 属性精确给出，避免中文名机器翻译。
+    """
+    L = []
+    proper = s.get("proper") or ""
+    zh_con = s.get("con_zh") or s.get("con") or "—"
+    en_con = s.get("con") or "—"
+    bayer = s.get("bayer") or ""
+    # 有专名：中英同形（Sirius 不译）；无专名：中文「大犬座 α」/英文「α CMa」
+    name = proper or (f"{zh_con}座 {bayer}" if bayer else f"HIP {s['hip']}")
+    name_en = proper or (f"{bayer} {en_con}" if bayer else f"HIP {s['hip']}")
+    con_line = f"{zh_con}座 {bayer}" if bayer else f"{zh_con}座"
+    con_en_line = f"{bayer} {en_con}" if bayer else en_con
+    L.append("---")
+    L.append(f'description: "{name}（HIP {s["hip"]}）的观测数据：视星等 {s.get("mag") or "—"}、'
+             f'光谱型 {s.get("spect") or "—"}、距离 {s.get("dist_ly") or "—"} 光年。'
+             f'数据来自 HYG Database v3.7（CC BY-SA 4.0）。"')
+    L.append("hide:")
+    L.append("  - toc")
+    L.append("---")
+    L.append("")
+    L.append('<div class="obj-hero cat-hero">')
+    L.append(f'  <img class="cat-tex" src="../../assets/catalog/{s["tex"]}.webp" '
+             f'alt="{html_escape(name, quote=True)} 示意图" width="600" height="600" loading="lazy">')
+    L.append('  <div class="obj-hero-info">')
+    L.append('    <span class="astro-badge star" data-en="Catalogue star">目录级恒星</span>')
+    # 目录页只显示一种语言的名字（沿用「卡片单名」规则）；small 是分类副标题，不参与名称互换
+    L.append(f'    <h1><span class="cat-name" data-en="{html_escape(name_en, quote=True)}">'
+             f'{html_escape(name)}</span> <small class="cat-kind" data-en="Star · HYG v3.7">'
+             f'恒星 · HYG v3.7</small></h1>')
+    con_line = f"{zh_con}座 {bayer}" if bayer else f"{zh_con}座"
+    L.append(f'    <p class="obj-tagline" data-cat-id="{s["id"]}" '
+             f'data-en="{html_escape(con_en_line, quote=True)} · HIP {s["hip"]}">'
+             f'{html_escape(con_line)} · HIP {s["hip"]}</p>')
+    L.append("  </div>")
+    L.append("</div>")
+    L.append("")
+    CAT_ROW_EN = {"视星等": "Apparent magnitude", "绝对星等": "Absolute magnitude",
+                  "距离": "Distance", "光谱型": "Spectral type", "光度": "Luminosity",
+                  "色指数 B−V": "Colour index B−V", "赤经 J2000": "Right ascension J2000",
+                  "赤纬 J2000": "Declination J2000", "HIP 编号": "HIP number",
+                  "HD 编号": "HD number"}
+    dist_zh = f'{s["dist_ly"]:g} 光年' if s.get("dist_ly") is not None else None
+    dist_en = f'{s["dist_ly"]:g} light-years' if s.get("dist_ly") is not None else None
+    rows = [
+        ("视星等", s.get("mag")),
+        ("绝对星等", s.get("absmag")),
+        ("距离", dist_zh),
+        ("光谱型", s.get("spect")),
+        ("光度", f'{s["lum"]:g} L☉' if s.get("lum") is not None else None),
+        ("色指数 B−V", s.get("ci")),
+        ("赤经 J2000", f'{s["ra_deg"]:g}°' if s.get("ra_deg") is not None else None),
+        ("赤纬 J2000", f'{s["dec_deg"]:g}°' if s.get("dec_deg") is not None else None),
+        ("HIP 编号", s["hip"]),
+        ("HD 编号", s.get("hd")),
+    ]
+    # data-en 按「中文原文 → 英文」精确给出；数值型只有「距离」带单位需译
+    cell_en = {dist_zh: dist_en} if dist_zh and dist_en else {}
+    t = table_html(rows, cell_en, head_en=("参数", "Value"), row_head_en=CAT_ROW_EN)
+    L.append('<section class="obj-data-block">')
+    L.append('  <h2 data-en="Observed parameters">观测参数</h2>')
+    L.extend(t)
+    L.append("</section>")
+    L.append("")
+    L.append('<section class="obj-source cat-source">')
+    L.append('  <h2 data-en="Source">数据来源</h2>')
+    L.append(f'  <p><span class="src-badge" data-en="HYG v3.7 · CC BY-SA 4.0">权威星表 · HYG v3.7</span> '
+             f'<a href="{meta["url"]}" target="_blank" rel="noopener">HYG Database v3.7</a>'
+             f'（CC BY-SA 4.0）。视星等 ≤ {meta["mag_limit"]:g} 且有唯一 HIP 编号。'
+             f'质量 / 半径 / 温度该星表未提供，故留空。</p>')
+    L.append("</section>")
+    L.append("")
+    L.append('<p class="obj-version" data-en="%s">%s</p>' % (
+        "Data source: HYG Database v3.7 · Generated by import_hyg.py",
+        "数据来源：HYG Database v3.7 · 由 import_hyg.py 生成"))
+    L.append("")
+    return "\n".join(L)
+
+
 def build_csv(objs):
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
@@ -1024,6 +1098,14 @@ def main():
     ap.add_argument("--check", action="store_true", help="只校验产物与 JSON 同步，不写盘")
     args = ap.parse_args()
     root = Path(args.root)
+    # 目录级恒星（HYG v3.7）：独立产物，不并入 astro.json。
+    # HYG_LIMIT 仅供首次试点评估构建性能，正式产物必须为全量。
+    cat_path = root / "docs" / "data" / "catalog-hyg.json"
+    cat = json.loads(cat_path.read_text(encoding="utf-8")) if cat_path.exists() else None
+    import os
+    cat_limit = int(os.environ.get("HYG_LIMIT", "0"))
+    if cat and cat_limit > 0:
+        cat = dict(cat, stars=cat["stars"][:cat_limit])
     data = load_data(root)
     objs = data["objects"]
     data_objs[:] = objs
@@ -1038,6 +1120,9 @@ def main():
     for o in objs:
         outputs[f"docs/objects/{o['id']}.md"] = build_object(
             root, o, by_id, order, data.get("source_registry") or {})
+    if cat:
+        for s in cat["stars"]:
+            outputs[f"docs/catalog/{s['id']}.md"] = build_catalog_object(s, cat["meta"])
     csv_text = build_csv(objs)
     outputs["docs/data/astro_flat.csv"] = csv_text
 
@@ -1065,9 +1150,17 @@ def main():
         if rel not in live:
             p.unlink()
             print(f"清理过期详情页: {rel}")
+    cat_live = {f"docs/catalog/{s['id']}.md" for s in (cat["stars"] if cat else [])}
+    cat_dir = root / "docs" / "catalog"
+    cat_dir.mkdir(exist_ok=True)
+    for p in cat_dir.glob("*.md"):
+        rel = f"docs/catalog/{p.name}"
+        if rel not in cat_live:
+            p.unlink()
     for rel, content in outputs.items():
         (root / rel).write_text(content, encoding="utf-8")
-    print(f"已生成 {len(outputs)} 个文件：index.md / data.md / objects×{len(objs)} / astro_flat.csv")
+    print(f"已生成 {len(outputs)} 个文件：index.md / data.md / objects×{len(objs)}"
+          f" / catalog×{len(cat_live)} / astro_flat.csv")
     return 0
 
 

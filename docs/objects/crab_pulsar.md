@@ -68,7 +68,7 @@ hide:
 
 <section class="obj-source">
   <h2>数据来源</h2>
-  <p>数据来源：<a href="https://en.wikipedia.org/wiki/Crab_Pulsar" target="_blank" rel="noopener">Wikipedia · Crab Pulsar</a>；核对日期：2026-10-24。数值整理自 NASA NSSDC / JPL / Wikipedia 等公开天文资料。发现错误请到 <a href="https://github.com/yufengwolf/astro-blog/issues">GitHub Issues</a> 反馈。</p>
+  <p><span class="src-badge" data-en="Curated">人工核对</span> 数据来源：<a href="https://en.wikipedia.org/wiki/Crab_Pulsar" target="_blank" rel="noopener">Wikipedia · Crab Pulsar</a>；核对日期：2026-10-24。数值整理自 NASA NSSDC / JPL / Wikipedia 等公开天文资料。发现错误请到 <a href="https://github.com/yufengwolf/astro-blog/issues">GitHub Issues</a> 反馈。</p>
 </section>
 
 <p class="obj-nav">← 上一颗：<a href="../eridani_40b/">波江座40B</a></p>

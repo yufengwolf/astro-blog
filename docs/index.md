@@ -5,7 +5,6 @@ description: "收录 223 个天体的结构化数据：质量、直径、密度�
 <div class="astro-hero">
   <h1>天体数据库</h1>
   <p class="astro-hero-sub">223 个天体的质量、直径、密度、温度</p>
-  <p class="astro-hero-links"><a href="#articles">科普文章</a></p>
 </div>
 
 <div class="astro-toolbar">
@@ -2495,32 +2494,6 @@ description: "收录 223 个天体的结构化数据：质量、直径、密度�
   </article>
 </div>
 <p class="astro-empty" id="astro-empty" hidden>没有匹配的天体，换个关键词或分类试试。</p>
-
-<section class="astro-articles" id="articles">
-  <h2>科普文章</h2>
-  <p>每颗天体的数据页之下，附一篇深度科普：</p>
-  <ul class="astro-article-list">
-    <li><a href="objects/mercury/" data-en="Mercury">水星（Mercury）</a></li>
-    <li><a href="objects/venus/" data-en="Venus">金星（Venus）</a></li>
-    <li><a href="objects/mars/" data-en="Mars">火星（Mars）</a></li>
-    <li><a href="objects/jupiter/" data-en="Jupiter">木星（Jupiter）</a></li>
-    <li><a href="objects/saturn/" data-en="Saturn">土星（Saturn）</a></li>
-    <li><a href="objects/pluto/" data-en="Pluto">冥王星（Pluto）</a></li>
-    <li><a href="objects/trappist_1_b/" data-en="TRAPPIST-1 b">TRAPPIST-1 b（TRAPPIST-1 b）</a></li>
-    <li><a href="objects/trappist_1_c/" data-en="TRAPPIST-1 c">TRAPPIST-1 c（TRAPPIST-1 c）</a></li>
-    <li><a href="objects/trappist_1_d/" data-en="TRAPPIST-1 d">TRAPPIST-1 d（TRAPPIST-1 d）</a></li>
-    <li><a href="objects/trappist_1_e/" data-en="TRAPPIST-1 e">TRAPPIST-1 e（TRAPPIST-1 e）</a></li>
-    <li><a href="objects/trappist_1_f/" data-en="TRAPPIST-1 f">TRAPPIST-1 f（TRAPPIST-1 f）</a></li>
-    <li><a href="objects/trappist_1_g/" data-en="TRAPPIST-1 g">TRAPPIST-1 g（TRAPPIST-1 g）</a></li>
-    <li><a href="objects/trappist_1_h/" data-en="TRAPPIST-1 h">TRAPPIST-1 h（TRAPPIST-1 h）</a></li>
-    <li><a href="objects/proxima_centauri_c/" data-en="Proxima Centauri c">比邻星c（Proxima Centauri c）</a></li>
-    <li><a href="objects/proxima_centauri_d/" data-en="Proxima Centauri d">比邻星d（Proxima Centauri d）</a></li>
-    <li><a href="objects/pollux_b/" data-en="Pollux b">北河三b（Pollux b）</a></li>
-    <li><a href="objects/gliese_581_b/" data-en="Gliese 581 b">格利泽581b（Gliese 581 b）</a></li>
-    <li><a href="objects/gliese_581_c/" data-en="Gliese 581 c">格利泽581c（Gliese 581 c）</a></li>
-    <li><a href="objects/gliese_581_e/" data-en="Gliese 581 e">格利泽581e（Gliese 581 e）</a></li>
-  </ul>
-</section>
 
 <section class="astro-note">
   <h2>数据说明</h2>

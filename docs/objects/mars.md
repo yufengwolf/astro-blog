@@ -78,18 +78,13 @@ hide:
 
 <section class="obj-source">
   <h2>数据来源</h2>
-  <p>数据来源：<a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" target="_blank" rel="noopener">NASA NSSDC · Mars Fact Sheet</a>；核对日期：2026-10-18。数值整理自 NASA NSSDC / JPL / Wikipedia 等公开天文资料。发现错误请到 <a href="https://github.com/yufengwolf/astro-blog/issues">GitHub Issues</a> 反馈。</p>
+  <p><span class="src-badge" data-en="Authority">权威机构</span> 数据来源：<a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" target="_blank" rel="noopener">NASA NSSDC · Mars Fact Sheet</a>；核对日期：2026-10-18。数值整理自 NASA NSSDC / JPL / Wikipedia 等公开天文资料。发现错误请到 <a href="https://github.com/yufengwolf/astro-blog/issues">GitHub Issues</a> 反馈。</p>
 </section>
 
-<section class="obj-articles">
-  <h2>相关文章</h2>
-  <ul class="astro-article-list">
-    <li><a href="#article-mars">火星为什么被定为人类星际探索的下一站？</a></li>
-  </ul>
-</section>
-
-<section class="obj-article" id="article-mars">
-  <h2>延伸阅读：火星为什么被定为人类星际探索的下一站？</h2>
+<details class="obj-article" id="article-mars">
+  <summary data-en="Further reading">延伸阅读</summary>
+<div class="obj-article-body">
+  <h2>火星为什么被定为人类星际探索的下一站？</h2>
 
 火星之所以被视作人类星际探索的下一站，核心不是它最宜居，而是它在太阳系里，拥有最接近地球的基础条件，同时保留着震撼的地质遗迹。它直径约6779公里，大约是地球的一半，地表富含氧化铁，也就是铁锈，所以呈现标志性的橘红色。
 ![火星与地球大小对比示意图，并排球体，直观展示火星直径约地球一半，简洁科学插画风格](../assets/mars-1.jpg)
@@ -145,7 +140,8 @@ A：不会，火星大气独立，没有物质通道将沙尘输送到地球。
 
 水手谷和奥林帕斯山记录着火星剧烈地质年代，而遍布全球的古河道，记录着它从湿润星球走向荒漠的漫长转变。
 
-</section>
+</div>
+</details>
 
 <p class="obj-nav">← 上一颗：<a href="../earth/">地球</a></p>
 <p class="obj-nav">下一颗：<a href="../jupiter/">木星</a> →</p>

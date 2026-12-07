@@ -1166,3 +1166,43 @@ html[data-md-color-scheme="default"] .md-header__button.site-lang-btn:focus-visi
 }
 /* 英文模式：详情页小字别名的弱化样式（卡片标题只有单语言名） */
 html[data-lang="en"] .obj-hero h1 small { opacity: 0.65; }
+
+/* ============================================================
+ * 目录级恒星页（HYG v3.7）+ 来源角标（2026-12-07）
+ * ============================================================ */
+.cat-hero .cat-tex {
+  width: clamp(140px, 26vw, 220px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+.cat-hero .cat-kind { font-size: 0.78rem; font-weight: 400; opacity: 0.7; }
+.cat-hero .cat-name { white-space: nowrap; }
+.cat-source .src-badge { margin-right: 0.5rem; }
+.src-badge {
+  display: inline-block;
+  padding: 0.14rem 0.55rem;
+  border: 1px solid var(--md-primary-fg-color);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  color: var(--md-primary-fg-color);
+  white-space: nowrap;
+}
+/* 延伸阅读：默认折叠，位于详情页底部（笔记为附属产物） */
+.obj-article {
+  cursor: default;
+}
+.obj-article > summary {
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  list-style: none;
+}
+.obj-article > summary::-webkit-details-marker { display: none; }
+.obj-article > summary::before {
+  content: '▸ ';
+  color: var(--md-primary-fg-color);
+}
+.obj-article[open] > summary::before { content: '▾ '; }
