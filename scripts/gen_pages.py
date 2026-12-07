@@ -53,7 +53,7 @@ def fen(oid, field):
     return (FIELD_EN.get("objects", {}).get(oid) or {}).get(field)
 
 # 页面版本戳：每次数据/贴图/页面布局批量更新时递增，用于访客（和自己）判断浏览器是否缓存了旧版
-VERSION = "2.1"
+VERSION = "2.2"
 VERIFIED = "2026-10-24"
 SUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
 CAT_ZH = {"star": "恒星", "star_system": "聚星系统", "planet": "行星", "dwarf_planet": "矮行星",
@@ -1340,9 +1340,12 @@ def main():
     bright_by_hip = {s["hip"]: s["id"] for s in (cat or {}).get("stars", [])}
     dedup_ids = set()
     for o in objs:
-        for key in (o.get("name_en"), o.get("name")):
-            if key and _norm(key) in bright_by_name:
-                dedup_ids.add(bright_by_name[_norm(key)])
+        # 仅恒星/聚星系统按专名去重：专名相同才视为同一天体。
+        # 卫星/行星同名但不同天体（如土卫十五 Atlas 与昴星团星 Atlas）不得误去重。
+        if o.get("category") in STAR_LIKE:
+            for key in (o.get("name_en"), o.get("name")):
+                if key and _norm(key) in bright_by_name:
+                    dedup_ids.add(bright_by_name[_norm(key)])
         blob = json.dumps(o, ensure_ascii=False)
         for mm in _re.finditer(r"HIP[-\s]?(\d+)", blob, _re.I):
             if int(mm.group(1)) in bright_by_hip:

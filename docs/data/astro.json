@@ -2,8 +2,8 @@
   "meta": {
     "name": "星野天体数据库",
     "version": "1.0.0",
-    "updated": "2026-11-12",
-    "object_count": 223,
+    "updated": "2026-12-07",
+    "object_count": 272,
     "license_note": "数值数据整理自 NASA 公开资料（公共领域）；一句话简介为本站原创撰写。",
     "primary_sources": [
       "NASA NSSDC Planetary Fact Sheet（八大行星+冥王星，2025-03-18 更新）https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
@@ -13720,6 +13720,3093 @@
       "data_source": "manual",
       "data_verified": false,
       "note": "【2026-11-12 聚星系统扩充：成员构成与参数据 Wikipedia / Gaia 视差核对，未引入轨道根数】"
+    },
+    {
+      "id": "metis",
+      "name": "木卫十六",
+      "name_en": "Metis",
+      "category": "moon",
+      "parent": "jupiter",
+      "tagline": "木星的内侧卫星，平均直径约 43 公里",
+      "physical": {
+        "mass_kg": 1e+17,
+        "radius_km": 21.7,
+        "density_g_cm3": 2.3363192597236258,
+        "gravity_m_s2": 0.014173161460213636,
+        "escape_velocity_km_s": 0.024801516231336983,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.06,
+        "albedo_geometric": 0.06
+      },
+      "orbit": {
+        "semimajor_axis_km": 128000.0,
+        "orbital_period_days": 0.294779,
+        "orbital_velocity_km_s": 31.5776,
+        "inclination_deg": 0.02,
+        "eccentricity": 0.001,
+        "obliquity_deg": null,
+        "rotation_period_hours": 7.074696
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_joviansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/metis.webp",
+      "source_dates": {
+        "nssdc_joviansatfact": "2023-12-06"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Inner moon of Jupiter, mean diameter ~43 km"
+    },
+    {
+      "id": "thebe",
+      "name": "木卫十四",
+      "name_en": "Thebe",
+      "category": "moon",
+      "parent": "jupiter",
+      "tagline": "木星的内侧卫星，平均直径约 98 公里",
+      "physical": {
+        "mass_kg": 8e+17,
+        "radius_km": 49.2,
+        "density_g_cm3": 1.60363700520942,
+        "gravity_m_s2": 0.022056976667327647,
+        "escape_velocity_km_s": 0.046587621790182,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.05,
+        "albedo_geometric": 0.05
+      },
+      "orbit": {
+        "semimajor_axis_km": 221900.0,
+        "orbital_period_days": 0.6745,
+        "orbital_velocity_km_s": 23.9244,
+        "inclination_deg": 1.08,
+        "eccentricity": 0.018,
+        "obliquity_deg": null,
+        "rotation_period_hours": 16.188
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_joviansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/thebe.webp",
+      "source_dates": {
+        "nssdc_joviansatfact": "2023-12-06"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Inner moon of Jupiter, mean diameter ~98 km"
+    },
+    {
+      "id": "lysithea",
+      "name": "木卫十",
+      "name_en": "Lysithea",
+      "category": "moon",
+      "parent": "jupiter",
+      "tagline": "木星的不规则卫星，平均直径约 24 公里",
+      "physical": {
+        "mass_kg": 8e+16,
+        "radius_km": 12.0,
+        "density_g_cm3": 11.052426603603845,
+        "gravity_m_s2": 0.03707777777777777,
+        "escape_velocity_km_s": 0.029830633024906905,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.06,
+        "albedo_geometric": 0.06
+      },
+      "orbit": {
+        "semimajor_axis_km": 11717000.0,
+        "orbital_period_days": 259.22,
+        "orbital_velocity_km_s": 3.2871,
+        "inclination_deg": 28.3,
+        "eccentricity": 0.112,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_joviansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/lysithea.webp",
+      "source_dates": {
+        "nssdc_joviansatfact": "2023-12-06"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Irregular moon of Jupiter, mean diameter ~24 km"
+    },
+    {
+      "id": "ananke",
+      "name": "木卫十二",
+      "name_en": "Ananke",
+      "category": "moon",
+      "parent": "jupiter",
+      "tagline": "木星的不规则卫星，平均直径约 28 公里",
+      "physical": {
+        "mass_kg": 4e+16,
+        "radius_km": 14.0,
+        "density_g_cm3": 3.480064353321327,
+        "gravity_m_s2": 0.013620408163265305,
+        "escape_velocity_km_s": 0.019528733409297915,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.06,
+        "albedo_geometric": 0.06
+      },
+      "orbit": {
+        "semimajor_axis_km": 21276000.0,
+        "orbital_period_days": 610.5,
+        "orbital_velocity_km_s": 2.5344,
+        "inclination_deg": 148.9,
+        "eccentricity": 0.244,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_joviansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/ananke.webp",
+      "source_dates": {
+        "nssdc_joviansatfact": "2023-12-06"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Irregular moon of Jupiter, mean diameter ~28 km"
+    },
+    {
+      "id": "carme",
+      "name": "木卫十一",
+      "name_en": "Carme",
+      "category": "moon",
+      "parent": "jupiter",
+      "tagline": "木星的不规则卫星，平均直径约 46 公里",
+      "physical": {
+        "mass_kg": 1e+17,
+        "radius_km": 23.0,
+        "density_g_cm3": 1.962130472900822,
+        "gravity_m_s2": 0.012616257088846878,
+        "escape_velocity_km_s": 0.02409040942132276,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.06,
+        "albedo_geometric": 0.06
+      },
+      "orbit": {
+        "semimajor_axis_km": 23404000.0,
+        "orbital_period_days": 702.3,
+        "orbital_velocity_km_s": 2.4234,
+        "inclination_deg": 164.9,
+        "eccentricity": 0.253,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_joviansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/carme.webp",
+      "source_dates": {
+        "nssdc_joviansatfact": "2023-12-06"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Irregular moon of Jupiter, mean diameter ~46 km"
+    },
+    {
+      "id": "sinope",
+      "name": "木卫九",
+      "name_en": "Sinope",
+      "category": "moon",
+      "parent": "jupiter",
+      "tagline": "木星的不规则卫星，平均直径约 38 公里",
+      "physical": {
+        "mass_kg": 8e+16,
+        "radius_km": 19.0,
+        "density_g_cm3": 2.7844573802343553,
+        "gravity_m_s2": 0.014790027700831022,
+        "escape_velocity_km_s": 0.023706983203933368,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.05,
+        "albedo_geometric": 0.05
+      },
+      "orbit": {
+        "semimajor_axis_km": 23939000.0,
+        "orbital_period_days": 724.5,
+        "orbital_velocity_km_s": 2.4029,
+        "inclination_deg": 158.1,
+        "eccentricity": 0.25,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_joviansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/sinope.webp",
+      "source_dates": {
+        "nssdc_joviansatfact": "2023-12-06"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Irregular moon of Jupiter, mean diameter ~38 km"
+    },
+    {
+      "id": "pan",
+      "name": "土卫十八",
+      "name_en": "Pan",
+      "category": "moon",
+      "parent": "saturn",
+      "tagline": "土星的内侧卫星，平均直径约 28 公里",
+      "physical": {
+        "mass_kg": 5000000000000000.0,
+        "radius_km": 14.0,
+        "density_g_cm3": 0.42,
+        "gravity_m_s2": 0.001702551020408163,
+        "escape_velocity_km_s": 0.00690444991084942,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.5,
+        "albedo_geometric": 0.5
+      },
+      "orbit": {
+        "semimajor_axis_km": 133583.0,
+        "orbital_period_days": 0.575,
+        "orbital_velocity_km_s": 16.8947,
+        "inclination_deg": 0.0,
+        "eccentricity": 0.0,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_saturniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/pan.webp",
+      "source_dates": {
+        "nssdc_saturniansatfact": "2025-07-22"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Inner moon of Saturn, mean diameter ~28 km"
+    },
+    {
+      "id": "atlas",
+      "name": "土卫十五",
+      "name_en": "Atlas",
+      "category": "moon",
+      "parent": "saturn",
+      "tagline": "土星的内侧卫星，平均直径约 30 公里",
+      "physical": {
+        "mass_kg": 7000000000000000.0,
+        "radius_km": 14.8,
+        "density_g_cm3": 0.5,
+        "gravity_m_s2": 0.002132852447041636,
+        "escape_velocity_km_s": 0.007945592012709463,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.8,
+        "albedo_geometric": 0.8
+      },
+      "orbit": {
+        "semimajor_axis_km": 137670.0,
+        "orbital_period_days": 0.6019,
+        "orbital_velocity_km_s": 16.6334,
+        "inclination_deg": 0.3,
+        "eccentricity": 0.0,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_saturniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/atlas.webp",
+      "source_dates": {
+        "nssdc_saturniansatfact": "2025-07-22"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Inner moon of Saturn, mean diameter ~30 km"
+    },
+    {
+      "id": "prometheus",
+      "name": "土卫十六",
+      "name_en": "Prometheus",
+      "category": "moon",
+      "parent": "saturn",
+      "tagline": "土星的内侧卫星，平均直径约 87 公里",
+      "physical": {
+        "mass_kg": 1.6e+17,
+        "radius_km": 43.4,
+        "density_g_cm3": 0.48,
+        "gravity_m_s2": 0.005669264584085454,
+        "escape_velocity_km_s": 0.022183150495333558,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.5,
+        "albedo_geometric": 0.5
+      },
+      "orbit": {
+        "semimajor_axis_km": 139353.0,
+        "orbital_period_days": 0.613,
+        "orbital_velocity_km_s": 16.5319,
+        "inclination_deg": 0.0,
+        "eccentricity": 0.00204,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_saturniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/prometheus.webp",
+      "source_dates": {
+        "nssdc_saturniansatfact": "2025-07-22"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Inner moon of Saturn, mean diameter ~87 km"
+    },
+    {
+      "id": "pandora",
+      "name": "土卫十七",
+      "name_en": "Pandora",
+      "category": "moon",
+      "parent": "saturn",
+      "tagline": "土星的内侧卫星，平均直径约 82 公里",
+      "physical": {
+        "mass_kg": 1.4e+17,
+        "radius_km": 40.9,
+        "density_g_cm3": 0.49,
+        "gravity_m_s2": 0.005585571583144529,
+        "escape_velocity_km_s": 0.021375213577908933,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.7,
+        "albedo_geometric": 0.7
+      },
+      "orbit": {
+        "semimajor_axis_km": 141700.0,
+        "orbital_period_days": 0.6285,
+        "orbital_velocity_km_s": 16.3957,
+        "inclination_deg": 0.0,
+        "eccentricity": 0.0042,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_saturniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/pandora.webp",
+      "source_dates": {
+        "nssdc_saturniansatfact": "2025-07-22"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Inner moon of Saturn, mean diameter ~82 km"
+    },
+    {
+      "id": "epimetheus",
+      "name": "土卫十一",
+      "name_en": "Epimetheus",
+      "category": "moon",
+      "parent": "saturn",
+      "tagline": "土星的内侧卫星，平均直径约 116 公里",
+      "physical": {
+        "mass_kg": 5.3e+17,
+        "radius_km": 58.1,
+        "density_g_cm3": 0.64,
+        "gravity_m_s2": 0.010478757913384543,
+        "escape_velocity_km_s": 0.03489457937180622,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.8,
+        "albedo_geometric": 0.8
+      },
+      "orbit": {
+        "semimajor_axis_km": 151422.0,
+        "orbital_period_days": 0.6942,
+        "orbital_velocity_km_s": 15.8625,
+        "inclination_deg": 0.34,
+        "eccentricity": 0.009,
+        "obliquity_deg": null,
+        "rotation_period_hours": 16.660800000000002
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_saturniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/epimetheus.webp",
+      "source_dates": {
+        "nssdc_saturniansatfact": "2025-07-22"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Inner moon of Saturn, mean diameter ~116 km"
+    },
+    {
+      "id": "janus",
+      "name": "土卫十",
+      "name_en": "Janus",
+      "category": "moon",
+      "parent": "saturn",
+      "tagline": "土星的内侧卫星，平均直径约 179 公里",
+      "physical": {
+        "mass_kg": 1.9e+18,
+        "radius_km": 89.7,
+        "density_g_cm3": 0.63,
+        "gravity_m_s2": 0.015759952970946133,
+        "escape_velocity_km_s": 0.05317269565282295,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.9,
+        "albedo_geometric": 0.9
+      },
+      "orbit": {
+        "semimajor_axis_km": 151472.0,
+        "orbital_period_days": 0.6945,
+        "orbital_velocity_km_s": 15.8608,
+        "inclination_deg": 0.14,
+        "eccentricity": 0.007,
+        "obliquity_deg": null,
+        "rotation_period_hours": 16.668
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_saturniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/janus.webp",
+      "source_dates": {
+        "nssdc_saturniansatfact": "2025-07-22"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Inner moon of Saturn, mean diameter ~179 km"
+    },
+    {
+      "id": "calypso",
+      "name": "土卫十四",
+      "name_en": "Calypso",
+      "category": "moon",
+      "parent": "saturn",
+      "tagline": "土星的内侧卫星，平均直径约 22 公里",
+      "physical": {
+        "mass_kg": 4000000000000000.0,
+        "radius_km": 10.8,
+        "density_g_cm3": 1.0,
+        "gravity_m_s2": 0.0022887517146776407,
+        "escape_velocity_km_s": 0.007031147632999683,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 1.0,
+        "albedo_geometric": 1.0
+      },
+      "orbit": {
+        "semimajor_axis_km": 294720.0,
+        "orbital_period_days": 1.8878,
+        "orbital_velocity_km_s": 11.3532,
+        "inclination_deg": 1.473,
+        "eccentricity": 0.001,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_saturniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/calypso.webp",
+      "source_dates": {
+        "nssdc_saturniansatfact": "2025-07-22"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Inner moon of Saturn, mean diameter ~22 km"
+    },
+    {
+      "id": "telesto",
+      "name": "土卫十三",
+      "name_en": "Telesto",
+      "category": "moon",
+      "parent": "saturn",
+      "tagline": "土星的内侧卫星，平均直径约 25 公里",
+      "physical": {
+        "mass_kg": 7000000000000000.0,
+        "radius_km": 12.4,
+        "density_g_cm3": 1.0,
+        "gravity_m_s2": 0.0030383714880332984,
+        "escape_velocity_km_s": 0.008680530680967944,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 1.0,
+        "albedo_geometric": 1.0
+      },
+      "orbit": {
+        "semimajor_axis_km": 294720.0,
+        "orbital_period_days": 1.8878,
+        "orbital_velocity_km_s": 11.3532,
+        "inclination_deg": 1.158,
+        "eccentricity": 0.001,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_saturniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/telesto.webp",
+      "source_dates": {
+        "nssdc_saturniansatfact": "2025-07-22"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Inner moon of Saturn, mean diameter ~25 km"
+    },
+    {
+      "id": "helene",
+      "name": "土卫十二",
+      "name_en": "Helene",
+      "category": "moon",
+      "parent": "saturn",
+      "tagline": "土星的内侧卫星，平均直径约 35 公里",
+      "physical": {
+        "mass_kg": 3e+16,
+        "radius_km": 17.6,
+        "density_g_cm3": 1.3,
+        "gravity_m_s2": 0.0064637138429752055,
+        "escape_velocity_km_s": 0.015083856511937763,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.7,
+        "albedo_geometric": 0.7
+      },
+      "orbit": {
+        "semimajor_axis_km": 377440.0,
+        "orbital_period_days": 2.7369,
+        "orbital_velocity_km_s": 10.0289,
+        "inclination_deg": 0.0,
+        "eccentricity": 0.005,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_saturniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/helene.webp",
+      "source_dates": {
+        "nssdc_saturniansatfact": "2025-07-22"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Inner moon of Saturn, mean diameter ~35 km"
+    },
+    {
+      "id": "paaliaq",
+      "name": "土卫二十",
+      "name_en": "Paaliaq",
+      "category": "moon",
+      "parent": "saturn",
+      "tagline": "土星的不规则卫星，平均直径约 20 公里",
+      "physical": {
+        "mass_kg": null,
+        "radius_km": 10.0,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.06,
+        "albedo_geometric": 0.06
+      },
+      "orbit": {
+        "semimajor_axis_km": 15200000.0,
+        "orbital_period_days": 687.0,
+        "orbital_velocity_km_s": 1.609,
+        "inclination_deg": 47.2,
+        "eccentricity": 0.364,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "质量/密度未测定（NASA NSSDC 未给出），仅半径与轨道参数。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_saturniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/paaliaq.webp",
+      "source_dates": {
+        "nssdc_saturniansatfact": "2025-07-22"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Irregular moon of Saturn, mean diameter ~20 km"
+    },
+    {
+      "id": "albiorix",
+      "name": "土卫二十六",
+      "name_en": "Albiorix",
+      "category": "moon",
+      "parent": "saturn",
+      "tagline": "土星的不规则卫星，平均直径约 26 公里",
+      "physical": {
+        "mass_kg": null,
+        "radius_km": 13.0,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.06,
+        "albedo_geometric": 0.06
+      },
+      "orbit": {
+        "semimajor_axis_km": 16180000.0,
+        "orbital_period_days": 783.0,
+        "orbital_velocity_km_s": 1.5027,
+        "inclination_deg": 34.0,
+        "eccentricity": 0.469,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "质量/密度未测定（NASA NSSDC 未给出），仅半径与轨道参数。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_saturniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/albiorix.webp",
+      "source_dates": {
+        "nssdc_saturniansatfact": "2025-07-22"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Irregular moon of Saturn, mean diameter ~26 km"
+    },
+    {
+      "id": "siarnaq",
+      "name": "土卫二十九",
+      "name_en": "Siarnaq",
+      "category": "moon",
+      "parent": "saturn",
+      "tagline": "土星的不规则卫星，平均直径约 32 公里",
+      "physical": {
+        "mass_kg": null,
+        "radius_km": 16.0,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.06,
+        "albedo_geometric": 0.06
+      },
+      "orbit": {
+        "semimajor_axis_km": 17530000.0,
+        "orbital_period_days": 896.0,
+        "orbital_velocity_km_s": 1.4228,
+        "inclination_deg": 45.6,
+        "eccentricity": 0.295,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "质量/密度未测定（NASA NSSDC 未给出），仅半径与轨道参数。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_saturniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/siarnaq.webp",
+      "source_dates": {
+        "nssdc_saturniansatfact": "2025-07-22"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Irregular moon of Saturn, mean diameter ~32 km"
+    },
+    {
+      "id": "cordelia",
+      "name": "天卫六",
+      "name_en": "Cordelia",
+      "category": "moon",
+      "parent": "uranus",
+      "tagline": "天王星的内侧卫星，平均直径约 40 公里",
+      "physical": {
+        "mass_kg": null,
+        "radius_km": 20.0,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.07,
+        "albedo_geometric": 0.07
+      },
+      "orbit": {
+        "semimajor_axis_km": 49800.0,
+        "orbital_period_days": 0.335034,
+        "orbital_velocity_km_s": 10.8095,
+        "inclination_deg": 0.08,
+        "eccentricity": 0.0003,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "质量/密度未测定（NASA NSSDC 未给出），仅半径与轨道参数。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_uraniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/cordelia.webp",
+      "source_dates": {
+        "nssdc_uraniansatfact": "2023-03-11"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Inner moon of Uranus, mean diameter ~40 km"
+    },
+    {
+      "id": "ophelia",
+      "name": "天卫七",
+      "name_en": "Ophelia",
+      "category": "moon",
+      "parent": "uranus",
+      "tagline": "天王星的内侧卫星，平均直径约 42 公里",
+      "physical": {
+        "mass_kg": null,
+        "radius_km": 21.0,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.07,
+        "albedo_geometric": 0.07
+      },
+      "orbit": {
+        "semimajor_axis_km": 53800.0,
+        "orbital_period_days": 0.3764,
+        "orbital_velocity_km_s": 10.3944,
+        "inclination_deg": 0.1,
+        "eccentricity": 0.0099,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "质量/密度未测定（NASA NSSDC 未给出），仅半径与轨道参数。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_uraniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/ophelia.webp",
+      "source_dates": {
+        "nssdc_uraniansatfact": "2023-03-11"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Inner moon of Uranus, mean diameter ~42 km"
+    },
+    {
+      "id": "bianca",
+      "name": "天卫八",
+      "name_en": "Bianca",
+      "category": "moon",
+      "parent": "uranus",
+      "tagline": "天王星的内侧卫星，平均直径约 54 公里",
+      "physical": {
+        "mass_kg": null,
+        "radius_km": 27.0,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.07,
+        "albedo_geometric": 0.07
+      },
+      "orbit": {
+        "semimajor_axis_km": 59200.0,
+        "orbital_period_days": 0.434579,
+        "orbital_velocity_km_s": 9.9065,
+        "inclination_deg": 0.19,
+        "eccentricity": 0.0009,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "质量/密度未测定（NASA NSSDC 未给出），仅半径与轨道参数。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_uraniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/bianca.webp",
+      "source_dates": {
+        "nssdc_uraniansatfact": "2023-03-11"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Inner moon of Uranus, mean diameter ~54 km"
+    },
+    {
+      "id": "cressida",
+      "name": "天卫九",
+      "name_en": "Cressida",
+      "category": "moon",
+      "parent": "uranus",
+      "tagline": "天王星的内侧卫星，平均直径约 82 公里",
+      "physical": {
+        "mass_kg": null,
+        "radius_km": 41.0,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.07,
+        "albedo_geometric": 0.07
+      },
+      "orbit": {
+        "semimajor_axis_km": 61800.0,
+        "orbital_period_days": 0.46357,
+        "orbital_velocity_km_s": 9.6948,
+        "inclination_deg": 0.01,
+        "eccentricity": 0.0004,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "质量/密度未测定（NASA NSSDC 未给出），仅半径与轨道参数。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_uraniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/cressida.webp",
+      "source_dates": {
+        "nssdc_uraniansatfact": "2023-03-11"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Inner moon of Uranus, mean diameter ~82 km"
+    },
+    {
+      "id": "desdemona",
+      "name": "天卫十",
+      "name_en": "Desdemona",
+      "category": "moon",
+      "parent": "uranus",
+      "tagline": "天王星的内侧卫星，平均直径约 70 公里",
+      "physical": {
+        "mass_kg": null,
+        "radius_km": 35.0,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.08,
+        "albedo_geometric": 0.08
+      },
+      "orbit": {
+        "semimajor_axis_km": 62700.0,
+        "orbital_period_days": 0.47365,
+        "orbital_velocity_km_s": 9.6267,
+        "inclination_deg": 0.11,
+        "eccentricity": 0.0001,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "质量/密度未测定（NASA NSSDC 未给出），仅半径与轨道参数。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_uraniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/desdemona.webp",
+      "source_dates": {
+        "nssdc_uraniansatfact": "2023-03-11"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Inner moon of Uranus, mean diameter ~70 km"
+    },
+    {
+      "id": "juliet",
+      "name": "天卫十一",
+      "name_en": "Juliet",
+      "category": "moon",
+      "parent": "uranus",
+      "tagline": "天王星的内侧卫星，平均直径约 106 公里",
+      "physical": {
+        "mass_kg": null,
+        "radius_km": 53.0,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.08,
+        "albedo_geometric": 0.08
+      },
+      "orbit": {
+        "semimajor_axis_km": 64400.0,
+        "orbital_period_days": 0.493065,
+        "orbital_velocity_km_s": 9.4983,
+        "inclination_deg": 0.07,
+        "eccentricity": 0.0007,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "质量/密度未测定（NASA NSSDC 未给出），仅半径与轨道参数。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_uraniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/juliet.webp",
+      "source_dates": {
+        "nssdc_uraniansatfact": "2023-03-11"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Inner moon of Uranus, mean diameter ~106 km"
+    },
+    {
+      "id": "portia",
+      "name": "天卫十二",
+      "name_en": "Portia",
+      "category": "moon",
+      "parent": "uranus",
+      "tagline": "天王星的内侧卫星，平均直径约 140 公里",
+      "physical": {
+        "mass_kg": null,
+        "radius_km": 70.0,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.07,
+        "albedo_geometric": 0.07
+      },
+      "orbit": {
+        "semimajor_axis_km": 66100.0,
+        "orbital_period_days": 0.513196,
+        "orbital_velocity_km_s": 9.3667,
+        "inclination_deg": 0.06,
+        "eccentricity": 0.0001,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "质量/密度未测定（NASA NSSDC 未给出），仅半径与轨道参数。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_uraniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/portia.webp",
+      "source_dates": {
+        "nssdc_uraniansatfact": "2023-03-11"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Inner moon of Uranus, mean diameter ~140 km"
+    },
+    {
+      "id": "rosalind",
+      "name": "天卫十三",
+      "name_en": "Rosalind",
+      "category": "moon",
+      "parent": "uranus",
+      "tagline": "天王星的内侧卫星，平均直径约 72 公里",
+      "physical": {
+        "mass_kg": null,
+        "radius_km": 36.0,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.07,
+        "albedo_geometric": 0.07
+      },
+      "orbit": {
+        "semimajor_axis_km": 69900.0,
+        "orbital_period_days": 0.55846,
+        "orbital_velocity_km_s": 9.1023,
+        "inclination_deg": 0.28,
+        "eccentricity": 0.0001,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "质量/密度未测定（NASA NSSDC 未给出），仅半径与轨道参数。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_uraniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/rosalind.webp",
+      "source_dates": {
+        "nssdc_uraniansatfact": "2023-03-11"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Inner moon of Uranus, mean diameter ~72 km"
+    },
+    {
+      "id": "belinda",
+      "name": "天卫十四",
+      "name_en": "Belinda",
+      "category": "moon",
+      "parent": "uranus",
+      "tagline": "天王星的内侧卫星，平均直径约 90 公里",
+      "physical": {
+        "mass_kg": null,
+        "radius_km": 45.0,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.07,
+        "albedo_geometric": 0.07
+      },
+      "orbit": {
+        "semimajor_axis_km": 75300.0,
+        "orbital_period_days": 0.623527,
+        "orbital_velocity_km_s": 8.7823,
+        "inclination_deg": 0.03,
+        "eccentricity": 0.0001,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "质量/密度未测定（NASA NSSDC 未给出），仅半径与轨道参数。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_uraniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/belinda.webp",
+      "source_dates": {
+        "nssdc_uraniansatfact": "2023-03-11"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Inner moon of Uranus, mean diameter ~90 km"
+    },
+    {
+      "id": "perdita",
+      "name": "天卫二十五",
+      "name_en": "Perdita",
+      "category": "moon",
+      "parent": "uranus",
+      "tagline": "天王星的内侧卫星，平均直径约 26 公里",
+      "physical": {
+        "mass_kg": null,
+        "radius_km": 13.0,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.07,
+        "albedo_geometric": 0.07
+      },
+      "orbit": {
+        "semimajor_axis_km": 76420.0,
+        "orbital_period_days": 0.638,
+        "orbital_velocity_km_s": 8.7107,
+        "inclination_deg": 0.47,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "质量/密度未测定（NASA NSSDC 未给出），仅半径与轨道参数。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_uraniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/perdita.webp",
+      "source_dates": {
+        "nssdc_uraniansatfact": "2023-03-11"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Inner moon of Uranus, mean diameter ~26 km"
+    },
+    {
+      "id": "puck",
+      "name": "天卫十五",
+      "name_en": "Puck",
+      "category": "moon",
+      "parent": "uranus",
+      "tagline": "天王星的内侧卫星，平均直径约 162 公里",
+      "physical": {
+        "mass_kg": null,
+        "radius_km": 81.0,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.1,
+        "albedo_geometric": 0.1
+      },
+      "orbit": {
+        "semimajor_axis_km": 86000.0,
+        "orbital_period_days": 0.761833,
+        "orbital_velocity_km_s": 8.2093,
+        "inclination_deg": 0.32,
+        "eccentricity": 0.0001,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "质量/密度未测定（NASA NSSDC 未给出），仅半径与轨道参数。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_uraniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/puck.webp",
+      "source_dates": {
+        "nssdc_uraniansatfact": "2023-03-11"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Inner moon of Uranus, mean diameter ~162 km"
+    },
+    {
+      "id": "mab",
+      "name": "天卫二十六",
+      "name_en": "Mab",
+      "category": "moon",
+      "parent": "uranus",
+      "tagline": "天王星的内侧卫星，平均直径约 24 公里",
+      "physical": {
+        "mass_kg": null,
+        "radius_km": 12.0,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.1,
+        "albedo_geometric": 0.1
+      },
+      "orbit": {
+        "semimajor_axis_km": 97740.0,
+        "orbital_period_days": 0.923,
+        "orbital_velocity_km_s": 7.7008,
+        "inclination_deg": 0.13,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "质量/密度未测定（NASA NSSDC 未给出），仅半径与轨道参数。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_uraniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/mab.webp",
+      "source_dates": {
+        "nssdc_uraniansatfact": "2023-03-11"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Inner moon of Uranus, mean diameter ~24 km"
+    },
+    {
+      "id": "francisco",
+      "name": "天卫二十二",
+      "name_en": "Francisco",
+      "category": "moon",
+      "parent": "uranus",
+      "tagline": "天王星的不规则卫星，平均直径约 22 公里",
+      "physical": {
+        "mass_kg": null,
+        "radius_km": 11.0,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.04,
+        "albedo_geometric": 0.04
+      },
+      "orbit": {
+        "semimajor_axis_km": 4276000.0,
+        "orbital_period_days": 266.6,
+        "orbital_velocity_km_s": 1.1664,
+        "inclination_deg": 145.2,
+        "eccentricity": 0.146,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "质量/密度未测定（NASA NSSDC 未给出），仅半径与轨道参数。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_uraniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/francisco.webp",
+      "source_dates": {
+        "nssdc_uraniansatfact": "2023-03-11"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Irregular moon of Uranus, mean diameter ~22 km"
+    },
+    {
+      "id": "caliban",
+      "name": "天卫十六",
+      "name_en": "Caliban",
+      "category": "moon",
+      "parent": "uranus",
+      "tagline": "天王星的不规则卫星，平均直径约 72 公里",
+      "physical": {
+        "mass_kg": null,
+        "radius_km": 36.0,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.04,
+        "albedo_geometric": 0.04
+      },
+      "orbit": {
+        "semimajor_axis_km": 7231000.0,
+        "orbital_period_days": 579.5,
+        "orbital_velocity_km_s": 0.9074,
+        "inclination_deg": 140.9,
+        "eccentricity": 0.159,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "质量/密度未测定（NASA NSSDC 未给出），仅半径与轨道参数。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_uraniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/caliban.webp",
+      "source_dates": {
+        "nssdc_uraniansatfact": "2023-03-11"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Irregular moon of Uranus, mean diameter ~72 km"
+    },
+    {
+      "id": "stephano",
+      "name": "天卫二十",
+      "name_en": "Stephano",
+      "category": "moon",
+      "parent": "uranus",
+      "tagline": "天王星的不规则卫星，平均直径约 32 公里",
+      "physical": {
+        "mass_kg": null,
+        "radius_km": 16.0,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.04,
+        "albedo_geometric": 0.04
+      },
+      "orbit": {
+        "semimajor_axis_km": 8004000.0,
+        "orbital_period_days": 676.5,
+        "orbital_velocity_km_s": 0.8604,
+        "inclination_deg": 144.1,
+        "eccentricity": 0.229,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "质量/密度未测定（NASA NSSDC 未给出），仅半径与轨道参数。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_uraniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/stephano.webp",
+      "source_dates": {
+        "nssdc_uraniansatfact": "2023-03-11"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Irregular moon of Uranus, mean diameter ~32 km"
+    },
+    {
+      "id": "sycorax",
+      "name": "天卫十七",
+      "name_en": "Sycorax",
+      "category": "moon",
+      "parent": "uranus",
+      "tagline": "天王星的不规则卫星，平均直径约 150 公里",
+      "physical": {
+        "mass_kg": null,
+        "radius_km": 75.0,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.04,
+        "albedo_geometric": 0.04
+      },
+      "orbit": {
+        "semimajor_axis_km": 12179000.0,
+        "orbital_period_days": 1283.4,
+        "orbital_velocity_km_s": 0.6901,
+        "inclination_deg": 159.42,
+        "eccentricity": 0.5219,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "质量/密度未测定（NASA NSSDC 未给出），仅半径与轨道参数。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_uraniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/sycorax.webp",
+      "source_dates": {
+        "nssdc_uraniansatfact": "2023-03-11"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Irregular moon of Uranus, mean diameter ~150 km"
+    },
+    {
+      "id": "margaret",
+      "name": "天卫二十三",
+      "name_en": "Margaret",
+      "category": "moon",
+      "parent": "uranus",
+      "tagline": "天王星的不规则卫星，平均直径约 20 公里",
+      "physical": {
+        "mass_kg": null,
+        "radius_km": 10.0,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.04,
+        "albedo_geometric": 0.04
+      },
+      "orbit": {
+        "semimajor_axis_km": 14345000.0,
+        "orbital_period_days": 1694.8,
+        "orbital_velocity_km_s": 0.6155,
+        "inclination_deg": 56.6,
+        "eccentricity": 0.661,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "质量/密度未测定（NASA NSSDC 未给出），仅半径与轨道参数。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_uraniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/margaret.webp",
+      "source_dates": {
+        "nssdc_uraniansatfact": "2023-03-11"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Irregular moon of Uranus, mean diameter ~20 km"
+    },
+    {
+      "id": "prospero",
+      "name": "天卫十八",
+      "name_en": "Prospero",
+      "category": "moon",
+      "parent": "uranus",
+      "tagline": "天王星的不规则卫星，平均直径约 50 公里",
+      "physical": {
+        "mass_kg": null,
+        "radius_km": 25.0,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.04,
+        "albedo_geometric": 0.04
+      },
+      "orbit": {
+        "semimajor_axis_km": 16256000.0,
+        "orbital_period_days": 1977.3,
+        "orbital_velocity_km_s": 0.5979,
+        "inclination_deg": 152.0,
+        "eccentricity": 0.445,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "质量/密度未测定（NASA NSSDC 未给出），仅半径与轨道参数。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_uraniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/prospero.webp",
+      "source_dates": {
+        "nssdc_uraniansatfact": "2023-03-11"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Irregular moon of Uranus, mean diameter ~50 km"
+    },
+    {
+      "id": "setebos",
+      "name": "天卫十九",
+      "name_en": "Setebos",
+      "category": "moon",
+      "parent": "uranus",
+      "tagline": "天王星的不规则卫星，平均直径约 48 公里",
+      "physical": {
+        "mass_kg": null,
+        "radius_km": 24.0,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.04,
+        "albedo_geometric": 0.04
+      },
+      "orbit": {
+        "semimajor_axis_km": 17418000.0,
+        "orbital_period_days": 2234.8,
+        "orbital_velocity_km_s": 0.5668,
+        "inclination_deg": 158.2,
+        "eccentricity": 0.591,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "质量/密度未测定（NASA NSSDC 未给出），仅半径与轨道参数。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_uraniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/setebos.webp",
+      "source_dates": {
+        "nssdc_uraniansatfact": "2023-03-11"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Irregular moon of Uranus, mean diameter ~48 km"
+    },
+    {
+      "id": "ferdinand",
+      "name": "天卫二十四",
+      "name_en": "Ferdinand",
+      "category": "moon",
+      "parent": "uranus",
+      "tagline": "天王星的不规则卫星，平均直径约 20 公里",
+      "physical": {
+        "mass_kg": null,
+        "radius_km": 10.0,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.04,
+        "albedo_geometric": 0.04
+      },
+      "orbit": {
+        "semimajor_axis_km": 20901000.0,
+        "orbital_period_days": 2823.4,
+        "orbital_velocity_km_s": 0.5383,
+        "inclination_deg": 169.8,
+        "eccentricity": 0.368,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "质量/密度未测定（NASA NSSDC 未给出），仅半径与轨道参数。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_uraniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/ferdinand.webp",
+      "source_dates": {
+        "nssdc_uraniansatfact": "2023-03-11"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Irregular moon of Uranus, mean diameter ~20 km"
+    },
+    {
+      "id": "naiad",
+      "name": "海卫三",
+      "name_en": "Naiad",
+      "category": "moon",
+      "parent": "neptune",
+      "tagline": "海王星的内侧卫星，平均直径约 67 公里",
+      "physical": {
+        "mass_kg": 2e+17,
+        "radius_km": 33.5,
+        "density_g_cm3": 1.270009487272533,
+        "gravity_m_s2": 0.011893963020717307,
+        "escape_velocity_km_s": 0.028229337972897266,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.07,
+        "albedo_geometric": 0.07
+      },
+      "orbit": {
+        "semimajor_axis_km": 48227.0,
+        "orbital_period_days": 0.294396,
+        "orbital_velocity_km_s": 11.9131,
+        "inclination_deg": 4.74,
+        "eccentricity": 0.0003,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_neptuniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/naiad.webp",
+      "source_dates": {
+        "nssdc_neptuniansatfact": "2024-03-11"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Inner moon of Neptune, mean diameter ~67 km"
+    },
+    {
+      "id": "thalassa",
+      "name": "海卫四",
+      "name_en": "Thalassa",
+      "category": "moon",
+      "parent": "neptune",
+      "tagline": "海王星的内侧卫星，平均直径约 83 公里",
+      "physical": {
+        "mass_kg": 4e+17,
+        "radius_km": 41.3,
+        "density_g_cm3": 1.3555677467789118,
+        "gravity_m_s2": 0.015651144111767084,
+        "escape_velocity_km_s": 0.035955312592605294,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.09,
+        "albedo_geometric": 0.09
+      },
+      "orbit": {
+        "semimajor_axis_km": 50075.0,
+        "orbital_period_days": 0.311485,
+        "orbital_velocity_km_s": 11.691,
+        "inclination_deg": 0.21,
+        "eccentricity": 0.0002,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_neptuniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/thalassa.webp",
+      "source_dates": {
+        "nssdc_neptuniansatfact": "2024-03-11"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Inner moon of Neptune, mean diameter ~83 km"
+    },
+    {
+      "id": "despina",
+      "name": "海卫五",
+      "name_en": "Despina",
+      "category": "moon",
+      "parent": "neptune",
+      "tagline": "海王星的内侧卫星，平均直径约 151 公里",
+      "physical": {
+        "mass_kg": 2e+18,
+        "radius_km": 75.3,
+        "density_g_cm3": 1.118295192162962,
+        "gravity_m_s2": 0.023541072540294774,
+        "escape_velocity_km_s": 0.05954230029624647,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.09,
+        "albedo_geometric": 0.09
+      },
+      "orbit": {
+        "semimajor_axis_km": 52526.0,
+        "orbital_period_days": 0.334655,
+        "orbital_velocity_km_s": 11.4141,
+        "inclination_deg": 0.07,
+        "eccentricity": 0.0001,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_neptuniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/despina.webp",
+      "source_dates": {
+        "nssdc_neptuniansatfact": "2024-03-11"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Inner moon of Neptune, mean diameter ~151 km"
+    },
+    {
+      "id": "galatea",
+      "name": "海卫六",
+      "name_en": "Galatea",
+      "category": "moon",
+      "parent": "neptune",
+      "tagline": "海王星的内侧卫星，平均直径约 175 公里",
+      "physical": {
+        "mass_kg": 4e+18,
+        "radius_km": 87.7,
+        "density_g_cm3": 1.4157044654508177,
+        "gravity_m_s2": 0.03470939205256855,
+        "escape_velocity_km_s": 0.0780258121778974,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.08,
+        "albedo_geometric": 0.08
+      },
+      "orbit": {
+        "semimajor_axis_km": 61953.0,
+        "orbital_period_days": 0.428745,
+        "orbital_velocity_km_s": 10.5082,
+        "inclination_deg": 0.05,
+        "eccentricity": 0.0001,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_neptuniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/galatea.webp",
+      "source_dates": {
+        "nssdc_neptuniansatfact": "2024-03-11"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Inner moon of Neptune, mean diameter ~175 km"
+    },
+    {
+      "id": "larissa",
+      "name": "海卫七",
+      "name_en": "Larissa",
+      "category": "moon",
+      "parent": "neptune",
+      "tagline": "海王星的内侧卫星，平均直径约 195 公里",
+      "physical": {
+        "mass_kg": 5e+18,
+        "radius_km": 97.4,
+        "density_g_cm3": 1.2918274969473884,
+        "gravity_m_s2": 0.035175339104183086,
+        "escape_velocity_km_s": 0.0827777509811354,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.09,
+        "albedo_geometric": 0.09
+      },
+      "orbit": {
+        "semimajor_axis_km": 73548.0,
+        "orbital_period_days": 0.554654,
+        "orbital_velocity_km_s": 9.6431,
+        "inclination_deg": 0.2,
+        "eccentricity": 0.0014,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_neptuniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/larissa.webp",
+      "source_dates": {
+        "nssdc_neptuniansatfact": "2024-03-11"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Inner moon of Neptune, mean diameter ~195 km"
+    },
+    {
+      "id": "hippocamp",
+      "name": "海卫十四",
+      "name_en": "Hippocamp",
+      "category": "moon",
+      "parent": "neptune",
+      "tagline": "海王星的内侧卫星，平均直径约 34 公里",
+      "physical": {
+        "mass_kg": 3e+16,
+        "radius_km": 17.0,
+        "density_g_cm3": 1.4577595031824326,
+        "gravity_m_s2": 0.0069280276816608985,
+        "escape_velocity_km_s": 0.0153477340730308,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.1,
+        "albedo_geometric": 0.1
+      },
+      "orbit": {
+        "semimajor_axis_km": 105300.0,
+        "orbital_period_days": 0.95,
+        "orbital_velocity_km_s": 8.0607,
+        "inclination_deg": 0.0,
+        "eccentricity": 0.0,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_neptuniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/hippocamp.webp",
+      "source_dates": {
+        "nssdc_neptuniansatfact": "2024-03-11"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Inner moon of Neptune, mean diameter ~34 km"
+    },
+    {
+      "id": "halimede",
+      "name": "海卫九",
+      "name_en": "Halimede",
+      "category": "moon",
+      "parent": "neptune",
+      "tagline": "海王星的不规则卫星，平均直径约 60 公里",
+      "physical": {
+        "mass_kg": 2e+17,
+        "radius_km": 30.0,
+        "density_g_cm3": 1.7683882565766151,
+        "gravity_m_s2": 0.01483111111111111,
+        "escape_velocity_km_s": 0.029830633024906905,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.04,
+        "albedo_geometric": 0.04
+      },
+      "orbit": {
+        "semimajor_axis_km": 15730000.0,
+        "orbital_period_days": 1879.7,
+        "orbital_velocity_km_s": 0.6086,
+        "inclination_deg": 134.1,
+        "eccentricity": 0.571,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_neptuniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/halimede.webp",
+      "source_dates": {
+        "nssdc_neptuniansatfact": "2024-03-11"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Irregular moon of Neptune, mean diameter ~60 km"
+    },
+    {
+      "id": "sao",
+      "name": "海卫十一",
+      "name_en": "Sao",
+      "category": "moon",
+      "parent": "neptune",
+      "tagline": "海王星的不规则卫星，平均直径约 40 公里",
+      "physical": {
+        "mass_kg": 1e+17,
+        "radius_km": 20.0,
+        "density_g_cm3": 2.984155182973038,
+        "gravity_m_s2": 0.016685,
+        "escape_velocity_km_s": 0.025834086010540415,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.04,
+        "albedo_geometric": 0.04
+      },
+      "orbit": {
+        "semimajor_axis_km": 22420000.0,
+        "orbital_period_days": 2914.1,
+        "orbital_velocity_km_s": 0.5595,
+        "inclination_deg": 48.5,
+        "eccentricity": 0.293,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_neptuniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/sao.webp",
+      "source_dates": {
+        "nssdc_neptuniansatfact": "2024-03-11"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Irregular moon of Neptune, mean diameter ~40 km"
+    },
+    {
+      "id": "laomedeia",
+      "name": "海卫十二",
+      "name_en": "Laomedeia",
+      "category": "moon",
+      "parent": "neptune",
+      "tagline": "海王星的不规则卫星，平均直径约 40 公里",
+      "physical": {
+        "mass_kg": 1e+17,
+        "radius_km": 20.0,
+        "density_g_cm3": 2.984155182973038,
+        "gravity_m_s2": 0.016685,
+        "escape_velocity_km_s": 0.025834086010540415,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.04,
+        "albedo_geometric": 0.04
+      },
+      "orbit": {
+        "semimajor_axis_km": 23570000.0,
+        "orbital_period_days": 3167.9,
+        "orbital_velocity_km_s": 0.5411,
+        "inclination_deg": 34.7,
+        "eccentricity": 0.424,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_neptuniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/laomedeia.webp",
+      "source_dates": {
+        "nssdc_neptuniansatfact": "2024-03-11"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Irregular moon of Neptune, mean diameter ~40 km"
+    },
+    {
+      "id": "psamathe",
+      "name": "海卫十",
+      "name_en": "Psamathe",
+      "category": "moon",
+      "parent": "neptune",
+      "tagline": "海王星的不规则卫星，平均直径约 40 公里",
+      "physical": {
+        "mass_kg": 2e+16,
+        "radius_km": 20.0,
+        "density_g_cm3": 0.5968310365946076,
+        "gravity_m_s2": 0.0033369999999999993,
+        "escape_velocity_km_s": 0.011553354491228943,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.04,
+        "albedo_geometric": 0.04
+      },
+      "orbit": {
+        "semimajor_axis_km": 46700000.0,
+        "orbital_period_days": 9115.9,
+        "orbital_velocity_km_s": 0.3725,
+        "inclination_deg": 137.4,
+        "eccentricity": 0.45,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_neptuniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/psamathe.webp",
+      "source_dates": {
+        "nssdc_neptuniansatfact": "2024-03-11"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Irregular moon of Neptune, mean diameter ~40 km"
+    },
+    {
+      "id": "neso",
+      "name": "海卫十三",
+      "name_en": "Neso",
+      "category": "moon",
+      "parent": "neptune",
+      "tagline": "海王星的不规则卫星，平均直径约 60 公里",
+      "physical": {
+        "mass_kg": 2e+17,
+        "radius_km": 30.0,
+        "density_g_cm3": 1.7683882565766151,
+        "gravity_m_s2": 0.01483111111111111,
+        "escape_velocity_km_s": 0.029830633024906905,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": 0.04,
+        "albedo_geometric": 0.04
+      },
+      "orbit": {
+        "semimajor_axis_km": 48390000.0,
+        "orbital_period_days": 9374.0,
+        "orbital_velocity_km_s": 0.3754,
+        "inclination_deg": 132.6,
+        "eccentricity": 0.495,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": 0,
+        "notable": []
+      },
+      "rings": false,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": null,
+      "constellation": null,
+      "subtype": null,
+      "members": null,
+      "note": "",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "nssdc_neptuniansatfact"
+      ],
+      "verified": "2026-12-07",
+      "data_verified": true,
+      "data_source": "authority",
+      "article": null,
+      "image": "assets/planets/neso.webp",
+      "source_dates": {
+        "nssdc_neptuniansatfact": "2024-03-11"
+      },
+      "image_credit": "程序化示意图",
+      "image_url": null,
+      "image_source": "programmatic",
+      "image_locked": false,
+      "tagline_en": "Irregular moon of Neptune, mean diameter ~60 km"
     }
   ],
   "source_registry": {

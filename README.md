@@ -1,6 +1,6 @@
 # 星野笔记 · 天体数据库
 
-基于 MkDocs + Material for MkDocs 的**静态天体数据库**：**223 个精档天体、12 类**（恒星 73 / 聚星系统 8 / 卫星 33 / 行星 32 / 星系 18 / 星云 16 / 黑洞 10 / 星团 11 / 矮行星 9 / 大尺度结构 7 / 小行星 5 / 彗星 1）的结构化数据（质量 / 半径 / 密度 / 温度 / 轨道 / 卫星 / 光谱型等），**外加 8,870 颗 HYG v3.7 肉眼亮星目录级条目**（独立详情页 `/catalog/hip_*/`，权威星表字段 + 程序化示意图）。覆盖太阳系天体到恒星、星云、星系、黑洞；首页支持搜索、分类筛选、按任意数值排序；每个天体有独立详情页（完整数据表 + 底部「延伸阅读」，笔记为附属）；另有独立 `/compare/` 对比页做多天体尺寸/参数对比。
+基于 MkDocs + Material for MkDocs 的**静态天体数据库**：**272 个精档天体、12 类**（恒星 73 / 聚星系统 8 / 卫星 82 / 行星 32 / 星系 18 / 星云 16 / 黑洞 10 / 星团 11 / 矮行星 9 / 大尺度结构 7 / 小行星 5 / 彗星 1）的结构化数据（质量 / 半径 / 密度 / 温度 / 轨道 / 卫星 / 光谱型等），**外加 8,870 颗 HYG v3.7 肉眼亮星目录级条目**（独立详情页 `/catalog/hip_*/`，权威星表字段 + 程序化示意图）。覆盖太阳系天体到恒星、星云、星系、黑洞；首页支持搜索、分类筛选、按任意数值排序；每个天体有独立详情页（完整数据表 + 底部「延伸阅读」，笔记为附属）；另有独立 `/compare/` 对比页做多天体尺寸/参数对比。
 
 > **维护者看这里**：[维护指南.md](维护指南.md) —— 自助维护全流程（AI 录入 / 图片编排 / NASA 真图 / 数据校验 / 收尾构建），含端到端流程图与命令速查，每条都是可直接复制的命令。**任何代码改动都必须同步更新该指南与本文档**（见文末「文档维护约定」）。
 
@@ -9,12 +9,12 @@
 ## 一、它是什么
 
 - **数据站为主、文章附属**：以 `docs/data/astro.json` 为唯一事实源，所有页面/CSV/贴图从它生成。
-- **统一总览（v2.1）**：首页一张网格同时展示 223 精档 + 1,539 有名字亮星（去重后 1,735 卡片），按**天文分类**（20 个恒星细分：黄矮星/红矮星/红巨星/蓝超巨星/白矮星/中子星… + 行星/卫星/星系等大类）筛选，**默认按直径降序**（等价于从大尺度结构到小天体由大到小），也可按质量·直径·温度排序、名称搜索，点击进各自详情页。亮星的物理量为有依据的推算值，带「估算」徽章与公式依据；其 `estimate` 块额外产出 km/kg 统一单位字段，与精档同口径排序展示，不会因 R☉/M☉ 混排被挤到最后。
+- **统一总览（v2.2）**：首页一张网格同时展示 272 精档 + 1,539 有名字亮星（去重后 1,784 卡片），按**天文分类**（20 个恒星细分：黄矮星/红矮星/红巨星/蓝超巨星/白矮星/中子星… + 行星/卫星/星系等大类）筛选，**默认按直径降序**（等价于从大尺度结构到小天体由大到小），也可按质量·直径·温度排序、名称搜索，点击进各自详情页。亮星的物理量为有依据的推算值，带「估算」徽章与公式依据；其 `estimate` 块额外产出 km/kg 统一单位字段，与精档同口径排序展示，不会因 R☉/M☉ 混排被挤到最后。
 - **可追溯**：每个对象带 `data_source` / `data_verified` / `image_source` / `image_locked`，可一条命令筛出"AI 吐的数据""未校验的数据""程序化占位图""真实照片"。
 - **AI 编排录入**：只给一个名字，`add_object.py` 让豆包自动定位类型、抽数据、写库，并**自动出图 + 自动生成页面/构建**。
 - **详情页三段式布局（v1.7）**：hero 只留 2 项单行速览，物理/轨道/其他特征三表在桌面双列、移动单列；空值行直接不渲染，正文列去掉右侧 TOC 后铺满，为后续 3D 头像/轨道嵌入预留栅格位。详见[维护指南](维护指南.md)。
 - **展示单位统一（v1.8）**：全站口径从"半径"改为"直径 = 2 × 半径"，主单位按量级自动切换 km / 光年，辅单位给地球/太阳直径倍数或 M⊕ / M☉；温度统一 K、有表面温度的固态天体括注 ℃；黑洞称"事件视界直径"。单位字符串由 `gen_pages.py` 唯一实现，对比页（`compare.js`）改读预生成 `*_text` 字段，消除两套口径。详见[维护指南](维护指南.md)。
-- **详情页 3D 可视化（v1.9 重构）**：每个天体详情页在 hero 正下方、参数表之前**条件渲染**「3D 交互可视化」块——有 `viz-manifest.json` 覆盖才渲染、无则优雅降级（不占位置）。本仓库只做「消费者」：提供 iframe 窗口 + `go.html?body=<id>&embed=1` 地址，把天体 id 透传给外部仓库 `astro-solar-3d`（真实三维太阳系，210 天体支持 `?body=<id>` 直达外链），**绝不硬编码场景**；契约（哪些天体有 3D）来自外部仓库的 `links.json` 快照（`--sync` 刷新）。当前 142/223 有覆盖（64%）。size-of-space 待部署 CF Pages 后再接入。详见[维护指南](维护指南.md)。
+- **详情页 3D 可视化（v1.9 重构）**：每个天体详情页在 hero 正下方、参数表之前**条件渲染**「3D 交互可视化」块——有 `viz-manifest.json` 覆盖才渲染、无则优雅降级（不占位置）。本仓库只做「消费者」：提供 iframe 窗口 + `go.html?body=<id>&embed=1` 地址，把天体 id 透传给外部仓库 `astro-solar-3d`（真实三维太阳系，210 天体支持 `?body=<id>` 直达外链），**绝不硬编码场景**；契约（哪些天体有 3D）来自外部仓库的 `links.json` 快照（`--sync` 刷新）。当前 142/272 有覆盖（52%）。size-of-space 待部署 CF Pages 后再接入。详见[维护指南](维护指南.md)。
 
 ---
 
@@ -38,8 +38,9 @@
 │  ├─ fetch_astro_data.py# 太阳系权威核查: status/--propose/--apply
 │  ├─ nasa_image.py      # NASA 真实影像: <id> <url> 手动安装 / --search / --auto-batch
 │  ├─ lint_data.py       # 数据 lint: 结构+派生量校验（不过则阻断）
-│  ├─ gen_pages.py       # 页面生成器 v1.9（--check 校验同步；HTML 参数表 + 双列 grid；直径口径/单位统一唯一实现；详情页 3D 块按 viz-manifest 条件嵌入；产出 i18n-data.js 的 names/cats/taglines/fields 四表；同时生成 8870 个目录级独立页）
+│  ├─ gen_pages.py       # 页面生成器 v2.2（--check 校验同步；HTML 参数表 + 双列 grid；直径口径/单位统一唯一实现；详情页 3D 块按 viz-manifest 条件嵌入；产出 i18n-data.js 的 names/cats/taglines/fields 四表；同时生成 8870 个目录级独立页）
 │  ├─ import_hyg.py      # 【目录级数据】HYG v3.7 → docs/data/catalog-hyg.json（mag≤6.5 + 唯一 HIP；--check 校验同步）
+│  ├─ import_moons.py    # 【卫星扩充】NASA NSSDC 卫星事实表 → astro.json（默认平均半径≥10km，跳过临时编号；--dry-run/--min-radius）
 │  ├─ gen_catalog_images.py # 【目录级图片】9 张光谱型模板 → docs/assets/catalog/*.webp（需 .venv 的 numpy/Pillow）
 │  ├─ gen_viz_manifest.py # 生成 viz-manifest.json（消费 scripts/solar3d_links.json 快照；go.html?body=<id>&embed=1 透传；--sync 刷新快照；size-of-space 待接入）
 │  ├─ universe_merge.py   # 【宇宙层级】骨架 + astro.json → universe-tree.json（按英文 id 双向 1:1 唯一关联 + 镜像/类型/词表/归属校验；non_structure 单独校验、跳过归属冲突）
@@ -145,7 +146,7 @@ python scripts/serve_nocache.py 8001 site  # 直接服务已生成的 site/，�
 
 ## 五、数据源与许可
 
-### 5.1 精档天体（223 个，`docs/data/astro.json`）
+### 5.1 精档天体（272 个，`docs/data/astro.json`）
 
 - **数值数据**：太阳系天体整理自 NASA NSSDC Planetary/Satellite Fact Sheets、NASA/JPL SBDB API（美国政府作品，公共领域）；恒星/星系/星云/黑洞等经 `add_object.py`（AI 编排层）录入——`--name` 模式把名字发给豆包/本地模型，**由 LLM 凭训练记忆给出知名天体的最佳近似真值**（`llm_doubao` / `llm_local` 来源，**不查权威 API、无对拍闸，建议人工校验**）；`--facts` 可喂检索文本、`--json` 可直接录入权威值。
 - **星球影像**：行星/卫星多为 NASA 真实影像（公共领域，详情页署名可溯源 PIA 编号，`image_source=nasa`）；恒星为豆包 AI 模板（`doubao_template`）；黑洞为程序化示意图（`programmatic`）；星云/星系/星团/结构及行星/矮行星/卫星/小行星/彗星默认由**豆包 AI 生成**（`doubao`，失败回退程序化 `programmatic`）。网页署名面向访客只显示短文案：「AI 生成」/「程序化示意图」。
@@ -166,9 +167,9 @@ python scripts/serve_nocache.py 8001 site  # 直接服务已生成的 site/，�
   - **统一单位字段**：`estimate` 块在 `value + unit`（R☉ / M☉ / K）之外另产出 `radius_km` / `diameter_km` / `mass_kg` / `temp_c`，与精档 `astro.json` 同口径；总览卡片的 `data-radius` / `data-mass` / `data-temp`、对比页 payload 与目录详情页「推算参数」表都优先读这些字段（旧数据按常数兜底），实现两套数据源同标准排序与展示
 - **去重**：1,539 颗中 27 颗与精档重合（天狼星、织女星等），**统一总览以精档为准**（`gen_pages.py` 按 name_en / HIP 去重），目录页不再出现在总览卡片中。
 - **统一天文分类（`scripts/star_classes.py`）**：废掉「亮星」这个数据源标签当分类，精档与亮星统一按 **MK 光谱分类（颜色 + 演化阶段）** 细分——黄矮星 / 红矮星 / 橙矮星 / 白矮星 / 中子星 / 红巨星 / 黄巨星 / 蓝超巨星 / 亚巨星…共 20 类。精档按 `subtype` 文本映射，亮星按 `spect`（如 `G2V → 黄矮星`、`M1III → 橙巨星`、`B8Ia → 蓝超巨星`）映射；详情页「推算参数」区写明分类依据。总览 chips、卡片徽章、对比页筛选三处共用同一套 key。
-- **对比页**：精档 223 + 亮星 1,512（去重后）全部可参与直径/体积/质量对比；估算天体带「估算」角标，缺失的密度/重力/逃逸速度留空不编造。
+- **对比页**：精档 272 + 亮星 1,512（去重后）全部可参与直径/体积/质量对比；估算天体带「估算」角标，缺失的密度/重力/逃逸速度留空不编造。
 - **示意图**：`python scripts/gen_catalog_images.py` 从 9 张光谱型模板裁成统一圆盘，9 张共享图服务 1,539 页。
-- **规模**：223 精档 + 1,539 亮星 − 27 去重 = **总览 1,735 卡片**；产物 1,767 文件（原 9,098），`mkdocs build --strict` 约 70–150 秒（Windows 冷/热缓存差异）。
+- **规模**：272 精档 + 1,539 亮星 − 27 去重 = **总览 1,784 卡片**；产物 1,816 文件（原 9,098），`mkdocs build --strict` 约 70–150 秒（Windows 冷/热缓存差异）。
 
 ---
 
@@ -176,11 +177,10 @@ python scripts/serve_nocache.py 8001 site  # 直接服务已生成的 site/，�
 
 1. 代码推送到 GitHub 仓库
 2. Cloudflare Pages → Connect to Git，选中仓库
-3. 构建设置：Framework preset `MkDocs`；Build command `pip install -r requirements.txt && mkdocs build`；output `site`
+3. 构建设置：Framework preset `MkDocs`；Build command `pip install -r requirements.txt && python scripts/gen_pages.py && mkdocs build`；output `site`
 4. 保存后每次 push 自动构建上线
 
-> 页面是构建前生成并提交的，CF 端只跑 `mkdocs build`。如需 CF 构建时生成，把 build command 换成
-> `pip install -r requirements.txt && python scripts/gen_pages.py --check && mkdocs build`（`--check` 会校验产物与 JSON 同步）。
+> 生成页面（`index.md` / `compare.md` / `data.md`、`objects/`、`catalog/`、`universe-hierarchy.md`）已列入 `.gitignore`，**不入库**，由上面的构建命令在 CF 端重新生成。本地预览/构建前也必须先跑 `python scripts/gen_pages.py`（`--check` 仅校验、不生成）。
 
 > **太阳系 3D 页面不在本仓库**：它们是另一个 Cloudflare Pages 站点，以 iframe 形式嵌进来，详见下一章。
 
