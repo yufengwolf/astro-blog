@@ -132,10 +132,13 @@ node scripts/check_i18n_coverage.js  # 5 页英文覆盖率 + 译表漂移（须
 
 ```bash
 pip install -r requirements.txt
-python scripts/serve_nocache.py 8001 site   # 带 no-cache 头，避免本地缓存旧资源
-# 或
-nohup mkdocs serve -a 0.0.0.1:8001 > mkdocs.log 2>&1 &
+mkdocs build                               # 改了 docs/ 内容或脚本后重新生成 site/（页面多时较慢）
+python scripts/serve_nocache.py 8001 site  # 直接服务已生成的 site/，秒开；带 no-cache 头避免旧缓存
 ```
+
+> **不要用 `mkdocs serve` 做日常预览**：它带 `--watch`，每次文件变动都会全量重建，页面数上千后一次要几分钟。
+> 改内容/脚本时手动跑一次 `mkdocs build`，再让 `serve_nocache.py` 持续服务 `site/` 即可。
+> 注意：`mkdocs build` 会清空并重建 `site/`，构建期间预览会短暂 404。
 
 ---
 
