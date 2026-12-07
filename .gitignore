@@ -29,3 +29,14 @@ _venus_src.jpg
 
 # 外部参考样张（仅风格参考，不入库）
 /a.html
+
+# ---- 页面生成物（gen_pages.py / universe_hook.py 在构建时重生成，不入库）----
+# 部署时 Cloudflare Pages 构建命令须先运行 `python scripts/gen_pages.py` 再 `mkdocs build`
+docs/index.md
+docs/compare.md
+docs/data.md
+docs/universe-hierarchy.md
+docs/objects/
+docs/catalog/
+docs/data/astro_flat.csv
+docs/js/i18n-data.js
