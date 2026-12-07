@@ -24,7 +24,6 @@
     siteName: ['星野笔记', 'Starfield Notes'],
     navOverview: ['天体总览', 'Object Explorer'],
     navCompare: ['天体对比', 'Size Comparison'],
-    navLibrary: ['天体库', 'Object Library'],
     navSolar: ['太阳系3D模型', 'Solar System 3D'],
     navUniverse: ['宇宙层级', 'Cosmic Hierarchy'],
     navData: ['天体数据集', 'Dataset'],
@@ -39,7 +38,6 @@
 
     heroTitle: ['天体数据库', 'Celestial Object Database'],
     heroArticles: ['科普文章', 'Featured Articles'],
-    heroLibrary: ['天体库总表', 'Full Object Table'],
     searchObjects: ['搜索天体…', 'Search objects…'],
     filterAria: ['按分类筛选', 'Filter by category'],
     all: ['全部', 'All'],

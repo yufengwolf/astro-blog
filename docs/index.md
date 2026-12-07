@@ -5,7 +5,7 @@ description: "收录 223 个天体的结构化数据：质量、直径、密度�
 <div class="astro-hero">
   <h1>天体数据库</h1>
   <p class="astro-hero-sub">223 个天体的质量、直径、密度、温度</p>
-  <p class="astro-hero-links"><a href="#articles">科普文章</a><span class="sep">·</span><a href="objects/">天体库总表</a></p>
+  <p class="astro-hero-links"><a href="#articles">科普文章</a></p>
 </div>
 
 <div class="astro-toolbar">

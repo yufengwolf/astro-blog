@@ -405,8 +405,7 @@ def build_index(data):
     L.append('<div class="astro-hero">')
     L.append("  <h1>天体数据库</h1>")
     L.append(f'  <p class="astro-hero-sub">{n} 个天体的质量、直径、密度、温度</p>')
-    L.append(f'  <p class="astro-hero-links"><a href="#articles">科普文章</a>'
-             f'<span class="sep">·</span><a href="objects/">天体库总表</a></p>')
+    L.append(f'  <p class="astro-hero-links"><a href="#articles">科普文章</a></p>')
     L.append("</div>")
     L.append("")
     L.append('<div class="astro-toolbar">')
@@ -499,70 +498,6 @@ def build_index(data):
     L.append("")
     illustrated = sum(1 for o in data_objs if o.get("image"))
     L.append(f'<p class="obj-version">数据版本 v{VERSION} · 收录 {meta["object_count"]} 个天体（{illustrated} 已配图）</p>')
-    L.append("")
-    return "\n".join(L)
-
-
-def build_object_index(data):
-    """docs/objects/index.md — 天体库总表：一页看全部天体的关键数据。"""
-    objs = data["objects"]
-    L = []
-    L.append("---")
-    L.append('description: "本站收录的全部 %d 个天体的关键数据总表：质量、直径、密度、温度、轨道周期与卫星数量。"' % len(objs))
-    L.append("---")
-    L.append("")
-    L.append("# 天体库")
-    L.append("")
-    L.append(f"本站收录的全部 {len(objs)} 个天体。点击名称进入详情页（完整数据 + 科普文章）；"
-             f"需要筛选排序？回到<a href=\"../\">天体总览工具页</a>。")
-    L.append("")
-    L.append("| 天体 | 分类 | 母天体 | 质量 | 直径 | 密度 | 均温 | 距离 | 轨道周期 | 卫星数 |")
-    L.append("|---|---|---|---|---|---|---|---|---|---|")
-    by_id = {o["id"]: o for o in objs}
-    for o in objs:
-        ph, orb = o.get("physical") or {}, o.get("orbit") or {}
-        parent = by_id.get(o.get("parent"))
-        pname = f'<a href="{parent["id"]}.md">{parent["name"]}</a>' if parent else "—"
-        L.append("| [{name}]({id}.md) | {cat} | {parent} | {mass} | {radius} | {dens} | {temp} | {dist} | {period} | {moons} |".format(
-            name=o["name"], id=o["id"], cat=CAT_ZH[o["category"]], parent=pname,
-            mass=dash(fmt_mass(ph.get("mass_kg"), o["category"], True)),
-            radius=dash(fmt_diameter(ph.get("radius_km"), o["category"], True)),
-            dens=dash(f"{ph['density_g_cm3']:g} g/cm³" if (ph.get("density_g_cm3") and o["category"] in DENSITY_CATS) else None),
-            temp=dash(fmt_temp(ph.get("mean_temp_c"), o["category"], True)),
-            dist=dash(fmt_distance(o.get("distance_ly"))),
-            period=dash(fmt_period(orb.get("orbital_period_days"))),
-            moons=dash((o.get("moons") or {}).get("count")),
-        ))
-    L.append("")
-    # md_in_html 扩展已启用：details 必须声明 markdown="1"，内部表格才会被解析成
-    # 真正的 <table>（否则整段以纯文本 "| 字段 | 含义 |" 显示）。
-    L.append('<details class="obj-fields" markdown="1">')
-    L.append('<summary data-en="Field reference (raw units in the CSV: mass kg · radius km · density g/cm³ · temperature °C · semi-major axis km · period days · moon count)">字段说明（下载 CSV 的原始单位：质量 kg · 半径 km · 密度 g/cm³ · 温度 ℃ · 半长轴 km · 周期 天 · 卫星数 颗）</summary>')
-    L.append("")
-    L.append('<p data-en-html="&lt;strong&gt;Note:&lt;/strong&gt; this table describes the &lt;strong&gt;raw fields&lt;/strong&gt; in &lt;code&gt;astro.json&lt;/code&gt; / CSV. &lt;code&gt;radius_km&lt;/code&gt; stores the &lt;strong&gt;radius&lt;/strong&gt;; pages and cards show &lt;strong&gt;diameter = 2 × radius&lt;/strong&gt;, switching the primary unit between km and light-years by magnitude, with Earth/Solar diameter multiples, M⊕ / M☉ and °C annotations."><strong>注意：</strong>本表描述的是 <code>astro.json</code> / CSV 的<strong>原始字段</strong>。'
-             '<code>radius_km</code> 存的是<strong>半径</strong>；页面与卡片统一按「直径 = 2 × 半径」展示，'
-             '主单位按量级自动切换 km / 光年，并辅以地球或太阳直径倍数、M⊕ / M☉、℃ 括注。</p>')
-    L.append("")
-    L.append("| 字段 | 含义 | 单位 |")
-    L.append("|---|---|---|")
-    L.append("| mass_kg | 质量 | kg |")
-    L.append("| radius_km | 平均半径 | km |")
-    L.append("| density_g_cm3 | 平均密度 | g/cm³ |")
-    L.append("| mean_temp_c | 平均表面温度 | °C |")
-    L.append("| mean_temp_c_bb | 有效温度（black-body 口径） | °C |")
-    L.append("| mean_temp_c_surface | 表面温度 | °C |")
-    L.append("| albedo / albedo_bond / albedo_geometric | 反照率（主值 / Bond 口径 / Geometric 口径） | — |")
-    L.append("| surface_pressure_bar | 表面气压 | bar |")
-    L.append("| inclination_deg / eccentricity | 轨道倾角 / 偏心率 | ° / — |")
-    L.append("| semimajor_axis_km | 轨道半长轴 | km |")
-    L.append("| orbital_period_days | 轨道周期 | 天 |")
-    L.append("| moons.count | 已确认卫星数 | 颗 |")
-    L.append("| distance_ly | 距离（恒星/星云/星系/黑洞为对地距离，单位光年） | 光年 |")
-    L.append("| subtype | 类型细分（星云：发射/反射/行星状/超新星遗迹；星系：旋涡/椭圆/棒旋/不规则；恒星：黄矮星/红巨星/白矮星/中子星等） | — |")
-    L.append("")
-    L.append("</details>")
-    L.append("")
-    L.append('<p class="obj-nav">需要筛选排序？回到<a href="../">天体总览工具页</a>。</p>')
     L.append("")
     return "\n".join(L)
 
@@ -1105,7 +1040,6 @@ def main():
 
     outputs = {"docs/index.md": build_index(data), "docs/data.md": build_data_page(data, objs),
                "docs/compare.md": build_compare(data),
-               "docs/objects/index.md": build_object_index(data),
                "docs/js/i18n-data.js": build_i18n_data(data)}
     for o in objs:
         outputs[f"docs/objects/{o['id']}.md"] = build_object(
@@ -1131,7 +1065,7 @@ def main():
 
     obj_dir = root / "docs" / "objects"
     obj_dir.mkdir(exist_ok=True)
-    live = {f"docs/objects/{o['id']}.md" for o in objs} | {"docs/objects/index.md"}
+    live = {f"docs/objects/{o['id']}.md" for o in objs}
     for p in obj_dir.glob("*.md"):
         rel = f"docs/objects/{p.name}"
         if rel not in live:
