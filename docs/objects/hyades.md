@@ -64,4 +64,4 @@ hide:
 <p class="obj-nav">← 上一颗：<a href="../m45/">昴星团</a></p>
 <p class="obj-nav">下一颗：<a href="../m44/">蜂巢星团</a> →</p>
 
-<p class="obj-version">数据版本 v2.0（2026-10-24 核对）· 223 个天体（213 已配图）</p>
+<p class="obj-version">数据版本 v2.1（2026-10-24 核对）· 223 个天体（213 已配图）</p>

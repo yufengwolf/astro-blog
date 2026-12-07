@@ -137,4 +137,4 @@ A：不能，它是地内行星，只能在日出前或日落后短暂出现，�
 <p class="obj-nav">← 上一颗：<a href="../mercury/">水星</a></p>
 <p class="obj-nav">下一颗：<a href="../earth/">地球</a> →</p>
 
-<p class="obj-version">数据版本 v2.0（2026-10-24 核对）· 223 个天体（213 已配图）</p>
+<p class="obj-version">数据版本 v2.1（2026-10-24 核对）· 223 个天体（213 已配图）</p>

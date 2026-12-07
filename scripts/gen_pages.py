@@ -53,7 +53,7 @@ def fen(oid, field):
     return (FIELD_EN.get("objects", {}).get(oid) or {}).get(field)
 
 # 页面版本戳：每次数据/贴图/页面布局批量更新时递增，用于访客（和自己）判断浏览器是否缓存了旧版
-VERSION = "2.0"
+VERSION = "2.1"
 VERIFIED = "2026-10-24"
 SUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
 CAT_ZH = {"star": "恒星", "star_system": "聚星系统", "planet": "行星", "dwarf_planet": "矮行星",
@@ -410,9 +410,21 @@ def _bright_card(o, dedup_ids):
         return []  # 精档已有该天体，以精档为准
     s = o
     est = s.get("estimate") or {}
-    t = (est.get("temp_k") or {}).get("value")
+    # 统一单位：卡片的 data-* 与展示一律用 km / kg / ℃（与精档 astro.json 同口径），
+    # 否则 R☉/M☉ 与 km/kg 混在 data-radius 里做排序会把估算亮星全排到最后。
+    # 新字段由 estimate_stellar.py 产出；旧数据兜底按常数换算。
     r = (est.get("radius_sun") or {}).get("value")
     m = (est.get("mass_sun") or {}).get("value")
+    t = (est.get("temp_k") or {}).get("value")
+    r_km = (est.get("radius_sun") or {}).get("radius_km")
+    if r_km is None and r is not None:
+        r_km = r * R_SUN_KM
+    m_kg = (est.get("mass_sun") or {}).get("mass_kg")
+    if m_kg is None and m is not None:
+        m_kg = m * M_SUN_KG
+    t_c = (est.get("temp_k") or {}).get("temp_c")
+    if t_c is None and t is not None:
+        t_c = t - 273.15
     proper = s.get("proper") or ""
     bayer = s.get("bayer") or ""
     con = s.get("con_zh") or s.get("con") or ""
@@ -421,21 +433,24 @@ def _bright_card(o, dedup_ids):
     cls = SC.class_of_bright(s)
     cls_zh, cls_en = SC.names(cls)
     stats = []
-    if m is not None:
-        stats.append(f'<span title="估算：主序质量">≈{m:g} M☉</span>')
-    if r is not None:
-        stats.append(f'<span title="估算：斯特藩-玻尔兹曼反推">≈{r:g} R☉</span>')
-    if t is not None:
-        stats.append(f'<span title="估算：B−V 色指数换算">≈{t:g} K</span>')
+    mass_s = fmt_mass(m_kg, "star", True)
+    if mass_s:
+        stats.append(f'<span title="估算：主序质量">≈{mass_s}</span>')
+    diam_s = fmt_diameter(r_km, "star", True)
+    if diam_s:
+        stats.append(f'<span title="估算：斯特藩-玻尔兹曼反推">≈{diam_s}</span>')
+    temp_s = fmt_temp(t_c, "star", True)
+    if temp_s:
+        stats.append(f'<span title="估算：B−V 色指数换算">≈{temp_s}</span>')
     if not stats:
         stats.append(f'<span>{s.get("mag") if s.get("mag") is not None else "—"} 等</span>')
     L = [
         f'  <article class="astro-card astro-card--estimated" data-category="{cls}"'
         f' data-name="{html_escape(name, quote=True)} {html_escape(name_en, quote=True)}"'
-        f' data-mass="{m if m is not None else ""}"'
-        f' data-radius="{r if r is not None else ""}"'
+        f' data-mass="{m_kg if m_kg is not None else ""}"'
+        f' data-radius="{r_km if r_km is not None else ""}"'
         f' data-density=""'
-        f' data-temp="{t if t is not None else ""}"'
+        f' data-temp="{t_c if t_c is not None else ""}"'
         f' data-period="" data-moons="">',
         f'    <a class="astro-card-link" href="catalog/{s["id"]}/">',
         f'      <div class="astro-img star"><img src="assets/catalog/{s["tex"]}.webp" alt="{html_escape(name, quote=True)}" loading="lazy"></div>',
@@ -492,7 +507,7 @@ def build_index(data, bright=None, dedup_ids=None):
     L.append('    <select id="astro-sort" aria-label="排序方式">')
     L.append('      <option value="name">名称</option>')
     L.append('      <option value="mass">质量 ↓</option>')
-    L.append('      <option value="radius">直径 ↓</option>')
+    L.append('      <option value="radius" selected>直径 ↓</option>')
     L.append('      <option value="density">密度 ↓</option>')
     L.append('      <option value="temp">表面温度 ↓</option>')
     L.append('      <option value="period">轨道周期 ↓</option>')
@@ -618,16 +633,27 @@ def sizecompare_payload(objs, bright=None, dedup_ids=None, img_prefix="../"):
             r_sun = (est.get("radius_sun") or {}).get("value")
             m_sun = (est.get("mass_sun") or {}).get("value")
             t_k = (est.get("temp_k") or {}).get("value")
-            radius_km = r_sun * R_SUN_KM if r_sun is not None else None
-            mass_kg = m_sun * M_SUN_KG if m_sun is not None else None
-            temp_c = (t_k - 273.15) if t_k is not None else None
+            # 优先读 estimate_stellar.py 产出的统一单位字段（km/kg/℃），旧数据按常数兜底
+            radius_km = (est.get("radius_sun") or {}).get("radius_km")
+            if radius_km is None and r_sun is not None:
+                radius_km = r_sun * R_SUN_KM
+            mass_kg = (est.get("mass_sun") or {}).get("mass_kg")
+            if mass_kg is None and m_sun is not None:
+                mass_kg = m_sun * M_SUN_KG
+            temp_c = (est.get("temp_k") or {}).get("temp_c")
+            if temp_c is None and t_k is not None:
+                temp_c = t_k - 273.15
             proper = s.get("proper") or ""
             bayer = s.get("bayer") or ""
             con = s.get("con_zh") or s.get("con") or ""
             name = proper or (f"{con}座 {bayer}" if bayer else f"HIP {s['hip']}")
             name_en = proper or (f"{bayer} {s.get('con') or ''}" if bayer else f"HIP {s['hip']}")
             cls = SC.class_of_bright(s)
-            lum_w = (s.get("lum") or 0) * L_SUN_W if s.get("lum") is not None else None
+            # 亮度用估算热光度；没有估算时退回 HYG 的 V 波段光度
+            lum_val = (est.get("lum_bol_sun") or {}).get("value")
+            if lum_val is None:
+                lum_val = s.get("lum")
+            lum_w = lum_val * L_SUN_W if lum_val is not None else None
             dist_ly = s.get("dist_ly")
             rows.append({
                 "id": s["id"], "name": name, "en": name_en,
@@ -1163,7 +1189,7 @@ def build_catalog_object(s, meta):
     L.append("</div>")
     L.append("")
     CAT_ROW_EN = {"视星等": "Apparent magnitude", "绝对星等": "Absolute magnitude",
-                  "距离": "Distance", "光谱型": "Spectral type", "光度": "Luminosity",
+                  "距离": "Distance", "光谱型": "Spectral type", "光度（V 波段）": "Luminosity (V band)",
                   "色指数 B−V": "Colour index B−V", "赤经 J2000": "Right ascension J2000",
                   "赤纬 J2000": "Declination J2000", "HIP 编号": "HIP number",
                   "HD 编号": "HD number"}
@@ -1174,7 +1200,7 @@ def build_catalog_object(s, meta):
         ("绝对星等", s.get("absmag")),
         ("距离", dist_zh),
         ("光谱型", s.get("spect")),
-        ("光度", f'{s["lum"]:g} L☉' if s.get("lum") is not None else None),
+        ("光度（V 波段）", f'{s["lum"]:g} L☉' if s.get("lum") is not None else None),
         ("色指数 B−V", s.get("ci")),
         ("赤经 J2000", f'{s["ra_deg"]:g}°' if s.get("ra_deg") is not None else None),
         ("赤纬 J2000", f'{s["dec_deg"]:g}°' if s.get("dec_deg") is not None else None),
@@ -1193,15 +1219,34 @@ def build_catalog_object(s, meta):
     # 推算参数：HYG 星表没有物理量，这里用物理公式从实测值推算，逐行给依据
     est = s.get("estimate") or {}
     est_rows, est_notes = [], []
-    for key, zh, en, fmt in (
-        ("mass_sun", "质量（推算）", "Mass (estimated)", lambda v: f"≈{v:g} M☉"),
-        ("radius_sun", "半径（推算）", "Radius (estimated)", lambda v: f"≈{v:g} R☉"),
-        ("temp_k", "有效温度（推算）", "Effective temperature (estimated)", lambda v: f"≈{v:g} K"),
-    ):
-        e = est.get(key)
-        if e and e.get("value") is not None:
-            est_rows.append((zh, fmt(e["value"])))
-            est_notes.append(f'<li><b>{zh}</b>：{e.get("method") or "—"}（置信度：{e.get("confidence")}）</li>')
+    # 展示单位与全站统一：直径按 km、质量按 kg、温度按 K（太阳倍数 / M☉ 由 fmt_* 自动括注），
+    # 不再单独使用 R☉ / M☉，避免与精档详情页两套口径。
+    r_km = (est.get("radius_sun") or {}).get("radius_km")
+    if r_km is None and (est.get("radius_sun") or {}).get("value") is not None:
+        r_km = est["radius_sun"]["value"] * R_SUN_KM
+    m_kg = (est.get("mass_sun") or {}).get("mass_kg")
+    if m_kg is None and (est.get("mass_sun") or {}).get("value") is not None:
+        m_kg = est["mass_sun"]["value"] * M_SUN_KG
+    t_c = (est.get("temp_k") or {}).get("temp_c")
+    if t_c is None and (est.get("temp_k") or {}).get("value") is not None:
+        t_c = est["temp_k"]["value"] - 273.15
+    lum_bol = (est.get("lum_bol_sun") or {}).get("value")
+    if lum_bol is not None:
+        e = est.get("lum_bol_sun") or {}
+        est_rows.append(("热光度（推算）", f"≈{lum_bol:,.0f} L☉"))
+        est_notes.append(f'<li><b>热光度</b>：{e.get("method") or "—"}（置信度：{e.get("confidence")}）</li>')
+    if m_kg is not None:
+        e = est.get("mass_sun") or {}
+        est_rows.append(("质量（推算）", f"≈{fmt_mass(m_kg, 'star')}"))
+        est_notes.append(f'<li><b>质量</b>：{e.get("method") or "—"}（置信度：{e.get("confidence")}）</li>')
+    if r_km is not None:
+        e = est.get("radius_sun") or {}
+        est_rows.append(("直径（推算）", f"≈{fmt_diameter(r_km, 'star')}"))
+        est_notes.append(f'<li><b>直径</b>：{e.get("method") or "—"}（置信度：{e.get("confidence")}）</li>')
+    if t_c is not None:
+        e = est.get("temp_k") or {}
+        est_rows.append(("有效温度（推算）", f"≈{fmt_temp(t_c, 'star')}"))
+        est_notes.append(f'<li><b>有效温度</b>：{e.get("method") or "—"}（置信度：{e.get("confidence")}）</li>')
     if est.get("mass_unavailable"):
         est_rows.append(("质量（推算）", "—"))
         est_notes.append(f'<li><b>质量</b>：{est["mass_unavailable"].get("reason")}</li>')
@@ -1214,7 +1259,8 @@ def build_catalog_object(s, meta):
         f'<b>类型</b>：光谱型 {html_escape(str(spec))} → {cls_zh}'
         f'（按光谱颜色 + 光度级归类，依据 MK 光谱分类）</li>')
     if est_rows:
-        est_en = {"质量（推算）": "Mass (estimated)", "半径（推算）": "Radius (estimated)",
+        est_en = {"热光度（推算）": "Bolometric luminosity (estimated)",
+                  "质量（推算）": "Mass (estimated)", "直径（推算）": "Diameter (estimated)",
                   "有效温度（推算）": "Effective temperature (estimated)"}
         L.append('<section class="obj-data-block obj-estimated">')
         L.append('  <h2 data-en="Estimated parameters">推算参数 <span class="est-flag">估算</span></h2>')
@@ -1233,7 +1279,7 @@ def build_catalog_object(s, meta):
     L.append(f'  <p><span class="src-badge" data-en="HYG v3.7 · CC BY-SA 4.0">权威星表 · HYG v3.7</span> '
              f'<a href="{meta["url"]}" target="_blank" rel="noopener">HYG Database v3.7</a>'
              f'（CC BY-SA 4.0）。视星等 ≤ {meta["mag_limit"]:g} 且有唯一 HIP 编号。'
-             f'物理量由实测的色指数 / 光度按物理公式推算，依据见上。</p>')
+             f'物理量由实测的色指数、距离与星等按物理公式推算，依据见上。</p>')
     L.append("</section>")
     L.append("")
     L.append('<p class="obj-version" data-en="%s">%s</p>' % (

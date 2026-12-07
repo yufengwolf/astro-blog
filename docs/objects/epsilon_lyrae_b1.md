@@ -64,4 +64,4 @@ hide:
 <p class="obj-nav">← 上一颗：<a href="../epsilon_lyrae_a2/">织女二A2</a></p>
 <p class="obj-nav">下一颗：<a href="../epsilon_lyrae_b2/">织女二B2</a> →</p>
 
-<p class="obj-version">数据版本 v2.0（2026-10-24 核对）· 223 个天体（213 已配图）</p>
+<p class="obj-version">数据版本 v2.1（2026-10-24 核对）· 223 个天体（213 已配图）</p>

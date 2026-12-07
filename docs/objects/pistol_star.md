@@ -64,4 +64,4 @@ hide:
 <p class="obj-nav">← 上一颗：<a href="../oberon/">天卫四</a></p>
 <p class="obj-nav">下一颗：<a href="../stephenson_2_18/">史蒂文森2-18</a> →</p>
 
-<p class="obj-version">数据版本 v2.0（2026-10-24 核对）· 223 个天体（213 已配图）</p>
+<p class="obj-version">数据版本 v2.1（2026-10-24 核对）· 223 个天体（213 已配图）</p>

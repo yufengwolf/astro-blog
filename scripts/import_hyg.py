@@ -46,6 +46,10 @@ CON_ZH = {
     "Vir": "室女", "Vol": "飞鱼", "Vul": "狐狸",
 }
 PC_TO_LY = 3.261563777
+# HYG v3.7 用 100000 pc 作为「视差无效 / 距离未知」的哨兵值。
+# 这类记录的 absmag / lum 是由哨兵距离反算出来的假值（可到 −16 等），必须一并丢弃，
+# 否则会被估算成几千倍太阳半径的假超巨星。
+DIST_UNKNOWN_PC = 100000.0
 
 
 def num(s):
@@ -106,6 +110,8 @@ def build(path, mag_limit):
         bayer = (row.get("bayer") or "").strip()
         proper = (row.get("proper") or "").strip()
         dist_pc = num(row.get("dist"))
+        if dist_pc is not None and dist_pc >= DIST_UNKNOWN_PC:
+            dist_pc = None  # 距离未知：不写距离，也不写由哨兵距离反算的 absmag/lum
         rec = {
             "id": "hip_%d" % hip,
             "hip": hip,
@@ -116,8 +122,8 @@ def build(path, mag_limit):
             "con_zh": CON_ZH.get(con),
             "spect": (row.get("spect") or "").strip() or None,
             "mag": num(row.get("mag")),
-            "absmag": num(row.get("absmag")),
-            "lum": num(row.get("lum")),
+            "absmag": num(row.get("absmag")) if dist_pc is not None else None,
+            "lum": num(row.get("lum")) if dist_pc is not None else None,
             "ci": num(row.get("ci")),
             "ra_deg": num(row.get("ra")),
             "dec_deg": num(row.get("dec")),
@@ -134,7 +140,8 @@ def build(path, mag_limit):
             "license": "CC BY-SA 4.0",
             "mag_limit": mag_limit,
             "count": len(stars),
-            "note": "视星等 <= %.1f 且有唯一 HIP 编号的恒星；质量/半径/温度星表未提供，故留空。" % mag_limit,
+            "note": "视星等 <= %.1f 且有唯一 HIP 编号的恒星；质量/半径/温度星表未提供，故留空。"
+                    "HYG 以 100000 pc 表示距离未知，这类记录不写距离、绝对星等与光度（避免假超巨星）。" % mag_limit,
         },
         "stars": stars,
     }

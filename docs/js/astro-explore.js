@@ -42,7 +42,7 @@
   var search = document.getElementById('astro-search');
   var countEl = document.getElementById('astro-count');
   var emptyEl = document.getElementById('astro-empty');
-  var state = { cat: 'all', sort: 'name', q: '' };
+  var state = { cat: 'all', sort: 'radius', q: '' };
 
   function num(el, key) {
     var v = el.getAttribute('data-' + key);
