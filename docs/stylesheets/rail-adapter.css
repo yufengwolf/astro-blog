@@ -1,0 +1,90 @@
+/* ============================================================
+ * rail-adapter.css — 共享侧栏接入适配（单一来源：yufeng 仓库）
+ *
+ * 本站的 Material 主题自带左侧导航抽屉，与 yufeng 共享侧栏冲突。
+ * 处理：隐藏原生左侧导航 + 抽屉汉堡，把其顶级导航项提取到顶部一行标签栏。
+ * 左侧只保留 yufeng 共享侧栏；主题/语言由 rail-adapter.js 桥接。
+ *
+ * Material 变量：--md-default-bg-color / --md-default-fg-color /
+ *   --md-primary-fg-color / --md-header__top 等，明暗主题自动跟随。
+ * ============================================================ */
+
+/* ---- 1. 隐藏 Material 原生左侧导航与抽屉 ---- */
+.md-sidebar--primary,
+.md-header__button[for="__drawer"],
+.md-nav__title[for="__drawer"] { display: none !important; }
+
+/* 抽屉打开时右侧内容不再需要为原生侧栏留位（共享侧栏独立 fixed，不受影响） */
+.md-main__inner { margin-left: 0 !important; }
+
+/* ---- 2. 顶部一行标签栏（替代原生侧栏导航） ---- */
+.astro-topnav {
+  position: fixed;
+  top: var(--md-header-height, 3.6rem);
+  left: var(--rail-w);
+  right: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: .2rem;
+  height: 2.75rem;
+  padding: 0 .95rem;
+  box-sizing: border-box;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  background: var(--md-default-bg-color);
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  scrollbar-width: none;
+}
+.astro-topnav::-webkit-scrollbar { display: none; }
+.astro-topnav a {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  height: 1.9rem;
+  padding: 0 .72rem;
+  border-radius: .45rem;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  color: var(--md-default-fg-color--light);
+  text-decoration: none;
+  transition: background .18s ease, color .18s ease;
+}
+.astro-topnav a:hover {
+  color: var(--md-primary-fg-color);
+  background: color-mix(in srgb, var(--md-primary-fg-color) 10%, transparent);
+}
+.astro-topnav a.is-active {
+  color: var(--md-primary-fg-color);
+  background: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  box-shadow: inset 0 -2px 0 var(--md-primary-fg-color);
+}
+.astro-topnav a:focus-visible { outline: 2px solid var(--md-primary-fg-color); outline-offset: 1px; }
+
+/* 标签栏是 fixed 浮层：给正文顶部留出它的高度，避免遮住 hero */
+.md-main { padding-top: 2.75rem; }
+
+/* ---- 3. fixed 头部让开共享侧栏宽度 ---- */
+.md-header {
+  left: var(--rail-w);
+  width: calc(100% - var(--rail-w));
+}
+/* 正文已在 body padding-left 中让开侧栏；grid 放宽以补偿可用宽度减少 */
+.md-grid { max-width: min(96%, 112rem); }
+.md-footer { margin-left: 0; }
+
+/* ---- 4. 移动端：共享侧栏变抽屉，标签栏回到最左 ---- */
+@media (max-width: 860px) {
+  .astro-topnav { left: 0; }
+  .md-header { left: 0; width: 100%; }
+  .md-main { padding-top: 2.6rem; }
+  .astro-topnav { height: 2.6rem; padding: 0 .55rem; }
+  .astro-topnav a { font-size: .74rem; padding: 0 .6rem; }
+}
+
+/* 折叠态：rail 收窄到 74px，标签栏与 header 跟着左移（CSS 变量由 rail.css 提供） */
+@media (prefers-reduced-motion: reduce) {
+  .md-header, .astro-topnav { transition: none; }
+}
