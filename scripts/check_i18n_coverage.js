@@ -6,7 +6,6 @@
 // 排除项均为设计上刻意保留或不可见的内容，不算漏译：
 //   script/style/noscript/button  —— 逻辑数据与功能性按钮文案（如「中文」切回按钮）
 //   [data-cn-only]                —— 英文模式下由 CSS 隐藏的中文别名
-//   .astro-card-title .en         —— 英文模式副名（中文名刻意并排保留）
 //   .obj-hero small               —— 详情页副名
 // 覆盖率低于 THRESHOLDS 的页面直接 FAIL，避免新增静态文案漏译悄悄上线。
 const fs = require('fs');
@@ -30,7 +29,7 @@ const THRESHOLDS = {
   'objects/sun/index.html': 99
 };
 const EXCLUDE = 'script,style,noscript,button,[data-cn-only],' +
-                '.astro-card-title .en,.obj-hero small';
+                '.obj-hero small';
 const VERBOSE = process.env.I18N_COV_VERBOSE === '1';
 
 const cn = s => (String(s).match(/[\u4e00-\u9fff]/g) || []).length;

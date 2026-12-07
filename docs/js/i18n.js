@@ -286,8 +286,7 @@
   var BLOCK_SELECTOR = 'p, li, summary, blockquote, .solar-rotate, .astro-img-credit,' +
                        '.obj-summary, .obj-parent, .obj-viz-note, .obj-version';
   // 设计上刻意保留中文 / 不可见的元素，不算漏译
-  var SKIP_SELECTOR = 'script,style,noscript,button,[data-cn-only],' +
-                      '.astro-card-title .en,.obj-hero small';
+  var SKIP_SELECTOR = 'script,style,noscript,button,[data-cn-only],.obj-hero small';
 
   // 首页排序下拉：按 option 的 value 精确映射，绝不按显示文本猜测
   var SORT_OPTIONS = {
@@ -485,19 +484,22 @@
     window.SITE_I18N_UNMATCHED = unmatched.slice();
   }
 
-  // ---------------------------------------------------------------- 名称互换
-  // 保留原有「主名 + 小字别名」的版式，只交换主次：中文模式 中文/English，
-  // 英文模式 English/中文。零改动生成模板，且不丢失任何一侧文字。
+  // ---------------------------------------------------------------- 名称语言切换
+  // 卡片标题只显示当前语言的一个名字：中文模式「太阳」、英文模式「Sun」。
+  // 名字对从 i18n-data.js 的 names 表按卡片 href 的 id 取，不依赖 DOM 里是否带别名副名。
   function swapNames(root) {
     var scope = root || document.body;
     Array.prototype.forEach.call(scope.querySelectorAll('.astro-card-title'), function (el) {
       var first = el.firstChild;
+      if (!first || first.nodeType !== 3) return;
+      var link = el.closest ? el.closest('.astro-card-link') : el.parentNode;
+      var m = (link && link.getAttribute('href') || '').match(/objects\/([^/]+)\//);
+      var pair = m && (D.names || {})[m[1]];
+      if (!pair || !pair[1]) return;
+      first.nodeValue = lang === 'en' ? pair[1] : pair[0];
+      // 历史产物残留的别名副名直接移除，确保任何时刻只显示一种语言
       var alt = el.querySelector('.en');
-      if (!first || first.nodeType !== 3 || !alt) return;
-      if (!nameOrig.has(first)) nameOrig.set(first, { zh: first.nodeValue, en: alt.textContent });
-      var pair = nameOrig.get(first);
-      first.nodeValue = lang === 'en' ? pair.en : pair.zh;
-      alt.textContent = lang === 'en' ? pair.zh.trim() : pair.en;
+      if (alt) alt.parentNode.removeChild(alt);
     });
     Array.prototype.forEach.call(scope.querySelectorAll('.obj-hero h1'), function (el) {
       var small = el.querySelector('small');

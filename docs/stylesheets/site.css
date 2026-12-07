@@ -310,11 +310,6 @@
   line-height: 1.3;
   color: var(--md-default-fg-color);
 }
-/* 移动端列表行隐藏英文名：窄行宽下英文名换行会撑高标题行，
-   中文名 + tagline + 数据已足够识别；英文名保留在详情页与搜索匹配中（≥600px 恢复） */
-.astro-card-title .en {
-  display: none;
-}
 .astro-card-tagline {
   margin: 0.08rem 0 0.16rem;
   font-size: 0.78rem;
@@ -820,14 +815,6 @@ html[data-md-color-scheme="slate"] .md-header {
   .astro-img-fallback span { width: 84px; height: 84px; font-size: 1.8rem; }
   .astro-card-body { flex: 1; min-width: 0; padding: 0.7rem 0.85rem 0.8rem; }
   .astro-card-title { font-size: 1rem; }
-  /* 恢复英文名显示（平板卡片够宽） */
-  .astro-card-title .en {
-    display: inline;
-    margin-left: 0.35rem;
-    font-size: 0.74rem;
-    font-weight: 400;
-    color: var(--md-default-fg-color--light);
-  }
   .astro-card-tagline { font-size: 0.78rem; -webkit-line-clamp: 2; margin: 0.25rem 0 0.45rem; }
   .astro-card-stats { font-size: 0.72rem; gap: 0.28rem 0.45rem; }
   .astro-card-stats span { padding: 0.1rem 0.42rem; }
@@ -943,7 +930,6 @@ html[data-md-color-scheme="slate"] .md-header {
   .astro-img-fallback span { width: 92px; height: 92px; font-size: 2rem; }
   .astro-card-body { padding: 0.7rem 0.95rem 0.95rem; }
   .astro-card-title { font-size: 1.05rem; }
-  .astro-card-title .en { font-size: 0.78rem; }
   .astro-card-tagline { font-size: 0.8rem; margin: 0.3rem 0 0.55rem; }
   .astro-card-stats { font-size: 0.74rem; gap: 0.3rem 0.6rem; }
   .astro-card-stats span { padding: 0.12rem 0.45rem; }
@@ -1178,6 +1164,5 @@ html[data-md-color-scheme="default"] .md-header__button.site-lang-btn:focus-visi
   .site-lang-option { display: flex; }
   .md-header__button.site-lang-btn { min-width: 2.4rem; font-size: 0.66rem; padding: 0 0.3rem; }
 }
-/* 英文模式：天体名按「主名/别名」互换后仍保持原有版式 */
-html[data-lang="en"] .astro-card-title .en,
+/* 英文模式：详情页小字别名的弱化样式（卡片标题只有单语言名） */
 html[data-lang="en"] .obj-hero h1 small { opacity: 0.65; }

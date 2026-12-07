@@ -464,7 +464,7 @@ def build_index(data):
         L.append(f'    <a class="astro-card-link" href="objects/{o["id"]}/">')
         L.append(f'      {img_block(o)}')
         L.append('      <div class="astro-card-body">')
-        L.append(f'        <div class="astro-card-title">{o["name"]}<span class="en">{o["name_en"]}</span></div>')
+        L.append(f'        <div class="astro-card-title">{o["name"]}</div>')
         L.append(f'        <p class="astro-card-tagline">{o["tagline"]}</p>')
         L.append(f'        <div class="astro-card-stats">{stats_html}</div>')
         L.append("      </div>")
