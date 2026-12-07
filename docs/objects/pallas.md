@@ -1,5 +1,5 @@
 ---
-description: "智神星（Pallas）的天体数据：2.11×10²⁰ kg、平均直径 512.0 km、密度 3.00244 g/cm³、温度 170 K。数据整理自公开天文资料。"
+description: "智神星（Pallas）的天体数据：2.04×10²⁰ kg、平均直径 512.0 km、密度 2.89 g/cm³、温度 170 K。数据整理自公开天文资料。"
 hide:
   - toc
 ---
@@ -10,7 +10,7 @@ hide:
     <span class="astro-badge asteroid">小行星</span>
     <h1>智神星 <small>Pallas</small></h1>
     <p class="obj-tagline" data-obj-id="pallas">小行星带第二大天体，形状极不规则，轨道倾角极大。</p>
-    <p class="obj-summary">平均直径 512.0 km · 质量 2.11×10²⁰ kg</p>
+    <p class="obj-summary">平均直径 512.0 km · 质量 2.04×10²⁰ kg</p>
   </div>
 </div>
 
@@ -22,9 +22,9 @@ hide:
 <table>
 <thead><tr><th>参数</th><th>数值</th></tr></thead>
 <tbody>
-<tr><th scope="row">质量</th><td>2.11×10²⁰ kg（3.53×10⁻⁵ M⊕）</td></tr>
+<tr><th scope="row">质量</th><td>2.04×10²⁰ kg（3.42×10⁻⁵ M⊕）</td></tr>
 <tr><th scope="row">平均直径</th><td>512.0 km（0.0402 × 地球直径）</td></tr>
-<tr><th scope="row">平均密度</th><td>3.00244 g/cm³</td></tr>
+<tr><th scope="row">平均密度</th><td>2.89 g/cm³</td></tr>
 <tr><th scope="row">星座</th><td data-en="Pisces">双鱼座</td></tr>
 </tbody>
 </table>
@@ -55,10 +55,10 @@ hide:
 
 <section class="obj-source">
   <h2>数据来源</h2>
-  <p><span class="src-badge" data-en="AI-assisted">AI 提取·待核</span> 数据来源：<a href="https://en.wikipedia.org/wiki/2_Pallas" target="_blank" rel="noopener">Wikipedia · 2 Pallas</a>；核对日期：2026-10-26。数值整理自 NASA NSSDC / JPL / Wikipedia 等公开天文资料。发现错误请到 <a href="https://github.com/yufengwolf/astro-blog/issues">GitHub Issues</a> 反馈。</p>
+  <p><span class="src-badge" data-en="Authority">权威机构</span> 数据来源：<a href="https://en.wikipedia.org/wiki/2_Pallas" target="_blank" rel="noopener">Wikipedia · 2 Pallas</a>、<a href="https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html" target="_blank" rel="noopener">JPL Small-Body Database (SBDB)</a>；核对日期：2026-12-07。数值整理自 NASA NSSDC / JPL / Wikipedia 等公开天文资料。发现错误请到 <a href="https://github.com/yufengwolf/astro-blog/issues">GitHub Issues</a> 反馈。</p>
 </section>
 
 <p class="obj-nav">← 上一颗：<a href="../gonggong_225088/">共工星</a></p>
 <p class="obj-nav">下一颗：<a href="../juno/">婚神星</a> →</p>
 
-<p class="obj-version">数据版本 v1.9（2026-10-24 核对）· 223 个天体（213 已配图）</p>
+<p class="obj-version">数据版本 v2.0（2026-10-24 核对）· 223 个天体（213 已配图）</p>

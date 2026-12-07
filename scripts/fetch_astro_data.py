@@ -639,19 +639,28 @@ def fetch_nssdc(offline: bool, only_pages: set[str] | None = None,
 # JPL SBDB
 # ---------------------------------------------------------------------------
 
-SBDB_OBJECTS = ["ceres", "pluto", "makemake", "haumea", "eris"]
+# SBDB 查询串 → astro.json 的 id。大多数同名，小行星需用编号/名称查询串。
+SBDB_OBJECTS = {
+    "ceres": "ceres", "pluto": "pluto", "makemake": "makemake",
+    "haumea": "haumea", "eris": "eris",
+    "2 Pallas": "pallas", "3 Juno": "juno", "10 Hygiea": "hygiea",
+    "90482 Orcus": "orcus", "50000 Quaoar": "quaoar",
+    "90377 Sedna": "sedna", "2060 Chiron": "chiron",
+}
 
 
 def fetch_sbdb(offline: bool, only_objs: set[str] | None = None,
                sstrs: list[str] | None = None) -> tuple[dict, list[str]]:
-    """拉 SBDB。sstrs 给定则只拉这些 id（--propose 库外对象用）；
-    否则遍历 SBDB_OBJECTS 白名单，only_objs 可再收敛。"""
+    """拉 SBDB。sstrs 给定则只拉这些查询串（--propose 库外对象用）；
+    否则遍历 SBDB_OBJECTS 白名单，only_objs 按 astro.json 的 id 收敛。"""
     objs: dict = {}
     notes = []
     for sstr in (sstrs if sstrs is not None else SBDB_OBJECTS):
-        if only_objs and sstr not in only_objs:
+        oid = SBDB_OBJECTS.get(sstr, sstr)
+        if only_objs and oid not in only_objs:
             continue
-        url = f"{SBDB_URL}?sstr={sstr}&phys-par=1&full-prec=1"
+        from urllib.parse import quote
+        url = f"{SBDB_URL}?sstr={quote(sstr)}&phys-par=1&full-prec=1"
         try:
             text = fetch_cached("sbdb", sstr + ".json", url, offline)
             d = json.loads(text)
@@ -693,7 +702,7 @@ def fetch_sbdb(offline: bool, only_objs: set[str] | None = None,
             elif name == "per":
                 store["orbital_period_days"] = (val.value, "SBDB", 0, "sbdb", None, "raw")
         if store:
-            objs[sstr] = store
+            objs[oid] = store
         sig = d.get("signature", {}).get("version", "?")
         soln = d.get("orbit", {}).get("soln_date") or d.get("orbit", {}).get("producer", "")
         notes.append(f"{sstr}: SBDB API v{sig}，轨道解 {soln or '?'}")
@@ -974,7 +983,7 @@ def status_report(astro: dict) -> int:
 
     # 收录边界：源有数据但库未收录
     print("\n== 收录边界（SBDB 有数据、本站未收录）==")
-    extra = [s for s in SBDB_OBJECTS if s not in astro]
+    extra = [SBDB_OBJECTS[s] for s in SBDB_OBJECTS if SBDB_OBJECTS[s] not in astro]
     if extra:
         print(f"  {', '.join(extra)}：SBDB 仅覆盖约 5 个轨道字段，缺物理参数/贴图/描述——"
               f"按既定决策维持精选不入队；如要入队：--propose {','.join(extra)}")
@@ -1170,12 +1179,12 @@ def main() -> int:
     only_pages = None
     if only_objs:
         only_pages = pages_for_objects(only_objs)
-        known = set(astro) | set(SBDB_OBJECTS)
+        known = set(astro) | set(SBDB_OBJECTS.values())
         unknown = only_objs - known
         if unknown:
             print(f"[warn] 未知对象 id（不在库也不在 SBDB 列表）：{', '.join(sorted(unknown))}"
                   f"；如需入队请改用 --propose", file=sys.stderr)
-        if not only_pages and not (only_objs & set(SBDB_OBJECTS)):
+        if not only_pages and not (only_objs & set(SBDB_OBJECTS.values())):
             print("[error] 这些对象没有对应的 NSSDC 页面或 SBDB 数据", file=sys.stderr)
             return 2
 

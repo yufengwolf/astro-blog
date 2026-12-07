@@ -1,5 +1,5 @@
 ---
-description: "婚神星（Juno）的天体数据：2.67×10¹⁹ kg、平均直径 272.0 km、密度 2.534 g/cm³、温度 163 K。数据整理自公开天文资料。"
+description: "婚神星（Juno）的天体数据：2.67×10¹⁹ kg、平均直径 246.6 km、密度 2.534 g/cm³、温度 163 K。数据整理自公开天文资料。"
 hide:
   - toc
 ---
@@ -10,7 +10,7 @@ hide:
     <span class="astro-badge asteroid">小行星</span>
     <h1>婚神星 <small>Juno</small></h1>
     <p class="obj-tagline" data-obj-id="juno">第3号小行星，主带大型石质小行星，最早发现的小行星之一</p>
-    <p class="obj-summary">平均直径 272.0 km · 质量 2.67×10¹⁹ kg</p>
+    <p class="obj-summary">平均直径 246.6 km · 质量 2.67×10¹⁹ kg</p>
   </div>
 </div>
 
@@ -23,7 +23,7 @@ hide:
 <thead><tr><th>参数</th><th>数值</th></tr></thead>
 <tbody>
 <tr><th scope="row">质量</th><td>2.67×10¹⁹ kg（4.47×10⁻⁶ M⊕）</td></tr>
-<tr><th scope="row">平均直径</th><td>272.0 km（0.0213 × 地球直径）</td></tr>
+<tr><th scope="row">平均直径</th><td>246.6 km（0.0194 × 地球直径）</td></tr>
 <tr><th scope="row">平均密度</th><td>2.534 g/cm³</td></tr>
 <tr><th scope="row">星座</th><td data-en="Virgo">室女座</td></tr>
 </tbody>
@@ -57,10 +57,10 @@ hide:
 
 <section class="obj-source">
   <h2>数据来源</h2>
-  <p><span class="src-badge" data-en="AI-assisted">AI 提取·待核</span> 数据来源：<a href="https://en.wikipedia.org/wiki/3_Juno" target="_blank" rel="noopener">Wikipedia · 3 Juno</a>；核对日期：2026-10-27。数值整理自 NASA NSSDC / JPL / Wikipedia 等公开天文资料。发现错误请到 <a href="https://github.com/yufengwolf/astro-blog/issues">GitHub Issues</a> 反馈。</p>
+  <p><span class="src-badge" data-en="Authority">权威机构</span> 数据来源：<a href="https://en.wikipedia.org/wiki/3_Juno" target="_blank" rel="noopener">Wikipedia · 3 Juno</a>、<a href="https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html" target="_blank" rel="noopener">JPL Small-Body Database (SBDB)</a>；核对日期：2026-12-07。数值整理自 NASA NSSDC / JPL / Wikipedia 等公开天文资料。发现错误请到 <a href="https://github.com/yufengwolf/astro-blog/issues">GitHub Issues</a> 反馈。</p>
 </section>
 
 <p class="obj-nav">← 上一颗：<a href="../pallas/">智神星</a></p>
 <p class="obj-nav">下一颗：<a href="../hygiea/">健神星</a> →</p>
 
-<p class="obj-version">数据版本 v1.9（2026-10-24 核对）· 223 个天体（213 已配图）</p>
+<p class="obj-version">数据版本 v2.0（2026-10-24 核对）· 223 个天体（213 已配图）</p>

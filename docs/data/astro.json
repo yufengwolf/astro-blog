@@ -9339,7 +9339,7 @@
         "orbital_period_days": 89559.3,
         "orbital_velocity_km_s": 4.68,
         "inclination_deg": 20.59,
-        "eccentricity": 0.227,
+        "eccentricity": 0.220524,
         "obliquity_deg": null,
         "rotation_period_hours": null
       },
@@ -9356,18 +9356,19 @@
       "constellation": "双鱼座",
       "subtype": "海王星外天体（plutino，类冥矮行星）",
       "members": "卫星：范斯（Vanth，直径约222 km）",
-      "note": "直径约910 km（870–960 km区间）；质量为Orcus+Vanth双星系统总质量，Orcus本体约占90%；与海王星3:2轨道共振，属plutino群。 【AI复校 2026-10-27：置空:physical/mass_sun,orbit/rotation_period_hours】",
+      "note": "直径约910 km（870–960 km区间）；质量为Orcus+Vanth双星系统总质量，Orcus本体约占90%；与海王星3:2轨道共振，属plutino群。 【AI复校 2026-10-27：置空:physical/mass_sun,orbit/rotation_period_hours】 权威字段取自 JPL SBDB（2026-06 轨道解）；未被 SBDB 覆盖的字段保留原值待核。",
       "discovery": {
         "known_since": null,
         "discoverer": null,
         "year": null
       },
       "sources": [
-        "src_orcus"
+        "src_orcus",
+        "jpl_sbdb"
       ],
-      "verified": "2026-10-26",
+      "verified": "2026-12-07",
       "data_verified": false,
-      "data_source": "llm_doubao",
+      "data_source": "authority",
       "article": null,
       "image": "assets/planets/orcus.webp",
       "source_dates": {
@@ -9511,14 +9512,16 @@
       "parent": "sun",
       "tagline": "小行星带第二大天体，形状极不规则，轨道倾角极大。",
       "physical": {
-        "mass_kg": 2.11e+20,
+        "mass_kg": 2.042e+20,
         "radius_km": 256,
-        "density_g_cm3": 3.002437322651439,
+        "density_g_cm3": 2.89,
         "gravity_m_s2": 0.2148764038085937,
-        "escape_velocity_km_s": 0.33168768254187553,
+        "escape_velocity_km_s": 0.326299,
         "mean_temp_c": -103.14999999999998,
         "surface_pressure_bar": null,
-        "albedo": null
+        "albedo": null,
+        "albedo_geometric": 0.155,
+        "rotation_period_hours": 7.81322
       },
       "orbit": {
         "semimajor_axis_km": 414834895.4511,
@@ -9542,18 +9545,19 @@
       "constellation": "双鱼座",
       "subtype": "主带小行星",
       "members": null,
-      "note": "智神星是太阳系第二大小行星（按体积和质量仅次于谷神星），但因其极不规则的形状（类似压扁的土豆），其等效半径约为512公里。其轨道倾角高达34.8度，远大于其他大型小行星。 【AI复校 2026-10-27：置空:orbit/obliquity_deg,orbit/rotation_period_hours】",
+      "note": "智神星是太阳系第二大小行星（按体积和质量仅次于谷神星），但因其极不规则的形状（类似压扁的土豆），其等效半径约为512公里。其轨道倾角高达34.8度，远大于其他大型小行星。 【AI复校 2026-10-27：置空:orbit/obliquity_deg,orbit/rotation_period_hours】 权威字段取自 JPL SBDB（2026-06 轨道解）；未被 SBDB 覆盖的字段保留原值待核。",
       "discovery": {
         "known_since": null,
         "discoverer": null,
         "year": null
       },
       "sources": [
-        "src_pallas"
+        "src_pallas",
+        "jpl_sbdb"
       ],
-      "verified": "2026-10-26",
+      "verified": "2026-12-07",
       "data_verified": false,
-      "data_source": "llm_local",
+      "data_source": "authority",
       "article": null,
       "image": "assets/planets/pallas.webp",
       "source_dates": {
@@ -9574,13 +9578,14 @@
       "tagline": "第3号小行星，主带大型石质小行星，最早发现的小行星之一",
       "physical": {
         "mass_kg": 2.67e+19,
-        "radius_km": 136,
+        "radius_km": 123.298,
         "density_g_cm3": 2.5339960113913382,
         "gravity_m_s2": 0.09634288494809687,
         "escape_velocity_km_s": 0.16188040247627983,
         "mean_temp_c": -110.14999999999998,
         "surface_pressure_bar": null,
-        "albedo": null
+        "albedo": null,
+        "albedo_geometric": 0.214
       },
       "orbit": {
         "semimajor_axis_km": 399426314.76899993,
@@ -9604,18 +9609,19 @@
       "constellation": "室女座",
       "subtype": "S型小行星",
       "members": null,
-      "note": "参数为近似观测值，尺寸、质量存在一定测量误差 【2发一致】",
+      "note": "参数为近似观测值，尺寸、质量存在一定测量误差 【2发一致】 权威字段取自 JPL SBDB（2026-06 轨道解）；未被 SBDB 覆盖的字段保留原值待核。",
       "discovery": {
         "known_since": null,
         "discoverer": null,
         "year": null
       },
       "sources": [
-        "src_juno"
+        "src_juno",
+        "jpl_sbdb"
       ],
-      "verified": "2026-10-27",
+      "verified": "2026-12-07",
       "data_verified": false,
-      "data_source": "llm_doubao",
+      "data_source": "authority",
       "article": null,
       "image": "assets/planets/juno.webp",
       "source_dates": {
@@ -9635,21 +9641,22 @@
       "parent": "sun",
       "tagline": "主小行星带大型小行星，曾被认定为矮行星候选天体",
       "physical": {
-        "mass_kg": 8.3e+19,
-        "radius_km": 217,
-        "density_g_cm3": 1.9391449855706093,
+        "mass_kg": 1.049e+20,
+        "radius_km": 203.56,
+        "density_g_cm3": 2.968996,
         "gravity_m_s2": 0.11763724011977318,
-        "escape_velocity_km_s": 0.2259525662876648,
+        "escape_velocity_km_s": 0.262271,
         "mean_temp_c": -113.14999999999998,
         "surface_pressure_bar": null,
-        "albedo": null
+        "albedo": null,
+        "albedo_geometric": 0.0717
       },
       "orbit": {
         "semimajor_axis_km": 469737313.99799997,
         "orbital_period_days": 2030.79,
         "orbital_velocity_km_s": 16.8,
         "inclination_deg": 3.84,
-        "eccentricity": 0.12,
+        "eccentricity": 0.106709,
         "obliquity_deg": 127,
         "rotation_period_hours": 13.83
       },
@@ -9666,18 +9673,19 @@
       "constellation": "室女座",
       "subtype": "C型小行星",
       "members": null,
-      "note": "质量、半径为观测近似值，是否为矮行星仍存在争议 【2发不一致:orbit/rotation_period_hours(13.83 vs 27.6)，待人工核定】 【AI复校 2026-10-27：填充:orbit/obliquity_deg】",
+      "note": "质量、半径为观测近似值，是否为矮行星仍存在争议 【2发不一致:orbit/rotation_period_hours(13.83 vs 27.6)，待人工核定】 【AI复校 2026-10-27：填充:orbit/obliquity_deg】 权威字段取自 JPL SBDB（2026-06 轨道解）；未被 SBDB 覆盖的字段保留原值待核。",
       "discovery": {
         "known_since": null,
         "discoverer": null,
         "year": null
       },
       "sources": [
-        "src_hygiea"
+        "src_hygiea",
+        "jpl_sbdb"
       ],
-      "verified": "2026-10-27",
+      "verified": "2026-12-07",
       "data_verified": false,
-      "data_source": "llm_doubao",
+      "data_source": "authority",
       "article": null,
       "image": "assets/planets/hygiea.webp",
       "source_dates": {
@@ -9707,11 +9715,11 @@
         "albedo": null
       },
       "orbit": {
-        "semimajor_axis_km": 75696522574.2,
-        "orbital_period_days": 4163850.0,
+        "semimajor_axis_km": 81340000000.0,
+        "orbital_period_days": 4631000.0,
         "orbital_velocity_km_s": 1.04,
         "inclination_deg": 11.93,
-        "eccentricity": 0.849,
+        "eccentricity": 0.859882,
         "obliquity_deg": null,
         "rotation_period_hours": 10.3
       },
@@ -9728,7 +9736,7 @@
       "constellation": "鲸鱼座",
       "subtype": "外海王星矮行星",
       "members": "",
-      "note": "质量、半径为近似估计值，存在较大观测不确定性 【2发不一致:physical/mass_sun(1.3e-08 vs 1.04e-08)，待人工核定】 【AI复校 2026-10-27（仅1发成功）：置空:physical/mass_sun; 填充:orbit/orbital_velocity_km_s】 【2026-11-11 权威源核查：JPL SBDB 现行解 a=544 AU / P=4.63e6 d / e=0.86；库内 506 AU / 4.164e6 d / e=0.849 为自洽的早期解，且 1.04 km/s 正是该椭圆轨道的时间平均速度，保留不覆盖】",
+      "note": "质量、半径为近似估计值，存在较大观测不确定性 【2发不一致:physical/mass_sun(1.3e-08 vs 1.04e-08)，待人工核定】 【AI复校 2026-10-27（仅1发成功）：置空:physical/mass_sun; 填充:orbit/orbital_velocity_km_s】 【2026-11-11 权威源核查：JPL SBDB 现行解 a=544 AU / P=4.63e6 d / e=0.86；库内 506 AU / 4.164e6 d / e=0.849 为自洽的早期解，且 1.04 km/s 正是该椭圆轨道的时间平均速度，保留不覆盖】 权威字段取自 JPL SBDB（2026-06 轨道解）；未被 SBDB 覆盖的字段保留原值待核。",
       "discovery": {
         "known_since": null,
         "discoverer": null,
@@ -9736,11 +9744,12 @@
       },
       "sources": [
         "src_sedna",
-        "jpl_sbdb_sedna"
+        "jpl_sbdb_sedna",
+        "jpl_sbdb"
       ],
-      "verified": "2026-10-27",
+      "verified": "2026-12-07",
       "data_verified": true,
-      "data_source": "llm_doubao",
+      "data_source": "authority",
       "article": null,
       "image": "assets/planets/sedna.webp",
       "source_dates": {
@@ -9830,14 +9839,15 @@
         "escape_velocity_km_s": 0.5372200716702658,
         "mean_temp_c": -231.14999999999998,
         "surface_pressure_bar": null,
-        "albedo": null
+        "albedo": null,
+        "rotation_period_hours": 8.84
       },
       "orbit": {
-        "semimajor_axis_km": 6522467162.5199995,
-        "orbital_period_days": 105009.375,
+        "semimajor_axis_km": 6456000000.0,
+        "orbital_period_days": 103553,
         "orbital_velocity_km_s": 4.5,
         "inclination_deg": 7.99,
-        "eccentricity": 0.038,
+        "eccentricity": 0.0352002,
         "obliquity_deg": null,
         "rotation_period_hours": null
       },
@@ -9854,18 +9864,19 @@
       "constellation": "蛇夫座",
       "subtype": "柯伊伯带矮行星",
       "members": "卫星：创卫一（Weywot）",
-      "note": "半径、质量为近似测量值；发现存在行星环 【2发仅1发成功，待人工核定】 【AI复校 2026-10-27：置空:orbit/rotation_period_hours】",
+      "note": "半径、质量为近似测量值；发现存在行星环 【2发仅1发成功，待人工核定】 【AI复校 2026-10-27：置空:orbit/rotation_period_hours】 权威字段取自 JPL SBDB（2026-10 轨道解）；未被 SBDB 覆盖的字段保留原值待核。",
       "discovery": {
         "known_since": null,
         "discoverer": null,
         "year": null
       },
       "sources": [
-        "src_quaoar"
+        "src_quaoar",
+        "jpl_sbdb"
       ],
-      "verified": "2026-10-27",
+      "verified": "2026-12-07",
       "data_verified": false,
-      "data_source": "llm_doubao",
+      "data_source": "authority",
       "article": null,
       "image": "assets/planets/quaoar.webp",
       "source_dates": {
@@ -9886,13 +9897,14 @@
       "tagline": "半人马型小天体，位于土星与天王星之间，兼具彗星特征",
       "physical": {
         "mass_kg": 3.7e+18,
-        "radius_km": 106,
-        "density_g_cm3": 0.741644,
+        "radius_km": 83.0,
+        "density_g_cm3": null,
         "gravity_m_s2": 0.021977,
-        "escape_velocity_km_s": 0.068258,
+        "escape_velocity_km_s": null,
         "mean_temp_c": -183.14999999999998,
         "surface_pressure_bar": null,
-        "albedo": null
+        "albedo": null,
+        "albedo_geometric": 0.15
       },
       "orbit": {
         "semimajor_axis_km": 2047994849.8829997,
@@ -9916,7 +9928,7 @@
       "constellation": "人马座",
       "subtype": "半人马天体",
       "members": "",
-      "note": "参数为近似值，凯龙星归类存在争议，也被编号为95P/凯龙彗星 【2发一致】 【2026-11-11 权威源核查：JPL SBDB a=13.7 AU、P=18500 d、e=0.38；该椭圆轨道时间平均速度 7.79 km/s，原记 6.6 km/s 无对应物理量，已修正】",
+      "note": "参数为近似值，凯龙星归类存在争议，也被编号为95P/凯龙彗星 【2发一致】 【2026-11-11 权威源核查：JPL SBDB a=13.7 AU、P=18500 d、e=0.38；该椭圆轨道时间平均速度 7.79 km/s，原记 6.6 km/s 无对应物理量，已修正】 权威字段取自 JPL SBDB（2026-06 轨道解）；未被 SBDB 覆盖的字段保留原值待核。",
       "discovery": {
         "known_since": null,
         "discoverer": null,
@@ -9924,11 +9936,12 @@
       },
       "sources": [
         "src_chiron",
-        "jpl_sbdb_chiron"
+        "jpl_sbdb_chiron",
+        "jpl_sbdb"
       ],
-      "verified": "2026-10-27",
+      "verified": "2026-12-07",
       "data_verified": true,
-      "data_source": "llm_doubao",
+      "data_source": "authority",
       "article": null,
       "image": "assets/planets/chiron.webp",
       "source_dates": {

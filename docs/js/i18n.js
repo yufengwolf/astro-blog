@@ -146,7 +146,7 @@
     galaxy: ['星系', 'Galaxy'], nebula: ['星云', 'Nebula'], cluster: ['星团', 'Cluster'],
     dwarf_planet: ['矮行星', 'Dwarf planet'], asteroid: ['小行星', 'Asteroid'],
     black_hole: ['黑洞', 'Black hole'], structure: ['大尺度结构', 'Large-scale structure'],
-    comet: ['彗星', 'Comet']
+    comet: ['彗星', 'Comet'], bright_star: ['亮星', 'Bright star']
   };
 
   // 反查表：中文原文 -> 英文（整串精确匹配，最长优先）

@@ -37,11 +37,11 @@ hide:
 <table>
 <thead><tr><th>参数</th><th>数值</th></tr></thead>
 <tbody>
-<tr><th scope="row">半长轴</th><td>6,522,467,163 km（43.6 AU）</td></tr>
-<tr><th scope="row">轨道周期</th><td>287.5 年（105,009 天）</td></tr>
+<tr><th scope="row">半长轴</th><td>6,456,000,000 km（43.2 AU）</td></tr>
+<tr><th scope="row">轨道周期</th><td>283.5 年（103,553 天）</td></tr>
 <tr><th scope="row">平均轨道速度</th><td>4.50 km/s</td></tr>
 <tr><th scope="row">轨道倾角</th><td>7.99°</td></tr>
-<tr><th scope="row">轨道偏心率</th><td>0.038</td></tr>
+<tr><th scope="row">轨道偏心率</th><td>0.0352</td></tr>
 </tbody>
 </table>
 </section>
@@ -58,10 +58,10 @@ hide:
 
 <section class="obj-source">
   <h2>数据来源</h2>
-  <p><span class="src-badge" data-en="AI-assisted">AI 提取·待核</span> 数据来源：<a href="https://en.wikipedia.org/wiki/Quaoar" target="_blank" rel="noopener">Wikipedia · Quaoar</a>；核对日期：2026-10-27。数值整理自 NASA NSSDC / JPL / Wikipedia 等公开天文资料。发现错误请到 <a href="https://github.com/yufengwolf/astro-blog/issues">GitHub Issues</a> 反馈。</p>
+  <p><span class="src-badge" data-en="Authority">权威机构</span> 数据来源：<a href="https://en.wikipedia.org/wiki/Quaoar" target="_blank" rel="noopener">Wikipedia · Quaoar</a>、<a href="https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html" target="_blank" rel="noopener">JPL Small-Body Database (SBDB)</a>；核对日期：2026-12-07。数值整理自 NASA NSSDC / JPL / Wikipedia 等公开天文资料。发现错误请到 <a href="https://github.com/yufengwolf/astro-blog/issues">GitHub Issues</a> 反馈。</p>
 </section>
 
 <p class="obj-nav">← 上一颗：<a href="../disnomia/">阋卫一</a></p>
 <p class="obj-nav">下一颗：<a href="../chiron/">凯龙星</a> →</p>
 
-<p class="obj-version">数据版本 v1.9（2026-10-24 核对）· 223 个天体（213 已配图）</p>
+<p class="obj-version">数据版本 v2.0（2026-10-24 核对）· 223 个天体（213 已配图）</p>

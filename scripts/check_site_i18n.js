@@ -18,9 +18,12 @@ const ok = (cond, label, extra = '') => {
   if (!cond) fail.push(label);
 };
 const CJK = /[\u4e00-\u9fff]/;
-// 天体总数从唯一事实源动态读取，避免每次扩充数据集都把 chips 断言变成假 FAIL。
-const OBJ_COUNT = JSON.parse(
+// 总览天体数 = 精档 + 有名字亮星 − 去重。从唯一事实源动态读取，避免假 FAIL。
+const ASTRO_COUNT = JSON.parse(
   fs.readFileSync('docs/data/astro.json', 'utf8')).objects.length;
+const BRIGHT_COUNT = JSON.parse(
+  fs.readFileSync('docs/data/catalog-bright.json', 'utf8')).stars.length;
+const OBJ_COUNT = ASTRO_COUNT + BRIGHT_COUNT - 27; // 27 颗亮星与精档重复（gen_pages dedup）
 
 function boot(htmlFile, extraScripts = []) {
   const html = fs.readFileSync(htmlFile, 'utf8');

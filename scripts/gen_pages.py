@@ -50,13 +50,14 @@ def fen(oid, field):
     return (FIELD_EN.get("objects", {}).get(oid) or {}).get(field)
 
 # 页面版本戳：每次数据/贴图/页面布局批量更新时递增，用于访客（和自己）判断浏览器是否缓存了旧版
-VERSION = "1.9"
+VERSION = "2.0"
 VERIFIED = "2026-10-24"
 SUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
 CAT_ZH = {"star": "恒星", "star_system": "聚星系统", "planet": "行星", "dwarf_planet": "矮行星",
           "moon": "卫星", "asteroid": "小行星", "exoplanet": "系外行星",
           "black_hole": "黑洞", "nebula": "星云", "galaxy": "星系",
-          "cluster": "星团", "structure": "大尺度结构", "comet": "彗星"}
+          "cluster": "星团", "structure": "大尺度结构", "comet": "彗星",
+          "bright_star": "亮星"}
 # ---- 展示单位基准 ----
 # 底层 astro.json 一律存 SI/天文基本单位（km / kg / W / ℃ 等效值），radius_km 存的是
 # **半径**（已抽样核对：m42 半径 12 光年、note 明写「直径约 24 光年」；黑洞 note
@@ -83,7 +84,7 @@ DENSITY_CATS = {"planet", "dwarf_planet", "moon", "asteroid", "comet"}
 # 有「表面温度」概念的类别：温度主单位统一 K，这些类别额外括注 ℃
 SURFACE_TEMP_CATS = DENSITY_CATS | {"exoplanet"}
 # 展示顺序（首页 chips / hero 统计 / 总表分类列）
-CAT_ORDER = ("star", "star_system", "planet", "dwarf_planet", "moon", "galaxy", "nebula",
+CAT_ORDER = ("star", "bright_star", "star_system", "planet", "dwarf_planet", "moon", "galaxy", "nebula",
              "cluster", "black_hole", "structure", "asteroid", "comet",
              "exoplanet")
 # 恒星口径天体：聚星系统父卡（多星系统）物理量与展示同恒星（质量 M☉ / 光度 / 光谱型等）
@@ -395,12 +396,63 @@ def article_entries(root, o):
     return entries
 
 
-def build_index(data):
+def _bright_card(o, dedup_ids):
+    """目录级亮星的总览卡片（估算值带醒目标注）。返回 HTML 行列表。"""
+    if o["id"] in dedup_ids:
+        return []  # 精档已有该天体，以精档为准
+    s = o
+    est = s.get("estimate") or {}
+    t = (est.get("temp_k") or {}).get("value")
+    r = (est.get("radius_sun") or {}).get("value")
+    m = (est.get("mass_sun") or {}).get("value")
+    proper = s.get("proper") or ""
+    bayer = s.get("bayer") or ""
+    con = s.get("con_zh") or s.get("con") or ""
+    name = proper or (f"{con}座 {bayer}" if bayer else f"HIP {s['hip']}")
+    name_en = proper or (f"{bayer} {s.get('con') or ''}" if bayer else f"HIP {s['hip']}")
+    stats = []
+    if m is not None:
+        stats.append(f'<span title="估算：主序质量">≈{m:g} M☉</span>')
+    if r is not None:
+        stats.append(f'<span title="估算：斯特藩-玻尔兹曼反推">≈{r:g} R☉</span>')
+    if t is not None:
+        stats.append(f'<span title="估算：B−V 色指数换算">≈{t:g} K</span>')
+    if not stats:
+        stats.append(f'<span>{s.get("mag") if s.get("mag") is not None else "—"} 等</span>')
+    L = [
+        f'  <article class="astro-card astro-card--estimated" data-category="bright_star"'
+        f' data-name="{html_escape(name, quote=True)} {html_escape(name_en, quote=True)}"'
+        f' data-mass="{m if m is not None else ""}"'
+        f' data-radius="{r if r is not None else ""}"'
+        f' data-density=""'
+        f' data-temp="{t if t is not None else ""}"'
+        f' data-period="" data-moons="">',
+        f'    <a class="astro-card-link" href="catalog/{s["id"]}/">',
+        f'      <div class="astro-img star"><img src="assets/catalog/{s["tex"]}.webp" alt="{html_escape(name, quote=True)}" loading="lazy"></div>',
+        '      <div class="astro-card-body">',
+        f'        <div class="astro-card-title"><span data-en="{html_escape(name_en, quote=True)}">'
+        f'{html_escape(name)}</span> '
+        f'<span class="est-flag" title="物理量均为估算值" data-en="est.">估算</span></div>',
+        f'        <p class="astro-card-tagline" data-en="{html_escape(s.get("con") or "", quote=True)} · HIP {s["hip"]}">'
+        f'{html_escape(con)}座 · HIP {s["hip"]}</p>',
+        f'        <div class="astro-card-stats">{"".join(stats)}</div>',
+        '      </div>',
+        f'      <span class="astro-badge bright_star" data-en="Bright star">亮星</span>',
+        '    </a>',
+        '  </article>',
+    ]
+    return L
+
+
+def build_index(data, bright=None, dedup_ids=None):
     objs = data["objects"]
-    n = len(objs)
+    dedup_ids = dedup_ids or set()
+    n = len(objs) + (len(bright["stars"]) if bright else 0) - len(dedup_ids)
     cats = {}
     for o in objs:
         cats[o["category"]] = cats.get(o["category"], 0) + 1
+    if bright:
+        cats["bright_star"] = len(bright["stars"]) - len(dedup_ids)
     L = []
     L.append("---")
     L.append('description: "收录 %d 个天体的结构化数据：质量、直径、密度、表面温度、'
@@ -409,7 +461,8 @@ def build_index(data):
     L.append("")
     L.append('<div class="astro-hero">')
     L.append("  <h1>天体数据库</h1>")
-    L.append(f'  <p class="astro-hero-sub">{n} 个天体的质量、直径、密度、温度</p>')
+    L.append(f'  <p class="astro-hero-sub" data-en="{n} objects · mass, diameter, density, temperature (estimates labelled)">'
+             f'{n} 个天体 · 质量 / 直径 / 密度 / 温度（估算值已标注）</p>')
     L.append("</div>")
     L.append("")
     L.append('<div class="astro-toolbar">')
@@ -475,18 +528,30 @@ def build_index(data):
         L.append(f'      <span class="astro-badge {o["category"]}">{CAT_ZH[o["category"]]}</span>')
         L.append("    </a>")
         L.append("  </article>")
+    # 目录级亮星（HYG v3.7）：并入统一总览，估算值带标注；与精档重复的 27 颗跳过
+    if bright:
+        for s in bright["stars"]:
+            L.extend(_bright_card(s, dedup_ids))
     L.append("</div>")
     L.append('<p class="astro-empty" id="astro-empty" hidden>没有匹配的天体，换个关键词或分类试试。</p>')
     L.append("")
     meta = data["meta"]
     L.append('<section class="astro-note">')
     L.append("  <h2>数据说明</h2>")
-    L.append(f'  <p>全部数值整理自 NASA / JPL / Wikipedia 等公开天文资料，每个天体页面均标注来源与核对日期（最近核对：{meta["updated"]}）。'
+    note_en = (f'Values compiled from NASA / JPL / HYG v3.7 public astronomical sources. '
+               f'Each page lists its source and verification date (last: {meta["updated"]}). '
+               f'Parameters marked "estimated" are derived from spectral type / luminosity / '
+               f'colour index via physical formulas, not direct measurement — open a card for the method. '
+               f'Found an error? Report via <a href="{REPO_URL}/issues" target="_blank" rel="noopener">GitHub Issues</a>.')
+    L.append(f'  <p data-en-html="{html_escape(note_en, quote=True)}">'
+             f'数值整理自 NASA / JPL / HYG v3.7 等公开天文资料，每个页面均标注来源与核对日期（最近核对：{meta["updated"]}）。'
+             f'标有「估算」的亮星参数由光谱型 / 光度 / 色指数按物理公式推算，非直接测量；点开卡片可查看推算依据。'
              f'发现数据错误？欢迎到 <a href="{REPO_URL}/issues">GitHub Issues</a> 反馈。</p>')
     L.append("</section>")
     L.append("")
     illustrated = sum(1 for o in data_objs if o.get("image"))
-    L.append(f'<p class="obj-version">数据版本 v{VERSION} · 收录 {meta["object_count"]} 个天体（{illustrated} 已配图）</p>')
+    L.append(f'<p class="obj-version" data-en="Data version v{VERSION} · {n} objects (estimates labelled)">'
+             f'数据版本 v{VERSION} · 收录 {n} 个天体（{illustrated} 精档配图 · 估算值已标注）</p>')
     L.append("")
     return "\n".join(L)
 
@@ -945,7 +1010,7 @@ CAT_EN = {"star": "Star", "star_system": "Multiple Star System", "planet": "Plan
           "moon": "Moon", "galaxy": "Galaxy", "nebula": "Nebula",
           "cluster": "Cluster", "black_hole": "Black hole",
           "structure": "Large-scale structure", "asteroid": "Asteroid",
-          "comet": "Comet", "exoplanet": "Exoplanet"}
+          "comet": "Comet", "exoplanet": "Exoplanet", "bright_star": "Bright star"}
 
 
 def build_i18n_data(data):
@@ -1054,12 +1119,43 @@ def build_catalog_object(s, meta):
     L.extend(t)
     L.append("</section>")
     L.append("")
+
+    # 推算参数：HYG 星表没有物理量，这里用物理公式从实测值推算，逐行给依据
+    est = s.get("estimate") or {}
+    est_rows, est_notes = [], []
+    for key, zh, en, fmt in (
+        ("mass_sun", "质量（推算）", "Mass (estimated)", lambda v: f"≈{v:g} M☉"),
+        ("radius_sun", "半径（推算）", "Radius (estimated)", lambda v: f"≈{v:g} R☉"),
+        ("temp_k", "有效温度（推算）", "Effective temperature (estimated)", lambda v: f"≈{v:g} K"),
+    ):
+        e = est.get(key)
+        if e and e.get("value") is not None:
+            est_rows.append((zh, fmt(e["value"])))
+            est_notes.append(f'<li><b>{zh}</b>：{e.get("method") or "—"}（置信度：{e.get("confidence")}）</li>')
+    if est.get("mass_unavailable"):
+        est_rows.append(("质量（推算）", "—"))
+        est_notes.append(f'<li><b>质量</b>：{est["mass_unavailable"].get("reason")}</li>')
+    if est_rows:
+        est_en = {"质量（推算）": "Mass (estimated)", "半径（推算）": "Radius (estimated)",
+                  "有效温度（推算）": "Effective temperature (estimated)"}
+        L.append('<section class="obj-data-block obj-estimated">')
+        L.append('  <h2 data-en="Estimated parameters">推算参数 <span class="est-flag">估算</span></h2>')
+        L.extend(table_html(est_rows, head_en=("参数", "Value"), row_head_en=est_en))
+        L.append('  <ul class="est-methods">')
+        L.extend("    " + n for n in est_notes)
+        L.append('  </ul>')
+        L.append('  <p class="est-disclaimer" data-en="Estimated, not directly measured. See method above.">'
+                 '以上均为推算值，非直接测量；依据见上。'
+                 '</p>')
+        L.append("</section>")
+        L.append("")
+
     L.append('<section class="obj-source cat-source">')
     L.append('  <h2 data-en="Source">数据来源</h2>')
     L.append(f'  <p><span class="src-badge" data-en="HYG v3.7 · CC BY-SA 4.0">权威星表 · HYG v3.7</span> '
              f'<a href="{meta["url"]}" target="_blank" rel="noopener">HYG Database v3.7</a>'
              f'（CC BY-SA 4.0）。视星等 ≤ {meta["mag_limit"]:g} 且有唯一 HIP 编号。'
-             f'质量 / 半径 / 温度该星表未提供，故留空。</p>')
+             f'物理量由实测的色指数 / 光度按物理公式推算，依据见上。</p>')
     L.append("</section>")
     L.append("")
     L.append('<p class="obj-version" data-en="%s">%s</p>' % (
@@ -1098,9 +1194,9 @@ def main():
     ap.add_argument("--check", action="store_true", help="只校验产物与 JSON 同步，不写盘")
     args = ap.parse_args()
     root = Path(args.root)
-    # 目录级恒星（HYG v3.7）：独立产物，不并入 astro.json。
-    # HYG_LIMIT 仅供首次试点评估构建性能，正式产物必须为全量。
-    cat_path = root / "docs" / "data" / "catalog-hyg.json"
+    # 目录级亮星：HYG v3.7 中有专名/拜耳编号的 1539 颗，物理量带估算标注。
+    # 与 223 精档靠专名/HIP 去重（27 颗以精档为准），避免同一天体两张卡。
+    cat_path = root / "docs" / "data" / "catalog-bright.json"
     cat = json.loads(cat_path.read_text(encoding="utf-8")) if cat_path.exists() else None
     import os
     cat_limit = int(os.environ.get("HYG_LIMIT", "0"))
@@ -1111,10 +1207,27 @@ def main():
     data_objs[:] = objs
     by_id = {o["id"]: o for o in objs}
     order = [o["id"] for o in objs]
+
+    # 去重：name_en / name 匹配 HYG proper（27 颗），+ 从 note/tagline 抠 HIP 编号
+    import re as _re
+    def _norm(s):
+        return _re.sub(r"[^a-z0-9]", "", str(s).lower())
+    bright_by_name = {_norm(s["proper"]): s["id"] for s in (cat or {}).get("stars", []) if s.get("proper")}
+    bright_by_hip = {s["hip"]: s["id"] for s in (cat or {}).get("stars", [])}
+    dedup_ids = set()
+    for o in objs:
+        for key in (o.get("name_en"), o.get("name")):
+            if key and _norm(key) in bright_by_name:
+                dedup_ids.add(bright_by_name[_norm(key)])
+        blob = json.dumps(o, ensure_ascii=False)
+        for mm in _re.finditer(r"HIP[-\s]?(\d+)", blob, _re.I):
+            if int(mm.group(1)) in bright_by_hip:
+                dedup_ids.add(bright_by_hip[int(mm.group(1))])
+    print(f"[dedup] {len(dedup_ids)} 颗亮星与精档重复，总览以精档为准")
     global VIZ_MANIFEST
     VIZ_MANIFEST = load_viz_manifest(root)
 
-    outputs = {"docs/index.md": build_index(data), "docs/data.md": build_data_page(data, objs),
+    outputs = {"docs/index.md": build_index(data, cat, dedup_ids), "docs/data.md": build_data_page(data, objs),
                "docs/compare.md": build_compare(data),
                "docs/js/i18n-data.js": build_i18n_data(data)}
     for o in objs:

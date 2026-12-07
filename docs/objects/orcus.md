@@ -41,7 +41,7 @@ hide:
 <tr><th scope="row">轨道周期</th><td>245.2 年（89,559 天）</td></tr>
 <tr><th scope="row">平均轨道速度</th><td>4.68 km/s</td></tr>
 <tr><th scope="row">轨道倾角</th><td>20.59°</td></tr>
-<tr><th scope="row">轨道偏心率</th><td>0.227</td></tr>
+<tr><th scope="row">轨道偏心率</th><td>0.2205</td></tr>
 </tbody>
 </table>
 </section>
@@ -58,10 +58,10 @@ hide:
 
 <section class="obj-source">
   <h2>数据来源</h2>
-  <p><span class="src-badge" data-en="AI-assisted">AI 提取·待核</span> 数据来源：<a href="https://zh.wikipedia.org/wiki/亡神星" target="_blank" rel="noopener">Wikipedia · 亡神星</a>；核对日期：2026-10-26。数值整理自 NASA NSSDC / JPL / Wikipedia 等公开天文资料。发现错误请到 <a href="https://github.com/yufengwolf/astro-blog/issues">GitHub Issues</a> 反馈。</p>
+  <p><span class="src-badge" data-en="Authority">权威机构</span> 数据来源：<a href="https://zh.wikipedia.org/wiki/亡神星" target="_blank" rel="noopener">Wikipedia · 亡神星</a>、<a href="https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html" target="_blank" rel="noopener">JPL Small-Body Database (SBDB)</a>；核对日期：2026-12-07。数值整理自 NASA NSSDC / JPL / Wikipedia 等公开天文资料。发现错误请到 <a href="https://github.com/yufengwolf/astro-blog/issues">GitHub Issues</a> 反馈。</p>
 </section>
 
 <p class="obj-nav">← 上一颗：<a href="../procyon_a/">南河三</a></p>
 <p class="obj-nav">下一颗：<a href="../vanth/">范斯</a> →</p>
 
-<p class="obj-version">数据版本 v1.9（2026-10-24 核对）· 223 个天体（213 已配图）</p>
+<p class="obj-version">数据版本 v2.0（2026-10-24 核对）· 223 个天体（213 已配图）</p>
