@@ -47,9 +47,9 @@
   /* ---- 3. 顶部标签栏：从 Material 原生导航提取顶级项 ---- */
   // 标签文案走 i18n.js 的 siteT(key)，语言切换时重渲染；href 用原生 DOM 的
   // 相对链接（MkDocs 已按每个页面的路径正确生成），不硬编码。
-  // MkDocs nav 顺序固定：首页 / 对比 / 太阳系3D / 宇宙层级。
+  // MkDocs nav 顺序固定：首页 / 对比 / 宇宙层级。
   // 不用 href 文本匹配——子页面 href 是 ../.. / ../ 这类相对深度，不可靠。
-  var NAV_KEYS = ['navOverview', 'navCompare', 'navSolar', 'navUniverse'];
+  var NAV_KEYS = ['navOverview', 'navCompare', 'navUniverse'];
   var navItems = [];
 
   // Material 只把 active 标在子导航项上（如 objects/earth 的 active 在子 li），

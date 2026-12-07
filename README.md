@@ -44,7 +44,7 @@
 │  ├─ universe_hook.py    # 【宇宙层级】MkDocs 构建钩子：build 前自动跑上面两步，JSON 改动即同步页面
 │  ├─ check_universe_dom.js # 【宇宙层级】jsdom 32 项回归（id 唯一 / 双语切换 / 英文名搜索 / 非结构区块渲染与双语）
 │  ├─ check_site_i18n.js # 【全站双语】jsdom 54 项回归（顶栏开关 / 语言持久化 / 可逆恢复 / 署名链接保留 / 对比页）
-│  ├─ check_i18n_coverage.js # 【全站双语】jsdom 7 页英文覆盖率 + 译表漂移检测（当前 100% / 漂移 0）
+│  ├─ check_i18n_coverage.js # 【全站双语】jsdom 5 页英文覆盖率 + 译表漂移检测（当前 100% / 漂移 0）
 │  ├─ translate_fields.py # 【全站双语】把 astro.json 自由文本字段译成英文（增量 / 断点续跑，产出 i18n_fields.json）
 │  ├─ star_types.py      # 恒星 9 光谱型定义 + 映射 + 色相偏移
 │  ├─ gen_star_types_doubao.py # 每型 1 张豆包 AI 代表图（--sun 生成太阳底图）
@@ -68,8 +68,7 @@
    ├─ js/astro-explore.js# 首页交互（筛选/排序/搜索）+ 全局表格横滚包裹（按列数分宽/窄表）
    ├─ js/compare.js      # 独立对比页 /compare/ 逻辑
    ├─ js/solar-embed.js  # 3D 嵌入块：全屏切换 + 移动端横屏提示 + 多来源切换按钮
-   ├─ stylesheets/site.css   # 含 .solar-embed 嵌入块样式
-   ├─ solar-demo.md      # 【手写】太阳系 3D 交互站主页（导航卡片 iframe）
+   ├─ stylesheets/site.css   # 含 .solar-embed 嵌入块样式（详情页 3D 可视化块复用）
    ├─ universe-hierarchy.md    # 【生成】宇宙层级思维导图（主题化 MkDocs 页面，JSON 内嵌，中文/EN 切换；导航直接指向）
    └─ assets/planets/*.webp  # 星球贴图（152/152，透明背景 600px）
 ```
@@ -122,7 +121,7 @@ python scripts/nasa_image.py 共工星 ai --retries 5  # 改重试次数；--no-
 ```bash
 python scripts/lint_data.py && python scripts/gen_pages.py --check && mkdocs build --strict
 node scripts/check_site_i18n.js      # 全站双语回归（须先 build，读 site/ 产物）
-node scripts/check_i18n_coverage.js  # 7 页英文覆盖率 + 译表漂移（须先 build）
+node scripts/check_i18n_coverage.js  # 5 页英文覆盖率 + 译表漂移（须先 build）
 ```
 
 ---
@@ -163,15 +162,12 @@ nohup mkdocs serve -a 0.0.0.1:8001 > mkdocs.log 2>&1 &
 
 ## 七、太阳系 3D 交互站（外站 iframe）
 
-### 7.1 太阳系 3D 导航页（solar-demo.md）
-
-本站只有 **1 个** 3D 导航页（`/solar-demo/`，左侧导航叫「太阳系3D模型」），但**3D 工程本身不在本仓库**——它是独立仓库 + 独立 Cloudflare Pages 站点。
-该页用 `iframe` 嵌入 3D 站点的**导航主页**（卡片式，列出全部 8 个系统），在 iframe 内点任意卡片即可直接打开对应系统；顶部「↺ 重新选择」按钮可一键退回主页换看别的系统。
+**3D 工程不在本仓库**——它是独立仓库 + 独立 Cloudflare Pages 站点。本站不为它单设导航页；3D 入口只落在**天体详情页的 3D 可视化块**与**宇宙层级页的节点 3D 按钮**上（就近展示，无需专门入口）。
 
 | 项 | 值 |
 |---|---|
 | 3D 工程仓库 | https://github.com/yufengwolf/astro-solar-3d |
-| 3D 导航主页（iframe 源） | https://astro-solar-3d.pages.dev |
+| 3D 线上站点 | https://astro-solar-3d.pages.dev |
 | 部署方式 | CF Pages 连 GitHub；`npm ci && npm run build`，输出 `dist`，环境变量 `NODE_VERSION=20` |
 
 **URL 说明**（CF Pages 会把 `/xxx.html` 308 重定向到 `/xxx`，所以统一用无扩展名写法）：
@@ -182,9 +178,7 @@ nohup mkdocs serve -a 0.0.0.1:8001 > mkdocs.log 2>&1 &
 **改哪里**：
 
 - 改 3D 内容（天体、轨道、贴图）→ 去 3D 仓库改并 push，CF 自动部署，**本站无需任何改动**
-- 改嵌入样式 / 全屏 / 横屏提示 / 重新选择按钮 → 本仓库的 `docs/js/solar-embed.js` 与 `site.css` 的 `.solar-embed`
-- 改页面上下说明文字 → 本仓库 `docs/solar-demo.md`
-- 改导航显示名 → 本仓库 `mkdocs.yml` 的 `nav`
+- 改嵌入样式 / 全屏 / 横屏提示 → 本仓库的 `docs/js/solar-embed.js` 与 `site.css` 的 `.solar-embed`
 
 **为什么不放本站目录**：产物约 20MB / 57 个文件。塞进本仓库会让每次 push 都带上这些静态文件，
 并连带触发 mkdocs 全量重建。拆开后两边构建彻底解耦，各自独立缓存。
@@ -193,9 +187,9 @@ nohup mkdocs serve -a 0.0.0.1:8001 > mkdocs.log 2>&1 &
 iframe 上的 `allow="fullscreen"` 只是兜底。移动端全屏会尝试锁定横屏，仍竖屏则显示旋转提示；
 iOS Safari 不支持元素全屏时回退为新标签打开独立页。
 
-### 7.2 详情页 3D 可视化块（P3：viz-manifest 契约）
+### 7.1 详情页 3D 可视化块（P3：viz-manifest 契约）
 
-P3 给**每个天体详情页**加了一个条件渲染的「3D 交互可视化」块（hero 正下方、参数表之前），与 7.1 的导航页是两回事：导航页是太阳系总入口，而**详情页块是按天体就近展示它的 3D**。
+P3 给**每个天体详情页**加了一个条件渲染的「3D 交互可视化」块（hero 正下方、参数表之前），**按天体就近展示它的 3D**。
 
 **架构原则（用户拍板）**：本仓库只做「消费者」——
 - 提供**窗口（iframe）** + **地址（`go.html?body=<id>&embed=1`）**；
@@ -253,7 +247,7 @@ python scripts/gen_pages.py --check && mkdocs build --strict
 # 注：上面两步已接入 universe_hook.py，随 mkdocs build 自动执行；手动跑用于单独调试
 node scripts/check_universe_dom.js     # jsdom 实跑 32 项：id 唯一 / 双语切换 / 英文名搜索 / 非结构区块渲染与双语
 node scripts/check_site_i18n.js        # jsdom 实跑 54 项：全站双语 / 顶栏开关 / 可逆恢复
-node scripts/check_i18n_coverage.js    # 7 页英文覆盖率 100% / 译表漂移 0
+node scripts/check_i18n_coverage.js    # 5 页英文覆盖率 100% / 译表漂移 0
 ```
 
 ## 九、全站中英双语（顶栏切换）
@@ -282,10 +276,10 @@ flowchart LR
     RT -. 事件 .-> BIZ["三个业务 JS<br/>重渲染动态文案"]
     BIZ --> PG["全站页面<br/>首页 / 详情 / 对比 / 3D / 层级"]
     RT --> PG
-    CV["check_i18n_coverage.js<br/>7 页覆盖率 100% / 漂移 0"] -.校验.-> PG
+    CV["check_i18n_coverage.js<br/>5 页覆盖率 100% / 漂移 0"] -.校验.-> PG
 ```
 
-验证：`node scripts/check_site_i18n.js`（jsdom 实跑 54 项：顶栏位置、语言持久化、中文↔英文可逆、名称互换、徽章、简介、表头、影像署名链接保留、对比页表格）+ `node scripts/check_i18n_coverage.js`（7 页英文覆盖率 ≥99%、译表漂移 0），必须先 `mkdocs build --strict`。
+验证：`node scripts/check_site_i18n.js`（jsdom 实跑 54 项：顶栏位置、语言持久化、中文↔英文可逆、名称互换、徽章、简介、表头、影像署名链接保留、对比页表格）+ `node scripts/check_i18n_coverage.js`（5 页英文覆盖率 ≥99%、译表漂移 0），必须先 `mkdocs build --strict`。
 
 ## 十、文档维护约定
 

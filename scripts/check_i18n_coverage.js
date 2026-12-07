@@ -19,14 +19,13 @@ const EXTRA = ['js/astro-explore.js', 'js/compare.js', 'js/solar-embed.js'];
 
 const PAGES = [
   'index.html', 'data/index.html', 'compare/index.html',
-  'solar-demo/index.html', 'universe-hierarchy/index.html', 'objects/sun/index.html'
+  'universe-hierarchy/index.html', 'objects/sun/index.html'
 ];
 // 各页最低覆盖率（%）。新增页面必须登记；调低阈值需说明原因。
 const THRESHOLDS = {
   'index.html': 99,
   'data/index.html': 99,
   'compare/index.html': 99,
-  'solar-demo/index.html': 99,
   'universe-hierarchy/index.html': 99,
   'objects/sun/index.html': 99
 };

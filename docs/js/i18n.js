@@ -24,7 +24,6 @@
     siteName: ['星野笔记', 'Starfield Notes'],
     navOverview: ['天体总览', 'Object Explorer'],
     navCompare: ['天体对比', 'Size Comparison'],
-    navSolar: ['太阳系3D模型', 'Solar System 3D'],
     navUniverse: ['宇宙层级', 'Cosmic Hierarchy'],
     navData: ['天体数据集', 'Dataset'],
     headerAria: ['页眉', 'Header'],
@@ -139,9 +138,6 @@
     unitHours: ['小时', 'h'],
     retrograde: ['逆行 · ', 'Retrograde · '],
 
-    solarTitle: ['太阳系 3D 模型', 'Solar System 3D Model'],
-    solarBarTitle: ['太阳系 3D 交互站', 'Solar System 3D Interactive'],
-    solarHome: ['↺ 重新选择', '↺ Choose again'],
     fullscreen: ['全屏', 'Fullscreen'],
     exitFullscreen: ['退出全屏', 'Exit fullscreen'],
     rotatePhone: ['请旋转手机至横屏，获得更大的观测视野', 'Rotate your phone to landscape for a wider view']
@@ -286,18 +282,6 @@
       'Numeric data compiled from NASA NSSDC / JPL / Wikipedia and other open sources (public domain or free licences); the one-line descriptions are written by this site.',
     '选择任意两个天体（可按类型筛选），下方会按真实直径比例绘制它们的球体，并列出体积、质量等关键数据的直观倍数。尺寸悬殊时较小的一方会按比例缩为一个点（附实际倍数说明），不再失真放大；本站收录的 177 个天体均可参与对比。':
       'Pick any two objects (filterable by type). Below they are drawn at their <strong>true diameter ratio</strong>, with intuitive ratios for volume, mass and other key figures. When sizes differ greatly the smaller one shrinks to <strong>a dot</strong> (with its actual ratio noted) rather than being enlarged; all 177 objects in this catalogue can be compared.',
-    '下面是通过 iframe 嵌入的太阳系 3D 交互站主页（导航卡片）。首页列出「太阳系总览 / 地月 / 火星 / 木星 / 土星 / 天王星 / 海王星 / 冥王星」八个系统，点击任意卡片即可在下方窗口内直接打开对应系统，无需离开本页。点右上角「全屏」可铺满屏幕查看；手机端全屏建议横屏。':
-      'Below is the <strong>home page</strong> of the Solar System 3D interactive site, embedded via <code>iframe</code> (navigation cards). It lists eight systems — Overview / Earth-Moon / Mars / Jupiter / Saturn / Uranus / Neptune / Pluto. <strong>Click any card to open that system in the frame below</strong> without leaving this page. Use the top-right "Fullscreen" button to fill the screen; landscape is recommended on phones.',
-    '进入某个系统后，点上方「↺ 重新选择」可退回主页换另一个系统看。':
-      'Inside a system, click "↺ Choose again" above to return to the home page and pick another system.',
-    '鼠标拖拽旋转视角，滚轮缩放；悬停天体有白色描边，点击相机飞近并弹出资料卡。':
-      'Drag to rotate, scroll to zoom; hovered objects get a white outline, and clicking flies the camera in and opens an info card.',
-    '右上角面板可调节公转 / 自转速度、太阳亮度，以及「视觉放大 ×N」让小卫星清晰可见。':
-      'The top-right panel adjusts orbital / rotation speed, solar brightness and "visual magnification ×N" to keep small moons visible.',
-    '想更大？点「全屏」按钮，再点一次或按 Esc 退出。':
-      'Want it larger? Click "Fullscreen", then click again or press Esc to exit.',
-    '如果上面的窗口没有显示，可直接打开 astro-solar-3d.pages.dev。':
-      'If the frame above does not load, open <a href="https://astro-solar-3d.pages.dev/">astro-solar-3d.pages.dev</a> directly.',
     '本页数据由仓库根目录的 universe-tree.json 驱动生成（经 scripts/universe_merge.py 按英文 id 唯一关联 universe-data.json 与 docs/data/astro.json）；数据源改动后随 mkdocs build 自动同步，无需手动操作。':
       'This page is generated from <code>universe-tree.json</code> in the repository root (<code>scripts/universe_merge.py</code> links <code>universe-data.json</code> and <code>docs/data/astro.json</code> by unique English id). Data changes sync automatically on <code>mkdocs build</code>.',
     '由外部 3D 项目（astro-solar-3d）提供，与本站数据独立维护；嵌入为精简界面，打开完整交互版 ↗。':
