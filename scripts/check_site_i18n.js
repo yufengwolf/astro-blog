@@ -143,7 +143,7 @@ if (fs.existsSync(cmp)) {
   ok(catOpt && catOpt.textContent === 'All types', '分类下拉转英文', catOpt && catOpt.textContent);
   const cmpTh = [...D.$$('.sizecmp-table th')].map(h => h.textContent.trim());
   ok(cmpTh.includes('Parameter'), '对比表表头转英文', cmpTh.slice(0, 5).join(' / '));
-  ok(/Drawn at true diameter ratio|logarithmic/.test(D.$('#sizecmp-viz-note').textContent),
+  ok(/Drawn at true diameter ratio/.test(D.$('#sizecmp-viz-note').textContent),
      '对比说明转英文', D.$('#sizecmp-viz-note').textContent.slice(0, 70));
   D.window.setSiteLang('zh');
   ok(CJK.test(D.$('#sizecmp-a option').textContent), '对比页可逆恢复');

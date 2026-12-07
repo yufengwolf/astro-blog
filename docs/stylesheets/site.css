@@ -724,32 +724,6 @@
 }
 .sizecmp-detail-scroll .sizecmp-table { min-width: 34rem; }
 .sizecmp-share { font-size: 0.76rem; color: var(--md-default-fg-color--light); margin-top: 0.9rem; }
-/* 悬殊比例（>1000:1）出现的「线性 / 对数」刻度切换按钮 */
-.sizecmp-scale {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  margin: 0 0 0.6rem;
-}
-.sizecmp-scale-label { font-size: 0.82rem; color: var(--md-default-fg-color--light); }
-.sizecmp-scale button {
-  min-height: 40px;              /* 触摸友好 */
-  padding: 0.4rem 1.1rem;
-  font-size: 0.84rem;
-  border-radius: 999px;
-  border: 1px solid var(--md-default-fg-color--lightest);
-  background: var(--md-default-bg-color);
-  color: var(--md-default-fg-color--light);
-  cursor: pointer;
-  transition: border-color 0.12s ease, color 0.12s ease;
-}
-.sizecmp-scale button.active {
-  background: var(--md-primary-fg-color);
-  border-color: var(--md-primary-fg-color);
-  color: var(--md-primary-bg-color);
-}
-
 /* ============================================================
  * 深色星空背景（slate 主题）
  * ============================================================ */
@@ -992,7 +966,6 @@ html[data-md-color-scheme="slate"] .md-header {
   .sizecmp-ratio-big { font-size: 2.4rem; }
   .sizecmp-table { font-size: 1rem; }
   .sizecmp-table th, .sizecmp-table td { padding: 0.5rem 0.8rem; }
-  .sizecmp-scale button { min-height: 0; padding: 0.3rem 0.95rem; font-size: 0.84rem; }
   .dl-cards { margin: 1rem 0; }
   .dl-card { padding: 1rem 1.1rem; }
   .dl-card b { font-size: 1rem; }
@@ -1016,10 +989,6 @@ html[data-md-color-scheme="slate"] .md-header {
   .dl-card:hover { transform: translateY(-2px); }
   .astro-article-list li a:hover {
     background: color-mix(in srgb, var(--md-primary-fg-color) 10%, transparent);
-  }
-  .sizecmp-scale button:hover {
-    border-color: var(--md-primary-fg-color);
-    color: var(--md-primary-fg-color);
   }
 }
 

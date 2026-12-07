@@ -27,9 +27,6 @@
   var detailEl = document.getElementById("sizecmp-detail");
   var noteEl = document.getElementById("sizecmp-viz-note");
   var shareEl = document.getElementById("sizecmp-share");
-  var toggleEl = document.getElementById("sizecmp-scale");
-  var scaleMode = "linear";        // 当前刻度：linear / log
-  var userChoseScale = false;      // 用户是否手动选过刻度
   if (!vizEl || !selA || !selB || !catSelA || !catSelB) return;
   var data;
   try { data = JSON.parse(dataEl.textContent); } catch (e) { return; }
@@ -203,33 +200,20 @@
     vizEl.innerHTML = "";
     if (a.radius == null || b.radius == null) {
       noteEl.textContent = T("noRadius", "所选天体缺少半径数据，无法绘制大小对比。");
-      if (toggleEl) toggleEl.hidden = true;
       return;
     }
     var ratio = Math.max(a.radius, b.radius) / Math.min(a.radius, b.radius);
-    var overThreshold = ratio > 1000;
-    if (toggleEl) toggleEl.hidden = !overThreshold;
-    // 默认始终按真实直径比例：悬殊比例下较小的一方如实缩为点（配文字说明），
-    // 不偷换对数刻度造成「看起来差不多大」的错觉；对数刻度仅作可选项保留
-    if (!userChoseScale) scaleMode = "linear";
-    var useLog = overThreshold && scaleMode === "log";
+    // 始终按真实直径比例：悬殊比例下较小的一方如实缩为点（配文字说明），不做放大或对数变换。
     // 大球 CSS 半径基准：依容器宽度自适应（手机更小、桌面更大），两球横排不溢出
     var maxCss = 240;
     if (vizEl.clientWidth) maxCss = Math.max(120, Math.min(240, vizEl.clientWidth * 0.42));
     var DOT = Math.max(3, maxCss * 0.02);   // 绘为「点」的本体直径阈值（px）
     function pxOf(r) {
-      if (useLog) {
-        // 对数刻度：log10(半径) 线性映射到 [DOT, maxCss]——非真实比例，仅让悬殊尺寸都可见
-        var rMin = Math.min(a.radius, b.radius), rMax = Math.max(a.radius, b.radius);
-        if (rMax === rMin) return maxCss;
-        var lMin = Math.log10(rMin), lMax = Math.log10(rMax);
-        return DOT + (Math.log10(r.radius) - lMin) / (lMax - lMin) * (maxCss - DOT);
-      }
       return r.radius / Math.max(a.radius, b.radius) * maxCss;
     }
     var pa = pxOf(a), pb = pxOf(b);
     // 真实比例下本体直径小于阈值的：不放大、不贴图，绘为点（配实际倍数文字）
-    var dotA = !useLog && (2 * pa) < DOT, dotB = !useLog && (2 * pb) < DOT;
+    var dotA = (2 * pa) < DOT, dotB = (2 * pb) < DOT;
 
     // 每侧贴图按「本体球直径 = 2*px」定高；再由 总宽/总高 共同约束取统一缩放 S，
     // 保证两图都装得下、严格保持宽高比（不变形）、且真实比例不变（两侧同一 S 缩放）
@@ -297,19 +281,9 @@
     noteEl.textContent =
       T(extInvolved ? 'cmpObject' : 'cmpSphere', extInvolved ? '天体' : '球体') +
       (isEn() ? ' ' : '') +
-      T(useLog ? 'cmpLogNote' : 'cmpLinearNote',
-        useLog ? '按对数刻度绘制（非真实比例，仅让悬殊尺寸都可见）' : '按真实直径比例绘制') +
+      T('cmpLinearNote', '按真实直径比例绘制') +
       (isEn() ? ' (' : '（') + disp(a) + ' ' + fmtDiameter(a) + ' : ' + disp(b) + ' ' + fmtDiameter(b) +
       ' ≈ ' + fmtRatio(ratio) + ' : 1' + (isEn() ? ')' : '）') + tail;
-    updateToggleUI();
-  }
-
-  function updateToggleUI() {
-    if (!toggleEl) return;
-    var btns = toggleEl.querySelectorAll("button");
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].classList.toggle("active", btns[i].getAttribute("data-mode") === scaleMode);
-    }
   }
 
   // ---- 核心倍数卡 ----（fmt 接收行对象，按类型取合适单位）
@@ -432,17 +406,6 @@
   selB.addEventListener("change", render);
   catSelA.addEventListener("change", function () { fillSelects(selA.value, selB.value); render(); });
   catSelB.addEventListener("change", function () { fillSelects(selA.value, selB.value); render(); });
-  if (toggleEl) {
-    toggleEl.querySelectorAll("button").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        scaleMode = btn.getAttribute("data-mode");
-        userChoseScale = true;
-        updateToggleUI();
-        var a = byId[selA.value], b = byId[selB.value];
-        if (a && b) render();
-      });
-    });
-  }
   // 窗口缩放 / 旋屏：容器宽度跨越 600px 断点时重排（横排 ↔ 纵堆叠）
   var resizeTimer = null;
   window.addEventListener("resize", function () {

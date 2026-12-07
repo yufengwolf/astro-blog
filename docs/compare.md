@@ -19,12 +19,6 @@ description: "选择任意两个天体，按真实直径比例直观对比大小
   </div>
 </div>
 
-<div class="sizecmp-scale" id="sizecmp-scale" hidden>
-  <span class="sizecmp-scale-label">刻度</span>
-  <button type="button" data-mode="linear">线性</button>
-  <button type="button" data-mode="log">对数</button>
-</div>
-
 <div class="sizecmp-viz">
   <div id="sizecmp-viz-canvas" class="sizecmp-viz-canvas"></div>
   <p class="sizecmp-viz-note" id="sizecmp-viz-note"></p>
