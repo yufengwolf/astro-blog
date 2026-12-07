@@ -53,7 +53,18 @@
     galaxy: ["#f2c94c", "#8a5a00"],
     cluster: ["#d9a5ff", "#6a3a8a"],
     structure: ["#7fd4ff", "#2a6a8a"],
-    comet: ["#7fe0d0", "#1f7a6a"]
+    comet: ["#7fe0d0", "#1f7a6a"],
+    // 恒星细分（颜色 + 演化阶段）：与 scripts/star_classes.py 同口径
+    blue_main_sequence: ["#4a90d9", "#2b5f9e"], white_main_sequence: ["#c4d6e8", "#8a9db0"],
+    yellow_dwarf: ["#e8c94b", "#b89020"], orange_dwarf: ["#e08c3c", "#a85c18"],
+    red_dwarf: ["#c84a4a", "#8a2828"], blue_giant: ["#386cc8", "#1f428a"],
+    white_giant: ["#a8bed4", "#708a9e"], yellow_giant: ["#d6a830", "#966c10"],
+    orange_giant: ["#ce702c", "#944818"], red_giant: ["#b23838", "#7a1f1f"],
+    blue_supergiant: ["#264eb4", "#142c78"], yellow_supergiant: ["#be8e20", "#825c08"],
+    red_supergiant: ["#962626", "#5e1414"], subgiant: ["#a27ab8", "#6e4a82"],
+    white_dwarf: ["#dfe8ff", "#9aa8cc"], neutron_star: ["#7a7ab8", "#3a3a6a"],
+    wolf_rayet: ["#9654be", "#5e2e82"], luminous_blue_variable: ["#4a7ad2", "#284690"],
+    variable_star: ["#b06aa8", "#744070"]
   };
   function colorFor(r) { return CAT_COLOR[r.cat_key] || ["#888888", "#555555"]; }
 
@@ -239,7 +250,7 @@
         var big = (r === a) ? b : a;
         return '<div class="sizecmp-side">' +
           '<div class="sizecmp-ball-wrap"><span class="sizecmp-dot" style="background:' + col + '"></span></div>' +
-          '<div class="sizecmp-name sizecmp-name-dot">' + esc(disp(r)) + '</div>' +
+          '<div class="sizecmp-name sizecmp-name-dot">' + esc(disp(r)) + estTag(r) + '</div>' +
           '<div class="sizecmp-sub">' + fmtDiameter(r) + '</div>' +
           '<div class="sizecmp-dot-note">' + T('cmpDotOnly', '按真实比例仅 ') +
             (px < 0.1 ? T('cmpDotUnder', '不足 0.1') : px.toFixed(1)) +
@@ -263,9 +274,14 @@
       }
       return '<div class="sizecmp-side">' +
         '<div class="sizecmp-ball-wrap">' + ball + '</div>' +
-        '<div class="sizecmp-name">' + esc(disp(r)) + '</div>' +
+        '<div class="sizecmp-name">' + esc(disp(r)) + estTag(r) + '</div>' +
         '<div class="sizecmp-sub">' + fmtDiameter(r) + '</div>' +
         '</div>';
+    }
+    function estTag(r) {
+      return r.estimated ? ' <span class="est-flag" title="' +
+        (isEn() ? 'Inferred from spectral type / luminosity' : '物理量由光谱型 / 光度推算') + '">' +
+        (isEn() ? 'est.' : '估算') + '</span>' : '';
     }
     vizEl.innerHTML = '<div class="sizecmp-viz-inner">' + side(a, pa, dotA) + side(b, pb, dotB) + '</div>';
     var extInvolved = a.ext || b.ext;

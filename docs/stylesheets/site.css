@@ -1236,3 +1236,27 @@ html[data-lang="en"] .obj-hero h1 small { opacity: 0.65; }
   opacity: 0.7;
   font-style: italic;
 }
+
+/* ---- 恒星细分分类徽章（颜色+演化阶段；与 scripts/star_classes.py 同口径）---- */
+.astro-badge.blue_main_sequence { background: rgba(74, 144, 217, 0.88); }
+.astro-badge.white_main_sequence { background: rgba(150, 170, 190, 0.88); color: #1a2330; }
+.astro-badge.yellow_dwarf { background: rgba(224, 180, 40, 0.9); color: #2a2000; }
+.astro-badge.orange_dwarf { background: rgba(224, 140, 60, 0.9); }
+.astro-badge.red_dwarf { background: rgba(200, 74, 74, 0.9); }
+.astro-badge.blue_giant { background: rgba(56, 108, 200, 0.92); }
+.astro-badge.white_giant { background: rgba(168, 190, 212, 0.92); color: #1a2330; }
+.astro-badge.yellow_giant { background: rgba(210, 160, 36, 0.92); color: #2a2000; }
+.astro-badge.orange_giant { background: rgba(206, 112, 44, 0.92); }
+.astro-badge.red_giant { background: rgba(178, 56, 56, 0.92); }
+.astro-badge.blue_supergiant { background: rgba(38, 78, 180, 0.95); }
+.astro-badge.yellow_supergiant { background: rgba(190, 142, 32, 0.95); }
+.astro-badge.red_supergiant { background: rgba(150, 38, 38, 0.95); }
+.astro-badge.subgiant { background: rgba(162, 122, 184, 0.9); }
+.astro-badge.white_dwarf { background: rgba(223, 232, 255, 0.95); color: #1a2330; }
+.astro-badge.neutron_star { background: rgba(122, 122, 184, 0.95); }
+.astro-badge.wolf_rayet { background: rgba(150, 84, 190, 0.92); }
+.astro-badge.luminous_blue_variable { background: rgba(74, 122, 210, 0.95); }
+.astro-badge.variable_star { background: rgba(176, 106, 168, 0.9); }
+
+/* 恒星细分 chips 过多时允许换行，避免撑破工具栏 */
+.astro-chips { flex-wrap: wrap; }

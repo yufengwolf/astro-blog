@@ -22,6 +22,9 @@ import sys
 from html import escape as html_escape
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import star_classes as SC   # 统一天文细分分类（精档 subtype / 亮星 spect 共用）
+
 REPO_URL = "https://github.com/yufengwolf/astro-blog"
 
 # 数据层自由文本英文译稿（按 id + 字段索引）。文件不存在时双语功能自动退化为中文，
@@ -56,8 +59,11 @@ SUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
 CAT_ZH = {"star": "恒星", "star_system": "聚星系统", "planet": "行星", "dwarf_planet": "矮行星",
           "moon": "卫星", "asteroid": "小行星", "exoplanet": "系外行星",
           "black_hole": "黑洞", "nebula": "星云", "galaxy": "星系",
-          "cluster": "星团", "structure": "大尺度结构", "comet": "彗星",
-          "bright_star": "亮星"}
+          "cluster": "星团", "structure": "大尺度结构", "comet": "彗星"}
+# 恒星细分类型（黄矮星/红巨星/白矮星/中子星…）由 star_classes.py 单一事实源派生，
+# 避免这里与映射模块两处硬编码漂移。
+for _k, (_zh, _en, _color) in SC.STAR_CLASSES.items():
+    CAT_ZH[_k] = _zh
 # ---- 展示单位基准 ----
 # 底层 astro.json 一律存 SI/天文基本单位（km / kg / W / ℃ 等效值），radius_km 存的是
 # **半径**（已抽样核对：m42 半径 12 光年、note 明写「直径约 24 光年」；黑洞 note
@@ -84,9 +90,11 @@ DENSITY_CATS = {"planet", "dwarf_planet", "moon", "asteroid", "comet"}
 # 有「表面温度」概念的类别：温度主单位统一 K，这些类别额外括注 ℃
 SURFACE_TEMP_CATS = DENSITY_CATS | {"exoplanet"}
 # 展示顺序（首页 chips / hero 统计 / 总表分类列）
-CAT_ORDER = ("star", "bright_star", "star_system", "planet", "dwarf_planet", "moon", "galaxy", "nebula",
-             "cluster", "black_hole", "structure", "asteroid", "comet",
-             "exoplanet")
+# 恒星细分排在前（按光谱型从热到冷、矮→巨→超巨），其余大类随后。
+# 只对实际有天体的 key 生成 chip，未命中的细分不会出现在筛选栏。
+CAT_ORDER = tuple(SC.STAR_CLASSES.keys()) + (
+    "star_system", "planet", "dwarf_planet", "moon", "galaxy", "nebula",
+    "cluster", "black_hole", "structure", "asteroid", "comet", "exoplanet")
 # 恒星口径天体：聚星系统父卡（多星系统）物理量与展示同恒星（质量 M☉ / 光度 / 光谱型等）
 STAR_LIKE = {"star", "star_system"}
 
@@ -410,6 +418,8 @@ def _bright_card(o, dedup_ids):
     con = s.get("con_zh") or s.get("con") or ""
     name = proper or (f"{con}座 {bayer}" if bayer else f"HIP {s['hip']}")
     name_en = proper or (f"{bayer} {s.get('con') or ''}" if bayer else f"HIP {s['hip']}")
+    cls = SC.class_of_bright(s)
+    cls_zh, cls_en = SC.names(cls)
     stats = []
     if m is not None:
         stats.append(f'<span title="估算：主序质量">≈{m:g} M☉</span>')
@@ -420,7 +430,7 @@ def _bright_card(o, dedup_ids):
     if not stats:
         stats.append(f'<span>{s.get("mag") if s.get("mag") is not None else "—"} 等</span>')
     L = [
-        f'  <article class="astro-card astro-card--estimated" data-category="bright_star"'
+        f'  <article class="astro-card astro-card--estimated" data-category="{cls}"'
         f' data-name="{html_escape(name, quote=True)} {html_escape(name_en, quote=True)}"'
         f' data-mass="{m if m is not None else ""}"'
         f' data-radius="{r if r is not None else ""}"'
@@ -437,7 +447,7 @@ def _bright_card(o, dedup_ids):
         f'{html_escape(con)}座 · HIP {s["hip"]}</p>',
         f'        <div class="astro-card-stats">{"".join(stats)}</div>',
         '      </div>',
-        f'      <span class="astro-badge bright_star" data-en="Bright star">亮星</span>',
+        f'      <span class="astro-badge {cls}" data-en="{html_escape(cls_en, quote=True)}">{cls_zh}</span>',
         '    </a>',
         '  </article>',
     ]
@@ -450,9 +460,14 @@ def build_index(data, bright=None, dedup_ids=None):
     n = len(objs) + (len(bright["stars"]) if bright else 0) - len(dedup_ids)
     cats = {}
     for o in objs:
-        cats[o["category"]] = cats.get(o["category"], 0) + 1
+        c = SC.class_of_object(o)
+        cats[c] = cats.get(c, 0) + 1
     if bright:
-        cats["bright_star"] = len(bright["stars"]) - len(dedup_ids)
+        for s in bright["stars"]:
+            if s["id"] in dedup_ids:
+                continue
+            c = SC.class_of_bright(s)
+            cats[c] = cats.get(c, 0) + 1
     L = []
     L.append("---")
     L.append('description: "收录 %d 个天体的结构化数据：质量、直径、密度、表面温度、'
@@ -510,7 +525,9 @@ def build_index(data, bright=None, dedup_ids=None):
             if s and s not in stats:
                 stats.append(s)
         stats_html = "".join(f"<span>{s}</span>" for s in stats)
-        L.append(f'  <article class="astro-card" data-category="{o["category"]}"'
+        cls = SC.class_of_object(o)
+        cls_zh, cls_en = SC.names(cls)
+        L.append(f'  <article class="astro-card" data-category="{cls}"'
                  f' data-name="{o["name"]} {o["name_en"]}"'
                  f' data-mass="{m if m is not None else ""}"'
                  f' data-radius="{r if r is not None else ""}"'
@@ -525,7 +542,7 @@ def build_index(data, bright=None, dedup_ids=None):
         L.append(f'        <p class="astro-card-tagline">{o["tagline"]}</p>')
         L.append(f'        <div class="astro-card-stats">{stats_html}</div>')
         L.append("      </div>")
-        L.append(f'      <span class="astro-badge {o["category"]}">{CAT_ZH[o["category"]]}</span>')
+        L.append(f'      <span class="astro-badge {cls}" data-en="{html_escape(cls_en, quote=True)}">{cls_zh}</span>')
         L.append("    </a>")
         L.append("  </article>")
     # 目录级亮星（HYG v3.7）：并入统一总览，估算值带标注；与精档重复的 27 颗跳过
@@ -556,16 +573,24 @@ def build_index(data, bright=None, dedup_ids=None):
     return "\n".join(L)
 
 
-def sizecompare_payload(objs, img_prefix="../"):
-    """天体对比页内嵌精简数据（含相对图片路径，供前端按真实比例绘制球体）。"""
+def sizecompare_payload(objs, bright=None, dedup_ids=None, img_prefix="../"):
+    """天体对比页内嵌精简数据（含相对图片路径，供前端按真实比例绘制球体）。
+
+    精档 223 + 目录亮星 1539（去重 27）全部可参与对比。亮星的估算半径为
+    R☉ 单位、质量为 M☉ 单位，在此换算为 km / kg 与精档同口径；缺失的密度、
+    重力、逃逸速度留空（估算未覆盖），前端显示「—」而不是编造。
+    """
     rows = []
+    dedup_ids = dedup_ids or set()
     for o in objs:
         ph, orb = o.get("physical") or {}, o.get("orbit") or {}
         img = o.get("image")
         r = o.get("rings")
+        cls = SC.class_of_object(o)
         rows.append({
             "id": o["id"], "name": o["name"], "en": o["name_en"],
-            "cat": CAT_ZH[o["category"]], "cat_key": o["category"],
+            "cat": CAT_ZH[cls], "cat_key": cls, "color": SC.color(cls),
+            "estimated": False,
             "mass": ph.get("mass_kg"), "radius": ph.get("radius_km"),
             "density": ph.get("density_g_cm3"), "gravity": ph.get("gravity_m_s2"),
             "escape": ph.get("escape_velocity_km_s"), "temp": ph.get("mean_temp_c"),
@@ -585,14 +610,51 @@ def sizecompare_payload(objs, img_prefix="../"):
             "temp_text": fmt_temp(ph.get("mean_temp_c"), o["category"]),
             "lum_text": fmt_lum(o.get("luminosity_w"), o["category"]),
         })
+    if bright:
+        for s in bright["stars"]:
+            if s["id"] in dedup_ids:
+                continue
+            est = s.get("estimate") or {}
+            r_sun = (est.get("radius_sun") or {}).get("value")
+            m_sun = (est.get("mass_sun") or {}).get("value")
+            t_k = (est.get("temp_k") or {}).get("value")
+            radius_km = r_sun * R_SUN_KM if r_sun is not None else None
+            mass_kg = m_sun * M_SUN_KG if m_sun is not None else None
+            temp_c = (t_k - 273.15) if t_k is not None else None
+            proper = s.get("proper") or ""
+            bayer = s.get("bayer") or ""
+            con = s.get("con_zh") or s.get("con") or ""
+            name = proper or (f"{con}座 {bayer}" if bayer else f"HIP {s['hip']}")
+            name_en = proper or (f"{bayer} {s.get('con') or ''}" if bayer else f"HIP {s['hip']}")
+            cls = SC.class_of_bright(s)
+            lum_w = (s.get("lum") or 0) * L_SUN_W if s.get("lum") is not None else None
+            dist_ly = s.get("dist_ly")
+            rows.append({
+                "id": s["id"], "name": name, "en": name_en,
+                "cat": CAT_ZH[cls], "cat_key": cls, "color": SC.color(cls),
+                "estimated": True,
+                "mass": mass_kg, "radius": radius_km,
+                "density": None, "gravity": None, "escape": None,
+                "temp": temp_c, "lum": lum_w, "distance": dist_ly,
+                "rotation": None, "subtype": CAT_ZH[cls],
+                "rings": False,
+                "image": f"{img_prefix}assets/catalog/{s.get('tex', 'white')}.webp",
+                "ext": False,
+                "diameter_text": fmt_diameter(radius_km, "star", True),
+                "mass_text": fmt_mass(mass_kg, "star", True),
+                "temp_text": fmt_temp(temp_c, "star", True),
+                "lum_text": fmt_lum(lum_w, "star", True),
+            })
     return json.dumps({"rows": rows}, ensure_ascii=False)
 
 
-def build_compare(data):
+def build_compare(data, bright=None, dedup_ids=None):
     """docs/compare.md — 天体对比工具页：两个天体选择框 + 按真实直径比例绘制球体 +
-    体积/质量等直观倍数数据。纯前端渲染（内嵌数据），无后台。"""
+    体积/质量等直观倍数数据。纯前端渲染（内嵌数据），无后台。
+    精档 223 + 目录亮星 1539（去重 27）全部可参与对比。"""
     objs = data["objects"]
-    n = len(objs)
+    dedup_ids = dedup_ids or set()
+    n = len(objs) + ((len(bright["stars"]) - len(dedup_ids)) if bright else 0)
     L = []
     L.append("---")
     L.append('description: "选择任意两个天体，按真实直径比例直观对比大小、体积与质量，支持一键交换与分享链接。"')
@@ -606,7 +668,9 @@ def build_compare(data):
                f"all {n} catalogued objects can be compared.")
     zh_intro = (f"选择任意两个天体（可按类型筛选），下方会按<strong>真实直径比例</strong>绘制它们的球体，"
                f"并列出体积、质量等关键数据的直观倍数。尺寸悬殊时较小的一方会按比例缩为<strong>一个点</strong>"
-               f"（附实际倍数说明），不再失真放大；本站收录的 {n} 个天体均可参与对比。")
+               f"（附实际倍数说明），不再失真放大；本站收录的 {n} 个天体均可参与对比。"
+               f"标有「估算」的恒星，其半径 / 质量 / 温度由光谱型与光度推算，非直接测量。")
+    en_intro += " Parameters marked 'est.' are inferred from spectral type and luminosity, not measured."
     L.append(f'<p data-en="{en_intro}">{zh_intro}</p>')
     L.append("")
     L.append('<div class="sizecmp-bar">')
@@ -635,7 +699,8 @@ def build_compare(data):
     L.append("")
     L.append('<p class="sizecmp-share" id="sizecmp-share"></p>')
     L.append("")
-    L.append(f'<script type="application/json" id="astro-sizecompare-data">{sizecompare_payload(objs)}</script>')
+    payload = sizecompare_payload(objs, bright, dedup_ids)
+    L.append(f'<script type="application/json" id="astro-sizecompare-data">{payload}</script>')
     L.append("")
     return "\n".join(L)
 
@@ -1010,7 +1075,10 @@ CAT_EN = {"star": "Star", "star_system": "Multiple Star System", "planet": "Plan
           "moon": "Moon", "galaxy": "Galaxy", "nebula": "Nebula",
           "cluster": "Cluster", "black_hole": "Black hole",
           "structure": "Large-scale structure", "asteroid": "Asteroid",
-          "comet": "Comet", "exoplanet": "Exoplanet", "bright_star": "Bright star"}
+          "comet": "Comet", "exoplanet": "Exoplanet"}
+# 细分分类英译同样从 star_classes.py 派生，保持单一事实源
+for _k, (_zh_en, _en_en, _color_en) in SC.STAR_CLASSES.items():
+    CAT_EN[_k] = _en_en
 
 
 def build_i18n_data(data):
@@ -1079,12 +1147,14 @@ def build_catalog_object(s, meta):
     L.append('<div class="obj-hero cat-hero">')
     L.append(f'  <img class="cat-tex" src="../../assets/catalog/{s["tex"]}.webp" '
              f'alt="{html_escape(name, quote=True)} 示意图" width="600" height="600" loading="lazy">')
+    cls = SC.class_of_bright(s)
+    cls_zh, cls_en = SC.names(cls)
     L.append('  <div class="obj-hero-info">')
-    L.append('    <span class="astro-badge star" data-en="Catalogue star">目录级恒星</span>')
+    L.append(f'    <span class="astro-badge {cls}" data-en="{html_escape(cls_en, quote=True)}">{cls_zh}</span>')
     # 目录页只显示一种语言的名字（沿用「卡片单名」规则）；small 是分类副标题，不参与名称互换
     L.append(f'    <h1><span class="cat-name" data-en="{html_escape(name_en, quote=True)}">'
-             f'{html_escape(name)}</span> <small class="cat-kind" data-en="Star · HYG v3.7">'
-             f'恒星 · HYG v3.7</small></h1>')
+             f'{html_escape(name)}</span> <small class="cat-kind" data-en="{html_escape(cls_en, quote=True)} · HYG v3.7">'
+             f'{cls_zh} · HYG v3.7</small></h1>')
     con_line = f"{zh_con}座 {bayer}" if bayer else f"{zh_con}座"
     L.append(f'    <p class="obj-tagline" data-cat-id="{s["id"]}" '
              f'data-en="{html_escape(con_en_line, quote=True)} · HIP {s["hip"]}">'
@@ -1135,6 +1205,14 @@ def build_catalog_object(s, meta):
     if est.get("mass_unavailable"):
         est_rows.append(("质量（推算）", "—"))
         est_notes.append(f'<li><b>质量</b>：{est["mass_unavailable"].get("reason")}</li>')
+    # 分类依据：从光谱型（颜色 + 光度级）推出细分类型，与总览徽章同口径
+    cls_zh, cls_en = SC.names(cls)
+    spec = s.get("spect") or "—"
+    est_notes.insert(0,
+        f'<li data-en="Type: spectral type {html_escape(str(spec), quote=True)} &rarr; {html_escape(cls_en, quote=True)}'
+        f' (MK spectral classification: colour + luminosity class)">'
+        f'<b>类型</b>：光谱型 {html_escape(str(spec))} → {cls_zh}'
+        f'（按光谱颜色 + 光度级归类，依据 MK 光谱分类）</li>')
     if est_rows:
         est_en = {"质量（推算）": "Mass (estimated)", "半径（推算）": "Radius (estimated)",
                   "有效温度（推算）": "Effective temperature (estimated)"}
@@ -1228,7 +1306,7 @@ def main():
     VIZ_MANIFEST = load_viz_manifest(root)
 
     outputs = {"docs/index.md": build_index(data, cat, dedup_ids), "docs/data.md": build_data_page(data, objs),
-               "docs/compare.md": build_compare(data),
+               "docs/compare.md": build_compare(data, cat, dedup_ids),
                "docs/js/i18n-data.js": build_i18n_data(data)}
     for o in objs:
         outputs[f"docs/objects/{o['id']}.md"] = build_object(

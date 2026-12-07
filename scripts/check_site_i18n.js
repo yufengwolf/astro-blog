@@ -63,7 +63,7 @@ const firstTag = sunCard.querySelector('.astro-card-tagline');
 const firstBadge = sunCard.querySelector('.astro-badge');
 ok(firstTitle.textContent.trim() === '太阳', '中文卡片只显示中文名');
 ok(!firstTitle.querySelector('.en'), '中文卡片无英文副名');
-ok(firstBadge.textContent === '恒星', '中文分类徽章');
+ok(firstBadge.textContent === '黄矮星', '中文分类徽章');
 ok(CJK.test(firstTag.textContent), '中文简介为中文');
 ok(A.$('.astro-chips .chip').textContent.trim() === `全部 ${OBJ_COUNT}`, '中文筛选 chips');
 
@@ -78,7 +78,7 @@ ok(A.$('.md-header__title .md-ellipsis').textContent.trim() === 'Starfield Notes
 ok(A.doc.body.textContent.includes('Object Explorer'), '侧栏导航转英文');
 ok(firstTitle.textContent.trim() === 'Sun', '英文模式卡片只显示英文名');
 ok(!CJK.test(firstTitle.textContent), '英文模式卡片名不含中文');
-ok(firstBadge.textContent === 'Star', '英文分类徽章');
+ok(firstBadge.textContent === 'Yellow dwarf', '英文分类徽章');
 ok(!CJK.test(firstTag.textContent), '英文简介不含中文', firstTag.textContent.slice(0, 60));
 ok(A.$('.astro-chips .chip').textContent.trim() === `All ${OBJ_COUNT}`, '英文筛选 chips');
 ok(A.$('#astro-search').getAttribute('placeholder') === 'Search objects…', '搜索框占位符转英文');
@@ -94,7 +94,7 @@ ok(A.window.SITE_LANG === 'zh', '再次点击切回中文');
 ok(A.$('.astro-hero h1').textContent.trim() === '天体数据库', '标题恢复中文');
 ok(firstTitle.textContent.trim() === '太阳', '卡片名恢复中文');
 ok(!firstTitle.querySelector('.en'), '卡片名恢复后无副名');
-ok(firstBadge.textContent === '恒星', '徽章恢复中文');
+ok(firstBadge.textContent === '黄矮星', '徽章恢复中文');
 ok(CJK.test(firstTag.textContent), '简介恢复中文');
 ok(A.$('.astro-chips .chip').textContent.trim() === `全部 ${OBJ_COUNT}`, 'chips 恢复中文');
 ok(/显示 \d+ \/ \d+ 个天体/.test(A.$('#astro-count').textContent), '计数恢复中文');

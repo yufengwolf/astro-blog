@@ -146,8 +146,26 @@
     galaxy: ['星系', 'Galaxy'], nebula: ['星云', 'Nebula'], cluster: ['星团', 'Cluster'],
     dwarf_planet: ['矮行星', 'Dwarf planet'], asteroid: ['小行星', 'Asteroid'],
     black_hole: ['黑洞', 'Black hole'], structure: ['大尺度结构', 'Large-scale structure'],
-    comet: ['彗星', 'Comet'], bright_star: ['亮星', 'Bright star']
+    comet: ['彗星', 'Comet'], exoplanet: ['系外行星', 'Exoplanet'],
+    // 恒星细分（颜色 + 演化阶段）：与 scripts/star_classes.py 的 STAR_CLASSES 同口径
+    blue_main_sequence: ['蓝色主序星', 'Blue main-sequence star'],
+    white_main_sequence: ['白色主序星', 'White main-sequence star'],
+    yellow_dwarf: ['黄矮星', 'Yellow dwarf'],
+    orange_dwarf: ['橙矮星', 'Orange dwarf'],
+    red_dwarf: ['红矮星', 'Red dwarf'],
+    blue_giant: ['蓝巨星', 'Blue giant'], white_giant: ['白巨星', 'White giant'],
+    yellow_giant: ['黄巨星', 'Yellow giant'], orange_giant: ['橙巨星', 'Orange giant'],
+    red_giant: ['红巨星', 'Red giant'], blue_supergiant: ['蓝超巨星', 'Blue supergiant'],
+    yellow_supergiant: ['黄超巨星', 'Yellow supergiant'], red_supergiant: ['红超巨星', 'Red supergiant'],
+    subgiant: ['亚巨星', 'Subgiant'], white_dwarf: ['白矮星', 'White dwarf'],
+    neutron_star: ['中子星', 'Neutron star'],
+    wolf_rayet: ['沃尔夫-拉叶星', 'Wolf-Rayet star'],
+    luminous_blue_variable: ['高光度蓝变星', 'Luminous blue variable'],
+    variable_star: ['变星', 'Variable star']
   };
+  // 徽章 / chips 的 key 用统一 CATS 键集合动态构造正则，避免新增细分类型时漏改硬编码列表。
+  var CAT_KEYS = Object.keys(CATS).sort(function (a, b) { return b.length - a.length; });
+  var CAT_RE = new RegExp('\\b(' + CAT_KEYS.join('|') + ')\\b');
 
   // 反查表：中文原文 -> 英文（整串精确匹配，最长优先）
   var ZH2EN = {};
@@ -513,7 +531,7 @@
     });
     // 分类徽章按 class 映射，避免依赖中文文本
     Array.prototype.forEach.call(scope.querySelectorAll('.astro-badge'), function (el) {
-      var key = (el.className.match(/\b(star_system|star|planet|moon|galaxy|nebula|cluster|dwarf_planet|asteroid|black_hole|structure|comet)\b/) || [])[1];
+      var key = (el.className.match(CAT_RE) || [])[1];
       if (!key || !CATS[key]) return;
       if (!nameOrig.has(el)) nameOrig.set(el, el.textContent);
       el.textContent = lang === 'en' ? CATS[key][1] : nameOrig.get(el);
