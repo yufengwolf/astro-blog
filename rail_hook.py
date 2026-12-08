@@ -7,7 +7,9 @@ rail_hook.py — MkDocs 构建钩子：给每个页面注入 yufeng 共享侧栏
   1. 关键布局内联 CSS（侧栏宽度 / body 留白 / 折叠态 / 移动端归零）
   2. rail.css preload + onload 转 stylesheet + rail.js 异步注入
   3. 站点头部标签栏注入：用三个标签替代 Material header 中的 logo <a>，
-     标签成为 header <nav> 第一个元素，与汉堡按钮同行，href 按页面深度自动计算。
+     标签包在 .md-header__tabs 容器内（等宽、全宽自适应），
+     header 的站点名/标题由 rail-adapter.css 隐藏（不破坏 DOM），
+     href 按页面深度自动计算。
 
 与 img-cropper 仓库 42607b2 的异步加载方案一致。
 钩子失败只告警、不中断构建。
@@ -44,6 +46,8 @@ HEADER_TABS = [
     ("navCompare",   "天体对比", "Size Comparison"),
     ("navUniverse",  "宇宙层级", "Cosmic Hierarchy"),
 ]
+# 宇宙层级真实产物目录是 universe-hierarchy/（不是 universe/）
+UNIVERSE_DIR = "universe-hierarchy"
 
 
 def _compute_tab_hrefs(rel_path: str) -> list:
@@ -55,37 +59,43 @@ def _compute_tab_hrefs(rel_path: str) -> list:
     # 去掉末尾的 index.html
     if parts and parts[-1] == "index.html":
         parts = parts[:-1]
+    # 空串/'.' 视作首页
+    if not parts or parts == [""]:
+        parts = []
     depth = len(parts)  # 相对于 site_dir 的目录层数
 
     if depth == 0:
-        return [".", "./compare/", "./universe/"]
+        return [".", "./compare/", "./%s/" % UNIVERSE_DIR]
 
     ups = "../" * depth
 
     if depth == 1:
-        # 在 compare/ 或 universe/ 下
+        # 在 compare/ 或 universe-hierarchy/ 下
         if parts[0] == "compare":
-            return ["../", ".", "../universe/"]
-        else:
+            return ["../", ".", "../%s/" % UNIVERSE_DIR]
+        elif parts[0] == UNIVERSE_DIR:
             return ["../", "../compare/", "."]
+        else:
+            return ["../", "../compare/", "../%s/" % UNIVERSE_DIR]
 
     # depth >= 2
-    return [ups, ups + "compare/", ups + "universe/"]
+    return [ups, ups + "compare/", ups + UNIVERSE_DIR + "/"]
 
 
 def _get_active_tab_key(page_rel: str) -> str:
     """根据页面相对路径判断哪个标签应激活。"""
     if page_rel.startswith("compare"):
         return "navCompare"
-    elif page_rel.startswith("universe"):
+    elif page_rel.startswith(UNIVERSE_DIR) or page_rel.startswith("universe"):
         return "navUniverse"
     return "navOverview"
 
 
 def _inject_header_tabs(html: str, rel_path: str) -> str:
     """用三个标签替代 Material header 中的 logo <a>，
-    标签成为 header <nav> 的第一个元素，与汉堡按钮同行。
-    同时删除 md-header__title（站点名+页面标题），仅保留标签栏。
+    标签包在 .md-header__tabs 容器内，成为 header <nav> 第一个元素。
+    header 的站点名/页面标题（.md-header__title）由 rail-adapter.css 隐藏，
+    不在此处删 DOM —— 避免非贪婪正则误伤嵌套节点、留下孤立文字。
     """
     hrefs = _compute_tab_hrefs(rel_path)
     active_key = _get_active_tab_key(rel_path)
@@ -103,27 +113,23 @@ def _inject_header_tabs(html: str, rel_path: str) -> str:
             'data-en="%s" aria-label="%s" %s>%s</a>'
             % (cls, href, key, en, zh, aria, zh)
         )
-    tabs_html = "\n".join(tab_parts)
+    tabs_html = (
+        '<div class="md-header__tabs" role="navigation" aria-label="站点导航">\n'
+        + "\n".join(tab_parts)
+        + "\n    </div>"
+    )
 
-    # 1. 替换整个 logo <a> 元素（含其内部 svg），标签替代其位置
+    # 替换整个 logo <a> 元素（含其内部 svg），标签容器替代其位置
     pattern = re.compile(
         r'<a\s+[^>]*md-logo[^>]*>.*?</a>\s*',
         re.DOTALL
     )
     match = pattern.search(html)
-    if match:
-        replace_start = match.start()
-        replace_end = match.end()
-        html = html[:replace_start] + tabs_html + "\n    " + html[replace_end:]
-
-    # 2. 删除 md-header__title（站点名 + 页面标题），标签栏已足够导航
-    title_pattern = re.compile(
-        r'\s*<div\s+class="md-header__title"[^>]*>.*?</div>\s*',
-        re.DOTALL
-    )
-    html = title_pattern.sub('', html)
-
-    return html
+    if not match:
+        return html
+    replace_start = match.start()
+    replace_end = match.end()
+    return html[:replace_start] + tabs_html + "\n    " + html[replace_end:]
 
 
 def on_post_build(config):

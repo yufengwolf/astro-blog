@@ -1,9 +1,10 @@
 /* ============================================================
  * rail-adapter.css — 共享侧栏接入适配（单一来源：yufeng 仓库）
  *
- * 顶部标签栏已由 rail_hook.py 构建期注入到 Material header <nav> 内，
- * 与 logo 同行合一栏，不再需要独立浮层。
- * 左侧只保留 yufeng 共享侧栏；主题/语言由 rail-adapter.js 桥接。
+ * 顶部标签栏由 rail_hook.py 构建期注入到 Material header <nav> 内，
+ * 包在 .md-header__tabs 容器中：等宽、全宽自适应、与侧栏同一套视觉。
+ * header 去掉 Material 默认蓝框（实心 indigo + shadow），改为透明底 + 细分隔线。
+ * 主题/语言由 rail-adapter.js 桥接。
  * ============================================================ */
 
 /* ---- 1. 隐藏 Material 原生左侧导航与抽屉 ---- */
@@ -14,53 +15,93 @@
 /* 抽屉打开时右侧内容不再需要为原生侧栏留位（共享侧栏独立 fixed，不受影响） */
 .md-main__inner { margin-left: 0 !important; }
 
-/* ---- 2. 站点头部标签栏：注入到 Material header <nav> 内，与 logo 同行 ---- */
-/* 覆盖 Material 默认 .md-header__tabs-item { display: none }，桌面端显示 */
-.md-header__inner > .md-header__tabs-item {
-  display: inline-flex !important;
+/* ---- 2. 去掉 Material header 蓝框，与共享侧栏视觉统一 ---- */
+/* 本站只有 --md-* 变量有值（yufeng 的 --bg/--surface/--text 本站未定义），
+   故用 Material 变量桥接：透明/半透明底 + 1px 底边，无 shadow、无实心块。
+   Material 把 data-md-color-scheme 放在 body 上，选择器必须用 body 而非 html。 */
+.md-header {
+  background-color: color-mix(in srgb, var(--md-default-bg-color) 88%, transparent) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--md-divider-color, color-mix(in srgb, var(--md-primary-fg-color) 20%, transparent));
+  /* 让开共享侧栏宽度，全宽自适应（不再受 md-grid 96%/112rem 限制） */
+  left: var(--rail-w);
+  width: calc(100% - var(--rail-w));
+  max-width: none;
+}
+/* 浅色主题底边更淡，避免突兀 */
+body[data-md-color-scheme="default"] .md-header {
+  background-color: color-mix(in srgb, var(--md-default-bg-color) 94%, transparent) !important;
+  border-bottom-color: color-mix(in srgb, var(--md-primary-fg-color) 14%, transparent);
+}
+
+/* ---- 3. 顶部标签栏容器：撑满可用宽度，三标签等宽 ---- */
+.md-header__inner {
+  max-width: none;
+  width: 100%;
+}
+.md-header__tabs {
+  display: flex;
+  flex: 1 1 auto;          /* 占据 header 除搜索/主题/语言按钮外的全部空间 */
   align-items: center;
-  flex: 0 0 auto;
-  height: 1.9rem;
-  padding: 0 0.72rem;
-  margin-left: 0.15rem;
-  border-radius: 0.45rem;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.md-header__tabs > .md-header__tabs-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 0;             /* 三个标签等宽，随容器自适应，无固定宽度 */
+  min-width: 0;            /* 允许收缩，避免撑破容器 */
+  height: 2rem;
+  padding: 0 0.5rem;
+  border-radius: 0.3rem;
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.01em;
-  color: var(--md-primary-bg-color);
+  white-space: nowrap;
+  color: var(--md-default-fg-color);
   text-decoration: none;
-  transition: background 0.18s ease, color 0.18s ease;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
-.md-header__inner > .md-header__tabs-item:hover {
+.md-header__tabs > .md-header__tabs-item:hover {
   color: var(--md-primary-fg-color);
-  background: color-mix(in srgb, var(--md-primary-bg-color) 15%, transparent);
+  background-color: color-mix(in srgb, var(--md-primary-fg-color) 10%, transparent);
 }
-.md-header__inner > .md-header__tabs-item.is-active {
+.md-header__tabs > .md-header__tabs-item.is-active {
   color: var(--md-primary-fg-color);
-  background: color-mix(in srgb, var(--md-primary-fg-color) 15%, transparent);
+  background-color: color-mix(in srgb, var(--md-primary-fg-color) 12%, transparent);
   box-shadow: inset 0 -2px 0 var(--md-primary-fg-color);
 }
-.md-header__inner > .md-header__tabs-item:focus-visible {
+.md-header__tabs > .md-header__tabs-item:focus-visible {
   outline: 2px solid var(--md-primary-fg-color);
   outline-offset: 1px;
 }
 
-/* 移动端：隐藏标签栏，保持 header 简洁 */
-@media (max-width: 860px) {
-  .md-header__inner > .md-header__tabs-item { display: none !important; }
-}
-
-/* ---- 2.5. 隐藏 header 内的站点名+页面标题（标签栏已足够导航） ---- */
+/* ---- 4. 隐藏 header 内的站点名+页面标题（标签栏已足够导航） ---- */
+/* 必须在 DOM 层保留节点（Material 运行时引用），仅 CSS 隐藏，
+   避免非贪婪删除留下孤立 .md-header__topic 造成文字重叠。 */
 .md-header__title { display: none !important; }
 
-/* ---- 3. fixed 头部让开共享侧栏宽度 ---- */
-.md-header {
-  left: var(--rail-w);
-  width: calc(100% - var(--rail-w));
+/* ---- 5. 共享侧栏补半透明底（本站未定义 yufeng 的 --bg 令牌） ---- */
+.rail {
+  background-color: color-mix(in srgb, var(--md-default-bg-color) 88%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-right-color: var(--md-divider-color, color-mix(in srgb, var(--md-primary-fg-color) 20%, transparent));
 }
+
 /* 正文已在 body padding-left 中让开侧栏；grid 放宽以补偿可用宽度减少 */
 .md-grid { max-width: min(96%, 112rem); }
 .md-footer { margin-left: 0; }
+
+/* 移动端：标签栏回到最左，字号缩小 */
+@media (max-width: 860px) {
+  .md-header { left: 0; width: 100%; }
+  .md-header__tabs { gap: 0.12rem; }
+  .md-header__tabs > .md-header__tabs-item { font-size: 0.72rem; padding: 0 0.3rem; }
+}
 
 /* 折叠态：rail 收窄到 74px，header 跟着左移（CSS 变量由 rail.css 提供） */
 @media (prefers-reduced-motion: reduce) {
