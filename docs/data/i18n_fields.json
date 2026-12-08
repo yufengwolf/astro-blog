@@ -1052,41 +1052,6 @@
     "procyon_b": {
       "note": "[Unverified estimate: core physical quantities lack an authoritative measured source; not for precise comparison] "
     },
-    "dc_0003_50": {
-      "subtype": "Galaxy cluster",
-      "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 1.37 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 9.4 trillion solar masses, dynamical estimate). Distance is the comoving distance (138.8 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
-      "members": "~98 member galaxies"
-    },
-    "abell_0119": {
-      "subtype": "Galaxy cluster",
-      "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 1.37 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 9.3 trillion solar masses, dynamical estimate). Distance is the comoving distance (177.2 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
-      "members": "~27 member galaxies"
-    },
-    "abell_2877": {
-      "subtype": "Galaxy cluster",
-      "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 4.47 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 326.0 trillion solar masses, dynamical estimate). Distance is the comoving distance (92.6 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
-      "members": "~34 member galaxies"
-    },
-    "abell_0193b": {
-      "subtype": "Galaxy cluster",
-      "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 1.24 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 6.5 trillion solar masses, dynamical estimate). Distance is the comoving distance (29.4 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
-      "members": "~49 member galaxies"
-    },
-    "abell_0168a": {
-      "subtype": "Galaxy cluster",
-      "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 3.16 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 115.0 trillion solar masses, dynamical estimate). Distance is the comoving distance (68.8 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
-      "members": "~39 member galaxies"
-    },
-    "abell_0262": {
-      "subtype": "Galaxy cluster",
-      "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 3.46 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 148.7 trillion solar masses, dynamical estimate). Distance is the comoving distance (63.2 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
-      "members": "~69 member galaxies"
-    },
-    "abell_0400": {
-      "subtype": "Galaxy cluster",
-      "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 4.40 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 308.8 trillion solar masses, dynamical estimate). Distance is the comoving distance (95.7 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
-      "members": "~41 member galaxies"
-    },
     "abell_0426": {
       "subtype": "Galaxy cluster",
       "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 5.38 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 564.4 trillion solar masses, dynamical estimate). Distance is the comoving distance (70.4 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
@@ -1105,31 +1070,6 @@
       "constellation": "Eridanus",
       "members": "~20 member galaxies"
     },
-    "abell_0496": {
-      "subtype": "Galaxy cluster",
-      "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 2.67 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 69.4 trillion solar masses, dynamical estimate). Distance is the comoving distance (135.9 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
-      "members": "~23 member galaxies"
-    },
-    "abell_0539": {
-      "subtype": "Galaxy cluster",
-      "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 4.57 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 349.5 trillion solar masses, dynamical estimate). Distance is the comoving distance (122.0 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
-      "members": "~35 member galaxies"
-    },
-    "abell_3341": {
-      "subtype": "Galaxy cluster",
-      "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 1.50 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 12.0 trillion solar masses, dynamical estimate). Distance is the comoving distance (146.5 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
-      "members": "~16 member galaxies"
-    },
-    "abell_0548e": {
-      "subtype": "Galaxy cluster",
-      "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 1.83 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 22.6 trillion solar masses, dynamical estimate). Distance is the comoving distance (160.0 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
-      "members": "~12 member galaxies"
-    },
-    "abell_3391": {
-      "subtype": "Galaxy cluster",
-      "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 1.17 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 5.8 trillion solar masses, dynamical estimate). Distance is the comoving distance (211.9 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
-      "members": "~11 member galaxies"
-    },
     "cancer_cluster": {
       "subtype": "Galaxy cluster",
       "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 2.71 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 72.4 trillion solar masses, dynamical estimate). Distance is the comoving distance (68.3 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
@@ -1142,78 +1082,11 @@
       "constellation": "Hydra",
       "members": "~50 member galaxies"
     },
-    "abell_1367": {
-      "subtype": "Galaxy cluster",
-      "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 4.66 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 368.4 trillion solar masses, dynamical estimate). Distance is the comoving distance (92.5 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
-      "members": "~26 member galaxies"
-    },
-    "abell_1541c": {
-      "subtype": "Galaxy cluster",
-      "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 1.92 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 25.5 trillion solar masses, dynamical estimate). Distance is the comoving distance (15.8 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
-      "members": "~9 member galaxies"
-    },
-    "abell_1541a": {
-      "subtype": "Galaxy cluster",
-      "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 2.02 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 30.1 trillion solar masses, dynamical estimate). Distance is the comoving distance (103.9 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
-      "members": "~43 member galaxies"
-    },
-    "abell_3526f": {
-      "subtype": "Galaxy cluster",
-      "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 1.60 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 14.9 trillion solar masses, dynamical estimate). Distance is the comoving distance (47.5 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
-      "constellation": "Centaurus",
-      "members": "~50 member galaxies"
-    },
-    "abell_3526b": {
-      "subtype": "Galaxy cluster",
-      "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 6.10 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 820.8 trillion solar masses, dynamical estimate). Distance is the comoving distance (51.7 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
-      "constellation": "Centaurus",
-      "members": "~14 member galaxies"
-    },
-    "abell_1631": {
-      "subtype": "Galaxy cluster",
-      "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 0.72 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 1.4 trillion solar masses, dynamical estimate). Distance is the comoving distance (196.5 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
-      "members": "~24 member galaxies"
-    },
-    "abell_1644": {
-      "subtype": "Galaxy cluster",
-      "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 1.14 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 5.3 trillion solar masses, dynamical estimate). Distance is the comoving distance (195.5 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
-      "members": "~15 member galaxies"
-    },
     "coma_cluster": {
       "subtype": "Galaxy cluster",
       "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 5.61 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 643.8 trillion solar masses, dynamical estimate). Distance is the comoving distance (98.9 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
       "constellation": "Coma Berenices",
       "members": "~82 member galaxies"
-    },
-    "abell_1736": {
-      "subtype": "Galaxy cluster",
-      "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 3.00 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 98.8 trillion solar masses, dynamical estimate). Distance is the comoving distance (144.5 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
-      "members": "~7 member galaxies"
-    },
-    "abell_3558": {
-      "subtype": "Galaxy cluster",
-      "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 2.15 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 37.7 trillion solar masses, dynamical estimate). Distance is the comoving distance (192.6 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
-      "members": "~7 member galaxies"
-    },
-    "mkw_08": {
-      "subtype": "Galaxy cluster",
-      "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 2.51 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 57.5 trillion solar masses, dynamical estimate). Distance is the comoving distance (112.0 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
-      "members": "~4 member galaxies"
-    },
-    "mkw_03s": {
-      "subtype": "Galaxy cluster",
-      "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 1.76 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 20.7 trillion solar masses, dynamical estimate). Distance is the comoving distance (187.6 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
-      "members": "~10 member galaxies"
-    },
-    "abell_2052": {
-      "subtype": "Galaxy cluster",
-      "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 1.30 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 7.9 trillion solar masses, dynamical estimate). Distance is the comoving distance (141.5 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
-      "members": "~54 member galaxies"
-    },
-    "abell_2063": {
-      "subtype": "Galaxy cluster",
-      "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 3.75 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 196.6 trillion solar masses, dynamical estimate). Distance is the comoving distance (150.4 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
-      "members": "~4 member galaxies"
     },
     "hercules_cluster": {
       "subtype": "Galaxy cluster",
@@ -1221,47 +1094,56 @@
       "constellation": "Hercules",
       "members": "~5 member galaxies"
     },
-    "abell_3627": {
-      "subtype": "Galaxy cluster",
-      "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 6.56 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 1015.6 trillion solar masses, dynamical estimate). Distance is the comoving distance (67.3 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
-      "constellation": "Norma",
-      "members": "~33 member galaxies"
-    },
-    "abell_2199": {
-      "subtype": "Galaxy cluster",
-      "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 4.44 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 317.3 trillion solar masses, dynamical estimate). Distance is the comoving distance (126.4 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
-      "members": "~18 member galaxies"
-    },
     "oph_cluster": {
       "subtype": "Galaxy cluster",
       "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 6.03 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 804.5 trillion solar masses, dynamical estimate). Distance is the comoving distance (119.2 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
       "constellation": "Ophiuchus",
       "members": "~15 member galaxies"
     },
-    "abell_s0805": {
-      "subtype": "Galaxy cluster",
-      "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 3.29 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 129.2 trillion solar masses, dynamical estimate). Distance is the comoving distance (60.0 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
-      "members": "~7 member galaxies"
+    "ngc4565": {
+      "subtype": "Spiral galaxy (Sb, edge-on)",
+      "constellation": "Coma Berenices",
+      "note": "Radius is estimated from the OpenNGC MajAx angular diameter (16.75 arcmin) times the Cosmicflows-4 distance (11.87 Mpc), giving about 0.06 million light-years in diameter. This is an angular-size × distance estimate, not a direct measurement; galaxy boundaries vary by definition, so use for order-of-magnitude comparison only. No authoritative mass is available; the mass field is left empty."
     },
-    "abell_3716s": {
-      "subtype": "Galaxy cluster",
-      "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 2.74 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 76.7 trillion solar masses, dynamical estimate). Distance is the comoving distance (181.4 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
-      "members": "~38 member galaxies"
+    "ngc5055": {
+      "subtype": "Spiral galaxy (Sbc)",
+      "constellation": "Canes Venatici",
+      "note": "Radius is estimated from the OpenNGC MajAx angular diameter (11.83 arcmin) times the Cosmicflows-4 distance (8.83 Mpc), giving about 0.03 million light-years in diameter. This is an angular-size × distance estimate, not a direct measurement; galaxy boundaries vary by definition, so use for order-of-magnitude comparison only. No authoritative mass is available; the mass field is left empty."
     },
-    "abell_3744": {
-      "subtype": "Galaxy cluster",
-      "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 4.40 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 313.0 trillion solar masses, dynamical estimate). Distance is the comoving distance (151.6 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
-      "members": "~24 member galaxies"
+    "ngc6946": {
+      "subtype": "Spiral galaxy (SABc)",
+      "constellation": "Cygnus",
+      "note": "Radius is estimated from the OpenNGC MajAx angular diameter (11.40 arcmin) times the Cosmicflows-4 distance (6.95 Mpc), giving about 0.02 million light-years in diameter. This is an angular-size × distance estimate, not a direct measurement; galaxy boundaries vary by definition, so use for order-of-magnitude comparison only. No authoritative mass is available; the mass field is left empty."
     },
-    "abell_2634": {
-      "subtype": "Galaxy cluster",
-      "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 2.77 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 77.7 trillion solar masses, dynamical estimate). Distance is the comoving distance (124.5 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
-      "members": "~6 member galaxies"
+    "ngc0253": {
+      "subtype": "Barred spiral galaxy (SABc, edge-on)",
+      "constellation": "Sculptor",
+      "note": "Radius is estimated from the OpenNGC MajAx angular diameter (26.79 arcmin) times the Cosmicflows-4 distance (3.61 Mpc), giving about 0.03 million light-years in diameter. This is an angular-size × distance estimate, not a direct measurement; galaxy boundaries vary by definition, so use for order-of-magnitude comparison only. No authoritative mass is available; the mass field is left empty."
     },
-    "abell_2717": {
-      "subtype": "Galaxy cluster",
-      "note": "Radius is the R200 virial radius from the 2MRS group catalog (about 0.62 million light-years; gravitationally bound boundary, not the visible optical edge). Mass is the M200 virial mass (about 0.9 trillion solar masses, dynamical estimate). Distance is the comoving distance (196.5 Mpc). All are catalog estimates for order-of-magnitude comparison, not direct measurements.",
-      "members": "~10 member galaxies"
+    "ngc3115": {
+      "subtype": "Lenticular galaxy (E-S0)",
+      "constellation": "Sextans",
+      "note": "Radius is estimated from the OpenNGC MajAx angular diameter (7.10 arcmin) times the Cosmicflows-4 distance (9.61 Mpc), giving about 0.02 million light-years in diameter. This is an angular-size × distance estimate, not a direct measurement; galaxy boundaries vary by definition, so use for order-of-magnitude comparison only. No authoritative mass is available; the mass field is left empty."
+    },
+    "ngc4651": {
+      "subtype": "Spiral galaxy (Sc)",
+      "constellation": "Coma Berenices",
+      "note": "Radius is estimated from the OpenNGC MajAx angular diameter (3.87 arcmin) times the Cosmicflows-4 distance (27.35 Mpc), giving about 0.03 million light-years in diameter. This is an angular-size × distance estimate, not a direct measurement; galaxy boundaries vary by definition, so use for order-of-magnitude comparison only. No authoritative mass is available; the mass field is left empty."
+    },
+    "ngc4490": {
+      "subtype": "Barred spiral galaxy (SBcd)",
+      "constellation": "Canes Venatici",
+      "note": "Radius is estimated from the OpenNGC MajAx angular diameter (6.71 arcmin) times the Cosmicflows-4 distance (6.92 Mpc), giving about 0.01 million light-years in diameter. This is an angular-size × distance estimate, not a direct measurement; galaxy boundaries vary by definition, so use for order-of-magnitude comparison only. No authoritative mass is available; the mass field is left empty."
+    },
+    "ngc4438": {
+      "subtype": "Spiral galaxy (Sa)",
+      "constellation": "Virgo",
+      "note": "Radius is estimated from the OpenNGC MajAx angular diameter (9.16 arcmin) times the Cosmicflows-4 distance (16.40 Mpc), giving about 0.04 million light-years in diameter. This is an angular-size × distance estimate, not a direct measurement; galaxy boundaries vary by definition, so use for order-of-magnitude comparison only. No authoritative mass is available; the mass field is left empty."
+    },
+    "ngc6822": {
+      "subtype": "Irregular galaxy (IB)",
+      "constellation": "Sagittarius",
+      "note": "Radius is estimated from the OpenNGC MajAx angular diameter (17.38 arcmin) times the Cosmicflows-4 distance (0.46 Mpc), giving about 0.00 million light-years in diameter. This is an angular-size × distance estimate, not a direct measurement; galaxy boundaries vary by definition, so use for order-of-magnitude comparison only. No authoritative mass is available; the mass field is left empty."
     }
   },
   "meta": {
