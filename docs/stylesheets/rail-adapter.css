@@ -14,18 +14,18 @@
 /* 抽屉打开时右侧内容不再需要为原生侧栏留位（共享侧栏独立 fixed，不受影响） */
 .md-main__inner { margin-left: 0 !important; }
 
-/* ---- 2. 顶部标签栏：与 header 视觉融合为一栏 ---- */
-/* 独立元素，但紧贴 header 下方、同底色、无间隙，视觉上不可分 */
+/* ---- 2. 顶部标签栏：与 header 同行合一栏 ---- */
+/* 独立元素，但铺满 header 高度、与 header 同底色，logo + 标签在同一行 */
 .astro-topnav {
   position: fixed;
-  top: var(--md-header-height, 3.6rem);
+  top: 0;
   left: var(--rail-w);
   right: 0;
   z-index: 6;
   display: flex;
   align-items: center;
   gap: 0.2rem;
-  height: 2.75rem;
+  height: var(--md-header-height, 3.6rem);
   padding: 0 0.95rem;
   box-sizing: border-box;
   overflow-x: auto;
@@ -75,7 +75,7 @@
 @media (max-width: 860px) {
   .astro-topnav { left: 0; }
   .md-header { left: 0; width: 100%; }
-  .astro-topnav { height: 2.6rem; padding: 0 0.55rem; }
+  .astro-topnav { padding: 0 0.55rem; }
   .astro-topnav a { font-size: 0.74rem; padding: 0 0.6rem; }
 }
 
