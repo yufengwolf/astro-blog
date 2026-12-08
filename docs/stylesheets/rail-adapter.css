@@ -50,6 +50,9 @@
   .md-header__inner > .md-header__tabs-item { display: none !important; }
 }
 
+/* ---- 2.5. 隐藏 header 内的站点名+页面标题（标签栏已足够导航） ---- */
+.md-header__title { display: none !important; }
+
 /* ---- 3. fixed 头部让开共享侧栏宽度 ---- */
 .md-header {
   left: var(--rail-w);

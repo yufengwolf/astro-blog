@@ -6,8 +6,8 @@ rail_hook.py — MkDocs 构建钩子：给每个页面注入 yufeng 共享侧栏
 在 on_post_build 阶段遍历 site_dir 下所有 HTML，在 </head> 前插入：
   1. 关键布局内联 CSS（侧栏宽度 / body 留白 / 折叠态 / 移动端归零）
   2. rail.css preload + onload 转 stylesheet + rail.js 异步注入
-  3. 站点头部标签栏注入：在 Material header 的 <nav> 内 logo 与汉堡按钮之间
-     插入"天体总览 / 天体对比 / 宇宙层级"三个标签，与 logo 同行，href 按页面深度自动计算。
+  3. 站点头部标签栏注入：用三个标签替代 Material header 中的 logo <a>，
+     标签成为 header <nav> 第一个元素，与汉堡按钮同行，href 按页面深度自动计算。
 
 与 img-cropper 仓库 42607b2 的异步加载方案一致。
 钩子失败只告警、不中断构建。
@@ -83,8 +83,9 @@ def _get_active_tab_key(page_rel: str) -> str:
 
 
 def _inject_header_tabs(html: str, rel_path: str) -> str:
-    """在 Material header 的 <nav class="md-header__inner"> 内，
-    logo </a> 之后、汉堡 <label> 之前插入三个标签。
+    """用三个标签替代 Material header 中的 logo <a>，
+    标签成为 header <nav> 的第一个元素，与汉堡按钮同行。
+    同时删除 md-header__title（站点名+页面标题），仅保留标签栏。
     """
     hrefs = _compute_tab_hrefs(rel_path)
     active_key = _get_active_tab_key(rel_path)
@@ -104,17 +105,25 @@ def _inject_header_tabs(html: str, rel_path: str) -> str:
         )
     tabs_html = "\n".join(tab_parts)
 
-    # 在 </a>（logo 结束）和 <label（汉堡开始）之间插入
+    # 1. 替换整个 logo <a> 元素（含其内部 svg），标签替代其位置
     pattern = re.compile(
-        r'(<a\s+[^>]*md-logo[^>]*>.*?</a>\s*)'
-        r'(<label\s+[^>]*for="__drawer"[^>]*>)',
+        r'<a\s+[^>]*md-logo[^>]*>.*?</a>\s*',
         re.DOTALL
     )
     match = pattern.search(html)
-    if not match:
-        return html
-    insert_pos = match.start(2)  # 在汉堡 label 之前插入
-    return html[:insert_pos] + tabs_html + "\n    " + html[insert_pos:]
+    if match:
+        replace_start = match.start()
+        replace_end = match.end()
+        html = html[:replace_start] + tabs_html + "\n    " + html[replace_end:]
+
+    # 2. 删除 md-header__title（站点名 + 页面标题），标签栏已足够导航
+    title_pattern = re.compile(
+        r'\s*<div\s+class="md-header__title"[^>]*>.*?</div>\s*',
+        re.DOTALL
+    )
+    html = title_pattern.sub('', html)
+
+    return html
 
 
 def on_post_build(config):
@@ -123,7 +132,7 @@ def on_post_build(config):
         print("[rail-hook] 跳过：site_dir 不存在")
         return
 
-    count = 0
+    count = snippet_count = 0
     for root, _, files in os.walk(site_dir):
         for name in files:
             if not name.endswith(".html"):
@@ -132,28 +141,30 @@ def on_post_build(config):
             try:
                 with open(path, "r", encoding="utf-8") as f:
                     html = f.read()
-                if MARKER in html:
-                    continue  # 幂等：已注入过
                 if "</head>" not in html:
                     continue
 
                 # 计算页面相对路径（相对于 site_dir）
                 rel = os.path.relpath(path, site_dir).replace("\\", "/")
-                # 去掉 .html 后缀得到路径部分
                 page_rel = re.sub(r"/index\.html$", "/", rel)
                 if page_rel.endswith("/"):
                     page_rel = page_rel[:-1]
                 if page_rel == "index":
                     page_rel = ""
 
-                html = html.replace("</head>", SNIPPET + "  </head>", 1)
-                # 注入站点头部标签栏
+                # 1. 始终替换 logo（即使二次构建也要重做）
                 html = _inject_header_tabs(html, page_rel)
+                count += 1
+
+                # 2. 幂等地注入 SNIPPET（只一次）
+                if MARKER not in html:
+                    html = html.replace("</head>", SNIPPET + "  </head>", 1)
+                    snippet_count += 1
 
                 with open(path, "w", encoding="utf-8", newline="") as f:
                     f.write(html)
-                count += 1
             except Exception as e:
                 print("[rail-hook] 警告：注入 %s 失败：%s" % (name, e))
 
-    print("[rail-hook] 已向 %d 个页面注入共享侧栏（异步加载）" % count)
+    print("[rail-hook] 已向 %d 个页面注入标签栏" % count)
+    print("[rail-hook] 已向 %d 个页面注入共享侧栏（异步加载）" % snippet_count)
