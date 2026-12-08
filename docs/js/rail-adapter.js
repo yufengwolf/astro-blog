@@ -4,7 +4,8 @@
  * 职责：
  *   1. URL ?lang= / ?theme= 接力（跨站从共享侧栏点进来时还原语言/主题）
  *   2. Material 主题（body[data-md-color-scheme]）→ html[data-theme]（rail.js 读取）
- *   3. 把 Material 原生左侧导航的顶级项提取为顶部一行标签栏（避免与共享侧栏冲突）
+ *   3. 站点头部标签栏已由 rail_hook.py 在构建期注入到 Material header 的 <nav> 内，
+ *      本脚本不再创建独立 #astro-topnav 浮层，仅做主题桥接。
  *
  * 顺序：必须在 i18n.js 之前加载（extra_javascript 里排最前），
  *       这样 ?lang= 写入 localStorage 后 i18n.js boot 才能读到。
@@ -42,86 +43,5 @@
     new MutationObserver(syncTheme).observe(document.body, {
       attributes: true, attributeFilter: ['data-md-color-scheme']
     });
-  }
-
-  /* ---- 3. 顶部标签栏：独立元素，CSS 与 Material header 视觉融合为一栏 ---- */
-  // 标签文案走 i18n.js 的 siteT(key)，语言切换时重渲染；href 用原生 DOM 的
-  // 相对链接（MkDocs 已按每个页面的路径正确生成），不硬编码。
-  // MkDocs nav 顺序固定：首页 / 对比 / 宇宙层级。
-  // 不用 href 文本匹配——子页面 href 是 ../.. / ../ 这类相对深度，不可靠。
-  var NAV_KEYS = ['navOverview', 'navCompare', 'navUniverse'];
-  var navItems = [];
-
-  // Material 只把 active 标在子导航项上（如 objects/earth 的 active 在子 li），
-  // 顶级标签需自己按 URL 路径前缀判定：取与当前路径匹配最长的那个 href。
-  function resolveActive() {
-    var here = location.pathname.replace(/\/$/, '') || '/';
-    var best = -1, bestLen = -1;
-    navItems.forEach(function (it, i) {
-      var p;
-      try { p = new URL(it.href, location.href).pathname.replace(/\/$/, '') || '/'; }
-      catch (e) { return; }
-      var match = (here === p) || (p !== '/' && here.indexOf(p + '/') === 0);
-      if (match && p.length > bestLen) { best = i; bestLen = p.length; }
-    });
-    navItems.forEach(function (it, i) { it.active = (i === best); });
-  }
-
-  function labelFor(item) {
-    if (window.siteT && item.key) {
-      var v = window.siteT(item.key);
-      if (v && v !== item.key) return v;
-    }
-    return item.zh || item.text;
-  }
-
-  function renderTopNav() {
-    var bar = document.getElementById('astro-topnav');
-    if (!bar || !navItems.length) return;
-    resolveActive();
-    bar.innerHTML = navItems.map(function (it) {
-      return '<a href="' + it.href + '"' + (it.active ? ' class="is-active" aria-current="page"' : '') +
-        '>' + labelFor(it) + '</a>';
-    }).join('');
-  }
-
-  function buildTopNav() {
-    if (document.getElementById('astro-topnav')) return;
-    var list = document.querySelector('.md-nav--primary > ul.md-nav__list');
-    if (!list) return;
-    Array.prototype.forEach.call(list.children, function (li) {
-      var a = li.querySelector(':scope > a.md-nav__link');
-      if (!a) return;
-      var key = NAV_KEYS[navItems.length];  // 按 DOM 顺序绑定，超出 5 项的忽略
-      if (!key) return;
-      var href = a.getAttribute('href') || '';
-      navItems.push({
-        href: href,
-        key: key,
-        zh: (a.textContent || '').replace(/\s+/g, ' ').trim(),
-        text: (a.textContent || '').replace(/\s+/g, ' ').trim(),
-        active: li.classList.contains('md-nav__item--active') ||
-                a.classList.contains('md-nav__link--active')
-      });
-    });
-    if (!navItems.length) return;
-
-    var bar = document.createElement('nav');
-    bar.id = 'astro-topnav';
-    bar.className = 'astro-topnav';
-    bar.setAttribute('aria-label', '站点导航');
-    document.body.appendChild(bar);
-    renderTopNav();
-  }
-
-  // i18n.js 切语言后重渲染标签栏文案
-  document.addEventListener('site:langchange', renderTopNav);
-  // 语言按钮首次 mount 可能晚于本脚本，load 后再渲染一次兜底
-  window.addEventListener('load', renderTopNav);
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', buildTopNav);
-  } else {
-    buildTopNav();
   }
 })();
