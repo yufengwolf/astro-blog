@@ -1260,3 +1260,5 @@ html[data-lang="en"] .obj-hero h1 small { opacity: 0.65; }
 
 /* 恒星细分 chips 过多时允许换行，避免撑破工具栏 */
 .astro-chips { flex-wrap: wrap; }
+
+/* ---- 顶部标签栏（与 Material header 视觉融合，见 rail-adapter.css） ---- */
