@@ -31,9 +31,9 @@
   overflow-x: auto;
   overflow-y: hidden;
   white-space: nowrap;
-  /* 与 Material header 同底色（明暗主题自动跟随） */
-  background: var(--md-default-bg-color);
-  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  /* 与 Material header 同底色（primary-fg 色，明暗主题自动跟随） */
+  background: var(--md-primary-fg-color);
+  border-bottom: 1px solid color-mix(in srgb, var(--md-primary-fg-color) 80%, transparent);
   scrollbar-width: none;
 }
 .astro-topnav::-webkit-scrollbar { display: none; }
@@ -47,13 +47,13 @@
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.01em;
-  color: var(--md-default-fg-color--light);
+  color: var(--md-primary-bg-color);
   text-decoration: none;
   transition: background 0.18s ease, color 0.18s ease;
 }
 .astro-topnav a:hover {
   color: var(--md-primary-fg-color);
-  background: color-mix(in srgb, var(--md-primary-fg-color) 10%, transparent);
+  background: color-mix(in srgb, var(--md-primary-bg-color) 15%, transparent);
 }
 .astro-topnav a.is-active {
   color: var(--md-primary-fg-color);
