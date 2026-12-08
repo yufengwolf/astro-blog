@@ -205,8 +205,10 @@ const uncat = $$('.uh-node').find(n => {
 ok(!!uncat, '存在「暂未分类」容器节点（原非结构现象，移出独立区块）');
 if (uncat) {
   const sub = [...uncat.querySelectorAll('.uh-head')].map(h => h.textContent);
-  ok(sub.some(t => t.includes('宇宙微波背景')) && sub.some(t => t.includes('TON 618')),
-     '暂未分类含 CMB 与类星体-AGN 子节点', `sub=${sub.length}`);
+  ok(sub.some(t => t.includes('TON 618')) && sub.some(t => t.includes('凤凰座A')),
+     '暂未分类含类星体/AGN 子节点', `sub=${sub.length}`);
+  ok(!sub.some(t => t.includes('宇宙微波背景')),
+     '暂未分类不含已删除的 CMB 节点', `sub=${sub.length}`);
 }
 
 console.log('\n' + (fail.length ? `FAILED: ${fail.length}` : 'ALL PASS'));

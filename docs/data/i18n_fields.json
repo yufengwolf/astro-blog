@@ -1103,65 +1103,66 @@
     "ngc4565": {
       "subtype": "Spiral galaxy (Sb, edge-on)",
       "constellation": "Coma Berenices",
-      "note": "Radius is estimated from the OpenNGC MajAx angular diameter (16.75 arcmin) times the Cosmicflows-4 distance (11.87 Mpc), giving about 0.06 million light-years in diameter. This is an angular-size × distance estimate, not a direct measurement; galaxy boundaries vary by definition, so use for order-of-magnitude comparison only. No authoritative mass is available; the mass field is left empty."
+      "note": "Radius is estimated from the OpenNGC MajAx angular diameter (16.75 arcmin) times the Cosmicflows-4 distance (11.87 Mpc), giving about 188,611 light-years in diameter. This is an angular-size × distance estimate, not a direct measurement; galaxy boundaries vary by definition, so use for order-of-magnitude comparison only. No authoritative mass is available; the mass field is left empty."
     },
     "ngc5055": {
       "subtype": "Spiral galaxy (Sbc)",
       "constellation": "Canes Venatici",
-      "note": "Radius is estimated from the OpenNGC MajAx angular diameter (11.83 arcmin) times the Cosmicflows-4 distance (8.83 Mpc), giving about 0.03 million light-years in diameter. This is an angular-size × distance estimate, not a direct measurement; galaxy boundaries vary by definition, so use for order-of-magnitude comparison only. No authoritative mass is available; the mass field is left empty."
+      "note": "Radius is estimated from the OpenNGC MajAx angular diameter (11.83 arcmin) times the Cosmicflows-4 distance (8.83 Mpc), giving about 99,114 light-years in diameter. This is an angular-size × distance estimate, not a direct measurement; galaxy boundaries vary by definition, so use for order-of-magnitude comparison only. No authoritative mass is available; the mass field is left empty."
     },
     "ngc6946": {
       "subtype": "Spiral galaxy (SABc)",
       "constellation": "Cygnus",
-      "note": "Radius is estimated from the OpenNGC MajAx angular diameter (11.40 arcmin) times the Cosmicflows-4 distance (6.95 Mpc), giving about 0.02 million light-years in diameter. This is an angular-size × distance estimate, not a direct measurement; galaxy boundaries vary by definition, so use for order-of-magnitude comparison only. No authoritative mass is available; the mass field is left empty."
+      "note": "Radius is estimated from the OpenNGC MajAx angular diameter (11.40 arcmin) times the Cosmicflows-4 distance (6.95 Mpc), giving about 75,172 light-years in diameter. This is an angular-size × distance estimate, not a direct measurement; galaxy boundaries vary by definition, so use for order-of-magnitude comparison only. No authoritative mass is available; the mass field is left empty."
     },
     "ngc0253": {
       "subtype": "Barred spiral galaxy (SABc, edge-on)",
       "constellation": "Sculptor",
-      "note": "Radius is estimated from the OpenNGC MajAx angular diameter (26.79 arcmin) times the Cosmicflows-4 distance (3.61 Mpc), giving about 0.03 million light-years in diameter. This is an angular-size × distance estimate, not a direct measurement; galaxy boundaries vary by definition, so use for order-of-magnitude comparison only. No authoritative mass is available; the mass field is left empty."
+      "note": "Radius is estimated from the OpenNGC MajAx angular diameter (26.79 arcmin) times the Cosmicflows-4 distance (3.61 Mpc), giving about 91,860 light-years in diameter. This is an angular-size × distance estimate, not a direct measurement; galaxy boundaries vary by definition, so use for order-of-magnitude comparison only. No authoritative mass is available; the mass field is left empty."
     },
     "ngc3115": {
       "subtype": "Lenticular galaxy (E-S0)",
       "constellation": "Sextans",
-      "note": "Radius is estimated from the OpenNGC MajAx angular diameter (7.10 arcmin) times the Cosmicflows-4 distance (9.61 Mpc), giving about 0.02 million light-years in diameter. This is an angular-size × distance estimate, not a direct measurement; galaxy boundaries vary by definition, so use for order-of-magnitude comparison only. No authoritative mass is available; the mass field is left empty."
+      "note": "Radius is estimated from the OpenNGC MajAx angular diameter (7.10 arcmin) times the Cosmicflows-4 distance (9.61 Mpc), giving about 64,746 light-years in diameter. This is an angular-size × distance estimate, not a direct measurement; galaxy boundaries vary by definition, so use for order-of-magnitude comparison only. No authoritative mass is available; the mass field is left empty."
     },
     "ngc4651": {
       "subtype": "Spiral galaxy (Sc)",
       "constellation": "Coma Berenices",
-      "note": "Radius is estimated from the OpenNGC MajAx angular diameter (3.87 arcmin) times the Cosmicflows-4 distance (27.35 Mpc), giving about 0.03 million light-years in diameter. This is an angular-size × distance estimate, not a direct measurement; galaxy boundaries vary by definition, so use for order-of-magnitude comparison only. No authoritative mass is available; the mass field is left empty."
+      "note": "Radius is estimated from the OpenNGC MajAx angular diameter (3.87 arcmin) times the Cosmicflows-4 distance (27.35 Mpc), giving about 100,430 light-years in diameter. This is an angular-size × distance estimate, not a direct measurement; galaxy boundaries vary by definition, so use for order-of-magnitude comparison only. No authoritative mass is available; the mass field is left empty."
     },
     "ngc4490": {
       "subtype": "Barred spiral galaxy (SBcd)",
       "constellation": "Canes Venatici",
-      "note": "Radius is estimated from the OpenNGC MajAx angular diameter (6.71 arcmin) times the Cosmicflows-4 distance (6.92 Mpc), giving about 0.01 million light-years in diameter. This is an angular-size × distance estimate, not a direct measurement; galaxy boundaries vary by definition, so use for order-of-magnitude comparison only. No authoritative mass is available; the mass field is left empty."
+      "note": "Radius is estimated from the OpenNGC MajAx angular diameter (6.71 arcmin) times the Cosmicflows-4 distance (6.92 Mpc), giving about 44,043 light-years in diameter. This is an angular-size × distance estimate, not a direct measurement; galaxy boundaries vary by definition, so use for order-of-magnitude comparison only. No authoritative mass is available; the mass field is left empty."
     },
     "ngc4438": {
       "subtype": "Spiral galaxy (Sa)",
       "constellation": "Virgo",
-      "note": "Radius is estimated from the OpenNGC MajAx angular diameter (9.16 arcmin) times the Cosmicflows-4 distance (16.40 Mpc), giving about 0.04 million light-years in diameter. This is an angular-size × distance estimate, not a direct measurement; galaxy boundaries vary by definition, so use for order-of-magnitude comparison only. No authoritative mass is available; the mass field is left empty."
+      "note": "Radius is estimated from the OpenNGC MajAx angular diameter (9.16 arcmin) times the Cosmicflows-4 distance (16.40 Mpc), giving about 142,511 light-years in diameter. This is an angular-size × distance estimate, not a direct measurement; galaxy boundaries vary by definition, so use for order-of-magnitude comparison only. No authoritative mass is available; the mass field is left empty."
     },
     "ngc6822": {
       "subtype": "Irregular galaxy (IB)",
       "constellation": "Sagittarius",
-      "note": "Radius is estimated from the OpenNGC MajAx angular diameter (17.38 arcmin) times the Cosmicflows-4 distance (0.46 Mpc), giving about 0.00 million light-years in diameter. This is an angular-size × distance estimate, not a direct measurement; galaxy boundaries vary by definition, so use for order-of-magnitude comparison only. No authoritative mass is available; the mass field is left empty."
+      "note": "Radius is estimated from the OpenNGC MajAx angular diameter (17.38 arcmin) times the Cosmicflows-4 distance (0.46 Mpc), giving about 7,589 light-years in diameter. This is an angular-size × distance estimate, not a direct measurement; galaxy boundaries vary by definition, so use for order-of-magnitude comparison only. No authoritative mass is available; the mass field is left empty."
     }
   },
   "meta": {
     "primary_sources": [
       "NASA NSSDC Planetary Fact Sheet (8 planets + Pluto, updated 2025-03-18) https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
       "NASA NSSDC Sun Fact Sheet (updated 2024-05-09) https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html",
-      null,
+      "NASA NSSDC Moon Fact Sheet https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
       "NASA NSSDC Mars Fact Sheet (Updated 2025‑05‑19, includes Phobos/Deimos parameters) https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
-      null,
+      "NASA NSSDC Jovian/Saturnian/Neptunian/Uranian Satellite Fact Sheets https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html",
       "NASA/JPL Small‑Body Database API (Ceres) https://ssd-api.jpl.nasa.gov/sbdb.api",
       "Wikipedia astronomical object entries (Black holes / Nebulae / Galaxies / Star clusters / Large‑scale structures, verified 2026‑10‑24) https://en.wikipedia.org/",
       "Event Horizon Telescope (M87* / Sagittarius A* black‑hole images) https://eventhorizontelescope.org/",
-      "LIGO/Virgo Collaboration · GW190521 detection paper (2020) https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.125.101102",
       "Wikipedia astronomical object entries (Famous nebulae / Galaxies / Star clusters / Small bodies, verified 2026‑10‑24) https://en.wikipedia.org/",
-      "LIGO/Virgo Collaboration · GW150914 detection paper (2016) https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.116.061102",
       "Wikipedia stellar object entries (Bright stars / Supergiants / Binary stars / Remnants / Exoplanet hosts, verified 2026‑10‑24) https://en.wikipedia.org/",
       "Nobel Prize in Physics 2019 Press Release (Discovery of 51 Pegasi b) https://www.nobelprize.org/prizes/physics/2019/press-release/",
-      "NASA Exoplanet Archive · Planetary Systems default parameters (Principal values for 5 exoplanets, verified 2026‑11‑11) https://exoplanetarchive.ipac.caltech.edu/"
+      "NASA Exoplanet Archive · Planetary Systems default parameters (Principal values for 5 exoplanets, verified 2026‑11‑11) https://exoplanetarchive.ipac.caltech.edu/",
+      "2MRS Galaxy Group Catalog (Lambert et al. 2020) · https://github.com/TrystanScottLambert/2MRS_GroupCatalog_Dash",
+      "Cosmicflows-4 distance table (Lambert et al. 2020, Table 2) · https://cdsarc.cds.unistra.fr/viz-bin/cat/J/ApJS/249/18",
+      "OpenNGC catalog (common names, angular diameters, Hubble types) · https://github.com/mattiaverga/OpenNGC"
     ],
     "pending": "Physical parameters of the three TNO siblings (Makemake/Haumea/Eris) pending measured values from authoritative sources (honestly set to null for now); R Coronae Borealis is excluded due to lack of reliable distance data; objects such as m7/ngc4755 with no authentic images in NASA repository retain procedural textures"
   }

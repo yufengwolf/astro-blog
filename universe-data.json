@@ -118,7 +118,9 @@
     "事件分组": "Event Group",
     "巨型宇宙纤维": "Giant Cosmic Filament",
     "宇宙背景辐射": "Cosmic Background Radiation",
-    "椭圆星系": "Elliptical Galaxy"
+    "椭圆星系": "Elliptical Galaxy",
+    "星系团": "Galaxy Cluster",
+    "不规则星系": "Irregular Galaxy"
   },
   "category_i18n": {
     "宇宙结构": "Cosmic Structure",
@@ -487,6 +489,48 @@
                                           "type": "天然卫星",
                                           "category": "卫星",
                                           "alias": "帕西法尔"
+                                        },
+                                        {
+                                          "id": "metis",
+                                          "name": "木卫十六",
+                                          "name_en": "Metis",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "thebe",
+                                          "name": "木卫十四",
+                                          "name_en": "Thebe",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "lysithea",
+                                          "name": "木卫十",
+                                          "name_en": "Lysithea",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "ananke",
+                                          "name": "木卫十二",
+                                          "name_en": "Ananke",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "carme",
+                                          "name": "木卫十一",
+                                          "name_en": "Carme",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "sinope",
+                                          "name": "木卫九",
+                                          "name_en": "Sinope",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
                                         }
                                       ]
                                     },
@@ -568,6 +612,90 @@
                                           "name_en": "Hyperion",
                                           "type": "天然卫星",
                                           "category": "卫星"
+                                        },
+                                        {
+                                          "id": "pan",
+                                          "name": "土卫十八",
+                                          "name_en": "Pan",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "atlas",
+                                          "name": "土卫十五",
+                                          "name_en": "Atlas",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "prometheus",
+                                          "name": "土卫十六",
+                                          "name_en": "Prometheus",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "pandora",
+                                          "name": "土卫十七",
+                                          "name_en": "Pandora",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "epimetheus",
+                                          "name": "土卫十一",
+                                          "name_en": "Epimetheus",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "janus",
+                                          "name": "土卫十",
+                                          "name_en": "Janus",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "calypso",
+                                          "name": "土卫十四",
+                                          "name_en": "Calypso",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "telesto",
+                                          "name": "土卫十三",
+                                          "name_en": "Telesto",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "helene",
+                                          "name": "土卫十二",
+                                          "name_en": "Helene",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "paaliaq",
+                                          "name": "土卫二十",
+                                          "name_en": "Paaliaq",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "albiorix",
+                                          "name": "土卫二十六",
+                                          "name_en": "Albiorix",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "siarnaq",
+                                          "name": "土卫二十九",
+                                          "name_en": "Siarnaq",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
                                         }
                                       ]
                                     },
@@ -617,6 +745,146 @@
                                           "type": "天然卫星",
                                           "category": "卫星",
                                           "alias": "米兰达"
+                                        },
+                                        {
+                                          "id": "cordelia",
+                                          "name": "天卫六",
+                                          "name_en": "Cordelia",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "ophelia",
+                                          "name": "天卫七",
+                                          "name_en": "Ophelia",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "bianca",
+                                          "name": "天卫八",
+                                          "name_en": "Bianca",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "cressida",
+                                          "name": "天卫九",
+                                          "name_en": "Cressida",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "desdemona",
+                                          "name": "天卫十",
+                                          "name_en": "Desdemona",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "juliet",
+                                          "name": "天卫十一",
+                                          "name_en": "Juliet",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "portia",
+                                          "name": "天卫十二",
+                                          "name_en": "Portia",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "rosalind",
+                                          "name": "天卫十三",
+                                          "name_en": "Rosalind",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "belinda",
+                                          "name": "天卫十四",
+                                          "name_en": "Belinda",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "perdita",
+                                          "name": "天卫二十五",
+                                          "name_en": "Perdita",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "puck",
+                                          "name": "天卫十五",
+                                          "name_en": "Puck",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "mab",
+                                          "name": "天卫二十六",
+                                          "name_en": "Mab",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "francisco",
+                                          "name": "天卫二十二",
+                                          "name_en": "Francisco",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "caliban",
+                                          "name": "天卫十六",
+                                          "name_en": "Caliban",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "stephano",
+                                          "name": "天卫二十",
+                                          "name_en": "Stephano",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "sycorax",
+                                          "name": "天卫十七",
+                                          "name_en": "Sycorax",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "margaret",
+                                          "name": "天卫二十三",
+                                          "name_en": "Margaret",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "prospero",
+                                          "name": "天卫十八",
+                                          "name_en": "Prospero",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "setebos",
+                                          "name": "天卫十九",
+                                          "name_en": "Setebos",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "ferdinand",
+                                          "name": "天卫二十四",
+                                          "name_en": "Ferdinand",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
                                         }
                                       ]
                                     },
@@ -650,6 +918,83 @@
                                           "type": "天然卫星",
                                           "category": "卫星",
                                           "alias": "普洛透斯"
+                                        },
+                                        {
+                                          "id": "naiad",
+                                          "name": "海卫三",
+                                          "name_en": "Naiad",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "thalassa",
+                                          "name": "海卫四",
+                                          "name_en": "Thalassa",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "despina",
+                                          "name": "海卫五",
+                                          "name_en": "Despina",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "galatea",
+                                          "name": "海卫六",
+                                          "name_en": "Galatea",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "larissa",
+                                          "name": "海卫七",
+                                          "name_en": "Larissa",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "hippocamp",
+                                          "name": "海卫十四",
+                                          "name_en": "Hippocamp",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "halimede",
+                                          "name": "海卫九",
+                                          "name_en": "Halimede",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "sao",
+                                          "name": "海卫十一",
+                                          "name_en": "Sao",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "laomedeia",
+                                          "name": "海卫十二",
+                                          "name_en": "Laomedeia",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "psamathe",
+                                          "name": "海卫十",
+                                          "name_en": "Psamathe",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
+                                        },
+                                        {
+                                          "id": "neso",
+                                          "name": "海卫十三",
+                                          "name_en": "Neso",
+                                          "type": "天然卫星",
+                                          "category": "卫星"
                                         }
                                       ]
                                     }
@@ -2670,6 +3015,14 @@
           "category": "宇宙结构",
           "info": "后发超星系团内的富星系团，含强扰动星系。",
           "source": "NASA/IPAC"
+        },
+        {
+          "id": "coma_cluster",
+          "name": "后发座星系团",
+          "name_en": "Coma Cluster",
+          "type": "星系团",
+          "category": "宇宙结构",
+          "info": "后发座星系团属后发座超星系团"
         }
       ]
     },
@@ -2708,6 +3061,14 @@
           "category": "宇宙结构",
           "info": "英仙-双鱼超星系团内的富星系团，邻近 M31。",
           "source": "NASA/IPAC"
+        },
+        {
+          "id": "abell_0426",
+          "name": "英仙座星系团",
+          "name_en": "Abell 426 (Perseus Cluster)",
+          "type": "星系团",
+          "category": "宇宙结构",
+          "info": "英仙座星系团属英仙-双鱼座超星系团"
         }
       ]
     },
@@ -2718,7 +3079,17 @@
       "type": "超星系团",
       "category": "宇宙结构",
       "info": "位于武仙座方向的后发—武仙超星系团复合体的一部分。",
-      "source": "Tully et al. 2014"
+      "source": "Tully et al. 2014",
+      "children": [
+        {
+          "id": "hercules_cluster",
+          "name": "武仙座星系团",
+          "name_en": "Hercules Cluster",
+          "type": "星系团",
+          "category": "宇宙结构",
+          "info": "武仙座星系团属武仙座超星系团"
+        }
+      ]
     },
     {
       "id": "c.sculptorsc",
@@ -2737,6 +3108,124 @@
       "category": "宇宙结构",
       "info": "南天时钟座—网罟座方向的超星系团结构。",
       "source": "Tully et al. 2014"
+    },
+    {
+      "id": "c.nearby-clusters-supercluster-unspecified",
+      "name": "近邻星系团（超星系团归属未细化）",
+      "name_en": "Nearby Galaxy Clusters (Supercluster Unspecified)",
+      "type": "星系团",
+      "category": "宇宙结构",
+      "info": "以下星系团未确证隶属某个超星系团，按归属严格原则不臆测挂接",
+      "children": [
+        {
+          "id": "fornax_cluster",
+          "name": "天炉座星系团",
+          "name_en": "Fornax Cluster",
+          "type": "星系团",
+          "category": "宇宙结构"
+        },
+        {
+          "id": "eridanus_cluster",
+          "name": "波江座星系团",
+          "name_en": "Eridanus Cluster",
+          "type": "星系团",
+          "category": "宇宙结构"
+        },
+        {
+          "id": "cancer_cluster",
+          "name": "巨蟹座星系团",
+          "name_en": "Cancer Cluster (Abell 576)",
+          "type": "星系团",
+          "category": "宇宙结构"
+        },
+        {
+          "id": "hydra_cluster",
+          "name": "长蛇座星系团",
+          "name_en": "Hydra Cluster (Abell 1060)",
+          "type": "星系团",
+          "category": "宇宙结构"
+        },
+        {
+          "id": "oph_cluster",
+          "name": "蛇夫座星系团",
+          "name_en": "Ophiuchus Cluster",
+          "type": "星系团",
+          "category": "宇宙结构"
+        }
+      ]
+    },
+    {
+      "id": "c.notable-galaxies-group-unspecified",
+      "name": "著名星系（星系群归属未细化）",
+      "name_en": "Notable Galaxies (Group Unspecified)",
+      "type": "星系分组",
+      "category": "宇宙结构",
+      "info": "以下星系未确证隶属某个星系群，按归属严格原则不臆测挂接",
+      "children": [
+        {
+          "id": "ngc4565",
+          "name": "针状星系",
+          "name_en": "Needle Galaxy (NGC 4565)",
+          "type": "旋涡星系",
+          "category": "星系"
+        },
+        {
+          "id": "ngc5055",
+          "name": "向日葵星系",
+          "name_en": "Sunflower Galaxy (NGC 5055)",
+          "type": "旋涡星系",
+          "category": "星系"
+        },
+        {
+          "id": "ngc6946",
+          "name": "烟花星系",
+          "name_en": "Fireworks Galaxy (NGC 6946)",
+          "type": "旋涡星系",
+          "category": "星系"
+        },
+        {
+          "id": "ngc0253",
+          "name": "银币星系",
+          "name_en": "Silver Coin Galaxy (NGC 253)",
+          "type": "棒旋星系",
+          "category": "星系"
+        },
+        {
+          "id": "ngc3115",
+          "name": "纺锤星系",
+          "name_en": "Spindle Galaxy (NGC 3115)",
+          "type": "透镜状星系",
+          "category": "星系"
+        },
+        {
+          "id": "ngc4651",
+          "name": "伞状星系",
+          "name_en": "Umbrella Galaxy (NGC 4651)",
+          "type": "旋涡星系",
+          "category": "星系"
+        },
+        {
+          "id": "ngc4490",
+          "name": "茧星系",
+          "name_en": "Cocoon Galaxy (NGC 4490)",
+          "type": "棒旋星系",
+          "category": "星系"
+        },
+        {
+          "id": "ngc4438",
+          "name": "眼睛星系",
+          "name_en": "Eyes Galaxy (NGC 4438)",
+          "type": "旋涡星系",
+          "category": "星系"
+        },
+        {
+          "id": "ngc6822",
+          "name": "巴纳德星系",
+          "name_en": "Barnard's Galaxy (NGC 6822)",
+          "type": "不规则星系",
+          "category": "星系"
+        }
+      ]
     }
   ],
   "non_structure": [
