@@ -2,8 +2,8 @@
   "meta": {
     "name": "星野天体数据库",
     "version": "1.0.0",
-    "updated": "2026-12-07",
-    "object_count": 270,
+    "updated": "2026-12-08",
+    "object_count": 310,
     "license_note": "数值数据整理自 NASA 公开资料（公共领域）；一句话简介为本站原创撰写。",
     "primary_sources": [
       "NASA NSSDC Planetary Fact Sheet（八大行星+冥王星，2025-03-18 更新）https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
@@ -17,7 +17,8 @@
       "Wikipedia 各天体条目（著名星云/星系/星团/小天体，2026-10-24 核对）https://en.wikipedia.org/",
       "Wikipedia 各恒星条目（亮星/超巨星/双星/残骸/系外宿主，2026-10-24 核对）https://en.wikipedia.org/",
       "诺贝尔物理学奖 2019 新闻稿（飞马座51b 的发现）https://www.nobelprize.org/prizes/physics/2019/press-release/",
-      "NASA Exoplanet Archive · Planetary Systems 默认参数（5 颗系外行星主值，2026-11-11 核对） https://exoplanetarchive.ipac.caltech.edu/"
+      "NASA Exoplanet Archive · Planetary Systems 默认参数（5 颗系外行星主值，2026-11-11 核对） https://exoplanetarchive.ipac.caltech.edu/",
+      "2MRS Galaxy Group Catalog (Lambert et al. 2020) · https://github.com/TrystanScottLambert/2MRS_GroupCatalog_Dash"
     ],
     "pending": "TNO 三兄弟（鸟神星/妊神星/阋神星）物理参数待权威源实测值（当前诚实留 null）；北冕座 R 因无可靠距离数据未收录；m7/ngc4755 等 NASA 库无真图的天体保留程序化贴图"
   },
@@ -9164,7 +9165,7 @@
       "constellation": "小犬座",
       "subtype": "主序星（F5V-IV）",
       "members": "南河三A（主星）与南河三B（白矮星伴星）组成的双星系统",
-      "note": "南河三B是白矮星，质量约0.6太阳质量，半径约地球大小。 【AI复校 2026-10-27：置空:physical/radius_sun,physical/radius_km】",
+      "note": "【未核实估算：核心物理量缺权威实测源，不作为精确对比依据】南河三B是白矮星，质量约0.6太阳质量，半径约地球大小。 【AI复校 2026-10-27：置空:physical/radius_sun,physical/radius_km】",
       "discovery": {
         "known_since": null,
         "discoverer": null,
@@ -9289,7 +9290,7 @@
       "constellation": "蛇夫座",
       "subtype": "冰质卫星（ plutino 伴星）",
       "members": null,
-      "note": "直径约440km；质量约为亡神星的1/20，密度与反照率为近似估计。二者近圆轨道互绕并相互潮汐锁定，属2:3海王星共振 plutino 双天体系统。",
+      "note": "【未核实估算：核心物理量缺权威实测源，不作为精确对比依据】直径约440km；质量约为亡神星的1/20，密度与反照率为近似估计。二者近圆轨道互绕并相互潮汐锁定，属2:3海王星共振 plutino 双天体系统。",
       "discovery": {
         "known_since": null,
         "discoverer": null,
@@ -9351,7 +9352,7 @@
       "constellation": "双子座",
       "subtype": "离散盘矮行星（冰质天体）",
       "members": "拥有1颗已知卫星：相柳（Xiangliu，直径约100 km）",
-      "note": "直径约1230 km（半径615 km）；质量取1.75×10^21 kg，不同观测给出1.75~2.25×10^21 kg范围；自转周期早期测为22.4h，后续HST观测修正为约22.4h或44.8h（疑似双峰反照率导致），此处取22.4h；表面温度约30 K，反照率约0.1~0.15；距离按半长轴67.5 AU折算。 【AI复校 2026-10-27（仅1发成功）：置空:distance_ly,physical/mass_sun,physical/mass_kg; 填充:orbit/orbital_velocity_km_s】",
+      "note": "【未核实估算：核心物理量缺权威实测源，不作为精确对比依据】直径约1230 km（半径615 km）；质量取1.75×10^21 kg，不同观测给出1.75~2.25×10^21 kg范围；自转周期早期测为22.4h，后续HST观测修正为约22.4h或44.8h（疑似双峰反照率导致），此处取22.4h；表面温度约30 K，反照率约0.1~0.15；距离按半长轴67.5 AU折算。 【AI复校 2026-10-27（仅1发成功）：置空:distance_ly,physical/mass_sun,physical/mass_kg; 填充:orbit/orbital_velocity_km_s】",
       "discovery": {
         "known_since": null,
         "discoverer": null,
@@ -9925,7 +9926,7 @@
       "constellation": "显微镜座",
       "subtype": "超大质量黑洞",
       "members": "宿主类星体 J2157-3602",
-      "note": "质量与光度为测量近似值，黑洞视界半径由史瓦西公式估算 【2发一致】",
+      "note": "【未核实估算：核心物理量缺权威实测源，不作为精确对比依据】质量与光度为测量近似值，黑洞视界半径由史瓦西公式估算 【2发一致】",
       "discovery": {
         "known_since": null,
         "discoverer": null,
@@ -9987,7 +9988,7 @@
       "constellation": "凤凰座",
       "subtype": "超大质量黑洞",
       "members": null,
-      "note": "质量约1000亿倍太阳质量，为已知质量最大黑洞之一，事件视界半径为近似值 【2发不一致，争议字段已置空待补:physical/radius_km(296000000.0 vs 295250000000)】",
+      "note": "【未核实估算：核心物理量缺权威实测源，不作为精确对比依据】质量约1000亿倍太阳质量，为已知质量最大黑洞之一，事件视界半径为近似值 【2发不一致，争议字段已置空待补:physical/radius_km(296000000.0 vs 295250000000)】",
       "discovery": {
         "known_since": null,
         "discoverer": null,
@@ -10049,7 +10050,7 @@
       "constellation": "蛇夫座",
       "subtype": "恒星级黑洞",
       "members": "黑洞+G型主序伴星",
-      "note": "黑洞参数为观测拟合近似值，伴星轨道参数存在一定测量误差 【2发不一致，争议字段已置空待补:orbit/orbital_period_years(0.33 vs 0.508)】",
+      "note": "【未核实估算：核心物理量缺权威实测源，不作为精确对比依据】黑洞参数为观测拟合近似值，伴星轨道参数存在一定测量误差 【2发不一致，争议字段已置空待补:orbit/orbital_period_years(0.33 vs 0.508)】",
       "discovery": {
         "known_since": null,
         "discoverer": null,
@@ -10080,9 +10081,9 @@
       "parent": "pegasi_51",
       "tagline": "首颗被发现围绕类太阳恒星运转的热木星",
       "physical": {
-        "mass_kg": 6.75e+26,
+        "mass_kg": 1.15778e+27,
         "radius_km": null,
-        "density_g_cm3": 0.37,
+        "density_g_cm3": null,
         "gravity_m_s2": null,
         "escape_velocity_km_s": null,
         "mean_temp_c": 926.85,
@@ -10091,8 +10092,8 @@
       },
       "orbit": {
         "semimajor_axis_km": 7883807.785889999,
-        "orbital_period_days": 4.16385,
-        "orbital_velocity_km_s": 136.0,
+        "orbital_period_days": 4.2307966,
+        "orbital_velocity_km_s": 135.5,
         "inclination_deg": 80.0,
         "eccentricity": 0.006,
         "obliquity_deg": null,
@@ -10111,22 +10112,24 @@
       "constellation": "飞马座",
       "subtype": "热木星",
       "members": null,
-      "note": "参数为近似测量值，质量下限约0.46木星质量 【2发不一致，争议字段已置空待补:physical/radius_km(714920 vs 71492)】",
+      "note": "质量与轨道周期采用 NASA Exoplanet Archive 默认参数：0.61 木星质量（径向速度法给出质量下限）、周期 4.2308 天（Cont et al. 2026）；半径无可靠实测值，密度已清空。温度、反照率仍为估算。",
       "discovery": {
         "known_since": null,
         "discoverer": null,
         "year": null
       },
       "sources": [
-        "src_51_pegasi_b"
+        "src_51_pegasi_b",
+        "nasa_exoplanet_archive"
       ],
-      "verified": "2026-10-27",
-      "data_verified": false,
-      "data_source": "llm_doubao",
+      "verified": "2026-12-08",
+      "data_verified": true,
+      "data_source": "exo_catalog",
       "article": null,
       "image": "assets/planets/51_pegasi_b.webp",
       "source_dates": {
-        "src_51_pegasi_b": "2026-10-27"
+        "src_51_pegasi_b": "2026-10-27",
+        "nasa_exoplanet_archive": "2026-12-08"
       },
       "image_credit": "程序化示意图",
       "image_url": null,
@@ -10142,9 +10145,9 @@
       "parent": "proxima_centauri",
       "tagline": "比邻星的类地系外行星，位于宜居带内",
       "physical": {
-        "mass_kg": null,
-        "radius_km": 7070.0,
-        "density_g_cm3": 5.1,
+        "mass_kg": 6.300671e+24,
+        "radius_km": null,
+        "density_g_cm3": null,
         "gravity_m_s2": null,
         "escape_velocity_km_s": null,
         "mean_temp_c": -39.14999999999998,
@@ -10153,7 +10156,7 @@
       },
       "orbit": {
         "semimajor_axis_km": 7255496.728949999,
-        "orbital_period_days": null,
+        "orbital_period_days": 11.18465,
         "orbital_velocity_km_s": 47.4,
         "inclination_deg": null,
         "eccentricity": 0.11,
@@ -10173,22 +10176,24 @@
       "constellation": "半人马座",
       "subtype": "岩石行星",
       "members": null,
-      "note": "参数为观测近似值，质量约1.17地球质量，半径约1.08地球半径，潮汐锁定，是否存在大气未知 【2发不一致，争议字段已置空待补:physical/mass_kg(2.4e+24 vs 1.27e+24);orbit/orbital_period_years(0.0765 vs 0.065);orbit/inclination_deg(88.0 vs 133)】",
+      "note": "质量 1.055 地球质量、轨道周期 11.18465 天采用 NASA Exoplanet Archive 默认参数（Suárez Mascareño et al. 2025）；半径无可靠实测值，密度已清空。温度、反照率仍为估算。",
       "discovery": {
         "known_since": null,
         "discoverer": null,
         "year": null
       },
       "sources": [
-        "src_proxima_centauri_b"
+        "src_proxima_centauri_b",
+        "nasa_exoplanet_archive"
       ],
-      "verified": "2026-10-27",
-      "data_verified": false,
-      "data_source": "llm_doubao",
+      "verified": "2026-12-08",
+      "data_verified": true,
+      "data_source": "exo_catalog",
       "article": null,
       "image": "assets/planets/proxima_centauri_b.webp",
       "source_dates": {
-        "src_proxima_centauri_b": "2026-10-27"
+        "src_proxima_centauri_b": "2026-10-27",
+        "nasa_exoplanet_archive": "2026-12-08"
       },
       "image_credit": "AI 生成",
       "image_url": null,
@@ -10205,7 +10210,7 @@
       "tagline": "位于天鹅座的系外类地行星，常被称为地球2.0",
       "physical": {
         "mass_kg": null,
-        "radius_km": 12600.0,
+        "radius_km": 10384.73,
         "density_g_cm3": null,
         "gravity_m_s2": null,
         "escape_velocity_km_s": null,
@@ -10215,7 +10220,7 @@
       },
       "orbit": {
         "semimajor_axis_km": 156479372.7522,
-        "orbital_period_days": 151.21349999999998,
+        "orbital_period_days": 384.843,
         "orbital_velocity_km_s": null,
         "inclination_deg": 89.8,
         "eccentricity": 0.03,
@@ -10235,22 +10240,24 @@
       "constellation": "天鹅座",
       "subtype": "超级地球",
       "members": null,
-      "note": "质量、密度等参数尚未精确测定；半径约为地球1.6倍 【2发一致】",
+      "note": "半径 1.63 地球半径、轨道周期 384.843 天采用 NASA Exoplanet Archive 默认参数（Jenkins et al. 2015）；质量尚未精确测定，密度等派生量留空。",
       "discovery": {
         "known_since": null,
         "discoverer": null,
         "year": null
       },
       "sources": [
-        "src_kepler_452b"
+        "src_kepler_452b",
+        "nasa_exoplanet_archive"
       ],
-      "verified": "2026-10-27",
-      "data_verified": false,
-      "data_source": "llm_doubao",
+      "verified": "2026-12-08",
+      "data_verified": true,
+      "data_source": "exo_catalog",
       "article": null,
       "image": "assets/planets/kepler_452b.webp",
       "source_dates": {
-        "src_kepler_452b": "2026-10-27"
+        "src_kepler_452b": "2026-10-27",
+        "nasa_exoplanet_archive": "2026-12-08"
       },
       "image_credit": "AI 生成",
       "image_url": null,
@@ -10266,19 +10273,19 @@
       "parent": "kepler_22",
       "tagline": "位于宜居带的系外行星，环绕恒星开普勒22运行",
       "physical": {
-        "mass_kg": null,
-        "radius_km": 15200.0,
-        "density_g_cm3": null,
-        "gravity_m_s2": null,
-        "escape_velocity_km_s": null,
+        "mass_kg": 5.434702e+25,
+        "radius_km": 13379.1,
+        "density_g_cm3": 5.4176,
+        "gravity_m_s2": 20.2632,
+        "escape_velocity_km_s": 23.2853,
         "mean_temp_c": -11.149999999999977,
         "surface_pressure_bar": null,
         "albedo": null
       },
       "orbit": {
         "semimajor_axis_km": 127158190.09499998,
-        "orbital_period_days": 233.76,
-        "orbital_velocity_km_s": null,
+        "orbital_period_days": 289.863876,
+        "orbital_velocity_km_s": 31.9019,
         "inclination_deg": 89.76,
         "eccentricity": null,
         "obliquity_deg": null,
@@ -10297,22 +10304,24 @@
       "constellation": "天鹅座",
       "subtype": "超级地球",
       "members": "",
-      "note": "质量尚未精确测定，半径约为地球2.4倍，温度为平衡温度 【2发不一致，争议字段已置空待补:orbit/eccentricity(0.06 vs 0)】",
+      "note": "质量 9.1 地球质量、半径 2.1 地球半径、轨道周期 289.8639 天采用 NASA Exoplanet Archive 默认参数（Bonomo et al. 2023）；密度、表面重力、逃逸速度由质量半径派生。温度为平衡温度。",
       "discovery": {
         "known_since": null,
         "discoverer": null,
         "year": null
       },
       "sources": [
-        "src_kepler_22b"
+        "src_kepler_22b",
+        "nasa_exoplanet_archive"
       ],
-      "verified": "2026-10-27",
-      "data_verified": false,
-      "data_source": "llm_doubao",
+      "verified": "2026-12-08",
+      "data_verified": true,
+      "data_source": "exo_catalog",
       "article": null,
       "image": "assets/planets/kepler_22b.webp",
       "source_dates": {
-        "src_kepler_22b": "2026-10-27"
+        "src_kepler_22b": "2026-10-27",
+        "nasa_exoplanet_archive": "2026-12-08"
       },
       "image_credit": "AI 生成",
       "image_url": null,
@@ -10328,18 +10337,18 @@
       "parent": null,
       "tagline": "位于狮子座的系外行星，被认为是氢海行星，大气中检测到二甲硫醚",
       "physical": {
-        "mass_kg": null,
-        "radius_km": null,
-        "density_g_cm3": 2.6,
-        "gravity_m_s2": null,
-        "escape_velocity_km_s": null,
+        "mass_kg": 5.3272e+25,
+        "radius_km": 15099.27,
+        "density_g_cm3": 3.6944,
+        "gravity_m_s2": 15.595,
+        "escape_velocity_km_s": 21.701,
         "mean_temp_c": -3.1499999999999773,
         "surface_pressure_bar": null,
         "albedo": null
       },
       "orbit": {
         "semimajor_axis_km": 21392495.510099996,
-        "orbital_period_days": null,
+        "orbital_period_days": 32.939623,
         "orbital_velocity_km_s": null,
         "inclination_deg": 89.5,
         "eccentricity": 0.08,
@@ -10359,22 +10368,24 @@
       "constellation": "狮子座",
       "subtype": "亚海王星",
       "members": null,
-      "note": "质量、半径、温度为近似值；存在氢大气层，有研究推测存在液态水海洋 【2发不一致，争议字段已置空待补:physical/mass_kg(1.9e+25 vs 8.1e+25);physical/radius_km(15600 vs 26000);orbit/orbital_period_years(0.055 vs 0.0238)】",
+      "note": "质量 8.92 地球质量、半径 2.37 地球半径、周期 32.9396 天采用 NASA Exoplanet Archive 默认参数（Sarkis et al. 2018）；密度、表面重力、逃逸速度由质量与半径派生。存在氢大气层，温度仍为估算。",
       "discovery": {
         "known_since": null,
         "discoverer": null,
         "year": null
       },
       "sources": [
-        "src_k2_18_b"
+        "src_k2_18_b",
+        "nasa_exoplanet_archive"
       ],
-      "verified": "2026-10-27",
-      "data_verified": false,
-      "data_source": "llm_doubao",
+      "verified": "2026-12-08",
+      "data_verified": true,
+      "data_source": "exo_catalog",
       "article": null,
       "image": "assets/planets/k2-18_b.webp",
       "source_dates": {
-        "src_k2_18_b": "2026-10-27"
+        "src_k2_18_b": "2026-10-27",
+        "nasa_exoplanet_archive": "2026-12-08"
       },
       "image_credit": "AI 生成",
       "image_url": null,
@@ -10434,7 +10445,7 @@
       ],
       "verified": "2026-10-27",
       "data_verified": true,
-      "data_source": "llm_doubao",
+      "data_source": "exo_catalog",
       "article": null,
       "image": "assets/planets/lhs_1140_b.webp",
       "source_dates": {
@@ -10498,7 +10509,7 @@
       ],
       "verified": "2026-10-27",
       "data_verified": true,
-      "data_source": "llm_doubao",
+      "data_source": "exo_catalog",
       "article": null,
       "image": "assets/planets/wasp-12_b.webp",
       "source_dates": {
@@ -10562,7 +10573,7 @@
       ],
       "verified": "2026-10-27",
       "data_verified": true,
-      "data_source": "llm_doubao",
+      "data_source": "exo_catalog",
       "article": null,
       "image": "assets/planets/55_cancri_e.webp",
       "source_dates": {
@@ -10625,7 +10636,7 @@
       ],
       "verified": "2026-10-27",
       "data_verified": true,
-      "data_source": "llm_doubao",
+      "data_source": "exo_catalog",
       "article": null,
       "image": "assets/planets/hd_189733_b.webp",
       "source_dates": {
@@ -10646,19 +10657,19 @@
       "parent": null,
       "tagline": "一颗低密度热木星，大气富含甲烷与水蒸气",
       "physical": {
-        "mass_kg": null,
-        "radius_km": null,
-        "density_g_cm3": 0.12,
-        "gravity_m_s2": null,
-        "escape_velocity_km_s": null,
+        "mass_kg": 1.972162e+26,
+        "radius_km": 66770.61,
+        "density_g_cm3": 0.1582,
+        "gravity_m_s2": 2.952,
+        "escape_velocity_km_s": 19.856,
         "mean_temp_c": 456.85,
         "surface_pressure_bar": null,
         "albedo": null
       },
       "orbit": {
         "semimajor_axis_km": 8227882.888499999,
-        "orbital_period_days": null,
-        "orbital_velocity_km_s": 85.0,
+        "orbital_period_days": 5.7214875,
+        "orbital_velocity_km_s": 104.579,
         "inclination_deg": 89.7,
         "eccentricity": null,
         "obliquity_deg": null,
@@ -10677,22 +10688,24 @@
       "constellation": "六分仪座",
       "subtype": "气态巨行星",
       "members": null,
-      "note": "参数为近似值，是极蓬松气态巨行星，质量约木星0.12倍，半径接近木星 【2发不一致，争议字段已置空待补:physical/mass_kg(1.02e+26 vs 2.44e+26);physical/radius_km(105000 vs 79200);orbit/orbital_period_years(0.027 vs 0.094);orbit/eccentricity(0.0 vs 0.06)】",
+      "note": "质量 33.02 地球质量、半径 10.48 地球半径、周期 5.7215 天采用 NASA Exoplanet Archive 默认参数（Yee & Vissapragada 2026）；密度、表面重力、逃逸速度由质量与半径派生。大气富含甲烷与水蒸气。",
       "discovery": {
         "known_since": null,
         "discoverer": null,
         "year": null
       },
       "sources": [
-        "src_wasp_107_b"
+        "src_wasp_107_b",
+        "nasa_exoplanet_archive"
       ],
-      "verified": "2026-10-27",
-      "data_verified": false,
-      "data_source": "llm_doubao",
+      "verified": "2026-12-08",
+      "data_verified": true,
+      "data_source": "exo_catalog",
       "article": null,
       "image": "assets/planets/wasp_107_b.webp",
       "source_dates": {
-        "src_wasp_107_b": "2026-10-27"
+        "src_wasp_107_b": "2026-10-27",
+        "nasa_exoplanet_archive": "2026-12-08"
       },
       "image_credit": "AI 生成",
       "image_url": null,
@@ -10752,7 +10765,7 @@
       ],
       "verified": "2026-10-27",
       "data_verified": true,
-      "data_source": "llm_doubao",
+      "data_source": "exo_catalog",
       "article": null,
       "image": "assets/planets/kepler_16b.webp",
       "source_dates": {
@@ -10825,7 +10838,7 @@
       "data_source": "llm_doubao",
       "data_verified": false,
       "tagline_en": "Alpha Carinae, second-brightest star in the night sky, an A9 II bright giant about 310 light-years away",
-      "note": "光谱型存在 A9 II 与 F0 Ib/II 的分类分歧；质量由演化轨迹反推，文献给出 8–10 M☉；光度受热改正与消光影响，另有 13300–15000 L☉ 的估计；距离来自 Hipparcos 视差（无 Gaia 视差，因过亮）。"
+      "note": "【未核实估算：核心物理量缺权威实测源，不作为精确对比依据】光谱型存在 A9 II 与 F0 Ib/II 的分类分歧；质量由演化轨迹反推，文献给出 8–10 M☉；光度受热改正与消光影响，另有 13300–15000 L☉ 的估计；距离来自 Hipparcos 视差（无 Gaia 视差，因过亮）。"
     },
     {
       "id": "barnard_s_star",
@@ -10887,7 +10900,7 @@
       "data_source": "llm_doubao",
       "data_verified": false,
       "tagline_en": "An M4V red dwarf in Ophiuchus, only ~5.96 light-years away, famous for its high proper motion",
-      "note": "光度为热光度（bolometric），目视光度仅约 0.0004 L☉；有效温度不同测量在 3134–3278 K 之间；质量近年光谱拟合给出约 0.159 M☉，本表取经典共识值 0.144 M☉。"
+      "note": "【未核实估算：核心物理量缺权威实测源，不作为精确对比依据】光度为热光度（bolometric），目视光度仅约 0.0004 L☉；有效温度不同测量在 3134–3278 K 之间；质量近年光谱拟合给出约 0.159 M☉，本表取经典共识值 0.144 M☉。"
     },
     {
       "id": "amalthea",
@@ -10897,24 +10910,24 @@
       "parent": "jupiter",
       "tagline": "木星内侧形状不规则的小卫星，表面呈暗红色",
       "physical": {
-        "mass_kg": 2.08e+18,
-        "radius_km": 83.5,
-        "density_g_cm3": 0.8529,
-        "gravity_m_s2": 0.0199,
-        "escape_velocity_km_s": 0.0577,
+        "mass_kg": 7.5e+18,
+        "radius_km": 87.333,
+        "density_g_cm3": 3.1,
+        "gravity_m_s2": 0.0656,
+        "escape_velocity_km_s": 0.1071,
         "mean_temp_c": -153,
         "surface_pressure_bar": null,
         "albedo": 0.09,
         "albedo_geometric": 0.09
       },
       "orbit": {
-        "semimajor_axis_km": 181366,
-        "orbital_period_days": 0.4982,
-        "orbital_velocity_km_s": 26.4739,
-        "inclination_deg": 0.374,
-        "eccentricity": 0.00319,
+        "semimajor_axis_km": 181400,
+        "orbital_period_days": 0.498179,
+        "orbital_velocity_km_s": 26.48,
+        "inclination_deg": 0.38,
+        "eccentricity": 0.003,
         "obliquity_deg": null,
-        "rotation_period_hours": null
+        "rotation_period_hours": 11.9563
       },
       "moons": {
         "count": 0,
@@ -10929,22 +10942,24 @@
         "year": 1892
       },
       "sources": [
-        "doubao_astro"
+        "doubao_astro",
+        "nssdc_joviansatfact"
       ],
-      "verified": "2026-11-11",
+      "verified": "2026-12-08",
       "article": null,
       "image": "assets/planets/amalthea.webp",
       "source_dates": {
-        "doubao_astro": "2026-11-11"
+        "doubao_astro": "2026-11-11",
+        "nssdc_joviansatfact": "2026-12-08"
       },
       "image_credit": null,
       "image_url": null,
       "image_locked": false,
       "image_source": null,
-      "data_source": "llm_doubao",
-      "data_verified": false,
+      "data_source": "authority",
+      "data_verified": true,
       "tagline_en": "Irregular inner moon of Jupiter with a dark reddish surface",
-      "note": ""
+      "note": "质量、三轴尺寸算术均值半径、密度、反照率及轨道参数采用 NASA NSSDC Jovian Satellite Fact Sheet（2023-12-06）；表面温度为估算值。"
     },
     {
       "id": "himalia",
@@ -10954,24 +10969,24 @@
       "parent": "jupiter",
       "tagline": "木星希玛利亚群最大卫星",
       "physical": {
-        "mass_kg": 9.56e+18,
+        "mass_kg": 9.5e+18,
         "radius_km": 85.0,
-        "density_g_cm3": 3.7163,
-        "gravity_m_s2": 0.0883,
-        "escape_velocity_km_s": 0.1225,
+        "density_g_cm3": 3.693,
+        "gravity_m_s2": 0.0878,
+        "escape_velocity_km_s": 0.1221,
         "mean_temp_c": -160,
         "surface_pressure_bar": null,
-        "albedo": 0.04,
-        "albedo_geometric": 0.04
+        "albedo": 0.03,
+        "albedo_geometric": 0.03
       },
       "orbit": {
-        "semimajor_axis_km": 11480000,
-        "orbital_period_days": 250.57,
-        "orbital_velocity_km_s": 3.3318,
+        "semimajor_axis_km": 11461000,
+        "orbital_period_days": 250.5662,
+        "orbital_velocity_km_s": 3.3263,
         "inclination_deg": 27.5,
-        "eccentricity": 0.154,
+        "eccentricity": 0.162,
         "obliquity_deg": null,
-        "rotation_period_hours": null
+        "rotation_period_hours": 9.6
       },
       "moons": {
         "count": 0,
@@ -10986,22 +11001,24 @@
         "year": 1904
       },
       "sources": [
-        "doubao_astro"
+        "doubao_astro",
+        "nssdc_joviansatfact"
       ],
-      "verified": "2026-11-11",
+      "verified": "2026-12-08",
       "article": null,
       "image": "assets/planets/himalia.webp",
       "source_dates": {
-        "doubao_astro": "2026-11-11"
+        "doubao_astro": "2026-11-11",
+        "nssdc_joviansatfact": "2026-12-08"
       },
       "image_credit": null,
       "image_url": null,
       "image_locked": false,
       "image_source": null,
-      "data_source": "llm_doubao",
-      "data_verified": false,
+      "data_source": "authority",
+      "data_verified": true,
       "tagline_en": "Largest member of the Himalia group",
-      "note": "木星最大不规则卫星，推测源自小行星碰撞碎片"
+      "note": "质量、半径、反照率及轨道参数采用 NASA NSSDC Jovian Satellite Fact Sheet（2023-12-06）；密度与表面重力/逃逸速度由质量半径派生。表面温度为估算值。"
     },
     {
       "id": "elara",
@@ -11011,15 +11028,15 @@
       "parent": "jupiter",
       "tagline": "木星不规则卫星，希玛利亚群成员",
       "physical": {
-        "mass_kg": 8.7e+17,
-        "radius_km": 43.0,
-        "density_g_cm3": 2.6123,
-        "gravity_m_s2": 0.0314,
-        "escape_velocity_km_s": 0.052,
+        "mass_kg": 8e+17,
+        "radius_km": 40.0,
+        "density_g_cm3": 2.9842,
+        "gravity_m_s2": 0.0334,
+        "escape_velocity_km_s": 0.0517,
         "mean_temp_c": -149.15,
         "surface_pressure_bar": null,
-        "albedo": 0.04,
-        "albedo_geometric": 0.04
+        "albedo": 0.03,
+        "albedo_geometric": 0.03
       },
       "orbit": {
         "semimajor_axis_km": 11741000,
@@ -11028,7 +11045,7 @@
         "inclination_deg": 26.63,
         "eccentricity": 0.217,
         "obliquity_deg": null,
-        "rotation_period_hours": null
+        "rotation_period_hours": 12.0
       },
       "moons": {
         "count": 0,
@@ -11043,22 +11060,24 @@
         "year": 1905
       },
       "sources": [
-        "doubao_astro"
+        "doubao_astro",
+        "nssdc_joviansatfact"
       ],
-      "verified": "2026-11-11",
+      "verified": "2026-12-08",
       "article": null,
       "image": "assets/planets/elara.webp",
       "source_dates": {
-        "doubao_astro": "2026-11-11"
+        "doubao_astro": "2026-11-11",
+        "nssdc_joviansatfact": "2026-12-08"
       },
       "image_credit": null,
       "image_url": null,
       "image_locked": false,
       "image_source": null,
-      "data_source": "llm_doubao",
-      "data_verified": false,
+      "data_source": "authority",
+      "data_verified": true,
       "tagline_en": "Irregular Jovian moon, member of the Himalia group",
-      "note": ""
+      "note": "质量、半径、反照率及轨道参数采用 NASA NSSDC Jovian Satellite Fact Sheet（2023-12-06）；密度与表面重力/逃逸速度由质量半径派生。表面温度为估算值。"
     },
     {
       "id": "pasiphae",
@@ -11069,21 +11088,21 @@
       "tagline": "木星逆行不规则卫星，帕西法尔群原型",
       "physical": {
         "mass_kg": 3e+17,
-        "radius_km": 30.0,
-        "density_g_cm3": 2.6526,
-        "gravity_m_s2": 0.0222,
-        "escape_velocity_km_s": 0.0365,
+        "radius_km": 29.0,
+        "density_g_cm3": 2.9366,
+        "gravity_m_s2": 0.0238,
+        "escape_velocity_km_s": 0.0372,
         "mean_temp_c": -149.15,
         "surface_pressure_bar": null,
-        "albedo": 0.04,
-        "albedo_geometric": 0.04
+        "albedo": 0.1,
+        "albedo_geometric": 0.1
       },
       "orbit": {
-        "semimajor_axis_km": 24094770,
-        "orbital_period_days": 764.082032,
-        "orbital_velocity_km_s": 2.2932,
-        "inclination_deg": 145.24,
-        "eccentricity": 0.2953,
+        "semimajor_axis_km": 23624000,
+        "orbital_period_days": 743.6,
+        "orbital_velocity_km_s": 2.3104,
+        "inclination_deg": 151.4,
+        "eccentricity": 0.409,
         "obliquity_deg": null,
         "rotation_period_hours": null
       },
@@ -11100,22 +11119,24 @@
         "year": 1908
       },
       "sources": [
-        "doubao_astro"
+        "doubao_astro",
+        "nssdc_joviansatfact"
       ],
-      "verified": "2026-11-11",
+      "verified": "2026-12-08",
       "article": null,
       "image": "assets/planets/pasiphae.webp",
       "source_dates": {
-        "doubao_astro": "2026-11-11"
+        "doubao_astro": "2026-11-11",
+        "nssdc_joviansatfact": "2026-12-08"
       },
       "image_credit": null,
       "image_url": null,
       "image_locked": false,
       "image_source": null,
-      "data_source": "llm_doubao",
-      "data_verified": false,
+      "data_source": "authority",
+      "data_verified": true,
       "tagline_en": "Retrograde irregular moon of Jupiter, prototype of the Pasiphae group",
-      "note": ""
+      "note": "质量、半径、反照率及轨道参数采用 NASA NSSDC Jovian Satellite Fact Sheet（2023-12-06）；该卫星逆行，轨道倾角按源表取 151.4°。密度与表面重力/逃逸速度由质量半径派生。"
     },
     {
       "id": "phoebe",
@@ -11125,9 +11146,9 @@
       "parent": "saturn",
       "tagline": "土星逆行捕获卫星，黑暗冰岩天体",
       "physical": {
-        "mass_kg": 8.292e+18,
-        "radius_km": 106.5,
-        "density_g_cm3": 1.6388,
+        "mass_kg": 8.3e+18,
+        "radius_km": 106.667,
+        "density_g_cm3": 1.64,
         "gravity_m_s2": 0.0488,
         "escape_velocity_km_s": 0.1019,
         "mean_temp_c": -198,
@@ -11136,13 +11157,13 @@
         "albedo_geometric": 0.08
       },
       "orbit": {
-        "semimajor_axis_km": 12952000,
-        "orbital_period_days": 550.48,
-        "orbital_velocity_km_s": 1.711,
-        "inclination_deg": 175.3,
-        "eccentricity": 0.1633,
+        "semimajor_axis_km": 12944000,
+        "orbital_period_days": 548.0,
+        "orbital_velocity_km_s": 1.7177,
+        "inclination_deg": 174.8,
+        "eccentricity": 0.164,
         "obliquity_deg": null,
-        "rotation_period_hours": null
+        "rotation_period_hours": 9.6
       },
       "moons": {
         "count": 0,
@@ -11157,22 +11178,24 @@
         "year": 1898
       },
       "sources": [
-        "doubao_astro"
+        "doubao_astro",
+        "nssdc_saturniansatfact"
       ],
-      "verified": "2026-11-11",
+      "verified": "2026-12-08",
       "article": null,
       "image": "assets/planets/phoebe.webp",
       "source_dates": {
-        "doubao_astro": "2026-11-11"
+        "doubao_astro": "2026-11-11",
+        "nssdc_saturniansatfact": "2026-12-08"
       },
       "image_credit": null,
       "image_url": null,
       "image_locked": false,
       "image_source": null,
-      "data_source": "llm_doubao",
-      "data_verified": false,
+      "data_source": "authority",
+      "data_verified": true,
       "tagline_en": "Retrograde captured moon of Saturn, dark icy-rock body",
-      "note": ""
+      "note": "质量、三轴尺寸算术均值半径、密度、反照率及轨道参数采用 NASA NSSDC Saturnian Satellite Fact Sheet（2025-07-22）；逆行轨道按源表取 174.8°。表面温度为估算值。"
     },
     {
       "id": "nereid",
@@ -11182,21 +11205,21 @@
       "parent": "neptune",
       "tagline": "拥有极高偏心率轨道的海王星卫星",
       "physical": {
-        "mass_kg": 2e+19,
+        "mass_kg": 3e+19,
         "radius_km": 170.0,
-        "density_g_cm3": 0.9718,
-        "gravity_m_s2": 0.0462,
-        "escape_velocity_km_s": 0.1253,
+        "density_g_cm3": 1.4578,
+        "gravity_m_s2": 0.0693,
+        "escape_velocity_km_s": 0.1535,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.12,
-        "albedo_geometric": 0.12
+        "albedo": 0.16,
+        "albedo_geometric": 0.16
       },
       "orbit": {
         "semimajor_axis_km": 5513400,
         "orbital_period_days": 360.13619,
         "orbital_velocity_km_s": 1.1133,
-        "inclination_deg": 7.232,
+        "inclination_deg": 7.23,
         "eccentricity": 0.7512,
         "obliquity_deg": null,
         "rotation_period_hours": null
@@ -11214,22 +11237,24 @@
         "year": 1949
       },
       "sources": [
-        "doubao_astro"
+        "doubao_astro",
+        "nssdc_neptuniansatfact"
       ],
-      "verified": "2026-11-11",
+      "verified": "2026-12-08",
       "article": null,
       "image": "assets/planets/nereid.webp",
       "source_dates": {
-        "doubao_astro": "2026-11-11"
+        "doubao_astro": "2026-11-11",
+        "nssdc_neptuniansatfact": "2026-12-08"
       },
       "image_credit": null,
       "image_url": null,
       "image_locked": false,
       "image_source": null,
-      "data_source": "llm_doubao",
-      "data_verified": false,
+      "data_source": "authority",
+      "data_verified": true,
       "tagline_en": "Neptune moon with an extremely eccentric orbit",
-      "note": "可能是被捕获的柯伊伯带天体"
+      "note": "质量、半径、反照率及轨道参数采用 NASA NSSDC Neptunian Satellite Fact Sheet（2024-03-11）；密度与表面重力/逃逸速度由质量半径派生。可能是被捕获的柯伊伯带天体。"
     },
     {
       "id": "proteus",
@@ -11239,22 +11264,22 @@
       "parent": "neptune",
       "tagline": "海王星第二大卫星，形状不规则的冰岩卫星",
       "physical": {
-        "mass_kg": 4.4e+19,
-        "radius_km": 209.0,
-        "density_g_cm3": 1.1506,
-        "gravity_m_s2": 0.0672,
-        "escape_velocity_km_s": 0.1676,
+        "mass_kg": 5e+19,
+        "radius_km": 210.0,
+        "density_g_cm3": 1.2889,
+        "gravity_m_s2": 0.0757,
+        "escape_velocity_km_s": 0.1783,
         "mean_temp_c": -220,
         "surface_pressure_bar": null,
-        "albedo": 0.096,
-        "albedo_geometric": 0.096
+        "albedo": 0.1,
+        "albedo_geometric": 0.1
       },
       "orbit": {
         "semimajor_axis_km": 117647,
-        "orbital_period_days": 1.12231477,
+        "orbital_period_days": 1.122315,
         "orbital_velocity_km_s": 7.6231,
-        "inclination_deg": 0.524,
-        "eccentricity": 0.00053,
+        "inclination_deg": 0.04,
+        "eccentricity": 0.0004,
         "obliquity_deg": null,
         "rotation_period_hours": null
       },
@@ -11271,22 +11296,24 @@
         "year": 1989
       },
       "sources": [
-        "doubao_astro"
+        "doubao_astro",
+        "nssdc_neptuniansatfact"
       ],
-      "verified": "2026-11-11",
+      "verified": "2026-12-08",
       "article": null,
       "image": "assets/planets/proteus.webp",
       "source_dates": {
-        "doubao_astro": "2026-11-11"
+        "doubao_astro": "2026-11-11",
+        "nssdc_neptuniansatfact": "2026-12-08"
       },
       "image_credit": null,
       "image_url": null,
       "image_locked": false,
       "image_source": null,
-      "data_source": "llm_doubao",
-      "data_verified": false,
+      "data_source": "authority",
+      "data_verified": true,
       "tagline_en": "Neptune's second largest moon, an irregular icy-rock satellite",
-      "note": "同步自转，表面布满撞击坑"
+      "note": "质量、三轴尺寸算术均值半径、反照率及轨道参数采用 NASA NSSDC Neptunian Satellite Fact Sheet（2024-03-11）；密度与表面重力/逃逸速度由质量半径派生。表面温度为估算值。"
     },
     {
       "id": "charon",
@@ -11343,7 +11370,7 @@
       "data_source": "llm_doubao",
       "data_verified": false,
       "tagline_en": "Pluto's companion, mutually tidally locked",
-      "note": "冥王星与冥卫一共同构成双行星系统"
+      "note": "【未核实估算：核心物理量缺权威实测源，不作为精确对比依据】冥王星与冥卫一共同构成双行星系统"
     },
     {
       "id": "nix",
@@ -11353,24 +11380,24 @@
       "parent": "pluto",
       "tagline": "冥王星的小型不规则卫星",
       "physical": {
-        "mass_kg": 5e+16,
-        "radius_km": 18.0,
-        "density_g_cm3": 2.0467,
-        "gravity_m_s2": 0.0103,
-        "escape_velocity_km_s": 0.0193,
+        "mass_kg": null,
+        "radius_km": 18.933,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
         "mean_temp_c": -230,
         "surface_pressure_bar": null,
-        "albedo": 0.04,
-        "albedo_geometric": 0.04
+        "albedo": 0.56,
+        "albedo_geometric": 0.56
       },
       "orbit": {
-        "semimajor_axis_km": 48694,
-        "orbital_period_days": 24.8546,
+        "semimajor_axis_km": 48690,
+        "orbital_period_days": 24.85,
         "orbital_velocity_km_s": 0.1425,
-        "inclination_deg": 0.133,
-        "eccentricity": 0.002036,
+        "inclination_deg": null,
+        "eccentricity": null,
         "obliquity_deg": null,
-        "rotation_period_hours": null
+        "rotation_period_hours": 43.92
       },
       "moons": {
         "count": 0,
@@ -11385,22 +11412,24 @@
         "year": 2005
       },
       "sources": [
-        "doubao_astro"
+        "doubao_astro",
+        "nssdc_plutofact"
       ],
-      "verified": "2026-11-11",
+      "verified": "2026-12-08",
       "article": null,
       "image": "assets/planets/nix.webp",
       "source_dates": {
-        "doubao_astro": "2026-11-11"
+        "doubao_astro": "2026-11-11",
+        "nssdc_plutofact": "2026-12-08"
       },
       "image_credit": null,
       "image_url": null,
       "image_locked": false,
       "image_source": null,
-      "data_source": "llm_doubao",
-      "data_verified": false,
+      "data_source": "authority",
+      "data_verified": true,
       "tagline_en": "Small irregular satellite of Pluto",
-      "note": "形状不规则，自转混沌"
+      "note": "半径（三轴尺寸算术均值）、反照率、轨道半长径/周期与自转周期采用 NASA NSSDC Pluto Fact Sheet；质量与密度无权威实测值，已清空。形状不规则，自转混沌。"
     },
     {
       "id": "hydra",
@@ -11410,24 +11439,24 @@
       "parent": "pluto",
       "tagline": "冥王星最外侧卫星",
       "physical": {
-        "mass_kg": 3e+16,
-        "radius_km": 20.0,
-        "density_g_cm3": 0.8952,
-        "gravity_m_s2": 0.005,
-        "escape_velocity_km_s": 0.0141,
+        "mass_kg": null,
+        "radius_km": 21.3,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
         "mean_temp_c": -240,
         "surface_pressure_bar": null,
-        "albedo": 0.3,
-        "albedo_geometric": 0.3
+        "albedo": 0.83,
+        "albedo_geometric": 0.83
       },
       "orbit": {
-        "semimajor_axis_km": 64780,
-        "orbital_period_days": 38.206,
+        "semimajor_axis_km": 64721,
+        "orbital_period_days": 38.2,
         "orbital_velocity_km_s": 0.1233,
-        "inclination_deg": 0.22,
-        "eccentricity": 0.005,
+        "inclination_deg": null,
+        "eccentricity": null,
         "obliquity_deg": null,
-        "rotation_period_hours": null
+        "rotation_period_hours": 10.32
       },
       "moons": {
         "count": 0,
@@ -11442,22 +11471,24 @@
         "year": 2005
       },
       "sources": [
-        "doubao_astro"
+        "doubao_astro",
+        "nssdc_plutofact"
       ],
-      "verified": "2026-11-11",
+      "verified": "2026-12-08",
       "article": null,
       "image": "assets/planets/hydra.webp",
       "source_dates": {
-        "doubao_astro": "2026-11-11"
+        "doubao_astro": "2026-11-11",
+        "nssdc_plutofact": "2026-12-08"
       },
       "image_credit": null,
       "image_url": null,
       "image_locked": false,
       "image_source": null,
-      "data_source": "llm_doubao",
-      "data_verified": false,
+      "data_source": "authority",
+      "data_verified": true,
       "tagline_en": "The outermost moon of Pluto",
-      "note": "不规则形状，主要由水冰构成"
+      "note": "半径（三轴尺寸算术均值）、反照率、轨道半长径/周期与自转周期采用 NASA NSSDC Pluto Fact Sheet；质量与密度无权威实测值，已清空。形状不规则，主要由水冰构成。"
     },
     {
       "id": "capella_aa",
@@ -11519,7 +11550,7 @@
       "data_source": "llm_doubao",
       "data_verified": false,
       "tagline_en": "Bright giant primary of Capella A",
-      "note": ""
+      "note": "【未核实估算：核心物理量缺权威实测源，不作为精确对比依据】"
     },
     {
       "id": "capella_ab",
@@ -11581,7 +11612,7 @@
       "data_source": "llm_doubao",
       "data_verified": false,
       "tagline_en": "Subgiant companion of Capella A",
-      "note": ""
+      "note": "【未核实估算：核心物理量缺权威实测源，不作为精确对比依据】"
     },
     {
       "id": "capella_ba",
@@ -11643,7 +11674,7 @@
       "data_source": "llm_doubao",
       "data_verified": false,
       "tagline_en": "Distant red dwarf in Capella system",
-      "note": "五车二 B 子系统的 M 型红矮星伴星之一（与另一红矮星互绕）"
+      "note": "【未核实估算：核心物理量缺权威实测源，不作为精确对比依据】五车二 B 子系统的 M 型红矮星伴星之一（与另一红矮星互绕）"
     },
     {
       "id": "capella_bb",
@@ -11705,7 +11736,7 @@
       "data_source": "llm_doubao",
       "data_verified": false,
       "tagline_en": "Faint red dwarf companion of Capella",
-      "note": "五车二 B 子系统的 M 型红矮星伴星之一"
+      "note": "【未核实估算：核心物理量缺权威实测源，不作为精确对比依据】五车二 B 子系统的 M 型红矮星伴星之一"
     },
     {
       "id": "castor_a1",
@@ -11767,7 +11798,7 @@
       "data_source": "llm_doubao",
       "data_verified": false,
       "tagline_en": "Primary component of Castor, A-type main-sequence star",
-      "note": "北河二 A 子系统的 A 型主星（与 A2 互绕，周期约 9.2 天）"
+      "note": "【未核实估算：核心物理量缺权威实测源，不作为精确对比依据】北河二 A 子系统的 A 型主星（与 A2 互绕，周期约 9.2 天）"
     },
     {
       "id": "castor_a2",
@@ -11829,7 +11860,7 @@
       "data_source": "llm_doubao",
       "data_verified": false,
       "tagline_en": "Red dwarf companion of Castor A, flare star",
-      "note": "北河二 A 子系统的红矮星耀星伴星"
+      "note": "【未核实估算：核心物理量缺权威实测源，不作为精确对比依据】北河二 A 子系统的红矮星耀星伴星"
     },
     {
       "id": "castor_b1",
@@ -11891,7 +11922,7 @@
       "data_source": "llm_doubao",
       "data_verified": false,
       "tagline_en": "Primary component of Castor B binary subsystem",
-      "note": "北河二 B 子系统的金属线 A 型主星"
+      "note": "【未核实估算：核心物理量缺权威实测源，不作为精确对比依据】北河二 B 子系统的金属线 A 型主星"
     },
     {
       "id": "castor_b2",
@@ -11953,7 +11984,7 @@
       "data_source": "llm_doubao",
       "data_verified": false,
       "tagline_en": "Red dwarf companion of Castor B",
-      "note": "北河二 B 子系统的红矮星伴星"
+      "note": "【未核实估算：核心物理量缺权威实测源，不作为精确对比依据】北河二 B 子系统的红矮星伴星"
     },
     {
       "id": "castor_c1",
@@ -12015,7 +12046,7 @@
       "data_source": "llm_doubao",
       "data_verified": false,
       "tagline_en": "Red dwarf component of Castor sextuple system",
-      "note": "北河二 C 子系统的红矮星主星（YY Gem 食双星）"
+      "note": "【未核实估算：核心物理量缺权威实测源，不作为精确对比依据】北河二 C 子系统的红矮星主星（YY Gem 食双星）"
     },
     {
       "id": "castor_c2",
@@ -12077,7 +12108,7 @@
       "data_source": "llm_doubao",
       "data_verified": false,
       "tagline_en": "Red dwarf in the Castor sextuple system",
-      "note": "北河二 C 子系统的红矮星伴星（YY Gem 食双星）"
+      "note": "【未核实估算：核心物理量缺权威实测源，不作为精确对比依据】北河二 C 子系统的红矮星伴星（YY Gem 食双星）"
     },
     {
       "id": "kepler_16_a",
@@ -12139,7 +12170,7 @@
       "data_source": "llm_doubao",
       "data_verified": false,
       "tagline_en": "K-type primary of the Kepler-16 binary",
-      "note": ""
+      "note": "【未核实估算：核心物理量缺权威实测源，不作为精确对比依据】"
     },
     {
       "id": "kepler_16_b",
@@ -12201,7 +12232,7 @@
       "data_source": "llm_doubao",
       "data_verified": false,
       "tagline_en": "M-type companion of the Kepler-16 binary",
-      "note": "与 A 星（K 型）构成密近双星，互绕周期约 41 天；本表取 Kepler-16 B = 红矮星伴星（环双星行星为 Kepler-16 b，编号 kepler_16b，是另一天体）"
+      "note": "【未核实估算：核心物理量缺权威实测源，不作为精确对比依据】与 A 星（K 型）构成密近双星，互绕周期约 41 天；本表取 Kepler-16 B = 红矮星伴星（环双星行星为 Kepler-16 b，编号 kepler_16b，是另一天体）"
     },
     {
       "id": "procyon_b",
@@ -12263,7 +12294,7 @@
       "data_source": "llm_doubao",
       "data_verified": false,
       "tagline_en": "The third brightest white dwarf",
-      "note": "南河三双星系统的白矮星伴星"
+      "note": "【未核实估算：核心物理量缺权威实测源，不作为精确对比依据】南河三双星系统的白矮星伴星"
     },
     {
       "id": "trappist_1_b",
@@ -16677,6 +16708,2606 @@
       "image_source": "programmatic",
       "image_locked": false,
       "tagline_en": "Irregular moon of Neptune, mean diameter ~60 km"
+    },
+    {
+      "id": "dc_0003_50",
+      "name": "DC 0003-50 星系团",
+      "name_en": "DC 0003-50",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 1.37 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 1.37 million light-years",
+      "physical": {
+        "mass_kg": 18691617999999998962591050404919892334608384,
+        "radius_km": 12959845842263740416,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 452705052,
+      "constellation": null,
+      "subtype": "星系团",
+      "members": "约 98 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 1.37 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 9.4 万亿倍太阳质量（动力学推算）；距离取共动距离约 138.8 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/dc_0003_50.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "abell_0119",
+      "name": "阿贝尔119星系团",
+      "name_en": "Abell 119",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 1.37 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 1.37 million light-years",
+      "physical": {
+        "mass_kg": 18492770999999999105323064686290986554359808,
+        "radius_km": 12959845842263740416,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 577949101,
+      "constellation": null,
+      "subtype": "星系团",
+      "members": "约 27 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 1.37 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 9.3 万亿倍太阳质量（动力学推算）；距离取共动距离约 177.2 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/abell_0119.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "abell_2877",
+      "name": "阿贝尔2877星系团",
+      "name_en": "Abell 2877",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 4.47 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 4.47 million light-years",
+      "physical": {
+        "mass_kg": 648241220000000000159088214033216205681065984,
+        "radius_km": 42273782866431729664,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 302020806,
+      "constellation": null,
+      "subtype": "星系团",
+      "members": "约 34 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 4.47 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 326.0 万亿倍太阳质量（动力学推算）；距离取共动距离约 92.6 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/abell_2877.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "abell_0193b",
+      "name": "阿贝尔193B星系团",
+      "name_en": "Abell 193B",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 1.24 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 1.24 million light-years",
+      "physical": {
+        "mass_kg": 12925055000000000625939385993921074909151232,
+        "radius_km": 11725574809667194880,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 95889975,
+      "constellation": null,
+      "subtype": "星系团",
+      "members": "约 49 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 1.24 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 6.5 万亿倍太阳质量（动力学推算）；距离取共动距离约 29.4 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/abell_0193b.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "abell_0168a",
+      "name": "阿贝尔168A星系团",
+      "name_en": "Abell 168A",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 3.16 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 3.16 million light-years",
+      "physical": {
+        "mass_kg": 228674049999999989362748447810395734777266176,
+        "radius_km": 29931072540466262016,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 224395588,
+      "constellation": null,
+      "subtype": "星系团",
+      "members": "约 39 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 3.16 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 115.0 万亿倍太阳质量（动力学推算）；距离取共动距离约 68.8 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/abell_0168a.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "abell_0262",
+      "name": "阿贝尔262星系团",
+      "name_en": "Abell 262",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 3.46 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 3.46 million light-years",
+      "physical": {
+        "mass_kg": 295685489000000003159061599257350727677247488,
+        "radius_km": 32708182363808493568,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 206130831,
+      "constellation": null,
+      "subtype": "星系团",
+      "members": "约 69 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 3.46 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 148.7 万亿倍太阳质量（动力学推算）；距离取共动距离约 63.2 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/abell_0262.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "abell_0400",
+      "name": "阿贝尔400星系团",
+      "name_en": "Abell 400",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 4.40 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 4.40 million light-years",
+      "physical": {
+        "mass_kg": 614039535999999994998433727579917813899329536,
+        "radius_km": 41656647350133456896,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 312131653,
+      "constellation": null,
+      "subtype": "星系团",
+      "members": "约 41 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 4.40 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 308.8 万亿倍太阳质量（动力学推算）；距离取共动距离约 95.7 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/abell_0400.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "abell_0426",
+      "name": "英仙座星系团",
+      "name_en": "Abell 426 (Perseus Cluster)",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 5.38 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 5.38 million light-years",
+      "physical": {
+        "mass_kg": 1122292467999999937184534967169709163197497344,
+        "radius_km": 50913680094607556608,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 229614090,
+      "constellation": "英仙座",
+      "subtype": "星系团",
+      "members": "约 22 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 5.38 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 564.4 万亿倍太阳质量（动力学推算）；距离取共动距离约 70.4 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/abell_0426.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "fornax_cluster",
+      "name": "天炉座星系团",
+      "name_en": "Fornax Cluster",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 2.28 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 2.28 million light-years",
+      "physical": {
+        "mass_kg": 84112280999999996569599766107519790404861952,
+        "radius_km": 21599743070439567360,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 60665086,
+      "constellation": "天炉座",
+      "subtype": "星系团",
+      "members": "约 57 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 2.28 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 42.3 万亿倍太阳质量（动力学推算）；距离取共动距离约 18.6 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/fornax_cluster.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "eridanus_cluster",
+      "name": "波江座星系团",
+      "name_en": "Eridanus Cluster",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 1.92 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 1.92 million light-years",
+      "physical": {
+        "mass_kg": 51899066999999994933385293982031556022108160,
+        "radius_km": 18205497730799065088,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 67840527,
+      "constellation": "波江座",
+      "subtype": "星系团",
+      "members": "约 20 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 1.92 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 26.1 万亿倍太阳质量（动力学推算）；距离取共动距离约 20.8 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/eridanus_cluster.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "abell_0496",
+      "name": "阿贝尔496星系团",
+      "name_en": "Abell 496",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 2.67 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 2.67 million light-years",
+      "physical": {
+        "mass_kg": 137999818000000014834465702983445902211940352,
+        "radius_km": 25302556168229208064,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 443246517,
+      "constellation": null,
+      "subtype": "星系团",
+      "members": "约 23 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 2.67 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 69.4 万亿倍太阳质量（动力学推算）；距离取共动距离约 135.9 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/abell_0496.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "abell_0539",
+      "name": "阿贝尔539星系团",
+      "name_en": "Abell 539",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 4.57 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 4.57 million light-years",
+      "physical": {
+        "mass_kg": 694970264999999974044705093623290713434226688,
+        "radius_km": 43199486140879134720,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 397910781,
+      "constellation": null,
+      "subtype": "星系团",
+      "members": "约 35 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 4.57 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 349.5 万亿倍太阳质量（动力学推算）；距离取共动距离约 122.0 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/abell_0539.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "abell_3341",
+      "name": "阿贝尔3341星系团",
+      "name_en": "Abell 3341",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 1.50 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 1.50 million light-years",
+      "physical": {
+        "mass_kg": 23861639999999997727438757660031992419319808,
+        "radius_km": 14194116874860290048,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 477819093,
+      "constellation": null,
+      "subtype": "星系团",
+      "members": "约 16 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 1.50 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 12.0 万亿倍太阳质量（动力学推算）；距离取共动距离约 146.5 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/abell_3341.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "abell_0548e",
+      "name": "阿贝尔548E星系团",
+      "name_en": "Abell 548E",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 1.83 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 1.83 million light-years",
+      "physical": {
+        "mass_kg": 44939422000000002404885872400780403511656448,
+        "radius_km": 17279794456351657984,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 521850204,
+      "constellation": null,
+      "subtype": "星系团",
+      "members": "约 12 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 1.83 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 22.6 万亿倍太阳质量（动力学推算）；距离取共动距离约 160.0 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/abell_0548e.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "abell_3391",
+      "name": "阿贝尔3391星系团",
+      "name_en": "Abell 3391",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 1.17 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 1.17 million light-years",
+      "physical": {
+        "mass_kg": 11533125999999999149183407392758184649162752,
+        "radius_km": 11108439293368922112,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 691125364,
+      "constellation": null,
+      "subtype": "星系团",
+      "members": "约 11 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 1.17 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 5.8 万亿倍太阳质量（动力学推算）；距离取共动距离约 211.9 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/abell_3391.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "cancer_cluster",
+      "name": "巨蟹座星系团",
+      "name_en": "Cancer Cluster (Abell 576)",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 2.71 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 2.71 million light-years",
+      "physical": {
+        "mass_kg": 143965228000000005600745117400791976022900736,
+        "radius_km": 25611123926378344448,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 222764806,
+      "constellation": "巨蟹座",
+      "subtype": "星系团",
+      "members": "约 8 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 2.71 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 72.4 万亿倍太阳质量（动力学推算）；距离取共动距离约 68.3 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/cancer_cluster.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "hydra_cluster",
+      "name": "长蛇座星系团",
+      "name_en": "Hydra Cluster (Abell 1060)",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 3.95 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 3.95 million light-years",
+      "physical": {
+        "mass_kg": 439451869999999966812577395236584451349676032,
+        "radius_km": 37336698736045539328,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 140573399,
+      "constellation": "长蛇座",
+      "subtype": "星系团",
+      "members": "约 50 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 3.95 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 221.0 万亿倍太阳质量（动力学推算）；距离取共动距离约 43.1 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/hydra_cluster.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "abell_1367",
+      "name": "阿贝尔1367星系团",
+      "name_en": "Abell 1367",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 4.66 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 4.66 million light-years",
+      "physical": {
+        "mass_kg": 732552347999999959447754787297956654892449792,
+        "radius_km": 44125189415326547968,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 301694649,
+      "constellation": null,
+      "subtype": "星系团",
+      "members": "约 26 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 4.66 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 368.4 万亿倍太阳质量（动力学推算）；距离取共动距离约 92.5 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/abell_1367.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "abell_1541c",
+      "name": "阿贝尔1541C星系团",
+      "name_en": "Abell 1541C",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 1.92 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 1.92 million light-years",
+      "physical": {
+        "mass_kg": 50705985000000000741537536811779220937113600,
+        "radius_km": 18205497730799065088,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 51532708,
+      "constellation": null,
+      "subtype": "星系团",
+      "members": "约 9 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 1.92 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 25.5 万亿倍太阳质量（动力学推算）；距离取共动距离约 15.8 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/abell_1541c.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "abell_1541a",
+      "name": "阿贝尔1541A星系团",
+      "name_en": "Abell 1541A",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 2.02 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 2.02 million light-years",
+      "physical": {
+        "mass_kg": 59852946999999999127625037010229986425044992,
+        "radius_km": 19131201005246476288,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 338876476,
+      "constellation": null,
+      "subtype": "星系团",
+      "members": "约 43 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 2.02 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 30.1 万亿倍太阳质量（动力学推算）；距离取共动距离约 103.9 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/abell_1541a.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "abell_3526f",
+      "name": "阿贝尔3526F星系团",
+      "name_en": "Abell 3526F",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 1.60 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 1.60 million light-years",
+      "physical": {
+        "mass_kg": 29628203000000001015850579212551909441273856,
+        "radius_km": 15119820149307699200,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 154924279,
+      "constellation": "半人马座",
+      "subtype": "星系团",
+      "members": "约 50 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 1.60 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 14.9 万亿倍太阳质量（动力学推算）；距离取共动距离约 47.5 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/abell_3526f.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "abell_3526b",
+      "name": "阿贝尔3526B星系团",
+      "name_en": "Abell 3526B",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 6.10 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 6.10 million light-years",
+      "physical": {
+        "mass_kg": 1632136176000000135720308263867628937755492352,
+        "radius_km": 57702170773888565248,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 168622847,
+      "constellation": "半人马座",
+      "subtype": "星系团",
+      "members": "约 14 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 6.10 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 820.8 万亿倍太阳质量（动力学推算）；距离取共动距离约 51.7 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/abell_3526b.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "abell_1631",
+      "name": "阿贝尔1631星系团",
+      "name_en": "Abell 1631",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 0.72 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 0.72 million light-years",
+      "physical": {
+        "mass_kg": 2783857999999999858661858988875093272166400,
+        "radius_km": 6788490679281007616,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 640897282,
+      "constellation": null,
+      "subtype": "星系团",
+      "members": "约 24 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 0.72 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 1.4 万亿倍太阳质量（动力学推算）；距离取共动距离约 196.5 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/abell_1631.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "abell_1644",
+      "name": "阿贝尔1644星系团",
+      "name_en": "Abell 1644",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 1.14 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 1.14 million light-years",
+      "physical": {
+        "mass_kg": 10538890999999999862843478799613655747919872,
+        "radius_km": 10799871535219783680,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 637635718,
+      "constellation": null,
+      "subtype": "星系团",
+      "members": "约 15 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 1.14 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 5.3 万亿倍太阳质量（动力学推算）；距离取共动距离约 195.5 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/abell_1644.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "coma_cluster",
+      "name": "后发座星系团",
+      "name_en": "Coma Cluster",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 5.61 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 5.61 million light-years",
+      "physical": {
+        "mass_kg": 1280176985999999927842278927733003444241301504,
+        "radius_km": 53073654401651515392,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 322568658,
+      "constellation": "后发座",
+      "subtype": "星系团",
+      "members": "约 82 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 5.61 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 643.8 万亿倍太阳质量（动力学推算）；距离取共动距离约 98.9 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/coma_cluster.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "abell_1736",
+      "name": "阿贝尔1736星系团",
+      "name_en": "Abell 1736",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 3.00 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 3.00 million light-years",
+      "physical": {
+        "mass_kg": 196460836000000007533574604250991898780499968,
+        "radius_km": 28388233749720580096,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 471295966,
+      "constellation": null,
+      "subtype": "星系团",
+      "members": "约 7 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 3.00 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 98.8 万亿倍太阳质量（动力学推算）；距离取共动距离约 144.5 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/abell_1736.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "abell_3558",
+      "name": "阿贝尔3558星系团",
+      "name_en": "Abell 3558",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 2.15 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 2.15 million light-years",
+      "physical": {
+        "mass_kg": 74965318999999998183512265909069024916930560,
+        "radius_km": 20365472037843025920,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 628177183,
+      "constellation": null,
+      "subtype": "星系团",
+      "members": "约 7 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 2.15 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 37.7 万亿倍太阳质量（动力学推算）；距离取共动距离约 192.6 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/abell_3558.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "mkw_08",
+      "name": "MKW 08 星系团",
+      "name_en": "MKW 08",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 2.51 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 2.51 million light-years",
+      "physical": {
+        "mass_kg": 114337024999999994681374223905197867388633088,
+        "radius_km": 23759717377483526144,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 365295143,
+      "constellation": null,
+      "subtype": "星系团",
+      "members": "约 4 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 2.51 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 57.5 万亿倍太阳质量（动力学推算）；距离取共动距离约 112.0 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/mkw_08.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "mkw_03s",
+      "name": "MKW 03s 星系团",
+      "name_en": "MKW 03s",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 1.76 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 1.76 million light-years",
+      "physical": {
+        "mass_kg": 41161328999999997689153908034549544292188160,
+        "radius_km": 16662658940053383168,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 611869365,
+      "constellation": null,
+      "subtype": "星系团",
+      "members": "约 10 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 1.76 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 20.7 万亿倍太阳质量（动力学推算）；距离取共动距离约 187.6 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/mkw_03s.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "abell_2052",
+      "name": "阿贝尔2052星系团",
+      "name_en": "Abell 2052",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 1.30 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 1.30 million light-years",
+      "physical": {
+        "mass_kg": 15708912999999998627691186054725755832631296,
+        "radius_km": 12342710325965469696,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 461511274,
+      "constellation": null,
+      "subtype": "星系团",
+      "members": "约 54 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 1.30 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 7.9 万亿倍太阳质量（动力学推算）；距离取共动距离约 141.5 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/abell_2052.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "abell_2063",
+      "name": "阿贝尔2063星系团",
+      "name_en": "Abell 2063",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 3.75 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 3.75 million light-years",
+      "physical": {
+        "mass_kg": 390933202000000031349749822740258038548004864,
+        "radius_km": 35485292187150721024,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 490539192,
+      "constellation": null,
+      "subtype": "星系团",
+      "members": "约 4 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 3.75 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 196.6 万亿倍太阳质量（动力学推算）；距离取共动距离约 150.4 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/abell_2063.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "hercules_cluster",
+      "name": "武仙座星系团",
+      "name_en": "Hercules Cluster",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 5.51 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 5.51 million light-years",
+      "physical": {
+        "mass_kg": 1235038716999999972621846562458044581116116992,
+        "radius_km": 52147951127204102144,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 483037595,
+      "constellation": "武仙座",
+      "subtype": "星系团",
+      "members": "约 5 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 5.51 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 621.1 万亿倍太阳质量（动力学推算）；距离取共动距离约 148.1 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/hercules_cluster.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "abell_3627",
+      "name": "阿贝尔3627星系团",
+      "name_en": "Abell 3627 (Norma Cluster)",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 6.56 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 6.56 million light-years",
+      "physical": {
+        "mass_kg": 2019490131999999847774824129473695198486724608,
+        "radius_km": 62022119387976474624,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 219503242,
+      "constellation": "矩尺座",
+      "subtype": "星系团",
+      "members": "约 33 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 6.56 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 1015.6 万亿倍太阳质量（动力学推算）；距离取共动距离约 67.3 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/abell_3627.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "abell_2199",
+      "name": "阿贝尔2199星系团",
+      "name_en": "Abell 2199",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 4.44 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 4.44 million light-years",
+      "physical": {
+        "mass_kg": 630941530999999975438572277951093155825713152,
+        "radius_km": 41965215108282597376,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 412261661,
+      "constellation": null,
+      "subtype": "星系团",
+      "members": "约 18 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 4.44 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 317.3 万亿倍太阳质量（动力学推算）；距离取共动距离约 126.4 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/abell_2199.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "oph_cluster",
+      "name": "蛇夫座星系团",
+      "name_en": "Ophiuchus Cluster",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 6.03 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 6.03 million light-years",
+      "physical": {
+        "mass_kg": 1599724115000000012908701956056244857478316032,
+        "radius_km": 57085035257590292480,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 388778402,
+      "constellation": "蛇夫座",
+      "subtype": "星系团",
+      "members": "约 15 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 6.03 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 804.5 万亿倍太阳质量（动力学推算）；距离取共动距离约 119.2 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/oph_cluster.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "abell_s0805",
+      "name": "阿贝尔S0805星系团",
+      "name_en": "Abell S0805",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 3.29 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 3.29 million light-years",
+      "physical": {
+        "mass_kg": 256910323999999964143042262714179255976067072,
+        "radius_km": 31165343573062807552,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 195693827,
+      "constellation": null,
+      "subtype": "星系团",
+      "members": "约 7 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 3.29 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 129.2 万亿倍太阳质量（动力学推算）；距离取共动距离约 60.0 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/abell_s0805.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "abell_3716s",
+      "name": "阿贝尔3716S星系团",
+      "name_en": "Abell 3716S",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 2.74 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 2.74 million light-years",
+      "physical": {
+        "mass_kg": 152515649000000006890908739014116573968334848,
+        "radius_km": 25919691684527480832,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 591647669,
+      "constellation": null,
+      "subtype": "星系团",
+      "members": "约 38 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 2.74 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 76.7 万亿倍太阳质量（动力学推算）；距离取共动距离约 181.4 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/abell_3716s.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "abell_3744",
+      "name": "阿贝尔3744星系团",
+      "name_en": "Abell 3744",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 4.40 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 4.40 million light-years",
+      "physical": {
+        "mass_kg": 622391109999999974148408656337768557880279040,
+        "radius_km": 41656647350133456896,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 494453069,
+      "constellation": null,
+      "subtype": "星系团",
+      "members": "约 24 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 4.40 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 313.0 万亿倍太阳质量（动力学推算）；距离取共动距离约 151.6 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/abell_3744.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "abell_2634",
+      "name": "阿贝尔2634星系团",
+      "name_en": "Abell 2634",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 2.77 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 2.77 million light-years",
+      "physical": {
+        "mass_kg": 154504118999999990608308124775842332981329920,
+        "radius_km": 26228259442676621312,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 406064690,
+      "constellation": null,
+      "subtype": "星系团",
+      "members": "约 6 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 2.77 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 77.7 万亿倍太阳质量（动力学推算）；距离取共动距离约 124.5 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/abell_2634.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
+    },
+    {
+      "id": "abell_2717",
+      "name": "阿贝尔2717星系团",
+      "name_en": "Abell 2717",
+      "category": "structure",
+      "parent": null,
+      "tagline": "2MRS 编目的星系团，维里半径约 0.62 百万光年",
+      "tagline_en": "Galaxy cluster in the 2MRS catalog, virial radius about 0.62 million light-years",
+      "physical": {
+        "mass_kg": 1789622999999999953351910753040426921361408,
+        "radius_km": 5862787404833597440,
+        "density_g_cm3": null,
+        "gravity_m_s2": null,
+        "escape_velocity_km_s": null,
+        "mean_temp_c": null,
+        "surface_pressure_bar": null,
+        "albedo": null
+      },
+      "orbit": {
+        "semimajor_axis_km": null,
+        "orbital_period_days": null,
+        "orbital_velocity_km_s": null,
+        "inclination_deg": null,
+        "eccentricity": null,
+        "obliquity_deg": null,
+        "rotation_period_hours": null
+      },
+      "moons": {
+        "count": null,
+        "notable": []
+      },
+      "rings": null,
+      "magnetic_field": null,
+      "atmosphere": null,
+      "spectral_type": null,
+      "luminosity_w": null,
+      "distance_ly": 640897282,
+      "constellation": null,
+      "subtype": "星系团",
+      "members": "约 10 个成员星系",
+      "note": "半径取 2MRS 星系群表的 R200 维里半径约 0.62 百万光年（引力束缚边界，非可见光学边界）；质量取 M200 维里质量约 0.9 万亿倍太阳质量（动力学推算）；距离取共动距离约 196.5 百万秒差距。均为星表给出的推算量，非直接实测，用于数量级对比，不作为精确值。",
+      "discovery": {
+        "known_since": null,
+        "discoverer": null,
+        "year": null
+      },
+      "sources": [
+        "2mrs_lambert2020"
+      ],
+      "verified": "2026-12-08",
+      "article": null,
+      "image": "assets/planets/abell_2717.webp",
+      "source_dates": {
+        "2mrs_lambert2020": "2026-12-08"
+      },
+      "image_credit": "程序化示意图（星系团模板）",
+      "image_url": null,
+      "image_locked": false,
+      "srcs": [
+        "2mrs_lambert2020"
+      ],
+      "image_source": "programmatic",
+      "data_source": "catalog_2mrs",
+      "data_verified": true
     }
   ],
   "source_registry": {
@@ -17367,6 +19998,10 @@
     "wiki_epsilon_lyrae": {
       "name": "Wikipedia · Epsilon Lyrae",
       "url": "https://en.wikipedia.org/wiki/Epsilon_Lyrae"
+    },
+    "2mrs_lambert2020": {
+      "name": "2MRS Galaxy Group Catalog (Lambert et al. 2020)",
+      "url": "https://github.com/TrystanScottLambert/2MRS_GroupCatalog_Dash"
     }
   }
 }
