@@ -3,7 +3,7 @@
     "name": "星野天体数据库",
     "version": "1.0.0",
     "updated": "2026-12-07",
-    "object_count": 272,
+    "object_count": 270,
     "license_note": "数值数据整理自 NASA 公开资料（公共领域）；一句话简介为本站原创撰写。",
     "primary_sources": [
       "NASA NSSDC Planetary Fact Sheet（八大行星+冥王星，2025-03-18 更新）https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
@@ -5291,71 +5291,6 @@
       "tagline_en": "The home supercluster of the Milky Way, a basin of 100,000 galaxies"
     },
     {
-      "id": "great_attractor",
-      "name": "巨引源",
-      "name_en": "Great Attractor",
-      "category": "structure",
-      "parent": "laniakea",
-      "tagline": "隐匿在银河盘面背后的引力深渊，牵引着本超星系团",
-      "physical": {
-        "mass_kg": 1.9884e+46,
-        "radius_km": 1.89214e+21,
-        "density_g_cm3": null,
-        "gravity_m_s2": null,
-        "escape_velocity_km_s": null,
-        "mean_temp_c": null,
-        "surface_pressure_bar": null,
-        "albedo": null
-      },
-      "orbit": {
-        "semimajor_axis_km": null,
-        "orbital_period_days": null,
-        "orbital_velocity_km_s": null,
-        "inclination_deg": null,
-        "eccentricity": null,
-        "obliquity_deg": null,
-        "rotation_period_hours": null
-      },
-      "moons": {
-        "count": null,
-        "notable": []
-      },
-      "rings": null,
-      "magnetic_field": null,
-      "atmosphere": null,
-      "spectral_type": null,
-      "luminosity_w": null,
-      "distance_ly": 200000000.0,
-      "constellation": "矩尺座 / 南三角座",
-      "subtype": "引力异常区域",
-      "members": null,
-      "note": "区域尺度约 4 亿光年；位于银河隐匿带（Zone of Avoidance）后方，通过星系本动速度发现。中心近矩尺座星系团（ACO 3627）；质量构成仍有争议。",
-      "discovery": {
-        "known_since": "1987 年（Dressler 命名）",
-        "discoverer": null,
-        "year": null
-      },
-      "sources": [
-        "wiki_attractor"
-      ],
-      "verified": "2026-10-24",
-      "article": null,
-      "image": "assets/planets/great_attractor.webp",
-      "source_dates": {
-        "wiki_attractor": "2026-10-24"
-      },
-      "image_credit": "程序化示意图",
-      "image_url": null,
-      "image_locked": true,
-      "srcs": [
-        "wiki_attractor"
-      ],
-      "image_source": "programmatic",
-      "data_source": "manual",
-      "data_verified": false,
-      "tagline_en": "The gravitational abyss behind the Milky Way disk, pulling the Local Supercluster"
-    },
-    {
       "id": "hercules_corona_wall",
       "name": "武仙-北冕座长城",
       "name_en": "Hercules–Corona Borealis Great Wall",
@@ -5421,71 +5356,6 @@
       "tagline_en": "One of the largest known cosmic structures, a galaxy wall spanning billions of light-years"
     },
     {
-      "id": "cmb",
-      "name": "宇宙微波背景",
-      "name_en": "Cosmic Microwave Background",
-      "category": "structure",
-      "parent": "observable_universe",
-      "tagline": "大爆炸的余晖，宇宙最古老的光（最后散射面）",
-      "physical": {
-        "mass_kg": null,
-        "radius_km": 4.3235399e+23,
-        "density_g_cm3": null,
-        "gravity_m_s2": null,
-        "escape_velocity_km_s": null,
-        "mean_temp_c": -270.425,
-        "surface_pressure_bar": null,
-        "albedo": null
-      },
-      "orbit": {
-        "semimajor_axis_km": null,
-        "orbital_period_days": null,
-        "orbital_velocity_km_s": null,
-        "inclination_deg": null,
-        "eccentricity": null,
-        "obliquity_deg": null,
-        "rotation_period_hours": null
-      },
-      "moons": {
-        "count": null,
-        "notable": []
-      },
-      "rings": null,
-      "magnetic_field": null,
-      "atmosphere": null,
-      "spectral_type": null,
-      "luminosity_w": null,
-      "distance_ly": 45700000000.0,
-      "constellation": null,
-      "subtype": "宇宙微波背景辐射（最后散射面）",
-      "members": null,
-      "note": "共动距离约 457 亿光年；温度 2.725 K，起伏仅约 10⁻⁵，这些起伏是今天所有星系结构的种子。",
-      "discovery": {
-        "known_since": "1965 年（Penzias & Wilson 发现）",
-        "discoverer": null,
-        "year": null
-      },
-      "sources": [
-        "wiki_cmb"
-      ],
-      "verified": "2026-10-24",
-      "article": null,
-      "image": "assets/planets/cmb.webp",
-      "source_dates": {
-        "wiki_cmb": "2026-10-24"
-      },
-      "image_credit": "ESA/NASA · Planck 卫星全天图（2013 年发布）",
-      "image_url": "https://images.nasa.gov/details/PIA16873",
-      "image_locked": true,
-      "srcs": [
-        "wiki_cmb"
-      ],
-      "image_source": "nasa",
-      "data_source": "manual",
-      "data_verified": false,
-      "tagline_en": "The afterglow of the Big Bang, the oldest light in the universe (last scattering surface)"
-    },
-    {
       "id": "observable_universe",
       "name": "可观测宇宙",
       "name_en": "Observable Universe",
@@ -5535,12 +5405,12 @@
       ],
       "verified": "2026-10-24",
       "article": null,
-      "image": "assets/planets/observable_universe.webp",
+      "image": "assets/planets/cmb.webp",
       "source_dates": {
         "wiki_obsuniverse": "2026-10-24"
       },
-      "image_credit": "ESA/NASA · Planck 卫星与宇宙微波背景（艺术概念图）",
-      "image_url": "https://images.nasa.gov/details/PIA17449",
+      "image_credit": "ESA/NASA · Planck 卫星全天图（2013 年发布）",
+      "image_url": "https://images.nasa.gov/details/PIA16873",
       "image_locked": true,
       "srcs": [
         "wiki_obsuniverse"

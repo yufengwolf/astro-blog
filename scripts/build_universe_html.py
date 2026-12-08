@@ -309,7 +309,7 @@ document.addEventListener('DOMContentLoaded', function () {
       id: 'c.uncategorized',
       name: '暂未分类', name_en: 'Uncategorized',
       type: '未归类现象', category: '其他',
-      info: '宇宙微波背景、遥远类星体与活动星系核等并非引力束缚结构、也没有稳定上级结构，暂置于此待后续归类。',
+      info: '遥远类星体与活动星系核等并非引力束缚结构、也没有稳定上级结构，暂置于此待后续归类。',
       children: NS
     }]);
   }

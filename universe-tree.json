@@ -10,7 +10,7 @@
     "八、type 只写纯粹类型名（光谱型/形态/类别），补充说明与不确定表述一律放 info；category 取自受控词表：宇宙结构/星系/星云/恒星/行星/卫星/星团/矮行星/小行星/彗星/黑洞/其他。顶层 type_i18n / category_i18n 为对应英文词表，全节点共用。",
     "九、双语：每个节点都有 name_en（本站天体镜像自 astro.json.name_en，容器在本文件定义）；alias 为通用编号不翻译。页面按语言切换展示，切换只读取双语字段，不依赖任何名称匹配。",
     "十、归属严格：每个节点的父节点必须反映真实引力从属或包含关系。已确证的精确挂接；无确证依据的放进明确标注「归属未细化」的容器，绝不按类别臆测塞进某个超星系团或旋臂。改任一数据源后随 mkdocs build 自动重生页面。",
-    "十一、非结构区块：不属于引力束缚宇宙结构的内容（如宇宙微波背景、引力波探测事件、遥远类星体/AGN）统一放入顶层 non_structure 数组，由页面单独渲染为「非结构·宇宙学现象」区块，不参与主层级树的搜索/筛选/折叠。"
+    "十一、非结构区块：不属于引力束缚宇宙结构的内容（如引力波探测事件、遥远类星体/AGN）统一放入顶层 non_structure 数组，由页面单独渲染为「非结构·宇宙学现象」区块，不参与主层级树的搜索/筛选/折叠。"
   ],
   "type_i18n": {
     "天然卫星": "Natural Satellite",
@@ -158,7 +158,7 @@
           "name_en": "Laniakea Supercluster",
           "type": "超星系团",
           "category": "宇宙结构",
-          "info": "引力中心为巨引源；包含本星系群、室女座星系团、M81 星系群等",
+          "info": "包含本星系群、室女座星系团、M81 星系群等",
           "source": "Tully et al. 2014",
           "children": [
             {
@@ -2408,15 +2408,6 @@
               "repo_id": "local_group"
             },
             {
-              "id": "great_attractor",
-              "name": "巨引源",
-              "name_en": "Great Attractor",
-              "type": "引力异常区域",
-              "category": "宇宙结构",
-              "info": "拉尼亚凯亚的引力中心",
-              "repo_id": "great_attractor"
-            },
-            {
               "id": "c.m51-group",
               "name": "M51星系群",
               "name_en": "M51 Group",
@@ -2502,7 +2493,7 @@
               "name_en": "Hydra–Centaurus Supercluster",
               "type": "超星系团",
               "category": "宇宙结构",
-              "info": "含巨引源（Great Attractor）方向的本超星系团邻近结构，拉尼亚凯亚的引力邻居。",
+              "info": "本超星系团邻近结构，拉尼亚凯亚的引力邻居。",
               "source": "Tully 2014"
             },
             {
@@ -2511,7 +2502,7 @@
               "name_en": "Norma Supercluster",
               "type": "超星系团",
               "category": "宇宙结构",
-              "info": "南天矩尺座方向，靠近银河系隐匿带，含巨引源核心区。",
+              "info": "南天矩尺座方向，靠近银河系隐匿带，含大尺度引力异常区。",
               "source": "Tully 2014"
             },
             {
@@ -2685,7 +2676,7 @@
                   "name_en": "Centaurus Cluster (Abell 3526)",
                   "type": "富星系团",
                   "category": "宇宙结构",
-                  "info": "半人马座方向的富星系团，邻近巨引源。",
+                  "info": "半人马座方向的富星系团。",
                   "source": "NASA/IPAC"
                 },
                 {
@@ -3010,15 +3001,6 @@
           "repo_id": "phoenix_a"
         }
       ]
-    },
-    {
-      "id": "cmb",
-      "name": "宇宙微波背景",
-      "name_en": "Cosmic Microwave Background",
-      "type": "宇宙背景辐射",
-      "category": "宇宙结构",
-      "info": "大爆炸后约 38 万年的最后散射面",
-      "repo_id": "cmb"
     }
   ],
   "repo_id": "observable_universe"

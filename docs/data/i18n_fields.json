@@ -447,22 +447,11 @@
       "image_credit": "Procedural Schematic",
       "members": "~100,000 galaxies"
     },
-    "great_attractor": {
-      "subtype": "Gravitational anomaly region",
-      "note": "Region scale ~400 million light-years; lies behind the Zone of Avoidance, discovered via galaxy peculiar velocities. Centered near the Norma Cluster (ACO 3627); its mass composition remains debated.",
-      "constellation": "Norma / Triangulum Australe",
-      "image_credit": "Procedural Schematic"
-    },
     "hercules_corona_wall": {
       "subtype": "Cosmic Wall (galaxy filamentary structure)",
       "note": "Diameter ~10 billion light-years (comoving scale; size remains debated); discovered in 2013 based on gamma-ray burst distribution.",
       "constellation": "Hercules — Corona Borealis",
       "image_credit": "Procedural Schematic"
-    },
-    "cmb": {
-      "subtype": "Cosmic Microwave Background (last scattering surface)",
-      "note": "Comoving distance ~45.7 billion light-years; temperature 2.725 K, fluctuations only ~10⁻⁵, these fluctuations are the seeds of all present-day galaxy structures.",
-      "image_credit": "ESA/NASA · Planck satellite all-sky map (released 2013)"
     },
     "observable_universe": {
       "subtype": "Observable Universe (particle horizon)",
