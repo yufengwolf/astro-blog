@@ -75,6 +75,7 @@
    ├─ stylesheets/site.css   # 含 .solar-embed 嵌入块样式（详情页 3D 可视化块复用）
    ├─ universe-hierarchy.md    # 【生成】宇宙层级思维导图（主题化 MkDocs 页面，JSON 内嵌，中文/EN 切换；导航直接指向）
    └─ assets/planets/*.webp  # 星球贴图（152/152，透明背景 600px）
+   └─ assets/*.webp          # 文章封面与正文插图（文章/对象页引用，全站图片统一 WebP）
 ```
 
 ---
