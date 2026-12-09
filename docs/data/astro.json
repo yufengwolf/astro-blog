@@ -11669,10 +11669,10 @@
       "source_dates": {
         "doubao_astro": "2026-11-11"
       },
-      "image_credit": "AI 生成",
+      "image_credit": "程序化示意图",
       "image_url": null,
       "image_locked": false,
-      "image_source": null,
+      "image_source": "doubao_template",
       "data_source": "llm_doubao",
       "data_verified": false,
       "tagline_en": "Distant red dwarf in Capella system",
@@ -11731,10 +11731,10 @@
       "source_dates": {
         "doubao_astro": "2026-11-11"
       },
-      "image_credit": "AI 生成",
+      "image_credit": "程序化示意图",
       "image_url": null,
       "image_locked": false,
-      "image_source": null,
+      "image_source": "doubao_template",
       "data_source": "llm_doubao",
       "data_verified": false,
       "tagline_en": "Faint red dwarf companion of Capella",
@@ -11979,10 +11979,10 @@
       "source_dates": {
         "doubao_astro": "2026-11-11"
       },
-      "image_credit": "AI 生成",
+      "image_credit": "程序化示意图",
       "image_url": null,
       "image_locked": false,
-      "image_source": null,
+      "image_source": "doubao_template",
       "data_source": "llm_doubao",
       "data_verified": false,
       "tagline_en": "Red dwarf companion of Castor B",
@@ -12227,10 +12227,10 @@
       "source_dates": {
         "doubao_astro": "2026-11-11"
       },
-      "image_credit": "AI 生成",
+      "image_credit": "程序化示意图",
       "image_url": null,
       "image_locked": false,
-      "image_source": null,
+      "image_source": "doubao_template",
       "data_source": "llm_doubao",
       "data_verified": false,
       "tagline_en": "M-type companion of the Kepler-16 binary",
@@ -13052,14 +13052,14 @@
       ],
       "verified": "2026-11-12",
       "article": null,
-      "image": null,
+      "image": "assets/planets/sirius.webp",
       "source_dates": {
         "wiki_sirius": "2026-11-12"
       },
-      "image_credit": null,
+      "image_credit": "程序化示意图（成员星模板合成）",
       "image_url": null,
       "image_locked": false,
-      "image_source": null,
+      "image_source": "programmatic",
       "data_source": "manual",
       "data_verified": false,
       "note": "【2026-11-12 聚星系统扩充：成员构成与参数据 Wikipedia / Gaia 视差核对，未引入轨道根数】"
@@ -13115,15 +13115,15 @@
       ],
       "verified": "2026-11-12",
       "article": null,
-      "image": null,
+      "image": "assets/planets/alpha_centauri.webp",
       "source_dates": {
         "wiki_alpha_centauri": "2026-11-12",
         "wiki_proxima": "2026-11-12"
       },
-      "image_credit": null,
+      "image_credit": "程序化示意图（成员星模板合成）",
       "image_url": null,
       "image_locked": false,
-      "image_source": null,
+      "image_source": "programmatic",
       "data_source": "manual",
       "data_verified": false,
       "note": "【2026-11-12 聚星系统扩充：成员构成与参数据 Wikipedia / Gaia 视差核对，未引入轨道根数】"
@@ -13178,14 +13178,14 @@
       ],
       "verified": "2026-11-12",
       "article": null,
-      "image": null,
+      "image": "assets/planets/kepler_16.webp",
       "source_dates": {
         "wiki_kepler16": "2026-11-12"
       },
-      "image_credit": null,
+      "image_credit": "程序化示意图（成员星模板合成）",
       "image_url": null,
       "image_locked": false,
-      "image_source": null,
+      "image_source": "programmatic",
       "data_source": "manual",
       "data_verified": false,
       "note": "【2026-11-12 聚星系统扩充：成员构成与参数据 Wikipedia / Gaia 视差核对，未引入轨道根数】"
@@ -13240,14 +13240,14 @@
       ],
       "verified": "2026-11-12",
       "article": null,
-      "image": null,
+      "image": "assets/planets/eridani_40.webp",
       "source_dates": {
         "wiki_40_eridani": "2026-11-12"
       },
-      "image_credit": null,
+      "image_credit": "程序化示意图（成员星模板合成）",
       "image_url": null,
       "image_locked": false,
-      "image_source": null,
+      "image_source": "programmatic",
       "data_source": "manual",
       "data_verified": false,
       "note": "【2026-11-12 聚星系统扩充：成员构成与参数据 Wikipedia / Gaia 视差核对，未引入轨道根数】"
@@ -13302,14 +13302,14 @@
       ],
       "verified": "2026-11-12",
       "article": null,
-      "image": null,
+      "image": "assets/planets/epsilon_lyrae.webp",
       "source_dates": {
         "wiki_epsilon_lyrae": "2026-11-12"
       },
-      "image_credit": null,
+      "image_credit": "程序化示意图（成员星模板合成）",
       "image_url": null,
       "image_locked": false,
-      "image_source": null,
+      "image_source": "programmatic",
       "data_source": "manual",
       "data_verified": false,
       "note": "【2026-11-12 聚星系统扩充：成员构成与参数据 Wikipedia / Gaia 视差核对，未引入轨道根数】"
@@ -13364,14 +13364,14 @@
       ],
       "verified": "2026-11-12",
       "article": null,
-      "image": null,
+      "image": "assets/planets/eridani_40c.webp",
       "source_dates": {
         "wiki_40_eridani": "2026-11-12"
       },
-      "image_credit": null,
+      "image_credit": "程序化示意图",
       "image_url": null,
       "image_locked": false,
-      "image_source": null,
+      "image_source": "doubao_template",
       "data_source": "manual",
       "data_verified": false,
       "note": "【2026-11-12 聚星系统扩充：成员构成与参数据 Wikipedia / Gaia 视差核对，未引入轨道根数】"
@@ -13426,14 +13426,14 @@
       ],
       "verified": "2026-11-12",
       "article": null,
-      "image": null,
+      "image": "assets/planets/epsilon_lyrae_a1.webp",
       "source_dates": {
         "wiki_epsilon_lyrae": "2026-11-12"
       },
-      "image_credit": null,
+      "image_credit": "程序化示意图",
       "image_url": null,
       "image_locked": false,
-      "image_source": null,
+      "image_source": "doubao_template",
       "data_source": "manual",
       "data_verified": false,
       "note": "【2026-11-12 聚星系统扩充：成员构成与参数据 Wikipedia / Gaia 视差核对，未引入轨道根数】"
@@ -13476,7 +13476,7 @@
       "luminosity_w": 3.2155200000000003e+27,
       "distance_ly": 162.0,
       "constellation": "天琴座",
-      "subtype": "主序星",
+      "subtype": "F 型主序星",
       "members": null,
       "discovery": {
         "known_since": null,
@@ -13488,14 +13488,14 @@
       ],
       "verified": "2026-11-12",
       "article": null,
-      "image": null,
+      "image": "assets/planets/epsilon_lyrae_a2.webp",
       "source_dates": {
         "wiki_epsilon_lyrae": "2026-11-12"
       },
-      "image_credit": null,
+      "image_credit": "程序化示意图",
       "image_url": null,
       "image_locked": false,
-      "image_source": null,
+      "image_source": "doubao_template",
       "data_source": "manual",
       "data_verified": false,
       "note": "【2026-11-12 聚星系统扩充：成员构成与参数据 Wikipedia / Gaia 视差核对，未引入轨道根数】"
@@ -13550,14 +13550,14 @@
       ],
       "verified": "2026-11-12",
       "article": null,
-      "image": null,
+      "image": "assets/planets/epsilon_lyrae_b1.webp",
       "source_dates": {
         "wiki_epsilon_lyrae": "2026-11-12"
       },
-      "image_credit": null,
+      "image_credit": "程序化示意图",
       "image_url": null,
       "image_locked": false,
-      "image_source": null,
+      "image_source": "doubao_template",
       "data_source": "manual",
       "data_verified": false,
       "note": "【2026-11-12 聚星系统扩充：成员构成与参数据 Wikipedia / Gaia 视差核对，未引入轨道根数】"
@@ -13612,14 +13612,14 @@
       ],
       "verified": "2026-11-12",
       "article": null,
-      "image": null,
+      "image": "assets/planets/epsilon_lyrae_b2.webp",
       "source_dates": {
         "wiki_epsilon_lyrae": "2026-11-12"
       },
-      "image_credit": null,
+      "image_credit": "程序化示意图",
       "image_url": null,
       "image_locked": false,
-      "image_source": null,
+      "image_source": "doubao_template",
       "data_source": "manual",
       "data_verified": false,
       "note": "【2026-11-12 聚星系统扩充：成员构成与参数据 Wikipedia / Gaia 视差核对，未引入轨道根数】"

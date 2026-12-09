@@ -1144,6 +1144,21 @@
       "subtype": "Irregular galaxy (IB)",
       "constellation": "Sagittarius",
       "note": "Radius is estimated from the OpenNGC MajAx angular diameter (17.38 arcmin) times the Cosmicflows-4 distance (0.46 Mpc), giving about 7,589 light-years in diameter. This is an angular-size × distance estimate, not a direct measurement; galaxy boundaries vary by definition, so use for order-of-magnitude comparison only. No authoritative mass is available; the mass field is left empty."
+    },
+    "eridani_40c": {
+      "subtype": "Red dwarf (M-type flare star)"
+    },
+    "epsilon_lyrae_a1": {
+      "subtype": "A-type main-sequence star"
+    },
+    "epsilon_lyrae_a2": {
+      "subtype": "F-type main-sequence star"
+    },
+    "epsilon_lyrae_b1": {
+      "subtype": "A-type main-sequence star"
+    },
+    "epsilon_lyrae_b2": {
+      "subtype": "A-type main-sequence star (A7V)"
     }
   },
   "meta": {

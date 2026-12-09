@@ -92,6 +92,22 @@ def map_subtype(sub):
         return "blue"
     if "食" in s:  # 大陵五/天琴 β 均为 B 型蓝白主星
         return "blue"
+    # 中文光谱名兜底：很多 subtype 写作「A 型主序星」「红矮星」，
+    # 没有「字母+数字」形式，此前一律落进 yellow，导致 A 型/红矮星配色错误。
+    if "红矮星" in s or "M 型" in s:
+        return "red_dwarf"
+    if "红巨星" in s or "红超巨星" in s or "红特超巨星" in s:
+        return "red_giant"
+    if "A 型" in s or "A型" in s:
+        return "white"
+    if "F 型" in s or "F型" in s:
+        return "yellow_white"
+    if "G 型" in s or "G型" in s:
+        return "yellow"
+    if "K 型" in s or "K型" in s or "橙" in s:
+        return "orange"
+    if "B 型" in s or "B型" in s or "O 型" in s or "O型" in s:
+        return "blue"
     return "yellow"
 
 

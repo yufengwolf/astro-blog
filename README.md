@@ -50,7 +50,7 @@
 │  ├─ check_site_i18n.js # 【全站双语】jsdom 54 项回归（顶栏开关 / 语言持久化 / 可逆恢复 / 署名链接保留 / 对比页）
 │  ├─ check_i18n_coverage.js # 【全站双语】jsdom 5 页英文覆盖率 + 译表漂移检测（当前 100% / 漂移 0）
 │  ├─ translate_fields.py # 【全站双语】把 astro.json 自由文本字段译成英文（增量 / 断点续跑，产出 i18n_fields.json）
-│  ├─ star_types.py      # 恒星 9 光谱型定义 + 映射 + 色相偏移
+│  ├─ star_types.py      # 恒星 9 光谱型定义 + 映射 + 色相偏移（中文光谱名「红矮星 / A 型主序星」按关键词兜底，2026-12-10 修）
 │  ├─ gen_star_types_doubao.py # 每型 1 张豆包 AI 代表图（--sun 生成太阳底图）
 │  ├─ build_star_images.py# 恒星套模板 + limb 圆拟合 + 色相微调
 │  ├─ gen_bigscale_image.py   # 黑洞/星云/星系/星团/结构 程序化生成
