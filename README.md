@@ -38,7 +38,7 @@
 │  ├─ fetch_astro_data.py# 太阳系权威核查: status/--propose/--apply
 │  ├─ nasa_image.py      # NASA 真实影像: <id> <url> 手动安装 / --search / --auto-batch
 │  ├─ lint_data.py       # 数据 lint: 结构+派生量校验（不过则阻断）
-│  ├─ gen_pages.py       # 页面生成器 v2.2（--check 校验同步；HTML 参数表 + 双列 grid；直径口径/单位统一唯一实现；详情页 3D 块按 viz-manifest 条件嵌入；产出 i18n-data.js 的 names/cats/taglines/fields 四表；同时生成 8870 个目录级独立页）
+│  ├─ gen_pages.py       # 页面生成器 v2.3（--check 校验同步；HTML 参数表 + 双列 grid；物理参数分核心直显/进阶折叠；直径口径/单位统一唯一实现；详情页 3D 块按 viz-manifest 条件嵌入；产出 i18n-data.js 的 names/cats/taglines/fields 四表；同时生成 8870 个目录级独立页）
 │  ├─ import_hyg.py      # 【目录级数据】HYG v3.7 → docs/data/catalog-hyg.json（mag≤6.5 + 唯一 HIP；--check 校验同步）
 │  ├─ import_moons.py    # 【卫星扩充】NASA NSSDC 卫星事实表 → astro.json（默认平均半径≥10km，跳过临时编号；--dry-run/--min-radius）
 │  ├─ gen_catalog_images.py # 【目录级图片】9 张光谱型模板 → docs/assets/catalog/*.webp（需 .venv 的 numpy/Pillow）

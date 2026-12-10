@@ -57,6 +57,7 @@
     sectionPhysical: ['物理参数', 'Physical Properties'],
     sectionOrbit: ['轨道参数', 'Orbital Properties'],
     sectionFeatures: ['其他特征', 'Other Features'],
+    sectionAdvanced: ['进阶参数', 'Advanced Properties'],
     thParameter: ['参数', 'Parameter'],
     thValue: ['数值', 'Value'],
     fMass: ['质量', 'Mass'],

@@ -53,7 +53,7 @@ def fen(oid, field):
     return (FIELD_EN.get("objects", {}).get(oid) or {}).get(field)
 
 # 页面版本戳：每次数据/贴图/页面布局批量更新时递增，用于访客（和自己）判断浏览器是否缓存了旧版
-VERSION = "2.2"
+VERSION = "2.3"
 VERIFIED = "2026-10-24"
 SUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
 CAT_ZH = {"star": "恒星", "star_system": "聚星系统", "planet": "行星", "dwarf_planet": "矮行星",
@@ -907,10 +907,23 @@ def build_object(root, o, by_id, order, registry=None):
         phys_rows.append(("距离", fmt_distance(o["distance_ly"])))
     if o.get("constellation"):
         phys_rows.append(("星座", o["constellation"]))
+
+    # P0 分层：核心参数（多大/多重/多远/是什么）直显，专业参数折叠。
+    # 仅按行名把同一份 phys_rows 拆成两组渲染，数据零改动；行名即本函数既有中文标签。
+    CORE_LABELS = {"质量", "平均直径", "直径（等效球径）", "事件视界直径", "距离",
+                   "类型", "恒星类型", "星座"}
+    core_rows = [(k, v) for k, v in phys_rows if k in CORE_LABELS]
+    adv_rows = [(k, v) for k, v in phys_rows if k not in CORE_LABELS]
+
     blocks = []
-    t = table_html(phys_rows, en_map)
-    if t:
-        blocks.append(("物理参数", "physical", t))
+    if core_rows:
+        t = table_html(core_rows, en_map)
+        if t:
+            blocks.append(("物理参数", "physical", t))
+    if adv_rows:
+        t = table_html(adv_rows, en_map)
+        if t:
+            blocks.append(("进阶参数", "advanced", t, True))
 
     orows = [
         ("半长轴", fmt_axis(orb.get("semimajor_axis_km"), o.get("parent"))),
@@ -972,14 +985,24 @@ def build_object(root, o, by_id, order, registry=None):
         L.append("")
         L.append(vb)
         L.append("")
-    # 三张参数表装进同一个 grid：桌面双列、移动单列，消除全宽竖排造成的右侧空白。
+    # 参数表装进同一个 grid：桌面双列、移动单列。进阶块用 <details> 默认折叠。
     # 输出为单个 raw HTML 块（块内不插空行，否则 Python-Markdown 会提前结束 HTML 块）。
     if blocks:
         L.append('<div class="obj-data-grid">')
-        for title, anchor, t in blocks:
+        for block in blocks:
+            title, anchor, t = block[:3]
+            folded = len(block) > 3 and block[3]
             L.append('<section class="obj-data-block">')
             L.append(f'<h2 id="{anchor}">{title}</h2>')
-            L.extend(t)
+            if folded:
+                L.append('<details class="obj-advanced">'
+                         '<summary><span class="obj-advanced-arrow" aria-hidden="true">▸</span>'
+                         '<span data-en="Show density, gravity, temperature and more">'
+                         '展开密度 / 重力 / 温度等</span></summary>')
+                L.extend(t)
+                L.append('</details>')
+            else:
+                L.extend(t)
             L.append('</section>')
         L.append('</div>')
         L.append("")

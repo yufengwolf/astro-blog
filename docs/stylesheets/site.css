@@ -503,6 +503,37 @@
   border-bottom: 1px solid var(--md-default-fg-color--lightest);
 }
 .obj-data-block .table-scroll { border-radius: 0; }
+/* P0 进阶参数折叠：清掉 Material details 默认蓝框/箭头，无边框纯文字 */
+.obj-data-block details.obj-advanced {
+  margin-top: 0.3rem;
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+}
+.obj-data-block details.obj-advanced > summary {
+  cursor: pointer;
+  font-size: 0.86rem;
+  color: var(--md-primary-fg-color);
+  padding: 0.3rem 0;
+  list-style: none;
+  display: list-item;
+  white-space: normal;
+  background: transparent !important;
+}
+.obj-data-block details.obj-advanced > summary::-webkit-details-marker { display: none; }
+.obj-data-block details.obj-advanced > summary::marker { content: ""; }
+/* Material 默认给 details summary 注入圆形箭头与底色，一律清除 */
+.obj-data-block details.obj-advanced > summary::before,
+.obj-data-block details.obj-advanced > summary::after { display: none !important; content: none !important; }
+.obj-advanced-arrow {
+  display: inline-block;
+  color: var(--md-primary-fg-color);
+  margin-right: 0.3rem;
+  transition: transform 0.15s ease;
+}
+.obj-data-block details.obj-advanced[open] > summary { margin-bottom: 0.4rem; }
+.obj-data-block details.obj-advanced[open] > summary .obj-advanced-arrow { transform: rotate(90deg); }
 .obj-parent {
   font-size: 0.84rem;
   color: var(--md-default-fg-color--light);
