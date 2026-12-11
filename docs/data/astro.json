@@ -101,9 +101,10 @@
         "mean_temp_c": 167,
         "surface_pressure_bar": null,
         "albedo": 0.142,
-        "albedo_bond": 0.068,
-        "albedo_geometric": 0.142,
-        "mean_temp_c_bb": 166.45
+        "variants": {
+          "albedo_bond": 0.068,
+          "effective_temp_c": 166.45
+        }
       },
       "orbit": {
         "semimajor_axis_km": 57910000,
@@ -159,9 +160,10 @@
         "mean_temp_c": 464,
         "surface_pressure_bar": 92,
         "albedo": 0.689,
-        "albedo_bond": 0.77,
-        "albedo_geometric": 0.689,
-        "mean_temp_c_bb": -46.55
+        "variants": {
+          "albedo_bond": 0.77,
+          "effective_temp_c": -46.55
+        }
       },
       "orbit": {
         "semimajor_axis_km": 108210000,
@@ -217,9 +219,10 @@
         "mean_temp_c": 15,
         "surface_pressure_bar": 1,
         "albedo": 0.294,
-        "albedo_geometric": 0.434,
-        "albedo_bond": 0.294,
-        "mean_temp_c_bb": -19.15
+        "variants": {
+          "albedo_bond": 0.294,
+          "effective_temp_c": -19.15
+        }
       },
       "orbit": {
         "semimajor_axis_km": 149600000,
@@ -278,9 +281,10 @@
         "mean_temp_c": -59,
         "surface_pressure_bar": 0.00636,
         "albedo": 0.25,
-        "albedo_bond": 0.25,
-        "mean_temp_c_bb": -63.35,
-        "albedo_geometric": 0.17
+        "variants": {
+          "albedo_bond": 0.25,
+          "effective_temp_c": -63.35
+        }
       },
       "orbit": {
         "semimajor_axis_km": 227956000,
@@ -339,9 +343,10 @@
         "mean_temp_c": -110,
         "surface_pressure_bar": null,
         "albedo": 0.343,
-        "albedo_bond": 0.343,
-        "mean_temp_c_bb": -163.25,
-        "albedo_geometric": 0.538
+        "variants": {
+          "albedo_bond": 0.343,
+          "effective_temp_c": -163.25
+        }
       },
       "orbit": {
         "semimajor_axis_km": 778479000,
@@ -402,9 +407,10 @@
         "mean_temp_c": -140,
         "surface_pressure_bar": null,
         "albedo": 0.342,
-        "albedo_bond": 0.342,
-        "mean_temp_c_bb": -192.15,
-        "albedo_geometric": 0.499
+        "variants": {
+          "albedo_bond": 0.342,
+          "effective_temp_c": -192.15
+        }
       },
       "orbit": {
         "semimajor_axis_km": 1432041000,
@@ -464,9 +470,10 @@
         "mean_temp_c": -195,
         "surface_pressure_bar": null,
         "albedo": 0.3,
-        "albedo_bond": 0.3,
-        "mean_temp_c_bb": -215.05,
-        "albedo_geometric": 0.488
+        "variants": {
+          "albedo_bond": 0.3,
+          "effective_temp_c": -215.05
+        }
       },
       "orbit": {
         "semimajor_axis_km": 2867000000,
@@ -526,9 +533,10 @@
         "mean_temp_c": -200,
         "surface_pressure_bar": null,
         "albedo": 0.29,
-        "albedo_bond": 0.29,
-        "mean_temp_c_bb": -226.55,
-        "albedo_geometric": 0.442
+        "variants": {
+          "albedo_bond": 0.29,
+          "effective_temp_c": -226.55
+        }
       },
       "orbit": {
         "semimajor_axis_km": 4515000000,
@@ -586,10 +594,11 @@
         "mean_temp_c": -225,
         "surface_pressure_bar": 1.3e-05,
         "albedo": 0.52,
-        "albedo_bond": 0.72,
-        "albedo_geometric": 0.52,
-        "mean_temp_c_bb": -235.65,
-        "mean_temp_c_surface": -242.15
+        "variants": {
+          "albedo_bond": 0.72,
+          "effective_temp_c": -235.65,
+          "surface_temp_c": -242.15
+        }
       },
       "orbit": {
         "semimajor_axis_km": 5906376272,
@@ -646,8 +655,7 @@
         "escape_velocity_km_s": 0.51,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.09,
-        "albedo_geometric": 0.09
+        "albedo": 0.09
       },
       "orbit": {
         "semimajor_axis_km": 413700000,
@@ -844,9 +852,10 @@
         "mean_temp_c": -20,
         "surface_pressure_bar": 3e-15,
         "albedo": 0.12,
-        "albedo_bond": 0.11,
-        "mean_temp_c_bb": -2.75,
-        "albedo_geometric": 0.12
+        "variants": {
+          "albedo_bond": 0.11,
+          "effective_temp_c": -2.75
+        }
       },
       "orbit": {
         "semimajor_axis_km": 384400,
@@ -901,8 +910,7 @@
         "escape_velocity_km_s": 0.0114,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.07,
-        "albedo_geometric": 0.07
+        "albedo": 0.07
       },
       "orbit": {
         "semimajor_axis_km": 9378,
@@ -957,8 +965,7 @@
         "escape_velocity_km_s": null,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.08,
-        "albedo_geometric": 0.08
+        "albedo": 0.08
       },
       "orbit": {
         "semimajor_axis_km": 23459,
@@ -1013,8 +1020,7 @@
         "escape_velocity_km_s": 2.56,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.62,
-        "albedo_geometric": 0.62
+        "albedo": 0.62
       },
       "orbit": {
         "semimajor_axis_km": 421800,
@@ -1069,8 +1075,7 @@
         "escape_velocity_km_s": 2.02,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.68,
-        "albedo_geometric": 0.68
+        "albedo": 0.68
       },
       "orbit": {
         "semimajor_axis_km": 671100,
@@ -1125,8 +1130,7 @@
         "escape_velocity_km_s": 2.74,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.44,
-        "albedo_geometric": 0.44
+        "albedo": 0.44
       },
       "orbit": {
         "semimajor_axis_km": 1070400,
@@ -1181,8 +1185,7 @@
         "escape_velocity_km_s": 2.44,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.19,
-        "albedo_geometric": 0.19
+        "albedo": 0.19
       },
       "orbit": {
         "semimajor_axis_km": 1882700,
@@ -1237,8 +1240,7 @@
         "escape_velocity_km_s": 0.159,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.6,
-        "albedo_geometric": 0.6
+        "albedo": 0.6
       },
       "orbit": {
         "semimajor_axis_km": 185520,
@@ -1293,8 +1295,7 @@
         "escape_velocity_km_s": 0.239,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.81,
-        "albedo_geometric": 1.0
+        "albedo": 0.81
       },
       "orbit": {
         "semimajor_axis_km": 238020,
@@ -1349,8 +1350,7 @@
         "escape_velocity_km_s": 0.394,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.8,
-        "albedo_geometric": 0.8
+        "albedo": 0.8
       },
       "orbit": {
         "semimajor_axis_km": 294660,
@@ -1405,8 +1405,7 @@
         "escape_velocity_km_s": 0.51,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.68,
-        "albedo_geometric": 0.7
+        "albedo": 0.68
       },
       "orbit": {
         "semimajor_axis_km": 377400,
@@ -1461,8 +1460,7 @@
         "escape_velocity_km_s": 0.635,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.65,
-        "albedo_geometric": 0.7
+        "albedo": 0.65
       },
       "orbit": {
         "semimajor_axis_km": 527040,
@@ -1517,8 +1515,7 @@
         "escape_velocity_km_s": 2.64,
         "mean_temp_c": -179,
         "surface_pressure_bar": 1.47,
-        "albedo": 0.22,
-        "albedo_geometric": 0.22
+        "albedo": 0.22
       },
       "orbit": {
         "semimajor_axis_km": 1221870,
@@ -1573,8 +1570,7 @@
         "escape_velocity_km_s": null,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.3,
-        "albedo_geometric": 0.3
+        "albedo": 0.3
       },
       "orbit": {
         "semimajor_axis_km": 1500930,
@@ -1629,8 +1625,7 @@
         "escape_velocity_km_s": 0.573,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.275,
-        "albedo_geometric": 0.275
+        "albedo": 0.275
       },
       "orbit": {
         "semimajor_axis_km": 3560850,
@@ -1685,8 +1680,7 @@
         "escape_velocity_km_s": 1.45,
         "mean_temp_c": -235,
         "surface_pressure_bar": 1.4e-05,
-        "albedo": 0.72,
-        "albedo_geometric": 0.72
+        "albedo": 0.72
       },
       "orbit": {
         "semimajor_axis_km": 354759,
@@ -1741,8 +1735,7 @@
         "escape_velocity_km_s": 0.193,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.32,
-        "albedo_geometric": 0.32
+        "albedo": 0.32
       },
       "orbit": {
         "semimajor_axis_km": 129900,
@@ -1797,8 +1790,7 @@
         "escape_velocity_km_s": 0.559,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.39,
-        "albedo_geometric": 0.39
+        "albedo": 0.39
       },
       "orbit": {
         "semimajor_axis_km": 190900,
@@ -1853,8 +1845,7 @@
         "escape_velocity_km_s": 0.52,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.21,
-        "albedo_geometric": 0.21
+        "albedo": 0.21
       },
       "orbit": {
         "semimajor_axis_km": 266000,
@@ -1909,8 +1900,7 @@
         "escape_velocity_km_s": 0.773,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.27,
-        "albedo_geometric": 0.27
+        "albedo": 0.27
       },
       "orbit": {
         "semimajor_axis_km": 436300,
@@ -1965,8 +1955,7 @@
         "escape_velocity_km_s": 0.726,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.23,
-        "albedo_geometric": 0.23
+        "albedo": 0.23
       },
       "orbit": {
         "semimajor_axis_km": 583500,
@@ -2612,10 +2601,6 @@
       "image_credit": "程序化示意图",
       "image_url": null,
       "image_locked": true,
-      "srcs": [
-        "wiki_m87bh",
-        "eht"
-      ],
       "image_source": "programmatic",
       "data_source": "manual",
       "data_verified": false,
@@ -2680,10 +2665,6 @@
       "image_credit": "程序化示意图",
       "image_url": null,
       "image_locked": true,
-      "srcs": [
-        "wiki_sgr_a",
-        "eht"
-      ],
       "image_source": "programmatic",
       "data_source": "manual",
       "data_verified": false,
@@ -2746,9 +2727,6 @@
       "image_credit": "程序化示意图",
       "image_url": null,
       "image_locked": true,
-      "srcs": [
-        "wiki_ton618"
-      ],
       "image_source": "programmatic",
       "data_source": "manual",
       "data_verified": false,
@@ -2811,9 +2789,6 @@
       "image_credit": "程序化示意图",
       "image_url": null,
       "image_locked": true,
-      "srcs": [
-        "wiki_ic1101"
-      ],
       "image_source": "programmatic",
       "data_source": "manual",
       "data_verified": false,
@@ -2876,9 +2851,6 @@
       "image_credit": "程序化示意图",
       "image_url": null,
       "image_locked": true,
-      "srcs": [
-        "wiki_cygx1"
-      ],
       "image_source": "programmatic",
       "data_source": "manual",
       "data_verified": false,
@@ -2941,9 +2913,6 @@
       "image_credit": "程序化示意图",
       "image_url": null,
       "image_locked": true,
-      "srcs": [
-        "wiki_v404"
-      ],
       "image_source": "programmatic",
       "data_source": "manual",
       "data_verified": false,
@@ -3006,9 +2975,6 @@
       "image_credit": "NASA/JPL-Caltech · 多望远镜合成猎户座大星云（红外）",
       "image_url": "https://images.nasa.gov/details/PIA25434",
       "image_locked": true,
-      "srcs": [
-        "wiki_m42"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -3071,9 +3037,6 @@
       "image_credit": "NASA/STScI · 哈勃蟹状星云最详细影像",
       "image_url": "https://images.nasa.gov/details/PIA03606",
       "image_locked": true,
-      "srcs": [
-        "wiki_m1"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -3136,9 +3099,6 @@
       "image_credit": "NASA/JPL-Caltech · WISE 红外鹰状星云全景",
       "image_url": "https://images.nasa.gov/details/PIA25433",
       "image_locked": true,
-      "srcs": [
-        "wiki_m16"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -3201,9 +3161,6 @@
       "image_credit": "NASA/STScI · 三叶星云全景（Atlas 马赛克）",
       "image_url": "https://images.nasa.gov/details/PIA04220",
       "image_locked": true,
-      "srcs": [
-        "wiki_m20"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -3266,9 +3223,6 @@
       "image_credit": "NASA/JPL-Caltech · WISE 礁湖星云马赛克",
       "image_url": "https://images.nasa.gov/details/PIA13453",
       "image_locked": true,
-      "srcs": [
-        "wiki_m8"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -3331,9 +3285,6 @@
       "image_credit": "NASA/STScI · 哈勃马头星云（红外）",
       "image_url": "https://images.nasa.gov/details/PIA04215",
       "image_locked": true,
-      "srcs": [
-        "wiki_horsehead"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -3396,9 +3347,6 @@
       "image_credit": "NASA/ESA/STScI · 哈勃环状星云真实形状",
       "image_url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001464",
       "image_locked": true,
-      "srcs": [
-        "wiki_m57"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -3461,9 +3409,6 @@
       "image_credit": "NASA/JPL-Caltech · GALEX 紫外上帝之眼全景",
       "image_url": "https://images.nasa.gov/details/PIA15658",
       "image_locked": true,
-      "srcs": [
-        "wiki_ngc7293"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -3526,9 +3471,6 @@
       "image_credit": "NASA/ESA/STScI · 哈勃双极行星状星云 M2-9",
       "image_url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000637",
       "image_locked": true,
-      "srcs": [
-        "wiki_m2_9"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -3591,9 +3533,6 @@
       "image_credit": "NASA/JPL-Caltech · 斯皮策红外玫瑰星云",
       "image_url": "https://images.nasa.gov/details/PIA09268",
       "image_locked": true,
-      "srcs": [
-        "wiki_rosette"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -3658,9 +3597,6 @@
       "image_credit": "程序化示意图",
       "image_url": null,
       "image_locked": true,
-      "srcs": [
-        "wiki_barnard"
-      ],
       "image_source": "programmatic",
       "data_source": "manual",
       "data_verified": false,
@@ -3723,9 +3659,6 @@
       "image_credit": "NASA/CXC/STScI/JPL-Caltech · 蜘蛛星云多波段合成（Chandra+哈勃+斯皮策）",
       "image_url": "https://images.nasa.gov/details/PIA14415",
       "image_locked": true,
-      "srcs": [
-        "wiki_tarantula"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -3788,9 +3721,6 @@
       "image_credit": "NASA/JPL-Caltech · 银河系结构艺术家概念图（非实拍）",
       "image_url": "https://images.nasa.gov/details/PIA10748",
       "image_locked": true,
-      "srcs": [
-        "wiki_milkyway"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -3853,9 +3783,6 @@
       "image_credit": "NASA/JPL-Caltech · GALEX 紫外线仙女座星系全景",
       "image_url": "https://images.nasa.gov/details/PIA04921",
       "image_locked": true,
-      "srcs": [
-        "wiki_m31"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -3918,9 +3845,6 @@
       "image_credit": "ESA/NASA/JPL-Caltech/GBT/VLA/IRAM · M33 红外多波段合成（Herschel/Planck/IRAS/COBE）",
       "image_url": "https://images.nasa.gov/details/PIA25165",
       "image_locked": true,
-      "srcs": [
-        "wiki_m33"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -3983,9 +3907,6 @@
       "image_credit": "ESA/NASA/JPL-Caltech · Herschel 红外大麦哲伦云全景",
       "image_url": "https://images.nasa.gov/details/PIA15254",
       "image_locked": true,
-      "srcs": [
-        "wiki_lmc"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -4048,9 +3969,6 @@
       "image_credit": "ESA/NASA/JPL-Caltech/CSIRO/NANTEN2 · 小麦哲伦云红外合成（Herschel/Planck/IRAS/COBE）",
       "image_url": "https://images.nasa.gov/details/PIA25164",
       "image_locked": true,
-      "srcs": [
-        "wiki_smc"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -4113,9 +4031,6 @@
       "image_credit": "NASA/JPL-Caltech · 斯皮策红外 M87 椭圆星系（首个成像黑洞的宿主星系）",
       "image_url": "https://images.nasa.gov/details/PIA23122",
       "image_locked": true,
-      "srcs": [
-        "wiki_m87g"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -4178,9 +4093,6 @@
       "image_credit": "NASA/JPL-Caltech · 斯皮策红外草帽星系",
       "image_url": "https://images.nasa.gov/details/PIA15426",
       "image_locked": true,
-      "srcs": [
-        "wiki_m104"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -4243,9 +4155,6 @@
       "image_credit": "NASA/STScI · 哈勃望远镜涡状星系",
       "image_url": "https://images.nasa.gov/details/PIA04230",
       "image_locked": true,
-      "srcs": [
-        "wiki_m51"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -4308,9 +4217,6 @@
       "image_credit": "NASA/JPL-Caltech/ESA/Harvard-Smithsonian CfA · M81（GALEX+哈勃+斯皮策合成）",
       "image_url": "https://images.nasa.gov/details/PIA09579",
       "image_locked": true,
-      "srcs": [
-        "wiki_m81"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -4373,9 +4279,6 @@
       "image_credit": "NASA/JPL-Caltech/SAO/NOAO · M82 可见光 + NuSTAR X 射线合成",
       "image_url": "https://images.nasa.gov/details/PIA18841",
       "image_locked": true,
-      "srcs": [
-        "wiki_m82"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -4438,9 +4341,6 @@
       "image_credit": "NASA/ESA/STScI · 哈勃望远镜 NGC 1300",
       "image_url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e002154",
       "image_locked": true,
-      "srcs": [
-        "wiki_ngc1300"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -4503,9 +4403,6 @@
       "image_credit": "程序化示意图",
       "image_url": null,
       "image_locked": true,
-      "srcs": [
-        "wiki_ic1101"
-      ],
       "image_source": "programmatic",
       "data_source": "manual",
       "data_verified": false,
@@ -4570,9 +4467,6 @@
       "image_credit": "NASA/ESA · 哈勃望远镜斯蒂芬五重星系（1999）",
       "image_url": "https://images.nasa.gov/details/PIA04201",
       "image_locked": true,
-      "srcs": [
-        "wiki_quintet"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -4635,9 +4529,6 @@
       "image_credit": "NASA/JPL-Caltech · 斯皮策红外昴星团（七姐妹+反射星云）",
       "image_url": "https://images.nasa.gov/details/PIA09262",
       "image_locked": true,
-      "srcs": [
-        "wiki_m45"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -4700,9 +4591,6 @@
       "image_credit": "程序化示意图",
       "image_url": null,
       "image_locked": true,
-      "srcs": [
-        "wiki_hyades"
-      ],
       "image_source": "programmatic",
       "data_source": "manual",
       "data_verified": false,
@@ -4765,9 +4653,6 @@
       "image_credit": "NASA/STScI · 蜂巢星团（Keck/CFHT 观测，标出两颗系外行星）",
       "image_url": "https://images.nasa.gov/details/PIA15801",
       "image_locked": true,
-      "srcs": [
-        "wiki_m44"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -4830,9 +4715,6 @@
       "image_credit": "程序化示意图",
       "image_url": null,
       "image_locked": true,
-      "srcs": [
-        "wiki_m67"
-      ],
       "image_source": "programmatic",
       "data_source": "manual",
       "data_verified": false,
@@ -4895,9 +4777,6 @@
       "image_credit": "NASA/STScI · 哈勃剑鱼座星云全景（R136 星团所在星暴区）",
       "image_url": "https://images.nasa.gov/details/PIA04200",
       "image_locked": true,
-      "srcs": [
-        "wiki_r136"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -4960,9 +4839,6 @@
       "image_credit": "程序化示意图",
       "image_url": null,
       "image_locked": true,
-      "srcs": [
-        "wiki_m13"
-      ],
       "image_source": "programmatic",
       "data_source": "manual",
       "data_verified": false,
@@ -5025,9 +4901,6 @@
       "image_credit": "程序化示意图",
       "image_url": null,
       "image_locked": true,
-      "srcs": [
-        "wiki_m22"
-      ],
       "image_source": "programmatic",
       "data_source": "manual",
       "data_verified": false,
@@ -5090,9 +4963,6 @@
       "image_credit": "NASA/JPL-Caltech · WISE 半人马座ω 球状星团",
       "image_url": "https://images.nasa.gov/details/PIA13125",
       "image_locked": true,
-      "srcs": [
-        "wiki_omegacen"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -5155,9 +5025,6 @@
       "image_credit": "程序化示意图",
       "image_url": null,
       "image_locked": true,
-      "srcs": [
-        "wiki_localgroup"
-      ],
       "image_source": "programmatic",
       "data_source": "manual",
       "data_verified": false,
@@ -5220,9 +5087,6 @@
       "image_credit": "NASA/JPL-Caltech · GALEX 紫外室女座星系团",
       "image_url": "https://images.nasa.gov/details/PIA07906",
       "image_locked": true,
-      "srcs": [
-        "wiki_virgo"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -5285,9 +5149,6 @@
       "image_credit": "程序化示意图",
       "image_url": null,
       "image_locked": true,
-      "srcs": [
-        "wiki_laniakea"
-      ],
       "image_source": "programmatic",
       "data_source": "manual",
       "data_verified": false,
@@ -5350,9 +5211,6 @@
       "image_credit": "程序化示意图",
       "image_url": null,
       "image_locked": true,
-      "srcs": [
-        "wiki_hcbgw"
-      ],
       "image_source": "programmatic",
       "data_source": "manual",
       "data_verified": false,
@@ -5415,9 +5273,6 @@
       "image_credit": "ESA/NASA · Planck 卫星全天图（2013 年发布）",
       "image_url": "https://images.nasa.gov/details/PIA16873",
       "image_locked": true,
-      "srcs": [
-        "wiki_obsuniverse"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -5480,9 +5335,6 @@
       "image_credit": "NASA/JPL-Caltech · 斯皮策红外天鹅星云 M17",
       "image_url": "https://images.nasa.gov/details/PIA12071",
       "image_locked": true,
-      "srcs": [
-        "wiki_m17"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -5545,9 +5397,6 @@
       "image_credit": "NASA/STScI · 哈勃哑铃星云 M27",
       "image_url": "https://images.nasa.gov/details/PIA04249",
       "image_locked": true,
-      "srcs": [
-        "wiki_m27"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -5610,9 +5459,6 @@
       "image_credit": "NASA/ESA/CSA/STScI · 韦布望远镜船底座星云「宇宙悬崖」",
       "image_url": "https://images.nasa.gov/details/carina_nebula",
       "image_locked": true,
-      "srcs": [
-        "wiki_ngc3372"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -5675,9 +5521,6 @@
       "image_credit": "NASA/JPL-Caltech/Caltech/IPAC · 北美洲星云（可见+红外合成）",
       "image_url": "https://images.nasa.gov/details/PIA13845",
       "image_locked": true,
-      "srcs": [
-        "wiki_ngc7000"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -5740,9 +5583,6 @@
       "image_credit": "NASA/STScI/JPL-Caltech/Chandra · 风车星系 M101 多波段合成",
       "image_url": "https://images.nasa.gov/details/PIA15630",
       "image_locked": true,
-      "srcs": [
-        "wiki_m101"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -5805,9 +5645,6 @@
       "image_credit": "NASA/STScI · 哈勃黑眼星系 M64",
       "image_url": "https://images.nasa.gov/details/0400392",
       "image_locked": true,
-      "srcs": [
-        "wiki_m64"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -5870,9 +5707,6 @@
       "image_credit": "NASA/JPL-Caltech · GALEX 紫外南风车星系 M83",
       "image_url": "https://images.nasa.gov/details/PIA04629",
       "image_locked": true,
-      "srcs": [
-        "wiki_m83"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -5935,9 +5769,6 @@
       "image_credit": "NASA/JPL-Caltech · 斯皮策红外半人马 A",
       "image_url": "https://images.nasa.gov/details/PIA06007",
       "image_locked": true,
-      "srcs": [
-        "wiki_ngc5128"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -6000,9 +5831,6 @@
       "image_credit": "NASA/ESA/STScI · 哈勃天线星系（NGC 4038/4039）",
       "image_url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001327",
       "image_locked": true,
-      "srcs": [
-        "wiki_ngc4038"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -6065,9 +5893,6 @@
       "image_credit": "NASA/JPL-Caltech/UMD · 深度撞击号拍摄野鸭星团 M11",
       "image_url": "https://images.nasa.gov/details/PIA07878",
       "image_locked": true,
-      "srcs": [
-        "wiki_m11"
-      ],
       "image_source": "nasa",
       "data_source": "manual",
       "data_verified": false,
@@ -6130,9 +5955,6 @@
       "image_credit": "程序化示意图",
       "image_url": null,
       "image_locked": true,
-      "srcs": [
-        "wiki_m7"
-      ],
       "image_source": "programmatic",
       "data_source": "manual",
       "data_verified": false,
@@ -6195,9 +6017,6 @@
       "image_credit": "程序化示意图",
       "image_url": null,
       "image_locked": true,
-      "srcs": [
-        "wiki_ngc4755"
-      ],
       "image_source": "programmatic",
       "data_source": "manual",
       "data_verified": false,
@@ -6260,9 +6079,6 @@
       "image_credit": "NASA/STScI · 哈勃 WFPC2 海山二与 Homunculus 星云",
       "image_url": "https://images.nasa.gov/details/PIA20294",
       "image_locked": true,
-      "srcs": [
-        "wiki_etacarinae"
-      ],
       "image_source": "doubao_template",
       "data_source": "manual",
       "data_verified": false,
@@ -6325,9 +6141,6 @@
       "image_credit": "NASA/JPL · Vesta Coat of Many Colors",
       "image_url": "https://images.nasa.gov/details/PIA15506",
       "image_locked": true,
-      "srcs": [
-        "wiki_vesta"
-      ],
       "image_source": "nasa",
       "data_source": "authority",
       "data_verified": true,
@@ -6390,9 +6203,6 @@
       "image_credit": "ESA/NASA · 乔托号 1986 年拍摄的哈雷彗星核",
       "image_url": "https://images.nasa.gov/details/PIA17485",
       "image_locked": true,
-      "srcs": [
-        "wiki_halley"
-      ],
       "image_source": "nasa",
       "data_source": "authority",
       "data_verified": true,
@@ -9392,8 +9202,7 @@
         "escape_velocity_km_s": 0.326299,
         "mean_temp_c": -103.14999999999998,
         "surface_pressure_bar": null,
-        "albedo": null,
-        "albedo_geometric": 0.155,
+        "albedo": 0.155,
         "rotation_period_hours": 7.81322
       },
       "orbit": {
@@ -9457,8 +9266,7 @@
         "escape_velocity_km_s": 0.16188040247627983,
         "mean_temp_c": -110.14999999999998,
         "surface_pressure_bar": null,
-        "albedo": null,
-        "albedo_geometric": 0.214
+        "albedo": 0.214
       },
       "orbit": {
         "semimajor_axis_km": 399426314.76899993,
@@ -9521,8 +9329,7 @@
         "escape_velocity_km_s": 0.262271,
         "mean_temp_c": -113.14999999999998,
         "surface_pressure_bar": null,
-        "albedo": null,
-        "albedo_geometric": 0.0717
+        "albedo": 0.0717
       },
       "orbit": {
         "semimajor_axis_km": 469737313.99799997,
@@ -9776,8 +9583,7 @@
         "escape_velocity_km_s": null,
         "mean_temp_c": -183.14999999999998,
         "surface_pressure_bar": null,
-        "albedo": null,
-        "albedo_geometric": 0.15
+        "albedo": 0.15
       },
       "orbit": {
         "semimajor_axis_km": 2047994849.8829997,
@@ -10919,8 +10725,7 @@
         "escape_velocity_km_s": 0.1071,
         "mean_temp_c": -153,
         "surface_pressure_bar": null,
-        "albedo": 0.09,
-        "albedo_geometric": 0.09
+        "albedo": 0.09
       },
       "orbit": {
         "semimajor_axis_km": 181400,
@@ -10978,8 +10783,7 @@
         "escape_velocity_km_s": 0.1221,
         "mean_temp_c": -160,
         "surface_pressure_bar": null,
-        "albedo": 0.03,
-        "albedo_geometric": 0.03
+        "albedo": 0.03
       },
       "orbit": {
         "semimajor_axis_km": 11461000,
@@ -11037,8 +10841,7 @@
         "escape_velocity_km_s": 0.0517,
         "mean_temp_c": -149.15,
         "surface_pressure_bar": null,
-        "albedo": 0.03,
-        "albedo_geometric": 0.03
+        "albedo": 0.03
       },
       "orbit": {
         "semimajor_axis_km": 11741000,
@@ -11096,8 +10899,7 @@
         "escape_velocity_km_s": 0.0372,
         "mean_temp_c": -149.15,
         "surface_pressure_bar": null,
-        "albedo": 0.1,
-        "albedo_geometric": 0.1
+        "albedo": 0.1
       },
       "orbit": {
         "semimajor_axis_km": 23624000,
@@ -11155,8 +10957,7 @@
         "escape_velocity_km_s": 0.1019,
         "mean_temp_c": -198,
         "surface_pressure_bar": null,
-        "albedo": 0.08,
-        "albedo_geometric": 0.08
+        "albedo": 0.08
       },
       "orbit": {
         "semimajor_axis_km": 12944000,
@@ -11214,8 +11015,7 @@
         "escape_velocity_km_s": 0.1535,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.16,
-        "albedo_geometric": 0.16
+        "albedo": 0.16
       },
       "orbit": {
         "semimajor_axis_km": 5513400,
@@ -11273,8 +11073,7 @@
         "escape_velocity_km_s": 0.1783,
         "mean_temp_c": -220,
         "surface_pressure_bar": null,
-        "albedo": 0.1,
-        "albedo_geometric": 0.1
+        "albedo": 0.1
       },
       "orbit": {
         "semimajor_axis_km": 117647,
@@ -11332,8 +11131,7 @@
         "escape_velocity_km_s": 0.591,
         "mean_temp_c": -220,
         "surface_pressure_bar": null,
-        "albedo": 0.35,
-        "albedo_geometric": 0.35
+        "albedo": 0.35
       },
       "orbit": {
         "semimajor_axis_km": 19571,
@@ -11389,8 +11187,7 @@
         "escape_velocity_km_s": null,
         "mean_temp_c": -230,
         "surface_pressure_bar": null,
-        "albedo": 0.56,
-        "albedo_geometric": 0.56
+        "albedo": 0.56
       },
       "orbit": {
         "semimajor_axis_km": 48690,
@@ -11448,8 +11245,7 @@
         "escape_velocity_km_s": null,
         "mean_temp_c": -240,
         "surface_pressure_bar": null,
-        "albedo": 0.83,
-        "albedo_geometric": 0.83
+        "albedo": 0.83
       },
       "orbit": {
         "semimajor_axis_km": 64721,
@@ -13639,8 +13435,7 @@
         "escape_velocity_km_s": 0.024801516231336983,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.06,
-        "albedo_geometric": 0.06
+        "albedo": 0.06
       },
       "orbit": {
         "semimajor_axis_km": 128000.0,
@@ -13702,8 +13497,7 @@
         "escape_velocity_km_s": 0.046587621790182,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.05,
-        "albedo_geometric": 0.05
+        "albedo": 0.05
       },
       "orbit": {
         "semimajor_axis_km": 221900.0,
@@ -13765,8 +13559,7 @@
         "escape_velocity_km_s": 0.029830633024906905,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.06,
-        "albedo_geometric": 0.06
+        "albedo": 0.06
       },
       "orbit": {
         "semimajor_axis_km": 11717000.0,
@@ -13828,8 +13621,7 @@
         "escape_velocity_km_s": 0.019528733409297915,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.06,
-        "albedo_geometric": 0.06
+        "albedo": 0.06
       },
       "orbit": {
         "semimajor_axis_km": 21276000.0,
@@ -13891,8 +13683,7 @@
         "escape_velocity_km_s": 0.02409040942132276,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.06,
-        "albedo_geometric": 0.06
+        "albedo": 0.06
       },
       "orbit": {
         "semimajor_axis_km": 23404000.0,
@@ -13954,8 +13745,7 @@
         "escape_velocity_km_s": 0.023706983203933368,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.05,
-        "albedo_geometric": 0.05
+        "albedo": 0.05
       },
       "orbit": {
         "semimajor_axis_km": 23939000.0,
@@ -14017,8 +13807,7 @@
         "escape_velocity_km_s": 0.00690444991084942,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.5,
-        "albedo_geometric": 0.5
+        "albedo": 0.5
       },
       "orbit": {
         "semimajor_axis_km": 133583.0,
@@ -14080,8 +13869,7 @@
         "escape_velocity_km_s": 0.007945592012709463,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.8,
-        "albedo_geometric": 0.8
+        "albedo": 0.8
       },
       "orbit": {
         "semimajor_axis_km": 137670.0,
@@ -14143,8 +13931,7 @@
         "escape_velocity_km_s": 0.022183150495333558,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.5,
-        "albedo_geometric": 0.5
+        "albedo": 0.5
       },
       "orbit": {
         "semimajor_axis_km": 139353.0,
@@ -14206,8 +13993,7 @@
         "escape_velocity_km_s": 0.021375213577908933,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.7,
-        "albedo_geometric": 0.7
+        "albedo": 0.7
       },
       "orbit": {
         "semimajor_axis_km": 141700.0,
@@ -14269,8 +14055,7 @@
         "escape_velocity_km_s": 0.03489457937180622,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.8,
-        "albedo_geometric": 0.8
+        "albedo": 0.8
       },
       "orbit": {
         "semimajor_axis_km": 151422.0,
@@ -14332,8 +14117,7 @@
         "escape_velocity_km_s": 0.05317269565282295,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.9,
-        "albedo_geometric": 0.9
+        "albedo": 0.9
       },
       "orbit": {
         "semimajor_axis_km": 151472.0,
@@ -14395,8 +14179,7 @@
         "escape_velocity_km_s": 0.007031147632999683,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 1.0,
-        "albedo_geometric": 1.0
+        "albedo": 1.0
       },
       "orbit": {
         "semimajor_axis_km": 294720.0,
@@ -14458,8 +14241,7 @@
         "escape_velocity_km_s": 0.008680530680967944,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 1.0,
-        "albedo_geometric": 1.0
+        "albedo": 1.0
       },
       "orbit": {
         "semimajor_axis_km": 294720.0,
@@ -14521,8 +14303,7 @@
         "escape_velocity_km_s": 0.015083856511937763,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.7,
-        "albedo_geometric": 0.7
+        "albedo": 0.7
       },
       "orbit": {
         "semimajor_axis_km": 377440.0,
@@ -14584,8 +14365,7 @@
         "escape_velocity_km_s": null,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.06,
-        "albedo_geometric": 0.06
+        "albedo": 0.06
       },
       "orbit": {
         "semimajor_axis_km": 15200000.0,
@@ -14647,8 +14427,7 @@
         "escape_velocity_km_s": null,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.06,
-        "albedo_geometric": 0.06
+        "albedo": 0.06
       },
       "orbit": {
         "semimajor_axis_km": 16180000.0,
@@ -14710,8 +14489,7 @@
         "escape_velocity_km_s": null,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.06,
-        "albedo_geometric": 0.06
+        "albedo": 0.06
       },
       "orbit": {
         "semimajor_axis_km": 17530000.0,
@@ -14773,8 +14551,7 @@
         "escape_velocity_km_s": null,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.07,
-        "albedo_geometric": 0.07
+        "albedo": 0.07
       },
       "orbit": {
         "semimajor_axis_km": 49800.0,
@@ -14836,8 +14613,7 @@
         "escape_velocity_km_s": null,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.07,
-        "albedo_geometric": 0.07
+        "albedo": 0.07
       },
       "orbit": {
         "semimajor_axis_km": 53800.0,
@@ -14899,8 +14675,7 @@
         "escape_velocity_km_s": null,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.07,
-        "albedo_geometric": 0.07
+        "albedo": 0.07
       },
       "orbit": {
         "semimajor_axis_km": 59200.0,
@@ -14962,8 +14737,7 @@
         "escape_velocity_km_s": null,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.07,
-        "albedo_geometric": 0.07
+        "albedo": 0.07
       },
       "orbit": {
         "semimajor_axis_km": 61800.0,
@@ -15025,8 +14799,7 @@
         "escape_velocity_km_s": null,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.08,
-        "albedo_geometric": 0.08
+        "albedo": 0.08
       },
       "orbit": {
         "semimajor_axis_km": 62700.0,
@@ -15088,8 +14861,7 @@
         "escape_velocity_km_s": null,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.08,
-        "albedo_geometric": 0.08
+        "albedo": 0.08
       },
       "orbit": {
         "semimajor_axis_km": 64400.0,
@@ -15151,8 +14923,7 @@
         "escape_velocity_km_s": null,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.07,
-        "albedo_geometric": 0.07
+        "albedo": 0.07
       },
       "orbit": {
         "semimajor_axis_km": 66100.0,
@@ -15214,8 +14985,7 @@
         "escape_velocity_km_s": null,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.07,
-        "albedo_geometric": 0.07
+        "albedo": 0.07
       },
       "orbit": {
         "semimajor_axis_km": 69900.0,
@@ -15277,8 +15047,7 @@
         "escape_velocity_km_s": null,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.07,
-        "albedo_geometric": 0.07
+        "albedo": 0.07
       },
       "orbit": {
         "semimajor_axis_km": 75300.0,
@@ -15340,8 +15109,7 @@
         "escape_velocity_km_s": null,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.07,
-        "albedo_geometric": 0.07
+        "albedo": 0.07
       },
       "orbit": {
         "semimajor_axis_km": 76420.0,
@@ -15403,8 +15171,7 @@
         "escape_velocity_km_s": null,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.1,
-        "albedo_geometric": 0.1
+        "albedo": 0.1
       },
       "orbit": {
         "semimajor_axis_km": 86000.0,
@@ -15466,8 +15233,7 @@
         "escape_velocity_km_s": null,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.1,
-        "albedo_geometric": 0.1
+        "albedo": 0.1
       },
       "orbit": {
         "semimajor_axis_km": 97740.0,
@@ -15529,8 +15295,7 @@
         "escape_velocity_km_s": null,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.04,
-        "albedo_geometric": 0.04
+        "albedo": 0.04
       },
       "orbit": {
         "semimajor_axis_km": 4276000.0,
@@ -15592,8 +15357,7 @@
         "escape_velocity_km_s": null,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.04,
-        "albedo_geometric": 0.04
+        "albedo": 0.04
       },
       "orbit": {
         "semimajor_axis_km": 7231000.0,
@@ -15655,8 +15419,7 @@
         "escape_velocity_km_s": null,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.04,
-        "albedo_geometric": 0.04
+        "albedo": 0.04
       },
       "orbit": {
         "semimajor_axis_km": 8004000.0,
@@ -15718,8 +15481,7 @@
         "escape_velocity_km_s": null,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.04,
-        "albedo_geometric": 0.04
+        "albedo": 0.04
       },
       "orbit": {
         "semimajor_axis_km": 12179000.0,
@@ -15781,8 +15543,7 @@
         "escape_velocity_km_s": null,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.04,
-        "albedo_geometric": 0.04
+        "albedo": 0.04
       },
       "orbit": {
         "semimajor_axis_km": 14345000.0,
@@ -15844,8 +15605,7 @@
         "escape_velocity_km_s": null,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.04,
-        "albedo_geometric": 0.04
+        "albedo": 0.04
       },
       "orbit": {
         "semimajor_axis_km": 16256000.0,
@@ -15907,8 +15667,7 @@
         "escape_velocity_km_s": null,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.04,
-        "albedo_geometric": 0.04
+        "albedo": 0.04
       },
       "orbit": {
         "semimajor_axis_km": 17418000.0,
@@ -15970,8 +15729,7 @@
         "escape_velocity_km_s": null,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.04,
-        "albedo_geometric": 0.04
+        "albedo": 0.04
       },
       "orbit": {
         "semimajor_axis_km": 20901000.0,
@@ -16033,8 +15791,7 @@
         "escape_velocity_km_s": 0.028229337972897266,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.07,
-        "albedo_geometric": 0.07
+        "albedo": 0.07
       },
       "orbit": {
         "semimajor_axis_km": 48227.0,
@@ -16096,8 +15853,7 @@
         "escape_velocity_km_s": 0.035955312592605294,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.09,
-        "albedo_geometric": 0.09
+        "albedo": 0.09
       },
       "orbit": {
         "semimajor_axis_km": 50075.0,
@@ -16159,8 +15915,7 @@
         "escape_velocity_km_s": 0.05954230029624647,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.09,
-        "albedo_geometric": 0.09
+        "albedo": 0.09
       },
       "orbit": {
         "semimajor_axis_km": 52526.0,
@@ -16222,8 +15977,7 @@
         "escape_velocity_km_s": 0.0780258121778974,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.08,
-        "albedo_geometric": 0.08
+        "albedo": 0.08
       },
       "orbit": {
         "semimajor_axis_km": 61953.0,
@@ -16285,8 +16039,7 @@
         "escape_velocity_km_s": 0.0827777509811354,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.09,
-        "albedo_geometric": 0.09
+        "albedo": 0.09
       },
       "orbit": {
         "semimajor_axis_km": 73548.0,
@@ -16348,8 +16101,7 @@
         "escape_velocity_km_s": 0.0153477340730308,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.1,
-        "albedo_geometric": 0.1
+        "albedo": 0.1
       },
       "orbit": {
         "semimajor_axis_km": 105300.0,
@@ -16411,8 +16163,7 @@
         "escape_velocity_km_s": 0.029830633024906905,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.04,
-        "albedo_geometric": 0.04
+        "albedo": 0.04
       },
       "orbit": {
         "semimajor_axis_km": 15730000.0,
@@ -16474,8 +16225,7 @@
         "escape_velocity_km_s": 0.025834086010540415,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.04,
-        "albedo_geometric": 0.04
+        "albedo": 0.04
       },
       "orbit": {
         "semimajor_axis_km": 22420000.0,
@@ -16537,8 +16287,7 @@
         "escape_velocity_km_s": 0.025834086010540415,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.04,
-        "albedo_geometric": 0.04
+        "albedo": 0.04
       },
       "orbit": {
         "semimajor_axis_km": 23570000.0,
@@ -16600,8 +16349,7 @@
         "escape_velocity_km_s": 0.011553354491228943,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.04,
-        "albedo_geometric": 0.04
+        "albedo": 0.04
       },
       "orbit": {
         "semimajor_axis_km": 46700000.0,
@@ -16663,8 +16411,7 @@
         "escape_velocity_km_s": 0.029830633024906905,
         "mean_temp_c": null,
         "surface_pressure_bar": null,
-        "albedo": 0.04,
-        "albedo_geometric": 0.04
+        "albedo": 0.04
       },
       "orbit": {
         "semimajor_axis_km": 48390000.0,
@@ -16769,9 +16516,6 @@
       "image_credit": "程序化示意图（星系团模板）",
       "image_url": null,
       "image_locked": false,
-      "srcs": [
-        "2mrs_lambert2020"
-      ],
       "image_source": "programmatic",
       "data_source": "catalog_2mrs",
       "data_verified": true
@@ -16834,9 +16578,6 @@
       "image_credit": "程序化示意图（星系团模板）",
       "image_url": null,
       "image_locked": false,
-      "srcs": [
-        "2mrs_lambert2020"
-      ],
       "image_source": "programmatic",
       "data_source": "catalog_2mrs",
       "data_verified": true
@@ -16899,9 +16640,6 @@
       "image_credit": "程序化示意图（星系团模板）",
       "image_url": null,
       "image_locked": false,
-      "srcs": [
-        "2mrs_lambert2020"
-      ],
       "image_source": "programmatic",
       "data_source": "catalog_2mrs",
       "data_verified": true
@@ -16964,9 +16702,6 @@
       "image_credit": "程序化示意图（星系团模板）",
       "image_url": null,
       "image_locked": false,
-      "srcs": [
-        "2mrs_lambert2020"
-      ],
       "image_source": "programmatic",
       "data_source": "catalog_2mrs",
       "data_verified": true
@@ -17029,9 +16764,6 @@
       "image_credit": "程序化示意图（星系团模板）",
       "image_url": null,
       "image_locked": false,
-      "srcs": [
-        "2mrs_lambert2020"
-      ],
       "image_source": "programmatic",
       "data_source": "catalog_2mrs",
       "data_verified": true
@@ -17094,9 +16826,6 @@
       "image_credit": "程序化示意图（星系团模板）",
       "image_url": null,
       "image_locked": false,
-      "srcs": [
-        "2mrs_lambert2020"
-      ],
       "image_source": "programmatic",
       "data_source": "catalog_2mrs",
       "data_verified": true
@@ -17159,9 +16888,6 @@
       "image_credit": "程序化示意图（星系团模板）",
       "image_url": null,
       "image_locked": false,
-      "srcs": [
-        "2mrs_lambert2020"
-      ],
       "image_source": "programmatic",
       "data_source": "catalog_2mrs",
       "data_verified": true
@@ -17224,9 +16950,6 @@
       "image_credit": "程序化示意图（星系团模板）",
       "image_url": null,
       "image_locked": false,
-      "srcs": [
-        "2mrs_lambert2020"
-      ],
       "image_source": "programmatic",
       "data_source": "catalog_2mrs",
       "data_verified": true
@@ -17290,10 +17013,6 @@
       "image_credit": "程序化示意图（按哈勃型生成）",
       "image_url": null,
       "image_locked": false,
-      "srcs": [
-        "opengnc",
-        "cf4_lambert2020"
-      ],
       "image_source": "programmatic",
       "data_source": "catalog_opengnc",
       "data_verified": true
@@ -17357,10 +17076,6 @@
       "image_credit": "程序化示意图（按哈勃型生成）",
       "image_url": null,
       "image_locked": false,
-      "srcs": [
-        "opengnc",
-        "cf4_lambert2020"
-      ],
       "image_source": "programmatic",
       "data_source": "catalog_opengnc",
       "data_verified": true
@@ -17424,10 +17139,6 @@
       "image_credit": "程序化示意图（按哈勃型生成）",
       "image_url": null,
       "image_locked": false,
-      "srcs": [
-        "opengnc",
-        "cf4_lambert2020"
-      ],
       "image_source": "programmatic",
       "data_source": "catalog_opengnc",
       "data_verified": true
@@ -17491,10 +17202,6 @@
       "image_credit": "程序化示意图（按哈勃型生成）",
       "image_url": null,
       "image_locked": false,
-      "srcs": [
-        "opengnc",
-        "cf4_lambert2020"
-      ],
       "image_source": "programmatic",
       "data_source": "catalog_opengnc",
       "data_verified": true
@@ -17558,10 +17265,6 @@
       "image_credit": "程序化示意图（按哈勃型生成）",
       "image_url": null,
       "image_locked": false,
-      "srcs": [
-        "opengnc",
-        "cf4_lambert2020"
-      ],
       "image_source": "programmatic",
       "data_source": "catalog_opengnc",
       "data_verified": true
@@ -17625,10 +17328,6 @@
       "image_credit": "程序化示意图（按哈勃型生成）",
       "image_url": null,
       "image_locked": false,
-      "srcs": [
-        "opengnc",
-        "cf4_lambert2020"
-      ],
       "image_source": "programmatic",
       "data_source": "catalog_opengnc",
       "data_verified": true
@@ -17692,10 +17391,6 @@
       "image_credit": "程序化示意图（按哈勃型生成）",
       "image_url": null,
       "image_locked": false,
-      "srcs": [
-        "opengnc",
-        "cf4_lambert2020"
-      ],
       "image_source": "programmatic",
       "data_source": "catalog_opengnc",
       "data_verified": true
@@ -17759,10 +17454,6 @@
       "image_credit": "程序化示意图（按哈勃型生成）",
       "image_url": null,
       "image_locked": false,
-      "srcs": [
-        "opengnc",
-        "cf4_lambert2020"
-      ],
       "image_source": "programmatic",
       "data_source": "catalog_opengnc",
       "data_verified": true
@@ -17826,10 +17517,6 @@
       "image_credit": "程序化示意图（按哈勃型生成）",
       "image_url": null,
       "image_locked": false,
-      "srcs": [
-        "opengnc",
-        "cf4_lambert2020"
-      ],
       "image_source": "programmatic",
       "data_source": "catalog_opengnc",
       "data_verified": true

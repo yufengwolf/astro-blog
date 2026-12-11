@@ -66,6 +66,8 @@
     fGravity: ['表面重力', 'Surface gravity'],
     fEscape: ['逃逸速度', 'Escape velocity'],
     fTemp: ['平均表面温度', 'Mean surface temperature'],
+    fAlbedoPrimary: ['反照率（主值）', 'Albedo (primary)'],
+    fVariants: ['口径变体（备查，不展示）', 'Variants (reference only, not displayed)'],
     fSpectral: ['光谱型', 'Spectral type'],
     fStarType: ['恒星类型', 'Stellar type'],
     fLum: ['光度', 'Luminosity'],

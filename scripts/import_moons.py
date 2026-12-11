@@ -211,7 +211,7 @@ def build(page: str, min_radius: float, existing_ids: set[str], existing_names: 
         o["data_verified"] = True
         o["rings"] = False
         o["moons"] = {"count": 0, "notable": []}
-        o["physical"]["albedo_geometric"] = albedo
+        o["physical"]["albedo"] = albedo
         if mass is None:
             o["note"] = "质量/密度未测定（NASA NSSDC 未给出），仅半径与轨道参数。"
         else:

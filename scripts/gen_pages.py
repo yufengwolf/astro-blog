@@ -53,7 +53,7 @@ def fen(oid, field):
     return (FIELD_EN.get("objects", {}).get(oid) or {}).get(field)
 
 # 页面版本戳：每次数据/贴图/页面布局批量更新时递增，用于访客（和自己）判断浏览器是否缓存了旧版
-VERSION = "2.3"
+VERSION = "2.4"
 VERIFIED = "2026-10-24"
 SUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
 CAT_ZH = {"star": "恒星", "star_system": "聚星系统", "planet": "行星", "dwarf_planet": "矮行星",
@@ -844,16 +844,8 @@ def build_object(root, o, by_id, order, registry=None):
         L.append(f'<p class="obj-parent">分类：{CAT_ZH[cat]}</p>')
 
     def albedo_text():
-        a = ph.get("albedo")
-        ab, ag = ph.get("albedo_bond"), ph.get("albedo_geometric")
-        base = fmt_albedo(a)
-        if ab is not None and ag is not None:
-            return f"{base}（Bond {ab:g} / Geometric {ag:g}）"
-        if ab is not None and a is not None and abs(a - ab) < 1e-9:
-            return f"{base}（Bond 口径）"
-        if ag is not None and a is not None and abs(a - ag) < 1e-9:
-            return f"{base}（Geometric 口径）"
-        return base
+        # 主值即展示值；Bond 口径等变体保留在 physical.variants 备查，不再平铺
+        return fmt_albedo(ph.get("albedo"))
 
     if cat == "black_hole":
         # 黑洞：实心球参数（密度/重力/逃逸/气压/反照率）均无意义，只列口径清晰的量
@@ -890,10 +882,6 @@ def build_object(root, o, by_id, order, registry=None):
             ("表面重力", fmt_gravity(ph.get("gravity_m_s2"))),
             ("逃逸速度", fmt_velocity(ph.get("escape_velocity_km_s"))),
             ("平均表面温度", fmt_temp(ph.get("mean_temp_c"), cat)),
-            *([("有效温度（black-body 口径）", fmt_temp(ph["mean_temp_c_bb"], cat))]
-              if ph.get("mean_temp_c_bb") is not None else []),
-            *([("表面温度", fmt_temp(ph["mean_temp_c_surface"], cat))]
-              if ph.get("mean_temp_c_surface") is not None else []),
             ("表面气压", fmt_pressure(ph.get("surface_pressure_bar"))),
             ("反照率", albedo_text()),
         ]
@@ -1091,9 +1079,8 @@ def build_data_page(data, objs):
     L.append("| radius_km | 平均半径 | km |")
     L.append("| density_g_cm3 | 平均密度 | g/cm³ |")
     L.append("| mean_temp_c | 平均表面温度 | °C |")
-    L.append("| mean_temp_c_bb | 有效温度（black-body 口径） | °C |")
-    L.append("| mean_temp_c_surface | 表面温度 | °C |")
-    L.append("| albedo / albedo_bond / albedo_geometric | 反照率（主值 / Bond 口径 / Geometric 口径） | — |")
+    L.append("| albedo | 反照率（主值） | — |")
+    L.append("| variants.albedo_bond / effective_temp_c / surface_temp_c | 口径变体（备查，不展示） | — / °C |")
     L.append("| surface_pressure_bar | 表面气压 | bar |")
     L.append("| inclination_deg / eccentricity | 轨道倾角 / 偏心率 | ° / — |")
     L.append("| semimajor_axis_km | 轨道半长轴 | km |")

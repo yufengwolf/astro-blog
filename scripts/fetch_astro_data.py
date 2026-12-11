@@ -1010,6 +1010,36 @@ _PROPOSE_PHYS = ["mass_kg", "radius_km", "density_g_cm3", "gravity_m_s2",
 _PROPOSE_ORBIT = ["semimajor_axis_km", "orbital_period_days", "orbital_velocity_km_s",
                   "inclination_deg", "eccentricity", "obliquity_deg", "rotation_period_hours"]
 
+# 抓取期字段名 → 库内 schema：geometric albedo 作主值；Bond / 有效 / 表面温度进 variants
+_VARIANT_MAP = {
+    "albedo_bond": "albedo_bond",
+    "mean_temp_c_bb": "effective_temp_c",
+    "mean_temp_c_surface": "surface_temp_c",
+}
+
+
+def to_schema_phys(st: dict) -> dict:
+    """抓取 store → astro.json physical（主值平铺，口径变体收进 variants）。"""
+    out = {}
+    for k in _PROPOSE_PHYS:
+        if k in _VARIANT_MAP or k == "albedo_geometric":
+            continue
+        v = st.get(k)
+        if v is not None and v[0] is not None:
+            out[k] = v[0]
+    if out.get("albedo") is None:
+        v = (st.get("albedo_geometric") or (None,))[0]
+        if v is not None:
+            out["albedo"] = v
+    variants = {}
+    for old, new in _VARIANT_MAP.items():
+        v = st.get(old)
+        if v is not None and v[0] is not None:
+            variants[new] = v[0]
+    if variants:
+        out["variants"] = variants
+    return out
+
 
 def propose_objects(astro: dict, names: list[str], offline: bool) -> int:
     """为库外对象生成候选 JSON 骨架：源（SBDB）能填的填，填不上一律 null——不编造。
@@ -1042,8 +1072,7 @@ def propose_objects(astro: dict, names: list[str], offline: bool) -> int:
             "category": cat,
             "parent": "sun",
             "tagline": None,
-            "physical": {k: (st[k][0] if k in st and st[k][0] is not None else None)
-                         for k in _PROPOSE_PHYS},
+            "physical": to_schema_phys(st),
             "orbit": {k: (st[k][0] if k in st and st[k][0] is not None else None)
                       for k in _PROPOSE_ORBIT},
             "moons": {"count": None, "notable": []},

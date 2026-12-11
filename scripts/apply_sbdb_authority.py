@@ -29,16 +29,16 @@ TODAY = date.today().isoformat()
 # 半径 = diameter/2；质量 = GM/G（CODATA 2018）；轨道要素来自 SBDB 当前解
 AUTHORITY = {
     "chiron": {
-        "physical": {"radius_km": 83.0, "albedo_geometric": 0.15,
+        "physical": {"radius_km": 83.0, "albedo": 0.15,
                      "escape_velocity_km_s": None, "density_g_cm3": None},
         "orbit": {},
     },
     "hygiea": {
-        "physical": {"mass_kg": 1.049e20, "radius_km": 203.56, "albedo_geometric": 0.0717},
+        "physical": {"mass_kg": 1.049e20, "radius_km": 203.56, "albedo": 0.0717},
         "orbit": {"eccentricity": 0.106709},
     },
     "juno": {
-        "physical": {"radius_km": 123.298, "albedo_geometric": 0.214},
+        "physical": {"radius_km": 123.298, "albedo": 0.214},
         "orbit": {},
     },
     "orcus": {
@@ -47,7 +47,7 @@ AUTHORITY = {
     },
     "pallas": {
         "physical": {"mass_kg": 2.042e20, "density_g_cm3": 2.89,
-                     "albedo_geometric": 0.155, "rotation_period_hours": 7.81322},
+                     "albedo": 0.155, "rotation_period_hours": 7.81322},
         "orbit": {},
     },
     "quaoar": {

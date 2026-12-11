@@ -244,14 +244,21 @@ class TestSchemaConsistency(unittest.TestCase):
         root = Path(__file__).resolve().parent.parent
         d = json.loads((root / "docs" / "data" / "astro.json").read_text(encoding="utf-8"))
         keys = set()
+        aliases = {  # 抓取期字段名 → 库内收敛后的字段名
+            "albedo_geometric": "albedo",
+            "mean_temp_c_bb": "effective_temp_c",
+            "mean_temp_c_surface": "surface_temp_c",
+        }
         for o in d["objects"]:
             for grp in ("physical", "orbit"):
                 keys |= set((o.get(grp) or {}).keys())
+            keys |= set(((o.get("physical") or {}).get("variants") or {}).keys())
             keys |= set((o.get("moons") or {}).keys())  # moons.count / notable
             if "rings" in o:
                 keys.add("rings")  # 顶层布尔字段
         for path, _label, _kind in FIELDS:
-            key = path.split(".")[-1]
+            raw = path.split(".")[-1]
+            key = aliases.get(raw, raw)
             self.assertIn(key, keys, f"FIELDS 的 {path} 不在 astro.json 任何对象中（字段漂移）")
 
     def test_specs_keys_covered_by_fields(self):
