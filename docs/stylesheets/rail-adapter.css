@@ -52,7 +52,7 @@ body[data-md-color-scheme="default"] .md-header {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex: 1 1 0;             /* 三个标签等宽，随容器自适应，无固定宽度 */
+  flex: 1 1 0;             /* 两个标签等宽，随容器自适应，无固定宽度 */
   min-width: 0;            /* 允许收缩，避免撑破容器 */
   height: 2rem;
   padding: 0 0.5rem;

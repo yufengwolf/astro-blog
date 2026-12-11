@@ -4,7 +4,7 @@
  * 设计：静态 Markdown / 生成页保持中文为唯一源文本，本文件在客户端按
  * <html data-lang> 做可逆替换。切换回中文时从 WeakMap 恢复原文，绝不丢失
  * 页面里的数据、链接或数值。名称 / 分类 / 简介走 gen_pages.py 生成的
- * i18n-data.js（按 id 索引，不做名称匹配），与宇宙层级页保持同一套口径。
+ * i18n-data.js（按 id 索引，不做名称匹配），与 gen_pages.py 的分类词表保持同一套口径。
  *
  * 全局接口：
  *   window.SITE_LANG                 当前语言 'zh' | 'en'
@@ -24,7 +24,6 @@
     siteName: ['星野笔记', 'Starfield Notes'],
     navOverview: ['天体总览', 'Object Explorer'],
     navCompare: ['天体对比', 'Size Comparison'],
-    navUniverse: ['宇宙层级', 'Cosmic Hierarchy'],
     navData: ['天体数据集', 'Dataset'],
     headerAria: ['页眉', 'Header'],
     toc: ['目录', 'On this page'],
@@ -142,7 +141,7 @@
     rotatePhone: ['请旋转手机至横屏，获得更大的观测视野', 'Rotate your phone to landscape for a wider view']
   };
 
-  // 分类：与 universe-data.json 的 category_i18n 保持一致
+  // 分类：受控 category 词表，与 gen_pages.py 保持一致
   var CATS = {
     star: ['恒星', 'Star'], star_system: ['聚星系统', 'Multiple Star System'],
     planet: ['行星', 'Planet'], moon: ['卫星', 'Moon'],
@@ -216,7 +215,7 @@
     // Material 主题内置 / 表格短词（整串精确匹配，不做模糊猜测）
     '跳转至内容': 'Skip to content', '跳转至': 'Skip to content',
     '轨道半长轴': 'Semi-major axis', '主要数据源：': 'Primary sources:',
-    '待补充': 'Pending', '宇宙天体层级': 'Cosmic Hierarchy',
+    '待补充': 'Pending',
     '史前': 'Prehistoric', '自古已知': 'Known since antiquity',
     '影像：': 'Image: ', 'AIA 极紫外成像': 'AIA extreme-UV image',
     '直径 ': 'Diameter ', '质量 ': 'Mass ', '分类：': 'Category: ',
@@ -299,8 +298,6 @@
       'Numeric data compiled from NASA NSSDC / JPL / Wikipedia and other open sources (public domain or free licences); the one-line descriptions are written by this site.',
     '选择任意两个天体（可按类型筛选），下方会按真实直径比例绘制它们的球体，并列出体积、质量等关键数据的直观倍数。尺寸悬殊时较小的一方会按比例缩为一个点（附实际倍数说明），不再失真放大；本站收录的 177 个天体均可参与对比。':
       'Pick any two objects (filterable by type). Below they are drawn at their <strong>true diameter ratio</strong>, with intuitive ratios for volume, mass and other key figures. When sizes differ greatly the smaller one shrinks to <strong>a dot</strong> (with its actual ratio noted) rather than being enlarged; all 177 objects in this catalogue can be compared.',
-    '本页数据由仓库根目录的 universe-tree.json 驱动生成（经 scripts/universe_merge.py 按英文 id 唯一关联 universe-data.json 与 docs/data/astro.json）；数据源改动后随 mkdocs build 自动同步，无需手动操作。':
-      'This page is generated from <code>universe-tree.json</code> in the repository root (<code>scripts/universe_merge.py</code> links <code>universe-data.json</code> and <code>docs/data/astro.json</code> by unique English id). Data changes sync automatically on <code>mkdocs build</code>.',
     '由外部 3D 项目（astro-solar-3d）提供，与本站数据独立维护；嵌入为精简界面，打开完整交互版 ↗。':
       'Provided by the external 3D project (astro-solar-3d), maintained separately from this site; embedded here as a compact view. <a href="https://astro-solar-3d.pages.dev/">Open the full interactive view ↗</a>.'
   };
@@ -639,7 +636,7 @@
   function boot() {
     mountLangButton();
     applyAll();
-    // 页面内嵌脚本（宇宙层级页）比 extra_javascript 先执行，读到的仍是默认 zh。
+    // 页内脚本可能早于 extra_javascript 执行，读到的仍是默认 zh。
     // 若用户已选英文，补发一次事件让各页按当前语言重渲染（不重复写 localStorage）。
     if (lang === 'en') {
       document.dispatchEvent(new CustomEvent('site:langchange', { detail: { lang: lang } }));

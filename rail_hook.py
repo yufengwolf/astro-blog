@@ -6,7 +6,7 @@ rail_hook.py — MkDocs 构建钩子：给每个页面注入 yufeng 共享侧栏
 在 on_post_build 阶段遍历 site_dir 下所有 HTML，在 </head> 前插入：
   1. 关键布局内联 CSS（侧栏宽度 / body 留白 / 折叠态 / 移动端归零）
   2. rail.css preload + onload 转 stylesheet + rail.js 异步注入
-  3. 站点头部标签栏注入：用三个标签替代 Material header 中的 logo <a>，
+  3. 站点头部标签栏注入：用两个标签替代 Material header 中的 logo <a>，
      标签包在 .md-header__tabs 容器内（等宽、全宽自适应），
      header 的站点名/标题由 rail-adapter.css 隐藏（不破坏 DOM），
      href 按页面深度自动计算。
@@ -40,21 +40,15 @@ SNIPPET = """    <!-- 共享侧栏：单一来源在 yufeng 仓库；异步加�
     </script>
 """
 
-# 站点头部标签栏：三个标签，key/zh/en 三元组
+# 站点头部标签栏：两个标签，key/zh/en 三元组
 HEADER_TABS = [
     ("navOverview",  "天体总览", "Object Explorer"),
     ("navCompare",   "天体对比", "Size Comparison"),
-    ("navUniverse",  "宇宙层级", "Cosmic Hierarchy"),
 ]
-# 宇宙层级真实产物目录是 universe-hierarchy/（不是 universe/）
-UNIVERSE_DIR = "universe-hierarchy"
 
 
 def _compute_tab_hrefs(rel_path: str) -> list:
-    """根据页面相对路径计算三个标签的 href。
-    rel_path 如 'index.html' / 'compare/index.html' / 'objects/sun/index.html'
-    返回三个 href：首页 / 天体对比 / 宇宙层级
-    """
+    """根据页面相对路径计算两个标签的 href：首页 / 天体对比。"""
     parts = rel_path.replace("\\", "/").split("/")
     # 去掉末尾的 index.html
     if parts and parts[-1] == "index.html":
@@ -65,29 +59,19 @@ def _compute_tab_hrefs(rel_path: str) -> list:
     depth = len(parts)  # 相对于 site_dir 的目录层数
 
     if depth == 0:
-        return [".", "./compare/", "./%s/" % UNIVERSE_DIR]
+        return [".", "./compare/"]
+
+    if depth == 1 and parts[0] == "compare":
+        return ["../", "."]
 
     ups = "../" * depth
-
-    if depth == 1:
-        # 在 compare/ 或 universe-hierarchy/ 下
-        if parts[0] == "compare":
-            return ["../", ".", "../%s/" % UNIVERSE_DIR]
-        elif parts[0] == UNIVERSE_DIR:
-            return ["../", "../compare/", "."]
-        else:
-            return ["../", "../compare/", "../%s/" % UNIVERSE_DIR]
-
-    # depth >= 2
-    return [ups, ups + "compare/", ups + UNIVERSE_DIR + "/"]
+    return [ups, ups + "compare/"]
 
 
 def _get_active_tab_key(page_rel: str) -> str:
     """根据页面相对路径判断哪个标签应激活。"""
     if page_rel.startswith("compare"):
         return "navCompare"
-    elif page_rel.startswith(UNIVERSE_DIR) or page_rel.startswith("universe"):
-        return "navUniverse"
     return "navOverview"
 
 

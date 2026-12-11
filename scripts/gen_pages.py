@@ -1106,7 +1106,7 @@ def build_data_page(data, objs):
     return "\n".join(L)
 
 
-# 全站双语：分类英文名与 i18n.js 的 CATS、universe-data.json 的 category_i18n 同口径
+# 全站双语：分类英文名与 i18n.js 的 CATS 同口径
 CAT_EN = {"star": "Star", "star_system": "Multiple Star System", "planet": "Planet", "dwarf_planet": "Dwarf planet",
           "moon": "Moon", "galaxy": "Galaxy", "nebula": "Nebula",
           "cluster": "Cluster", "black_hole": "Black hole",

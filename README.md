@@ -25,8 +25,6 @@
 ├─ mkdocs.yml            # 站点配置（nav/主题/插件）
 ├─ 维护指南.md           # 自助维护全流程（命令速查 + 踩坑 + 流程图）
 ├─ viz-manifest.json     # 3D 覆盖契约（gen_viz_manifest.py 生成；消费外部 links.json 快照；go.html?body=<id> 透传；详情页条件嵌入）
-├─ universe-data.json    # 【宇宙层级】层级拓扑事实源（382 节点（含根） = 287 天体 + 95 容器；稳定英文 id + 双语词表 + _convention 11 条；非结构存 non_structure 数组）
-├─ universe-tree.json    # 【宇宙层级】融合产物（287 repo_id；页面唯一事实源，universe_merge.py 生成）
 ├─ requirements.txt      # 锁定 mkdocs-material==9.7.7
 ├─ articles/             # 科普文章源（合成进详情页，不在 docs/ 内）
 ├─ scripts/
@@ -44,12 +42,8 @@
 │  ├─ import_moons.py    # 【卫星扩充】NASA NSSDC 卫星事实表 → astro.json（默认平均半径≥10km，跳过临时编号；--dry-run/--min-radius）
 │  ├─ gen_catalog_images.py # 【目录级图片】9 张光谱型模板 → docs/assets/catalog/*.webp（需 .venv 的 numpy/Pillow）
 │  ├─ gen_viz_manifest.py # 生成 viz-manifest.json（消费 scripts/solar3d_links.json 快照；go.html?body=<id>&embed=1 透传；--sync 刷新快照；size-of-space 待接入）
-│  ├─ universe_merge.py   # 【宇宙层级】骨架 + astro.json → universe-tree.json（按英文 id 双向 1:1 唯一关联 + 镜像/类型/词表/归属校验；non_structure 单独校验、跳过归属冲突）
-│  ├─ build_universe_html.py # 【宇宙层级】universe-tree.json → docs/universe-hierarchy.md（中文/EN 切换、按 category 着色、双语搜索；非结构·宇宙学现象独立区块）
-│  ├─ universe_hook.py    # 【宇宙层级】MkDocs 构建钩子：build 前自动跑上面两步，JSON 改动即同步页面
-│  ├─ check_universe_dom.js # 【宇宙层级】jsdom 53 项回归（id 唯一 / 双语切换 / 英文名搜索 / 非结构区块渲染与双语）
-│  ├─ check_site_i18n.js # 【全站双语】jsdom 54 项回归（顶栏开关 / 语言持久化 / 可逆恢复 / 署名链接保留 / 对比页）
-│  ├─ check_i18n_coverage.js # 【全站双语】jsdom 5 页英文覆盖率 + 译表漂移检测（当前 100% / 漂移 0）
+│  ├─ check_site_i18n.js # 【全站双语】jsdom 55 项回归（顶栏开关 / 语言持久化 / 可逆恢复 / 署名链接保留 / 对比页）
+│  ├─ check_i18n_coverage.js # 【全站双语】jsdom 4 页英文覆盖率 + 译表漂移检测（当前 100% / 漂移 0）
 │  ├─ translate_fields.py # 【全站双语】把 astro.json 自由文本字段译成英文（增量 / 断点续跑，产出 i18n_fields.json）
 │  ├─ star_types.py      # 恒星 9 光谱型定义 + 映射 + 色相偏移（中文光谱名「红矮星 / A 型主序星」按关键词兜底，2026-12-10 修）
 │  ├─ gen_star_types_doubao.py # 每型 1 张豆包 AI 代表图（--sun 生成太阳底图）
@@ -74,7 +68,6 @@
    ├─ js/compare.js      # 独立对比页 /compare/ 逻辑
    ├─ js/solar-embed.js  # 3D 嵌入块：全屏切换 + 移动端横屏提示 + 多来源切换按钮
    ├─ stylesheets/site.css   # 含 .solar-embed 嵌入块样式（详情页 3D 可视化块复用）
-   ├─ universe-hierarchy.md    # 【生成】宇宙层级思维导图（主题化 MkDocs 页面，JSON 内嵌，中文/EN 切换；导航直接指向）
    └─ assets/planets/*.webp  # 星球贴图（152/152，透明背景 600px）
    └─ assets/*.webp          # 文章封面与正文插图（文章/对象页引用，全站图片统一 WebP）
 ```
@@ -127,7 +120,7 @@ python scripts/nasa_image.py 共工星 ai --retries 5  # 改重试次数；--no-
 ```bash
 python scripts/lint_data.py && python scripts/gen_pages.py --check && mkdocs build --strict
 node scripts/check_site_i18n.js      # 全站双语回归（须先 build，读 site/ 产物）
-node scripts/check_i18n_coverage.js  # 5 页英文覆盖率 + 译表漂移（须先 build）
+node scripts/check_i18n_coverage.js  # 4 页英文覆盖率 + 译表漂移（须先 build）
 ```
 
 ---
@@ -184,7 +177,7 @@ python scripts/serve_nocache.py 8001 site  # 直接服务已生成的 site/，�
 3. 构建设置：Framework preset `MkDocs`；Build command `pip install -r requirements.txt && python scripts/gen_pages.py && mkdocs build`；output `site`
 4. 保存后每次 push 自动构建上线
 
-> 生成页面（`index.md` / `compare.md` / `data.md`、`objects/`、`catalog/`、`universe-hierarchy.md`）已列入 `.gitignore`，**不入库**，由上面的构建命令在 CF 端重新生成。本地预览/构建前也必须先跑 `python scripts/gen_pages.py`（`--check` 仅校验、不生成）。
+> 生成页面（`index.md` / `compare.md` / `data.md`、`objects/`、`catalog/`）已列入 `.gitignore`，**不入库**，由上面的构建命令在 CF 端重新生成。本地预览/构建前也必须先跑 `python scripts/gen_pages.py`（`--check` 仅校验、不生成）。
 
 > **太阳系 3D 页面不在本仓库**：它们是另一个 Cloudflare Pages 站点，以 iframe 形式嵌进来，详见下一章。
 
@@ -192,7 +185,7 @@ python scripts/serve_nocache.py 8001 site  # 直接服务已生成的 site/，�
 
 ## 七、太阳系 3D 交互站（外站 iframe）
 
-**3D 工程不在本仓库**——它是独立仓库 + 独立 Cloudflare Pages 站点。本站不为它单设导航页；3D 入口只落在**天体详情页的 3D 可视化块**与**宇宙层级页的节点 3D 按钮**上（就近展示，无需专门入口）。
+**3D 工程不在本仓库**——它是独立仓库 + 独立 Cloudflare Pages 站点。本站不为它单设导航页；3D 入口只落在**天体详情页的 3D 可视化块**上（就近展示，无需专门入口）。
 
 | 项 | 值 |
 |---|---|
@@ -235,52 +228,7 @@ P3 给**每个天体详情页**加了一个条件渲染的「3D 交互可视化�
 
 ---
 
-## 八、宇宙天体层级思维导图
-
-主题化页面 `docs/universe-hierarchy.md`（左侧导航「宇宙层级」**直接打开**，融入 Material 主题，含侧边栏 / 站内字体 / 配色），以可折叠树呈现天体的**层级 / 从属关系**。**事实源分工**：`universe-data.json` 只定义层级拓扑与容器；`docs/data/astro.json` 是天体名称（中 / 英）、物理属性与来源的唯一事实源；两者靠**稳定英文 id 唯一关联**，不靠中文名匹配（翻译或改名都不会断链）。
-
-### 数据契约（硬约束，写在骨架顶层 `_convention` 10 条）
-
-| 字段 | 规则 |
-|---|---|
-| `id` | 每节点必有，全局唯一、仅 ASCII `[a-z0-9._-]`、一经确定不改。本站天体 `id == astro.json.id`（213 个）；层级容器与本站未收录天体用 `c.` 前缀（77 个） |
-| `name` / `name_en` | 天体节点是 `astro.json` 的展示镜像（融合脚本字节级强校验）；容器节点在骨架定义标准天文学英文名。全 382 节点 `name_en` 齐备 |
-| `type_i18n` / `category_i18n` | 顶层共用词表（108 条类型 / 13 条大类），页面按语言查表切换，融合脚本校验覆盖率 |
-| `alias` | 通用编号（`M42`、`Sgr A*`），只用于展示与搜索，**不参与关联** |
-
-规范涵盖：事实源分工、稳定 id、唯一匹配、编号命名、大小写语义、格式、受控 `type` / `category`、双语、归属严格。
-
-### 生成链
-
-- `universe-data.json`：**层级拓扑事实源**（382 节点（含根） = 主树 377（含根）+ 非结构 5；含 95 个容器、287 个天体/真实节点）。引力束缚结构走 `children` 层级树；遥远类星体与活动星系核等**非引力束缚对象**单独放 `non_structure` 数组（仍按 id 与 astro.json 关联，但刻意移出层级树，避免与真实空间归属混淆），页面主树底部以「暂未分类」容器呈现。归属严格，无确证依据的放进标注「归属未细化」的容器，不按类别臆测。
-- `universe-tree.json`：`scripts/universe_merge.py` **只按 id** 做双向 1:1 关联，打上 `repo_id`（等于 id），并校验「名称镜像 / `category` / 中英词表覆盖 / 仓库 `parent` 链与骨架祖先链容器兼容」。**`non_structure` 节点同样参与 id / `category` / 词表校验，但跳过 parent 链归属冲突检查**（它们被刻意移出层级树）。**禁止** `lower()`、去空白、去括号、星尾差异、`alias` 兜底等任何名称模糊匹配；id 缺失、重复、孤立立即报错（EXIT=1）。
-- `docs/universe-hierarchy.md`：`scripts/build_universe_html.py` 生成主题化页面，支持**中文 / EN 一键切换**（节点名、说明、类型徽章、大类 chips、图例、搜索提示、空态文案），中文名 / 英文名 / M·NGC 编号 / id 搜索、大类筛选、展开折叠、面包屑；层级树底部以**「暂未分类」容器**收纳非引力束缚现象（CMB / 类星体-AGN 等），随主树展开折叠、支持双语与搜索过滤。**展开状态与筛选状态按 id / 受控 `category` 存储，切换语言不丢失**；218 个主树带 `repo_id` 的节点行尾「↗」直达 `objects/<id>/`。
-- `universe_hook.py`：构建钩子，`mkdocs build` 前自动跑上面两步；两个生成脚本写前比对内容，无变化跳过写入，避免 `mkdocs serve` 死循环。
-
-```mermaid
-flowchart LR
-    UD["universe-data.json<br/>层级拓扑 382 节点（含根）（主树 377（含根）+ 非结构 5）<br/>稳定英文 id + 双语词表"] --> M["universe_merge.py<br/>按 id 双向 1:1 唯一关联<br/>镜像/类型/词表/归属校验<br/>non_structure 跳过归属冲突"]
-    AS["docs/data/astro.json<br/>287 天体：名称中英 · 属性 · parent"] --> M
-    M --> UT["universe-tree.json<br/>202 个 repo_id (= id)"]
-    UT --> B["build_universe_html.py<br/>中文/EN 切换 · category 着色 · 双语搜索"]
-    B --> PG["docs/universe-hierarchy.md<br/>Material 主题化页面"]
-    H["universe_hook.py<br/>on_pre_build"] -. 自动触发 .-> M
-    H -. 自动触发 .-> B
-```
-
-刷新流程（改 `astro.json` / `universe-data.json` 后；**新增天体必须在骨架补同 id 节点，容器一律 `c.` 前缀**）：
-
-```bash
-python scripts/universe_merge.py       # 必须 287 id 精确命中 / 0 镜像不一致 / 0 词表缺项 / 0 归属冲突
-python scripts/build_universe_html.py  # universe-tree.json → docs/universe-hierarchy.md
-python scripts/gen_pages.py --check && mkdocs build --strict
-# 注：上面两步已接入 universe_hook.py，随 mkdocs build 自动执行；手动跑用于单独调试
-node scripts/check_universe_dom.js     # jsdom 实跑 53 项：id 唯一 / 双语切换 / 英文名搜索 / 非结构区块渲染与双语
-node scripts/check_site_i18n.js        # jsdom 实跑 54 项：全站双语 / 顶栏开关 / 可逆恢复
-node scripts/check_i18n_coverage.js    # 5 页英文覆盖率 100% / 译表漂移 0
-```
-
-## 九、全站中英双语（顶栏切换）
+## 八、全站中英双语（顶栏切换）
 
 站点所有页面共用**一个语言状态**：顶栏 **中 / EN** 按钮位于 Material 明暗模式切换**左侧**，选择写入 `localStorage['astro-site-lang']`，刷新与跨页面均保持；`<html data-lang>` / `<html lang>` 同步切换。
 
@@ -288,12 +236,11 @@ node scripts/check_i18n_coverage.js    # 5 页英文覆盖率 100% / 译表漂�
 |---|---|---|
 | 数据 | `astro.json` 的 `name_en` / `tagline_en`（213/213，`lint_data.py` 强制必填） | `gen_pages.py` 产出 `docs/js/i18n-data.js`，按 **id** 索引名称 / 分类 / 简介的中英双份 |
 | 数据译稿 | `docs/data/i18n_fields.json`（411 条去重「中文原文 → 英文」，按 **id + 字段** 索引） | 覆盖 `subtype` / `note` / `atmosphere` / `spectral_type` / `constellation` / `image_credit` / `members` / `host_star`，以及数据集页来源清单与待补充；`gen_pages.py` 拼成 `i18n-data.js` 的 `fields` 表，运行时按**整串精确**替换（不做名称匹配） |
-| 词表 | `docs/js/i18n.js` 的 `UI` + `CATS` | 站点名、导航、表头、字段、按钮、提示、单位的中英对照（与 `universe-data.json` 的 `category_i18n` 同口径） |
+| 词表 | `docs/js/i18n.js` 的 `UI` + `CATS` | 站点名、导航、表头、字段、按钮、提示、单位的中英对照 |
 | 运行时 | `docs/js/i18n.js` | 可逆文本节点替换（WeakMap 存原文）、`BLOCKS` 静态块译表、`PATTERNS` / `CELL_SUB` 有界替换、`data-en` / `data-en-html` 精确属性、名称主次互换、`site:langchange` 事件、顶栏按钮注入、译表漂移检测 |
 | 业务脚本 | `astro-explore.js` / `compare.js` / `solar-embed.js` | 动态生成的计数 / 对比表 / 全屏按钮改用 `siteT()`，并监听语言变更重渲染 |
-| 层级页 | `build_universe_html.py` | 页内「中文 / EN」按钮改调 `setSiteLang()`，与全站同源；独立打开或 jsdom 单测时降级为页内切换 |
 
-**边界**：仅 `articles/` 科普长文正文仍保留中文（内容本地化，不做界面 i18n）；数据层自由文本已由 `i18n_fields.json` 全量翻译，实测 7 个主要页面英文模式中文残留 **0**。`data-en` 用于纯文本整块替换；**含 `<a>` 链接的块必须改用 `data-en-html`**（`textContent` 赋值会抹掉链接）。新增 UI 文案同步 `i18n.js` 的 `UI`；改任一 CSS/JS 必须递增 `mkdocs.yml` 的 `?v=3.1`。
+**边界**：仅 `articles/` 科普长文正文仍保留中文（内容本地化，不做界面 i18n）；数据层自由文本已由 `i18n_fields.json` 全量翻译，实测 4 个主要页面英文模式中文残留 **0**。`data-en` 用于纯文本整块替换；**含 `<a>` 链接的块必须改用 `data-en-html`**（`textContent` 赋值会抹掉链接）。新增 UI 文案同步 `i18n.js` 的 `UI`；改任一 CSS/JS 必须递增 `mkdocs.yml` 的 `?v=3.5`。
 
 ```mermaid
 flowchart LR
@@ -304,13 +251,13 @@ flowchart LR
     RT --> HDR["顶栏 中/EN 按钮<br/>localStorage 持久化"]
     HDR -. site:langchange .-> RT
     RT -. 事件 .-> BIZ["三个业务 JS<br/>重渲染动态文案"]
-    BIZ --> PG["全站页面<br/>首页 / 详情 / 对比 / 3D / 层级"]
+    BIZ --> PG["全站页面<br/>首页 / 详情 / 对比 / 3D"]
     RT --> PG
-    CV["check_i18n_coverage.js<br/>5 页覆盖率 100% / 漂移 0"] -.校验.-> PG
+    CV["check_i18n_coverage.js<br/>4 页覆盖率 100% / 漂移 0"] -.校验.-> PG
 ```
 
-验证：`node scripts/check_site_i18n.js`（jsdom 实跑 54 项：顶栏位置、语言持久化、中文↔英文可逆、名称互换、徽章、简介、表头、影像署名链接保留、对比页表格）+ `node scripts/check_i18n_coverage.js`（5 页英文覆盖率 ≥99%、译表漂移 0），必须先 `mkdocs build --strict`。
+验证：`node scripts/check_site_i18n.js`（jsdom 实跑 55 项：顶栏位置、语言持久化、中文↔英文可逆、名称互换、徽章、简介、表头、影像署名链接保留、对比页表格）+ `node scripts/check_i18n_coverage.js`（4 页英文覆盖率 ≥99%、译表漂移 0），必须先 `mkdocs build --strict`。
 
-## 十、文档维护约定
+## 九、文档维护约定
 
 **硬规则**：本站任何脚本或工作流变更（新增/修改/删除脚本、增删命令参数、改图片路由、改数据字段、改 LLM 路由），都**必须在同一轮改动中同步更新 [维护指南.md](维护指南.md) 与本文档**（对应章节 + 流程图），并随代码一起提交。**不依赖任何人提醒。** 详细清单见维护指南第十一章。

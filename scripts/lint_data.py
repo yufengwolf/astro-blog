@@ -184,7 +184,7 @@ def main():
 
     # 第二遍：parent 结构校验（by_id 已完整，支持前向引用）
     # host_star：系外行星的宿主恒星未被本站收录时，parent 允许为 null，
-    # 但必须显式登记宿主恒星名，归属可追溯（层级由 universe-data.json 承载）。
+    # 但必须显式登记宿主恒星名，归属可追溯（parent 字段承载）。
     for o in objs:
         oid, cat = o.get("id"), o.get("category")
         parent = o.get("parent")
