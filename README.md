@@ -23,6 +23,7 @@
 ```text
 .
 ├─ mkdocs.yml            # 站点配置（nav/主题/插件）
+├─ dev.py                # 本地一键预览：生成+构建+启动服务，端口占用自动 +1
 ├─ 维护指南.md           # 自助维护全流程（命令速查 + 踩坑 + 流程图）
 ├─ viz-manifest.json     # 3D 覆盖契约（gen_viz_manifest.py 生成；消费外部 links.json 快照；go.html?body=<id> 透传；详情页条件嵌入）
 ├─ requirements.txt      # 锁定 mkdocs-material==9.7.7
@@ -129,13 +130,14 @@ node scripts/check_i18n_coverage.js  # 4 页英文覆盖率 + 译表漂移（须
 
 ```bash
 pip install -r requirements.txt
-mkdocs build                               # 改了 docs/ 内容或脚本后重新生成 site/（页面多时较慢）
-python scripts/serve_nocache.py 8001 site  # 直接服务已生成的 site/，秒开；带 no-cache 头避免旧缓存
+python dev.py                 # 一条命令：生成页面 → mkdocs build → 启动预览，默认 http://localhost:8001/
+python dev.py --port 3000     # 指定起始端口；被占用自动 +1，不用手动改
+python dev.py --no-build      # 只启动已有的 site/（秒开，跳过构建）
 ```
 
-> **不要用 `mkdocs serve` 做日常预览**：它带 `--watch`，每次文件变动都会全量重建，页面数上千后一次要几分钟。
-> 改内容/脚本时手动跑一次 `mkdocs build`，再让 `serve_nocache.py` 持续服务 `site/` 即可。
-> 注意：`mkdocs build` 会清空并重建 `site/`，构建期间预览会短暂 404。
+> `dev.py` 自动处理：端口占用探测 + 自动换端口、`CODEBUDDY_SAFE_DELETE_ENABLED=0`（沙箱构建需要）、no-cache 响应头（避免改 JS/CSS 看到旧版）、启动后自动打开浏览器（`--no-open` 可关）。Ctrl+C 停止。
+> **不要用 `mkdocs serve` 做日常预览**：它带 `--watch`，每次变动都全量重建 1830 页，且监控不到 `docs/` 外的数据源变更；只在改 `docs/` 下手写的 Markdown 想自动刷新时才有用。
+> 手动分步等价于：`python scripts/gen_pages.py` → `mkdocs build --strict` → `python scripts/serve_nocache.py <port> site`（后者仍可单独用）。`mkdocs build` 会清空并重建 `site/`，构建期间预览会短暂 404。
 
 ---
 
