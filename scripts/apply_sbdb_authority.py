@@ -4,7 +4,7 @@
 
 来源：reports/astro_fetch_<ts>.md 里审核过的 8 项显著差异 + 7 项新增值。
 只改有 SBDB 数据支撑的字段；同步 data_source→authority、sources 加 jpl_sbdb、
-verified 设为今天。保留 LLM 原有的中文名/tagline/文章等非数值字段。
+verified 设为今天。保留 LLM 原有的中文名/tagline/科普内容等非数值字段。
 
 幂等：重复运行只更新相同值，不重复追加 sources。
 

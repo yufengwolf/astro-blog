@@ -5,7 +5,7 @@
     python scripts/webp_convert.py            # 执行转换 + 改引用
     git rm docs/assets/*.jpg                  # 验证通过后清理原 jpg
 
-注意：脚本只处理 docs/assets 根目录的 jpg（文章封面/正文插图），
+注意：脚本只处理 docs/assets 根目录的 jpg（正文插图），
 不碰 planets/ 与 catalog/（已是 WebP）。原 jpg 不自动删除。
 """
 from __future__ import annotations

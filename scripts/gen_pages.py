@@ -3,12 +3,12 @@
 
 产物：
   docs/index.md          首页天体总览（搜索/筛选/排序工具页，卡片预渲染）
-  docs/objects/<id>.md   天体详情页（结构化数据表 + 卫星链接 + 合成科普文章）
+  docs/objects/<id>.md   天体详情页（结构化数据表 + 卫星链接 + 合成科普内容）
   docs/data.md           数据集下载页
   docs/data/astro_flat.csv  扁平 CSV（数据集下载用）
   docs/js/i18n-data.js   全站双语数据（天体名 / 分类 / 简介，按 id 索引）
 
-文章约定：docs/articles/<slug>.md 的正文会被合成进对应详情页（astro.json 的 article 字段）。
+内容约定：仓库根 articles/<slug>.md 的正文会被合成进对应详情页（astro.json 的 article 字段）。
 用法：python gen_pages.py [--root DIR] [--check]
   --check  只校验产物与 JSON 是否同步（不写盘），不同步则退出码 1
 """
@@ -336,7 +336,7 @@ def load_data(root):
 
 
 def article_body(root, slug):
-    """返回 (文章标题, 正文)；没有则 (None, None)。文章源在仓库根 articles/（docs 外，不单独建页）。
+    """返回 (内容标题, 正文)；没有则 (None, None)。内容源在仓库根 articles/（docs 外，不单独建页）。
     标题优先取正文 H1，其次 frontmatter 的 title 字段。"""
     p = root / "articles" / f"{slug}.md"
     if not p.exists():
@@ -389,7 +389,7 @@ def img_block(o, base="", show_credit=False):
 
 
 def article_entries(root, o):
-    """该天体关联的文章 [(slug, title)]。兼容 article（单个 slug）与 articles（数组）两种字段。"""
+    """该天体关联的内容 [(slug, title)]。兼容 article（单个 slug）与 articles（数组）两种字段。"""
     slugs = []
     if o.get("article"):
         slugs.append(o["article"])

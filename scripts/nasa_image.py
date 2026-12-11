@@ -2,7 +2,7 @@
 """nasa_image.py — 从 NASA/ESA 图片库安装天体真实影像（与 AI 贴图流水线互补）。
 
 分工：有真实照片/官方概念图的天体用真图（本脚本）；没有的（如鸟神星，
-NASA 库无图）才用 blog-pipeline 的 AI 贴图。脚本只做四件事：
+NASA 库无图）才用程序化 AI 贴图。脚本只做四件事：
   下载（images-api.nasa.gov 公共领域；ESA/韦布图走 esawebb.org，CC BY 4.0）
   → 裁剪 + 透明化 + 缩放入库 docs/assets/planets/<id>.webp
   → astro.json 登记 image / image_credit / image_url

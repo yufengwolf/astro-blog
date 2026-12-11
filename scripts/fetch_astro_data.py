@@ -875,7 +875,7 @@ def write_report(rows: list[dict], astro: dict, fetched: dict,
             key_list = sorted(k for k in store if not k.startswith("_"))
             L.append(f"| {r['obj']} | {len(key_list)} | {', '.join(key_list)} |")
         L.append("")
-        L.append("> 是否扩收是产品决策：维持精选 32 个就忽略；若要扩收，需先补贴图与文章。")
+        L.append("> 是否扩收是产品决策：维持精选 32 个就忽略；若要扩收，需先补贴图与科普内容。")
         L.append("")
     if add:
         L.append("## 新增值（现有库为缺失，源有值）")
@@ -1097,7 +1097,7 @@ def propose_objects(astro: dict, names: list[str], offline: bool) -> int:
         print(f"  留 null {len(missing)} 项（没有的数据不编造，待权威源或人工补充）："
               f"{', '.join(missing)}")
         print(f"  入队前还需人工补：tagline、贴图 docs/assets/planets/{en.lower()}.webp、"
-              f"延伸文章（articles/）、sources 交叉校验")
+              f"科普内容（articles/）、sources 交叉校验")
     return rc
 
 

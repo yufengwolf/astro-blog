@@ -27,7 +27,7 @@
   max-width: 64rem;
   margin-inline: auto;
 }
-/* 详情页来源/文章区：与放宽后的正文列对齐（详情页 hide toc 后约 1006px / 1440 视口） */
+/* 详情页来源/内容区：与放宽后的正文列对齐（详情页 hide toc 后约 1006px / 1440 视口） */
 .obj-source, .obj-article {
   max-width: min(100%, 64rem);
   margin-inline: auto;
@@ -371,7 +371,7 @@
 }
 
 /* ============================================================
- * 文章区 / 数据说明（基线：移动——去壳，发丝线分隔，与列表同语言）
+ * 内容区 / 数据说明（基线：移动——去壳，发丝线分隔，与列表同语言）
  * ============================================================ */
 .astro-articles, .astro-note, .obj-articles,
 .obj-source, .obj-article {
@@ -859,7 +859,7 @@ html[data-md-color-scheme="slate"] .md-header {
     font-size: 0.68rem;
     backdrop-filter: blur(2px);
   }
-  /* 文章/说明区恢复卡片 */
+  /* 内容/说明区恢复卡片 */
   .astro-articles, .astro-note, .obj-articles,
   .obj-source, .obj-article {
     margin-top: 2rem;

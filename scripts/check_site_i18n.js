@@ -84,8 +84,8 @@ ok(A.$('.astro-chips .chip').textContent.trim() === `All ${OBJ_COUNT}`, '英文�
 ok(A.$('#astro-search').getAttribute('placeholder') === 'Search objects…', '搜索框占位符转英文');
 ok(/Showing \d+ of \d+ objects/.test(A.$('#astro-count').textContent), '计数文案转英文',
    A.$('#astro-count').textContent);
-// 文章已降级为详情页底部「延伸阅读」，首页 hero 不再有文章入口；页脚改为统一来源声明
-ok(!A.$('.astro-hero-links a'), '首页 hero 无文章入口');
+// 科普内容已降级为详情页底部「延伸阅读」，首页 hero 不再有内容入口；页脚改为统一来源声明
+ok(!A.$('.astro-hero-links a'), '首页 hero 无内容入口');
 ok(/HYG v3\.7/.test(A.$('.md-copyright').textContent), '页脚统一来源声明');
 
 // 切回中文：可逆性
