@@ -24,7 +24,7 @@ SNIPPET = """    <!-- 共享侧栏：单一来源在 yufeng 仓库；异步加�
     <style data-rail-critical>
       :root { --rail-w: 244px; }
       body { padding-left: var(--rail-w); }
-      body.rail-collapsed { --rail-w: 74px; }
+      body.rail-collapsed { --rail-w: 92px; }
       @media (max-width: 860px) { body { padding-left: 0; } }
     </style>
     <link rel="preload" as="style" href="https://yufeng-8x3.pages.dev/rail.css" onload="this.onload=null;this.rel='stylesheet'">
