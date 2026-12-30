@@ -2,7 +2,7 @@
 // 用法：仓库根目录执行 `node scripts/check_site_i18n.js`（需先运行 python scripts/gen_pages.py 生成 site/）
 // 直接加载 site/ 构建产物并手动 eval i18n 运行时，覆盖：
 //   顶栏按钮位置 / 语言持久化 / 中文↔英文可逆 / 导航 / 卡片名主次互换 /
-//   分类徽章 / 英文简介 / 筛选 chips / 计数文案 / 详情页表头 / 对比页表格。
+//   分类徽章 / 英文简介 / 分类下拉 / 计数文案 / 详情页表头 / 对比页表格。
 const fs = require('fs');
 const path = require('path');
 const { JSDOM } = require('jsdom');
@@ -55,7 +55,10 @@ const themeBtn = A.$('#theme-toggle');
 ok(!!langBtn, '顶栏语言按钮已渲染');
 ok(!!langBtn && !!themeBtn && langBtn.nextElementSibling === themeBtn,
    '语言按钮紧邻明暗模式切换（在其前一位）');
-ok(A.$('.astro-hero h1').textContent.trim() === '天体数据库', '中文首页标题');
+ok(!A.$('.astro-hero'), '首页中间 hero 卡片已移除（顶栏左上角已显示站名）');
+ok(!!A.$('#site-search-input'), '保留顶栏全站搜索');
+ok(!A.$('#astro-search'), '首页不再保留中间搜索框');
+ok(!!A.$('#astro-cat') && !A.$('.astro-chips .chip'), '分类筛选改为下拉选择而非平铺 chips');
 // 用固定 id 的卡片，避免 astro-explore.js 排序后「第一张卡片」漂移
 const sunCard = A.$('a.astro-card-link[href="?object=sun"]');
 const firstTitle = sunCard.querySelector('.astro-card-title');
@@ -65,7 +68,16 @@ ok(firstTitle.textContent.trim() === '太阳', '中文卡片只显示中文名')
 ok(!firstTitle.querySelector('.en'), '中文卡片无英文副名');
 ok(firstBadge.textContent === '黄矮星', '中文分类徽章');
 ok(CJK.test(firstTag.textContent), '中文简介为中文');
-ok(A.$('.astro-chips .chip').textContent.trim() === `全部 ${OBJ_COUNT}`, '中文筛选 chips');
+ok(A.$('#astro-cat option').textContent.trim() === `全部 ${OBJ_COUNT}`, '中文分类下拉首项');
+const planetCount = A.$('#astro-cat option[value="planet"]').getAttribute('data-count');
+const catSel = A.$('#astro-cat');
+catSel.value = 'planet';
+catSel.dispatchEvent(new A.window.Event('change'));
+ok(A.$('#astro-count').textContent.trim() === `显示 ${planetCount} / ${OBJ_COUNT} 个天体`, '按分类筛选生效',
+   A.$('#astro-count').textContent);
+ok(A.$$('.astro-card').filter(c => !c.hidden).length === Number(planetCount), '筛选后仅显示对应分类卡片');
+catSel.value = 'all';
+catSel.dispatchEvent(new A.window.Event('change'));
 
 // 切到英文
 langBtn.dispatchEvent(new A.window.Event('click'));
@@ -73,37 +85,35 @@ ok(A.window.SITE_LANG === 'en', '点击按钮切换为英文');
 ok(A.doc.documentElement.getAttribute('data-lang') === 'en', 'html[data-lang=en]');
 ok(A.doc.documentElement.getAttribute('lang') === 'en', 'html[lang=en]');
 ok(A.window.localStorage.getItem('astro-site-lang') === 'en', '语言写入 localStorage');
-ok(A.$('.astro-hero h1').textContent.trim() === 'Celestial Object Database', '首页标题转英文');
 ok(A.$('.site-brand-name').textContent.trim() === 'Celestial Database', '顶栏站点名转英文');
 ok(A.doc.body.textContent.includes('Object Explorer'), '侧栏导航转英文');
 ok(firstTitle.textContent.trim() === 'Sun', '英文模式卡片只显示英文名');
 ok(!CJK.test(firstTitle.textContent), '英文模式卡片名不含中文');
 ok(firstBadge.textContent === 'Yellow dwarf', '英文分类徽章');
 ok(!CJK.test(firstTag.textContent), '英文简介不含中文', firstTag.textContent.slice(0, 60));
-ok(A.$('.astro-chips .chip').textContent.trim() === `All ${OBJ_COUNT}`, '英文筛选 chips');
-ok(A.$('#astro-search').getAttribute('placeholder') === 'Search objects…', '搜索框占位符转英文');
+ok(A.$('#astro-cat option').textContent.trim() === `All ${OBJ_COUNT}`, '英文分类下拉首项');
+ok(A.$('#site-search-input').getAttribute('placeholder') === 'Search objects, categories or descriptions…',
+   '顶栏搜索框占位符转英文');
 ok(/Showing \d+ of \d+ objects/.test(A.$('#astro-count').textContent), '计数文案转英文',
    A.$('#astro-count').textContent);
-// 科普内容已降级为详情页底部「延伸阅读」，首页 hero 不再有内容入口；页脚改为统一来源声明
-ok(!A.$('.astro-hero-links a'), '首页 hero 无内容入口');
 ok(/HYG v3\.7/.test(A.$('.md-copyright').textContent), '页脚统一来源声明');
 
 // 切回中文：可逆性
 langBtn.dispatchEvent(new A.window.Event('click'));
 ok(A.window.SITE_LANG === 'zh', '再次点击切回中文');
-ok(A.$('.astro-hero h1').textContent.trim() === '天体数据库', '标题恢复中文');
+ok(A.$('#astro-cat option').textContent.trim() === `全部 ${OBJ_COUNT}`, '分类下拉恢复中文');
 ok(firstTitle.textContent.trim() === '太阳', '卡片名恢复中文');
 ok(!firstTitle.querySelector('.en'), '卡片名恢复后无副名');
 ok(firstBadge.textContent === '黄矮星', '徽章恢复中文');
 ok(CJK.test(firstTag.textContent), '简介恢复中文');
-ok(A.$('.astro-chips .chip').textContent.trim() === `全部 ${OBJ_COUNT}`, 'chips 恢复中文');
 ok(/显示 \d+ \/ \d+ 个天体/.test(A.$('#astro-count').textContent), '计数恢复中文');
 
 // 重新加载时读取持久化偏好
 const B = boot('site/index.html');
 B.window.localStorage.setItem('astro-site-lang', 'en');
 B.window.setSiteLang('en');
-ok(B.$('.astro-hero h1').textContent.trim() === 'Celestial Object Database', 'setSiteLang 可程序化切换');
+ok(B.window.SITE_LANG === 'en' && B.$('#astro-cat option').textContent.trim() === `All ${OBJ_COUNT}`,
+   'setSiteLang 可程序化切换');
 
 // ---------------------------------------------------------------- 详情弹窗片段
 console.log('--- 详情弹窗片段 objects/sun ---');

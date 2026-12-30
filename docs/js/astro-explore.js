@@ -36,17 +36,42 @@
   wrapTables(document);
   window.astroWrapTables = wrapTables;
 
-  // ---- 天体总览页：筛选 / 排序 / 搜索 ----
+  // ---- 天体总览页：分类筛选 / 排序（搜索统一由顶栏全站搜索承担）----
   var grid = document.querySelector(".astro-grid");
   if (!grid) return;
 
   var cards = Array.prototype.slice.call(grid.querySelectorAll('.astro-card'));
-  var chips = Array.prototype.slice.call(document.querySelectorAll('.astro-chips .chip'));
+  var catSel = document.getElementById('astro-cat');
   var sortSel = document.getElementById('astro-sort');
-  var search = document.getElementById('astro-search');
   var countEl = document.getElementById('astro-count');
   var emptyEl = document.getElementById('astro-empty');
-  var state = { cat: 'all', sort: 'radius', q: '' };
+  var state = { cat: 'all', sort: 'radius' };
+
+  // 分类选项的显示文案随全站语言切换重建，计数保留在 data-count。
+  var catDefs = [];
+  if (catSel) {
+    catDefs = Array.prototype.slice.call(catSel.options).map(function (op) {
+      return { value: op.value, count: op.getAttribute('data-count') || '' };
+    });
+  }
+  function catLabel(key, count) {
+    var label = key === 'all'
+      ? (window.siteT ? window.siteT('all') : '全部')
+      : (window.siteCat ? window.siteCat(key) : key);
+    return count ? label + ' ' + count : label;
+  }
+  function fillCatOptions() {
+    if (!catSel) return;
+    catSel.innerHTML = '';
+    catDefs.forEach(function (d) {
+      var op = document.createElement('option');
+      op.value = d.value;
+      if (d.count) op.setAttribute('data-count', d.count);
+      op.textContent = catLabel(d.value, d.count);
+      catSel.appendChild(op);
+    });
+    catSel.value = state.cat;
+  }
 
   function num(el, key) {
     var v = el.getAttribute('data-' + key);
@@ -56,14 +81,8 @@
   }
 
   function apply() {
-    var q = state.q.trim().toLowerCase();
     var shown = cards.filter(function (c) {
-      if (state.cat !== 'all' && c.getAttribute('data-category') !== state.cat) return false;
-      if (q) {
-        var name = (c.getAttribute('data-name') || '').toLowerCase();
-        if (name.indexOf(q) === -1) return false;
-      }
-      return true;
+      return state.cat === 'all' || c.getAttribute('data-category') === state.cat;
     });
 
     if (state.sort === 'name') {
@@ -95,19 +114,12 @@
     if (emptyEl) emptyEl.hidden = shown.length > 0;
   }
 
-  // 顶栏切换语言后重算计数文案（i18n.js 派发 site:langchange）
-  if (window.onSiteLang) window.onSiteLang(apply);
+  // 顶栏切换语言后重建分类选项并重算计数文案（i18n.js 派发 site:langchange）
+  if (window.onSiteLang) window.onSiteLang(function () { fillCatOptions(); apply(); });
 
-  chips.forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      chips.forEach(function (c) { c.classList.remove('active'); });
-      chip.classList.add('active');
-      state.cat = chip.getAttribute('data-filter');
-      apply();
-    });
-  });
+  if (catSel) catSel.addEventListener('change', function () { state.cat = catSel.value; apply(); });
   if (sortSel) sortSel.addEventListener('change', function () { state.sort = sortSel.value; apply(); });
-  if (search) search.addEventListener('input', function () { state.q = search.value; apply(); });
 
+  fillCatOptions();
   apply();
 })();

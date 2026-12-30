@@ -3,7 +3,7 @@
  * 响应式策略：mobile-first + 渐进增强
  *   基线（< 600px）：移动布局——「紧凑列表行」取代卡片网格（去卡片外壳、
  *     52px 缩略图 + 两行文字 + 1px 分隔线，一屏 6+ 行，信息密度优先）、
- *     hero 统计拍平为一行小字、详情页 hero 无壳平铺、表格横滚、对比图纵排
+ *     详情页 hero 无壳平铺、表格横滚、对比图纵排
  *   ≥ 600px：平板过渡（恢复卡片网格视觉、工具栏回绕、对比图横排）
  *   ≥ 1024px：桌面视觉（恢复历史桌面样式）
  * 断点对齐 Material 主题体系；hover 效果仅 @media (hover: hover) 生效（触屏不粘滞）
@@ -86,8 +86,7 @@
 }
 
 /* ============================================================
- * 首页 hero（基线：移动——原生 App 式纯文本头，无卡片外壳；
- * 分类统计已并入筛选 chips（"恒星 55"），此处不再重复展示）
+ * 404 页 hero（首页 hero 已移除，避免与顶栏站点名重复）
  * ============================================================ */
 .astro-hero {
   text-align: left;
@@ -118,81 +117,44 @@
 }
 
 /* ============================================================
- * 工具栏（基线：移动——搜索与排序同行、chips 整行横滑，压缩垂直占用）
+ * 工具栏（分类 / 排序；搜索统一使用顶栏全站搜索）
  * ============================================================ */
 .astro-toolbar {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.6rem 0.7rem;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.6rem 0.8rem;
+  padding: 0.7rem 0.8rem;
   margin: 0 0 0.4rem;
   border-radius: 0.8rem;
   background: var(--md-default-bg-color);
   border: 1px solid var(--md-default-fg-color--lightest);
   box-shadow: 0 1px 0 color-mix(in srgb, var(--md-default-fg-color) 5%, transparent);
 }
-.astro-toolbar #astro-search {
-  flex: 1 1 4rem;               /* 小基准 + shrink：与排序同行不换行（根字号 20px，4rem=80px） */
+.astro-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1 1 0;
   min-width: 0;
-  padding: 0.5rem 0.9rem;
-  font-size: 16px;              /* ≥16px：防 iOS 聚焦自动放大页面 */
-  border-radius: 999px;
-  border: 1px solid var(--md-default-fg-color--lightest);
-  background: var(--md-default-bg-color);
-  color: var(--md-default-fg-color);
 }
-.astro-toolbar #astro-search:focus {
-  outline: 2px solid var(--md-primary-fg-color);
-  outline-offset: 1px;
-}
-/* 排序与搜索同行（推到行右），chips 独占第二行横滑。
-   注意：chips 的 flex-basis:100% 会强制换行，故用 order:-1 把排序提到
-   chips 之前（否则排序会掉到第三行）——HTML 顺序不变，仅视觉顺序 */
-.astro-sort-label {
-  order: -1;
-  flex: 0 0 auto;
-  margin-left: auto;
+.astro-pick-label {
   font-size: 0.76rem;
   color: var(--md-default-fg-color--light);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
 }
-.astro-sort-label select {
-  padding: 0.38rem 0.45rem;
+.astro-select {
+  width: 100%;
+  min-width: 0;
+  padding: 0.55rem 0.7rem;
   font-size: 16px;              /* ≥16px：防 iOS 聚焦自动放大页面 */
-  border-radius: 0.5rem;
+  border-radius: 0.6rem;
   border: 1px solid var(--md-default-fg-color--lightest);
   background: var(--md-default-bg-color);
   color: var(--md-default-fg-color);
 }
-/* chips 横滑：12 个分类不换行占屏，像 App Store 一样横扫 */
-.astro-chips {
-  display: flex;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  scrollbar-width: none;         /* Firefox 隐藏滚动条 */
-  gap: 0.4rem;
-  flex: 1 1 100%;
-  -webkit-overflow-scrolling: touch;
-}
-.astro-chips::-webkit-scrollbar { display: none; }
-.chip {
-  flex: 0 0 auto;
-  padding: 0.45rem 0.85rem;      /* 触摸友好高度 */
-  font-size: 0.84rem;
-  border-radius: 999px;
-  border: 1px solid var(--md-default-fg-color--lightest);
-  background: var(--md-default-bg-color);
-  color: var(--md-default-fg-color--light);
-  cursor: pointer;
-  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
-}
-.chip.active {
-  background: var(--md-primary-fg-color);
-  border-color: var(--md-primary-fg-color);
-  color: var(--md-primary-bg-color);
+.astro-select:focus {
+  outline: 2px solid var(--md-primary-fg-color);
+  outline-offset: 1px;
 }
 .astro-count {
   margin: 0.25rem 0 0.6rem;
@@ -783,11 +745,10 @@ html[data-theme="dark"] .md-footer-meta {
   .astro-hero h1 { font-size: 1.8rem; }
   .astro-hero-sub { font-size: 1rem; }
   .astro-hero-links { font-size: 0.84rem; }
-  .astro-toolbar { padding: 0.85rem 1rem; gap: 0.7rem; }
-  .astro-toolbar #astro-search { flex: 1 1 12rem; font-size: 0.92rem; }
-  .astro-chips { flex: 0 1 auto; flex-wrap: wrap; overflow: visible; }
-  .astro-sort-label { order: 0; margin-left: 0; font-size: 0.84rem; }
-  .astro-sort-label select { font-size: 0.84rem; }
+  .astro-toolbar { padding: 0.85rem 1rem; gap: 0.7rem 1rem; }
+  .astro-pick { flex: 0 1 15rem; }
+  .astro-pick-label { font-size: 0.8rem; }
+  .astro-select { font-size: 0.9rem; padding: 0.5rem 0.7rem; }
   /* 恢复双列横卡（图左文右）：完整还原历史平板视觉 */
   .astro-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
   .astro-card {
@@ -924,8 +885,6 @@ html[data-theme="dark"] .md-footer-meta {
   .astro-hero-sub { font-size: 1.02rem; }
   .astro-hero-links { font-size: 0.88rem; }
   .astro-toolbar { padding: 0.85rem 1rem; }
-  .astro-toolbar #astro-search { padding: 0.45rem 0.8rem; font-size: 0.92rem; }
-  .chip { padding: 0.32rem 0.85rem; font-size: 0.84rem; }
   .astro-count { margin: 0.3rem 0 1rem; }
   .astro-grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; }
   /* 桌面竖卡：图上文下 */
@@ -980,10 +939,6 @@ html[data-theme="dark"] .md-footer-meta {
   .astro-card:hover {
     transform: translateY(-3px);
     box-shadow: 0 6px 18px color-mix(in srgb, var(--md-default-fg-color) 12%, transparent);
-  }
-  .chip:hover {
-    border-color: var(--md-primary-fg-color);
-    color: var(--md-primary-fg-color);
   }
   .dl-card:hover { transform: translateY(-2px); }
   .astro-article-list li a:hover {
@@ -1232,8 +1187,5 @@ html[data-lang="en"] .obj-hero h1 small { opacity: 0.65; }
 .astro-badge.wolf_rayet { background: rgba(150, 84, 190, 0.92); }
 .astro-badge.luminous_blue_variable { background: rgba(74, 122, 210, 0.95); }
 .astro-badge.variable_star { background: rgba(176, 106, 168, 0.9); }
-
-/* 恒星细分 chips 过多时允许换行，避免撑破工具栏 */
-.astro-chips { flex-wrap: wrap; }
 
 /* ---- 顶部标签栏样式（顶栏壳体见 base.css） ---- */

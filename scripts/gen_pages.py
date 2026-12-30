@@ -100,7 +100,7 @@ EXT_CATS = {"nebula", "galaxy", "cluster", "structure"}
 DENSITY_CATS = {"planet", "dwarf_planet", "moon", "asteroid", "comet"}
 # 有「表面温度」概念的类别：温度主单位统一 K，这些类别额外括注 ℃
 SURFACE_TEMP_CATS = DENSITY_CATS | {"exoplanet"}
-# 展示顺序（首页 chips / hero 统计 / 总表分类列）
+# 展示顺序（首页分类下拉 / 404 hero / 总表分类列）
 # 恒星细分排在前（按光谱型从热到冷、矮→巨→超巨），其余大类随后。
 # 只对实际有天体的 key 生成 chip，未命中的细分不会出现在筛选栏。
 CAT_ORDER = tuple(SC.STAR_CLASSES.keys()) + (
@@ -500,22 +500,19 @@ def build_index(data, bright=None, dedup_ids=None):
              '轨道周期与卫星数量，支持按分类筛选、按任意数值排序。"' % n)
     L.append("---")
     L.append("")
-    L.append('<div class="astro-hero">')
-    L.append("  <h1>天体数据库</h1>")
-    L.append(f'  <p class="astro-hero-sub" data-en="{n} objects · mass, diameter, density, temperature (estimates labelled)">'
-             f'{n} 个天体 · 质量 / 直径 / 密度 / 温度（估算值已标注）</p>')
-    L.append("</div>")
-    L.append("")
     L.append('<div class="astro-toolbar">')
-    L.append('  <input type="search" id="astro-search" placeholder="搜索天体…" aria-label="搜索天体">')
-    L.append('  <div class="astro-chips" role="group" aria-label="按分类筛选">')
-    L.append(f'    <button type="button" class="chip active" data-filter="all">全部 {n}</button>')
+    L.append('  <label class="astro-pick">')
+    L.append('    <span class="astro-pick-label">分类</span>')
+    L.append('    <select id="astro-cat" class="astro-select" aria-label="按分类筛选">')
+    L.append(f'      <option value="all" data-count="{n}">全部 {n}</option>')
     for key in CAT_ORDER:
         if cats.get(key):
-            L.append(f'    <button type="button" class="chip" data-filter="{key}">{CAT_ZH[key]} {cats[key]}</button>')
-    L.append("  </div>")
-    L.append('  <label class="astro-sort-label">排序')
-    L.append('    <select id="astro-sort" aria-label="排序方式">')
+            L.append(f'      <option value="{key}" data-count="{cats[key]}">{CAT_ZH[key]} {cats[key]}</option>')
+    L.append("    </select>")
+    L.append("  </label>")
+    L.append('  <label class="astro-pick">')
+    L.append('    <span class="astro-pick-label">排序</span>')
+    L.append('    <select id="astro-sort" class="astro-select" aria-label="排序方式">')
     L.append('      <option value="name">名称</option>')
     L.append('      <option value="mass">质量 ↓</option>')
     L.append('      <option value="radius" selected>直径 ↓</option>')
@@ -576,7 +573,7 @@ def build_index(data, bright=None, dedup_ids=None):
         for s in bright["stars"]:
             L.extend(_bright_card(s, dedup_ids))
     L.append("</div>")
-    L.append('<p class="astro-empty" id="astro-empty" hidden>没有匹配的天体，换个关键词或分类试试。</p>')
+    L.append('<p class="astro-empty" id="astro-empty" hidden>没有匹配的天体，换个分类试试。</p>')
     L.append("")
     meta = data["meta"]
     L.append('<section class="astro-note">')
@@ -1332,7 +1329,7 @@ def build_csv(objs):
 
 # ---- 纯静态站点外壳（替代 MkDocs Material） ----
 SITE_URL = "https://astro-blog-eqt.pages.dev/"
-ASSET_VERSION = "4.2"
+ASSET_VERSION = "4.3"
 SITE_TITLE = "天体数据库"
 
 PAGE_TEMPLATE = """<!doctype html>

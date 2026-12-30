@@ -59,7 +59,7 @@
     sortTemp: ['表面温度', 'Surface temperature'],
     sortPeriod: ['轨道周期', 'Orbital period'],
     sortMoons: ['卫星数量', 'Moon count'],
-    empty: ['没有匹配的天体，换个关键词或分类试试。', 'No matching objects. Try another keyword or category.'],
+    empty: ['没有匹配的天体，换个分类试试。', 'No matching objects. Try another category.'],
     articlesIntro: ['每颗天体的数据页之下，附一篇深度科普：', 'Each object data page includes an in-depth article:'],
     aboutData: ['数据说明', 'About the Data'],
     objectCount: ['显示 {shown} / {total} 个天体', 'Showing {shown} of {total} objects'],
@@ -176,7 +176,7 @@
     luminous_blue_variable: ['高光度蓝变星', 'Luminous blue variable'],
     variable_star: ['变星', 'Variable star']
   };
-  // 徽章 / chips 的 key 用统一 CATS 键集合动态构造正则，避免新增细分类型时漏改硬编码列表。
+  // 徽章 / 分类下拉的 key 用统一 CATS 键集合动态构造正则，避免新增细分类型时漏改硬编码列表。
   var CAT_KEYS = Object.keys(CATS).sort(function (a, b) { return b.length - a.length; });
   var CAT_RE = new RegExp('\\b(' + CAT_KEYS.join('|') + ')\\b');
 

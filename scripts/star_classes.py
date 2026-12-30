@@ -3,7 +3,7 @@
 背景：HYG 亮星此前用数据源标签 `bright_star`（亮星）当分类，既非天文学
 分类，也把 1512 颗恒星压成一个没信息量的桶。本模块把精档（astro.json 的
 subtype 文本）与目录亮星（catalog-bright.json 的 spect 光谱型 + 光度级）
-映射到同一套细分 key，供总览 chips / 卡片 badge / 详情页 / 对比页共用。
+映射到同一套细分 key，供总览分类下拉 / 卡片 badge / 详情页 / 对比页共用。
 
 设计原则：
 - 只有恒星（category=star）才细分；聚星系统（star_system）保留原大类，
