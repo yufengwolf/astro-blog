@@ -1,0 +1,3 @@
+# 旧详情页 URL 已废弃：统一跳回总览页并自动打开对应天体弹窗
+/objects/* /?object=:splat 302
+/catalog/* /?object=:splat 302

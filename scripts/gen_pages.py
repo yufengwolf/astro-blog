@@ -5,13 +5,18 @@
   site/index.html        首页天体总览（搜索/筛选/排序工具页，卡片预渲染）
   site/compare/index.html    天体对比页
   site/data/index.html       数据集下载页
-  site/objects/<id>/index.html   天体详情页（结构化数据表 + 卫星链接 + 合成科普内容）
-  site/catalog/<id>/index.html   目录级亮星详情页
+  site/data/details-manifest.json    详情分片清单（id → 按需加载文件）
+  site/data/details-objects.json     287 个精档天体的详情 HTML 片段
+  site/data/details-catalog-<key>.json 亮星详情分片（按光谱分类拆分）
   site/data/astro_flat.csv       扁平 CSV（数据集下载用）
   site/js/i18n-data.js           全站双语数据（天体名 / 分类 / 简介，按 id 索引）
   site/search-index.json         全站轻量搜索索引（名称 / 分类 / 简介）
+  site/sitemap.xml               核心页面站点地图
 
-内容约定：仓库根 articles/<slug>.md 的正文会被合成进对应详情页（astro.json 的 article 字段）。
+卡片详情不再生成独立页面：点击卡片或搜索结果显示数据型大弹窗，内容按需从
+details-manifest.json 和对应分片懒加载。旧 /objects/<id>/、/catalog/<id>/ 链接
+由 docs/_redirects 跳转到 /?object=<id> 并自动打开弹窗。
+内容约定：仓库根 articles/<slug>.md 的正文会被合成进详情弹窗（astro.json 的 article 字段）。
 用法：python gen_pages.py [--root DIR] [--check]
   --check  只校验产物与 JSON 是否同步（不写盘），不同步则退出码 1
 """
@@ -59,7 +64,7 @@ def fen(oid, field):
     return (FIELD_EN.get("objects", {}).get(oid) or {}).get(field)
 
 # 页面版本戳：每次数据/贴图/页面布局批量更新时递增，用于访客（和自己）判断浏览器是否缓存了旧版
-VERSION = "2.5"
+VERSION = "2.6"
 VERIFIED = "2026-10-24"
 SUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
 CAT_ZH = {"star": "恒星", "star_system": "聚星系统", "planet": "行星", "dwarf_planet": "矮行星",
@@ -458,7 +463,7 @@ def _bright_card(o, dedup_ids):
         f' data-density=""'
         f' data-temp="{t_c if t_c is not None else ""}"'
         f' data-period="" data-moons="">',
-        f'    <a class="astro-card-link" href="catalog/{s["id"]}/">',
+        f'    <a class="astro-card-link" href="?object={s["id"]}">',
         f'      <div class="astro-img star"><img src="assets/catalog/{s["tex"]}.webp" alt="{html_escape(name, quote=True)}" loading="lazy"></div>',
         '      <div class="astro-card-body">',
         f'        <div class="astro-card-title"><span data-en="{html_escape(name_en, quote=True)}">'
@@ -556,7 +561,7 @@ def build_index(data, bright=None, dedup_ids=None):
                  f' data-temp="{ph.get("mean_temp_c") if ph.get("mean_temp_c") is not None else ""}"'
                  f' data-period="{orb.get("orbital_period_days") if orb.get("orbital_period_days") is not None else ""}"'
                  f' data-moons="{(o.get("moons") or {}).get("count") if (o.get("moons") or {}).get("count") is not None else ""}">')
-        L.append(f'    <a class="astro-card-link" href="objects/{o["id"]}/">')
+        L.append(f'    <a class="astro-card-link" href="?object={o["id"]}">')
         L.append(f'      {img_block(o)}')
         L.append('      <div class="astro-card-body">')
         L.append(f'        <div class="astro-card-title">{o["name"]}</div>')
@@ -1327,7 +1332,7 @@ def build_csv(objs):
 
 # ---- 纯静态站点外壳（替代 MkDocs Material） ----
 SITE_URL = "https://astro-blog-eqt.pages.dev/"
-ASSET_VERSION = "4.1"
+ASSET_VERSION = "4.2"
 SITE_TITLE = "天体数据库"
 
 PAGE_TEMPLATE = """<!doctype html>
@@ -1432,6 +1437,7 @@ PAGE_TEMPLATE = """<!doctype html>
   <script src="%%ROOT%%js/astro-explore.js?v=%%VER%%"></script>
   <script src="%%ROOT%%js/compare.js?v=%%VER%%"></script>
   <script src="%%ROOT%%js/solar-embed.js?v=%%VER%%"></script>
+  <script src="%%ROOT%%js/object-modal.js?v=%%VER%%"></script>
 </body>
 </html>
 """
@@ -1460,6 +1466,21 @@ def markdown_to_html(text):
     """把生成页正文（raw HTML + 少量 Markdown）转成静态 HTML。"""
     _MD.reset()
     return _MD.convert(text)
+
+
+def build_modal_fragment(md_text):
+    """把详情 Markdown 转成可直接注入首页弹窗的 HTML 片段。
+
+    生成器仍复用 build_object / build_catalog_object 的同一套排版与 data-en 标记，
+    只改写相对路径：图片 assets/ 提到站根，内部天体链接改为 ?object=<id>。
+    """
+    _, body_md = split_front_matter(md_text)
+    html = markdown_to_html(body_md).strip()
+    html = html.replace("../../assets/", "assets/")
+    html = html.replace("../assets/", "assets/")
+    html = re.sub(r'href="\.\./([A-Za-z0-9_\-]+)/"', r'href="?object=\1"', html)
+    html = html.replace("../../", "")
+    return html
 
 
 def render_page(md_text, *, page_title, active="", root="", page_kind="page", description=""):
@@ -1499,7 +1520,7 @@ def build_search_index(data, bright=None, dedup_ids=None):
     for o in data["objects"]:
         cls = SC.class_of_object(o)
         items.append([
-            f"objects/{o['id']}/",
+            f"?object={o['id']}",
             o.get("name") or "",
             o.get("name_en") or o.get("name") or "",
             CAT_ZH.get(cls, cls),
@@ -1521,7 +1542,7 @@ def build_search_index(data, bright=None, dedup_ids=None):
             desc_zh = (f"{zh_con}座 {bayer}" if bayer else f"{zh_con}座") + f" · HIP {s['hip']}"
             desc_en = (f"{bayer} {en_con}" if bayer else en_con) + f" · HIP {s['hip']}"
             items.append([
-                f"catalog/{s['id']}/", name, name_en,
+                f"?object={s['id']}", name, name_en,
                 CAT_ZH.get(cls, cls), CAT_EN.get(cls, cls),
                 desc_zh, desc_en,
             ])
@@ -1624,35 +1645,42 @@ def main():
     pages["site/data/index.html"] = render_page(
         data_md, page_title="天体数据集 · 天体数据库", active="",
         root="../", page_kind="data")
+    # 详情内容不再生成独立页面：按需分片输出 HTML 片段，由首页弹窗懒加载。
+    # 精档天体共用一份 details-objects.json；亮星按光谱分类拆分成多个小分片，
+    # 避免首开某颗亮星时下载全部 1,539 条详情。
+    detail_manifest = {"version": VERSION, "files": {}}
+    object_details = {}
     for o in objs:
         oid = o["id"]
         page_md = build_object(root, o, by_id, order, data.get("source_registry") or {})
-        en_name = o.get("name_en") or o["name"]
-        pages[f"site/objects/{oid}/index.html"] = render_page(
-            page_md, page_title=f"{o['name']}（{en_name}） · 天体数据库",
-            active="overview", root="../../", page_kind="object")
+        object_details[oid] = build_modal_fragment(page_md)
+        detail_manifest["files"][oid] = "data/details-objects.json"
+    pages["site/404.html"] = build_404_page("/")
+    outputs = dict(pages)
+    outputs["site/data/details-objects.json"] = json.dumps(
+        {"version": VERSION, "items": object_details}, ensure_ascii=False, separators=(",", ":"))
+    catalog_chunks = {}
     cat_page_count = 0
     if cat:
         for s in cat["stars"]:
             page_md = build_catalog_object(s, cat["meta"])
-            proper = s.get("proper") or ""
-            zh_con = s.get("con_zh") or s.get("con") or "—"
-            bayer = s.get("bayer") or ""
-            name = proper or (f"{zh_con}座 {bayer}" if bayer else f"HIP {s['hip']}")
-            pages[f"site/catalog/{s['id']}/index.html"] = render_page(
-                page_md, page_title=f"{name}（HIP {s['hip']}） · 天体数据库",
-                active="overview", root="../../", page_kind="catalog")
+            frag = build_modal_fragment(page_md)
+            cls = SC.class_of_bright(s)
+            catalog_chunks.setdefault(cls, {})[s["id"]] = frag
             cat_page_count += 1
-    pages["site/404.html"] = build_404_page("/")
-
-    outputs = dict(pages)
+        for cls, items in catalog_chunks.items():
+            rel = f"data/details-catalog-{cls}.json"
+            outputs[f"site/{rel}"] = json.dumps(
+                {"version": VERSION, "items": items}, ensure_ascii=False, separators=(",", ":"))
+            for sid in items:
+                detail_manifest["files"][sid] = rel
+    outputs["site/data/details-manifest.json"] = json.dumps(
+        detail_manifest, ensure_ascii=False, separators=(",", ":"))
     outputs["site/js/i18n-data.js"] = build_i18n_data(data)
     outputs["site/data/astro_flat.csv"] = build_csv(objs)
     outputs["site/search-index.json"] = build_search_index(data, cat, dedup_ids)
+    # 详情已改为弹窗：sitemap 只保留可独立索引的核心页面，不再提交旧详情 URL。
     sitemap_urls = [SITE_URL, SITE_URL + "compare/", SITE_URL + "data/"]
-    sitemap_urls += [f"{SITE_URL}objects/{o['id']}/" for o in objs]
-    if cat:
-        sitemap_urls += [f"{SITE_URL}catalog/{s['id']}/" for s in cat["stars"]]
     outputs["site/sitemap.xml"] = build_sitemap(sitemap_urls)
 
     if args.check:
@@ -1682,15 +1710,17 @@ def main():
         src = docs_dir / sub
         if src.is_dir():
             shutil.copytree(src, site_dir / sub)
-    headers = docs_dir / "_headers"
-    if headers.exists():
-        shutil.copy2(headers, site_dir / "_headers")
+    for static_file in ("_headers", "_redirects"):
+        src_file = docs_dir / static_file
+        if src_file.exists():
+            shutil.copy2(src_file, site_dir / static_file)
     for rel, content in outputs.items():
         dest = root / rel
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(content, encoding="utf-8")
-    print(f"已生成纯静态站点：{len(pages)} 个页面（总览 / 对比 / 数据集 / 对象×{len(objs)}"
-          f" / 亮星×{cat_page_count} / 404）+ search-index.json / sitemap.xml")
+    print(f"已生成纯静态站点：{len(pages)} 个页面（总览 / 对比 / 数据集 / 404）"
+          f" + {len(objs) + cat_page_count} 个弹窗详情片段（按需加载）"
+          f" + search-index.json / sitemap.xml")
     return 0
 
 

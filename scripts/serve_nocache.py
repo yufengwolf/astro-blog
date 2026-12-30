@@ -7,7 +7,9 @@
 import http.server
 import socketserver
 import os
+import re
 import sys
+import urllib.parse
 
 
 class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
@@ -15,6 +17,18 @@ class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
         # 强制 revalidate：浏览器每次加载都校验，内容变了就拉新
         self.send_header("Cache-Control", "no-cache")
         super().end_headers()
+
+    def do_GET(self):
+        # 本地模拟 Cloudflare Pages 的 docs/_redirects：
+        # 旧详情页 /objects/<id>/、/catalog/<id>/ 跳回首页并自动打开对应弹窗。
+        path = urllib.parse.urlsplit(self.path).path
+        m = re.match(r"^/(?:objects|catalog)/([^/]+)/?$", path)
+        if m:
+            self.send_response(302)
+            self.send_header("Location", "/?object=" + urllib.parse.quote(m.group(1)))
+            self.end_headers()
+            return
+        super().do_GET()
 
     def log_message(self, *args):  # 静默
         pass

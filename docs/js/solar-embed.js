@@ -34,6 +34,10 @@
     // 纯 CSS 拿不到正文列的左偏移，故用 JS 按 clientWidth - embed.left 精确计算，并在
     // 窗口缩放 / 全屏切换后重算。全屏态交给 CSS（:fullscreen）处理，这里跳过。
     function fitWidth() {
+      if (embed.closest('.obj-modal')) {
+        embed.style.width = '';
+        return;
+      }
       if (document.fullscreenElement === embed ||
           (document.webkitFullscreenElement && document.webkitFullscreenElement === embed)) {
         embed.style.width = '';
@@ -115,9 +119,13 @@
   }
 
   function init() {
-    var embeds = document.querySelectorAll('.solar-embed');
-    for (var i = 0; i < embeds.length; i++) attach(embeds[i]);
+    var embeds = document.querySelectorAll('.solar-embed:not([data-solar-bound])');
+    for (var i = 0; i < embeds.length; i++) {
+      embeds[i].setAttribute('data-solar-bound', '1');
+      attach(embeds[i]);
+    }
   }
+  window.initSolarEmbeds = init;
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);

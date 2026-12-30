@@ -211,7 +211,7 @@
         var first = panel.querySelector('a.site-search-item');
         if (first) {
           e.preventDefault();
-          location.href = first.getAttribute('href');
+          first.click();
         }
       }
     });

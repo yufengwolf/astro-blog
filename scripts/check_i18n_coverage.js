@@ -17,15 +17,13 @@ const I18N = fs.readFileSync(ROOT + 'js/i18n.js', 'utf8');
 const EXTRA = ['js/site-shell.js', 'js/astro-explore.js', 'js/compare.js', 'js/solar-embed.js'];
 
 const PAGES = [
-  'index.html', 'data/index.html', 'compare/index.html',
-  'objects/sun/index.html'
+  'index.html', 'data/index.html', 'compare/index.html'
 ];
 // 各页最低覆盖率（%）。新增页面必须登记；调低阈值需说明原因。
 const THRESHOLDS = {
   'index.html': 99,
   'data/index.html': 99,
-  'compare/index.html': 99,
-  'objects/sun/index.html': 99
+  'compare/index.html': 99
 };
 const EXCLUDE = 'script,style,noscript,button,[data-cn-only],' +
                 '.obj-hero small';
@@ -102,6 +100,69 @@ for (const p of PAGES) {
   if (!good || (VERBOSE && after.items.length)) {
     after.items.slice(0, 14).forEach(it => console.log(`      ${String(it.n).padStart(4)}字  ${it.where}  ${it.text}`));
     if (after.items.length > 14) console.log(`      ... 另有 ${after.items.length - 14} 个文本节点`);
+  }
+}
+// ---------------------------------------------------------------- 详情弹窗片段
+// 不再生成独立详情页，从分片 JSON 取太阳详情注入首页 DOM，再按同一套双语扫描。
+{
+  const label = 'modal:objects/sun';
+  const f = ROOT + 'data/details-objects.json';
+  const manifestFile = ROOT + 'data/details-manifest.json';
+  const htmlFile = ROOT + 'index.html';
+  if (!fs.existsSync(f) || !fs.existsSync(manifestFile) || !fs.existsSync(htmlFile)) {
+    console.log('MISS ' + f);
+    fail.push(label + ' (分片缺失)');
+  } else {
+    const frag = JSON.parse(fs.readFileSync(f, 'utf8')).items.sun;
+    const html = fs.readFileSync(htmlFile, 'utf8');
+    const dom = new JSDOM(html, {
+      runScripts: 'outside-only',
+      url: 'https://example.test/'
+    });
+    const w = dom.window, doc = w.document;
+    const errs = [];
+    try {
+      const inline = [...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)]
+        .filter(m => !/application\/json/.test(m[1]) && m[2].trim())
+        .map(m => m[2]);
+      for (const s of inline) { try { w.eval(s); } catch (e) { errs.push('inline:' + e.message); } }
+      try { w.eval(DATA); } catch (e) { errs.push('data:' + e.message); }
+      try { w.eval(I18N); } catch (e) { errs.push('i18n:' + e.message); }
+      for (const x of EXTRA) {
+        const fp = ROOT + x;
+        if (!fs.existsSync(fp)) continue;
+        try { w.eval(fs.readFileSync(fp, 'utf8')); } catch (e) { errs.push(x + ':' + e.message); }
+      }
+      doc.dispatchEvent(new w.Event('DOMContentLoaded'));
+      const host = doc.createElement('div');
+      host.className = 'md-typeset';
+      host.id = 'modal-test-host';
+      host.innerHTML = frag;
+      doc.body.appendChild(host);
+      if (typeof w.applyI18nTo === 'function') w.applyI18nTo(host);
+      w.setSiteLang('zh');
+      const before = scan(doc);
+      w.setSiteLang('en');
+      const after = scan(doc);
+      const rate = before.total ? 100 * (1 - after.total / before.total) : 100;
+      const drift = w.SITE_I18N_UNMATCHED || [];
+      const good = errs.length === 0 && rate >= 99 && drift.length === 0;
+      console.log(`${good ? 'PASS' : 'FAIL'}  ${label.padEnd(34)} ${String(before.total).padStart(5)} -> ${String(after.total).padStart(4)}  ${rate.toFixed(1)}%  (min 99%)  漂移 ${drift.length}` +
+                  (errs.length ? '  [ERR ' + errs.join(' | ') + ']' : ''));
+      if (drift.length) {
+        fail.push(label + ' 译表漂移 ' + drift.length + ' 处');
+        drift.slice(0, 8).forEach(s => console.log('      [漂移] ' + s));
+      }
+      if (rate < 99) fail.push(label + ' 覆盖率 ' + rate.toFixed(1) + '%');
+      if (errs.length) fail.push(label + ' JS 错误');
+      if (!good || (VERBOSE && after.items.length)) {
+        after.items.slice(0, 14).forEach(it => console.log(`      ${String(it.n).padStart(4)}字  ${it.where}  ${it.text}`));
+        if (after.items.length > 14) console.log(`      ... 另有 ${after.items.length - 14} 个文本节点`);
+      }
+    } catch (e) {
+      console.log('FAIL  ' + label + '  ' + e.message);
+      fail.push(label + ' 执行异常');
+    }
   }
 }
 console.log(fail.length ? `\nFAILED: ${fail.length}\n - ${fail.join('\n - ')}` : '\nALL PASS');

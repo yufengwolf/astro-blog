@@ -57,7 +57,7 @@ ok(!!langBtn && !!themeBtn && langBtn.nextElementSibling === themeBtn,
    '语言按钮紧邻明暗模式切换（在其前一位）');
 ok(A.$('.astro-hero h1').textContent.trim() === '天体数据库', '中文首页标题');
 // 用固定 id 的卡片，避免 astro-explore.js 排序后「第一张卡片」漂移
-const sunCard = A.$('a.astro-card-link[href="objects/sun/"]');
+const sunCard = A.$('a.astro-card-link[href="?object=sun"]');
 const firstTitle = sunCard.querySelector('.astro-card-title');
 const firstTag = sunCard.querySelector('.astro-card-tagline');
 const firstBadge = sunCard.querySelector('.astro-badge');
@@ -105,32 +105,45 @@ B.window.localStorage.setItem('astro-site-lang', 'en');
 B.window.setSiteLang('en');
 ok(B.$('.astro-hero h1').textContent.trim() === 'Celestial Object Database', 'setSiteLang 可程序化切换');
 
-// ---------------------------------------------------------------- 详情页
-console.log('--- 详情页 objects/sun ---');
-const detail = 'site/objects/sun/index.html';
-if (fs.existsSync(detail)) {
-  const C = boot(detail);
-  ok(C.errors.length === 0, '详情页无 JS 运行时错误', C.errors.join(' | ').slice(0, 240));
-  ok(C.$('.obj-hero h1') && C.$('.obj-hero h1').firstChild.textContent.trim() === '太阳', '详情页中文主名');
-  C.window.setSiteLang('en');
-  ok(C.$('.obj-hero h1').firstChild.textContent.trim() === 'Sun', '详情页英文主名');
-  ok(C.$('.obj-hero h1 small').textContent.trim() === '太阳', '详情页小字换为中文名');
-  const heads = [...C.$$('.obj-data-block h2')].map(h => h.textContent.trim());
-  ok(heads.includes('Physical Properties'), '详情页段落标题转英文', heads.join(' / '));
-  const ths = [...C.$$('.obj-data-block th')].map(h => h.textContent.trim());
-  ok(ths.includes('Mass') && ths.includes('Parameter'), '详情页表头转英文', ths.slice(0, 6).join(' / '));
-  ok(!CJK.test(C.$('.obj-tagline').textContent), '详情页简介转英文');
+// ---------------------------------------------------------------- 详情弹窗片段
+console.log('--- 详情弹窗片段 objects/sun ---');
+try {
+  const details = JSON.parse(fs.readFileSync('site/data/details-objects.json', 'utf8')).items;
+  const manifest = JSON.parse(fs.readFileSync('site/data/details-manifest.json', 'utf8'));
+  ok(!!details.sun, '太阳详情片段存在');
+  ok(manifest.files && manifest.files.sun === 'data/details-objects.json',
+     '详情清单指向精档分片');
+  ok(!fs.existsSync('site/objects/sun/index.html'), '不再生成独立详情页');
+  const searchIdx = JSON.parse(fs.readFileSync('site/search-index.json', 'utf8'));
+  ok(searchIdx.items.some(it => it[0] === '?object=sun'), '搜索索引指向弹窗链接');
+  const E = boot('site/index.html');
+  ok(E.errors.length === 0, '弹窗宿主页无 JS 运行时错误', E.errors.join(' | ').slice(0, 240));
+  const host = E.doc.createElement('div');
+  host.className = 'md-typeset';
+  host.innerHTML = details.sun;
+  E.doc.body.appendChild(host);
+  E.window.applyI18nTo(host);
+  ok(host.querySelector('.obj-hero h1').firstChild.textContent.trim() === '太阳', '详情弹窗中文主名');
+  E.window.setSiteLang('en');
+  ok(host.querySelector('.obj-hero h1').firstChild.textContent.trim() === 'Sun', '详情弹窗英文主名');
+  ok(host.querySelector('.obj-hero h1 small').textContent.trim() === '太阳',
+     '详情弹窗小字换为中文名');
+  const heads = [...host.querySelectorAll('.obj-data-block h2')].map(h => h.textContent.trim());
+  ok(heads.includes('Physical Properties'), '详情弹窗段落标题转英文', heads.join(' / '));
+  const ths = [...host.querySelectorAll('.obj-data-block th')].map(h => h.textContent.trim());
+  ok(ths.includes('Mass') && ths.includes('Parameter'), '详情弹窗表头转英文', ths.slice(0, 6).join(' / '));
+  ok(!CJK.test(host.querySelector('.obj-tagline').textContent), '详情弹窗简介转英文');
   // 影像署名由 data-en-html 整块替换：必须保留 <a> 来源链接，且中英可逆
-  const credit = C.$('.astro-img-credit');
+  const credit = host.querySelector('.astro-img-credit');
   ok(!!credit && !!credit.querySelector('a'), '英文模式影像署名保留来源链接');
   ok(!!credit && !CJK.test(credit.textContent), '英文模式影像署名不含中文',
      credit && credit.textContent.slice(0, 80));
-  C.window.setSiteLang('zh');
-  ok(C.$('.obj-hero h1').firstChild.textContent.trim() === '太阳', '详情页可逆恢复');
+  E.window.setSiteLang('zh');
+  ok(host.querySelector('.obj-hero h1').firstChild.textContent.trim() === '太阳', '详情弹窗可逆恢复');
   ok(!!credit && !!credit.querySelector('a') && CJK.test(credit.textContent),
      '切回中文影像署名与来源链接恢复');
-} else {
-  ok(false, '详情页构建产物存在');
+} catch (err) {
+  ok(false, '详情弹窗片段测试执行', String(err));
 }
 
 // ---------------------------------------------------------------- 对比页

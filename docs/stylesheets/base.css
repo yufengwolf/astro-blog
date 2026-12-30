@@ -405,3 +405,131 @@ img { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .site-tab, .site-lang-btn, .theme-toggle, .site-search-input, .site-search-item { transition: none !important; }
 }
+
+/* ---------- 天体详情弹窗（卡片点击后的数据型大弹窗） ---------- */
+html.obj-modal-open,
+html.obj-modal-open body { overflow: hidden; }
+.obj-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.obj-modal[hidden] { display: none; }
+.obj-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(4, 6, 12, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+[data-theme="light"] .obj-modal-backdrop { background: rgba(15, 18, 30, 0.44); }
+.obj-modal-dialog {
+  position: relative;
+  width: min(1080px, 100%);
+  max-height: min(90vh, 980px);
+  max-height: min(90dvh, 980px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-2);
+  color: var(--text-soft);
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  animation: objModalIn 0.18s ease-out;
+}
+@keyframes objModalIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.obj-modal-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px 12px 20px;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, var(--bg-2) 88%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.obj-modal-title {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.obj-modal-actions { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.obj-modal-btn {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-soft);
+  font-size: 0.72rem;
+  font-weight: 600;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.obj-modal-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+.obj-modal-close {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  line-height: 1;
+}
+.obj-modal-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.obj-modal-body { padding: 4px 22px 28px; }
+.obj-modal-body .obj-hero { margin-top: 12px; }
+.obj-modal-status {
+  padding: 64px 16px;
+  text-align: center;
+  color: var(--text-soft);
+  font-size: 0.92rem;
+}
+.obj-modal-status.obj-modal-error { color: var(--text); }
+/* 弹窗内 3D 嵌入始终贴合弹窗宽度，不再执行桌面贴视口右缘的宽度计算 */
+.obj-modal .solar-embed { width: 100% !important; max-width: 100%; }
+.obj-modal .obj-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+@media (max-width: 720px) {
+  .obj-modal { padding: 0; }
+  .obj-modal-dialog {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    border-top: 0;
+    border-bottom: 0;
+  }
+  .obj-modal-bar { padding: 10px 12px 10px 16px; }
+  .obj-modal-body { padding: 0 14px 24px; }
+  .obj-modal .obj-hero { padding: 0 0 0.9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .obj-modal-dialog { animation: none; }
+}

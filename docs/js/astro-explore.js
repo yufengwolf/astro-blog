@@ -13,24 +13,28 @@
   // 按列数加 --wide：只有 3 列及以上的宽表才需要 min-width:40rem 触发横滚；
   // 详情页的两列参数表不该被 40rem 撑宽（否则桌面/手机都会横溢），
   // 交由 CSS 让它 100% 贴合容器、长文本折行。
-  document.querySelectorAll(".md-typeset table").forEach(function (t) {
-    if (t.parentElement && t.parentElement.classList.contains("table-scroll")) return;
-    var head = t.tHead;
-    var cols = head && head.rows.length ? head.rows[0].cells.length
-             : (t.rows.length ? t.rows[0].cells.length : 0);
-    var wrap = document.createElement("div");
-    wrap.className = "table-scroll" + (cols >= 3 ? " table-scroll--wide" : "");
-    t.parentNode.insertBefore(wrap, t);
-    wrap.appendChild(t);
-    var check = function () {
-      wrap.classList.toggle("is-scrollable", wrap.scrollWidth > wrap.clientWidth + 1);
-    };
-    check();
-    wrap.addEventListener("scroll", check, { passive: true });
-    window.addEventListener("resize", check);
-    // 页面资源全部加载完成后重算一次，避免字体/图片影响宽度判断
-    window.addEventListener("load", check);
-  });
+  function wrapTables(root) {
+    (root || document).querySelectorAll(".md-typeset table").forEach(function (t) {
+      if (t.parentElement && t.parentElement.classList.contains("table-scroll")) return;
+      var head = t.tHead;
+      var cols = head && head.rows.length ? head.rows[0].cells.length
+               : (t.rows.length ? t.rows[0].cells.length : 0);
+      var wrap = document.createElement("div");
+      wrap.className = "table-scroll" + (cols >= 3 ? " table-scroll--wide" : "");
+      t.parentNode.insertBefore(wrap, t);
+      wrap.appendChild(t);
+      var check = function () {
+        wrap.classList.toggle("is-scrollable", wrap.scrollWidth > wrap.clientWidth + 1);
+      };
+      check();
+      wrap.addEventListener("scroll", check, { passive: true });
+      window.addEventListener("resize", check);
+      // 页面资源全部加载完成后重算一次，避免字体/图片影响宽度判断
+      window.addEventListener("load", check);
+    });
+  }
+  wrapTables(document);
+  window.astroWrapTables = wrapTables;
 
   // ---- 天体总览页：筛选 / 排序 / 搜索 ----
   var grid = document.querySelector(".astro-grid");

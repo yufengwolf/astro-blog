@@ -37,6 +37,13 @@
     paletteLight: ['切换浅色模式', 'Switch to light mode'],
     paletteDark: ['切换深色模式', 'Switch to dark mode'],
     langTitle: ['切换显示语言', 'Switch display language'],
+    modalTitle: ['天体详情', 'Object Details'],
+    modalClose: ['关闭', 'Close'],
+    modalCopyLink: ['复制链接', 'Copy link'],
+    modalCopied: ['已复制', 'Copied'],
+    modalLoading: ['加载中…', 'Loading…'],
+    modalLoadError: ['详情加载失败，请重试', 'Failed to load details, please try again'],
+    modalNotFound: ['未找到该天体', 'Object not found'],
 
     heroTitle: ['天体数据库', 'Celestial Object Database'],
     heroArticles: ['科普内容', 'Featured content'],
@@ -318,7 +325,8 @@
   var MANAGED = '.astro-card-title, .obj-hero h1, .astro-badge, .astro-card-tagline,' +
                 '.obj-tagline, #astro-count, #uh, .sizecmp-viz-note,' +
                 '.sizecmp-detail, .sizecmp-ratios, .sizecmp-share, .sizecmp-viz-canvas,' +
-                '#site-search-results, .site-search-status, .site-search-item';
+                '#site-search-results, .site-search-status, .site-search-item,' +
+                '.obj-modal-bar, .obj-modal-status';
   var ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
 
   var lang = 'zh';
@@ -505,14 +513,26 @@
   // ---------------------------------------------------------------- 名称语言切换
   // 卡片标题只显示当前语言的一个名字：中文模式「太阳」、英文模式「Sun」。
   // 名字对从 i18n-data.js 的 names 表按卡片 href 的 id 取，不依赖 DOM 里是否带别名副名。
+  function cardIdFromHref(href) {
+    if (!href) return null;
+    var s = String(href);
+    var q = s.match(/[?&]object=([^&#]+)/);
+    if (q) {
+      try { return decodeURIComponent(q[1]).replace(/\/+$/, ''); }
+      catch (e) { return q[1].replace(/\/+$/, ''); }
+    }
+    var m = s.match(/objects\/([^/]+)\//);
+    return m && m[1];
+  }
+
   function swapNames(root) {
     var scope = root || document.body;
     Array.prototype.forEach.call(scope.querySelectorAll('.astro-card-title'), function (el) {
       var first = el.firstChild;
       if (!first || first.nodeType !== 3) return;
       var link = el.closest ? el.closest('.astro-card-link') : el.parentNode;
-      var m = (link && link.getAttribute('href') || '').match(/objects\/([^/]+)\//);
-      var pair = m && (D.names || {})[m[1]];
+      var oid = cardIdFromHref(link && link.getAttribute('href'));
+      var pair = oid && (D.names || {})[oid];
       if (!pair || !pair[1]) return;
       first.nodeValue = lang === 'en' ? pair[1] : pair[0];
       // 历史产物残留的别名副名直接移除，确保任何时刻只显示一种语言
@@ -538,10 +558,10 @@
     });
     // tagline：按 id 从 i18n-data.js 取译稿（卡片由 href 定位，详情页由路径定位）
     Array.prototype.forEach.call(scope.querySelectorAll('.astro-card-link'), function (link) {
-      var m = (link.getAttribute('href') || '').match(/objects\/([^/]+)\//);
+      var oid = cardIdFromHref(link.getAttribute('href'));
       var tag = link.querySelector('.astro-card-tagline');
-      if (!m || !tag) return;
-      var pair = (D.taglines || {})[m[1]];
+      if (!oid || !tag) return;
+      var pair = (D.taglines || {})[oid];
       if (!pair) return;
       if (!nameOrig.has(tag)) nameOrig.set(tag, tag.textContent);
       tag.textContent = (lang === 'en' && pair[1]) ? pair[1] : nameOrig.get(tag);
@@ -579,16 +599,23 @@
     btn.setAttribute('title', siteT('langTitle'));
   }
 
+  // 对局部 DOM（例如弹窗懒加载的详情片段）执行同一套可逆翻译，
+  // 不重置全局漂移检测，也不触碰弹窗外的节点。
+  function applyI18nTo(root) {
+    if (!root) return;
+    translateBlocks(root);   // 先整块精确替换，命中的节点由 translateText 跳过
+    translateText(root);
+    translateAttrs(root);
+    translateCells(root);
+    translateOptions(root);
+    swapNames(root);
+    applyDataEn(root);
+  }
+
   function applyAll() {
     document.documentElement.setAttribute('data-lang', lang);
     document.documentElement.setAttribute('lang', currentHtmlLang());
-    translateBlocks(document.body);   // 先整块精确替换，命中的节点由 translateText 跳过
-    translateText(document.body);
-    translateAttrs(document.body);
-    translateCells(document.body);
-    translateOptions(document.body);
-    swapNames(document.body);
-    applyDataEn(document.body);
+    applyI18nTo(document.body);
     updateLangButton();
     // 业务脚本通过 site:langchange 重渲染，需要在事件之后再判定漂移；
     // 但 boot 的首次 applyAll 未派发事件，这里先记一次，load 阶段会再覆盖。
@@ -627,6 +654,7 @@
   window.setSiteLang = setSiteLang;
   window.onSiteLang = onSiteLang;
   window.applyI18n = applyAll;
+  window.applyI18nTo = applyI18nTo;
 
   function boot() {
     mountLangButton();
