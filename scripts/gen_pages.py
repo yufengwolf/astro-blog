@@ -849,7 +849,8 @@ def build_object(root, o, by_id, order, registry=None):
     L.append("  - toc")
     L.append("---")
     L.append("")
-    L.append(f'<div class="obj-hero">')
+    sky_cls = card_sky_class(o["id"], cat)
+    L.append(f'<div class="obj-hero{sky_cls}">')
     L.append(f'  {img_block(o, "../../", show_credit=True)}')
     L.append('  <div class="obj-hero-info">')
     L.append(f'    <span class="astro-badge {cat}">{CAT_ZH[cat]}</span>')
@@ -1213,7 +1214,7 @@ def build_catalog_object(s, meta):
     L.append("  - toc")
     L.append("---")
     L.append("")
-    L.append('<div class="obj-hero cat-hero">')
+    L.append('<div class="obj-hero cat-hero%s">' % card_sky_class(s["id"], "star"))
     L.append(f'  <img class="cat-tex" src="../../assets/catalog/{s["tex"]}.webp" '
              f'alt="{html_escape(name, quote=True)} 示意图" width="600" height="600" loading="lazy">')
     cls = SC.class_of_bright(s)
@@ -1354,7 +1355,7 @@ def build_csv(objs):
 
 # ---- 纯静态站点外壳（替代 MkDocs Material） ----
 SITE_URL = "https://astro-blog-eqt.pages.dev/"
-ASSET_VERSION = "4.6"
+ASSET_VERSION = "4.7"
 SITE_TITLE = "天体数据库"
 
 PAGE_TEMPLATE = """<!doctype html>
