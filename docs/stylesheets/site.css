@@ -1190,19 +1190,24 @@ html[data-lang="en"] .obj-hero h1 small { opacity: 0.65; }
 
 /* ---- 顶部标签栏样式（顶栏壳体见 base.css） ---- */
 /* ============================================================
- * 主界面整卡星空背景（仅限类圆规则球体；按类别配色 + 按 id 稳定分配底图）
+ * 主界面整卡星空背景（仅限类圆规则球体；按类别专属底图 + 按 id 稳定微差）
  * 背景铺满整张卡片（含下方标题/简介/参数），球体仍用原透明贴图。
- * 3 张底图 × 6 组色调 = 18 种观感；后续可为各类别直接替换专属底图。
+ * 6 组类别各有专属深空底图（sky-<group>.webp），同组内 3 种细微色调变体。
  * ============================================================ */
-.sky-bg-0 { --card-sky: url("../assets/backgrounds/sun-sky-02.webp"); --sky-bg-filter: hue-rotate(0deg) saturate(1); }
-.sky-bg-1 { --card-sky: url("../assets/backgrounds/sun-sky-03.webp"); --sky-bg-filter: saturate(1); }
-.sky-bg-2 { --card-sky: url("../assets/backgrounds/sun-sky-04.webp"); --sky-bg-filter: hue-rotate(-24deg) saturate(1.06) brightness(0.90); }
-.sky-star      { --sky-cat-filter: saturate(1); }
-.sky-planet    { --sky-cat-filter: hue-rotate(175deg) saturate(0.82) brightness(0.90); }
-.sky-moon      { --sky-cat-filter: hue-rotate(195deg) saturate(0.52) brightness(0.76); }
-.sky-dwarf     { --sky-cat-filter: hue-rotate(208deg) saturate(0.72) brightness(0.86); }
-.sky-blackhole { --sky-cat-filter: hue-rotate(22deg) saturate(0.50) brightness(0.42); }
-.sky-system    { --sky-cat-filter: hue-rotate(-22deg) saturate(1.05) brightness(0.95); }
+.sky-star      { --card-sky: url("../assets/backgrounds/sky-star.webp");      --sky-cat-filter: saturate(1); }
+.sky-star.sky-bg-0 { --card-sky: url("../assets/backgrounds/sky-star.webp"); }
+.sky-star.sky-bg-1 { --card-sky: url("../assets/backgrounds/sky-star-b.webp"); }
+.sky-star.sky-bg-2 { --card-sky: url("../assets/backgrounds/sky-star-c.webp"); }
+.sky-planet    { --card-sky: url("../assets/backgrounds/sky-planet.webp");    --sky-cat-filter: saturate(1); }
+.sky-moon      { --card-sky: url("../assets/backgrounds/sky-moon.webp");      --sky-cat-filter: saturate(1); }
+.sky-dwarf     { --card-sky: url("../assets/backgrounds/sky-dwarf.webp");     --sky-cat-filter: saturate(1); }
+.sky-blackhole { --card-sky: url("../assets/backgrounds/sky-blackhole.webp"); --sky-cat-filter: saturate(1) brightness(0.78); }
+.sky-system    { --card-sky: url("../assets/backgrounds/sky-system.webp");    --sky-cat-filter: saturate(1); }
+.sky-bg-0 { --sky-bg-filter: hue-rotate(0deg) saturate(1); }
+.sky-bg-1 { --sky-bg-filter: hue-rotate(10deg) saturate(0.94) brightness(0.96); }
+.sky-bg-2 { --sky-bg-filter: hue-rotate(-12deg) saturate(1.05) brightness(0.93); }
+/* 太阳沿用已调好的 sun-sky-03，保持原色调 */
+.card-sky-sun.sky-star { --card-sky: url("../assets/backgrounds/sun-sky-03.webp"); --sky-cat-filter: saturate(1); --sky-bg-filter: saturate(1); }
 
 .astro-card--sky {
   position: relative;

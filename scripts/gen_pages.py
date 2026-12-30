@@ -65,7 +65,7 @@ def fen(oid, field):
     return (FIELD_EN.get("objects", {}).get(oid) or {}).get(field)
 
 # 页面版本戳：每次数据/贴图/页面布局批量更新时递增，用于访客（和自己）判断浏览器是否缓存了旧版
-VERSION = "2.7"
+VERSION = "2.8"
 VERIFIED = "2026-10-24"
 VERIFIED = "2026-10-24"
 SUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
@@ -117,7 +117,8 @@ def card_sky_class(oid, cls):
     else:
         h = hashlib.blake2b(str(oid).encode("utf-8"), digest_size=4).digest()
         idx = int.from_bytes(h, "big") % SKY_BG_COUNT
-    return " astro-card--sky sky-%s sky-bg-%d" % (group, idx)
+    extra = " card-sky-sun" if oid == "sun" else ""
+    return " astro-card--sky%s sky-%s sky-bg-%d" % (extra, group, idx)
 
 # 只有实体固态/流体天体展示平均密度（黑洞/星云/星系等无意义）
 DENSITY_CATS = {"planet", "dwarf_planet", "moon", "asteroid", "comet"}
@@ -1353,7 +1354,7 @@ def build_csv(objs):
 
 # ---- 纯静态站点外壳（替代 MkDocs Material） ----
 SITE_URL = "https://astro-blog-eqt.pages.dev/"
-ASSET_VERSION = "4.5"
+ASSET_VERSION = "4.6"
 SITE_TITLE = "天体数据库"
 
 PAGE_TEMPLATE = """<!doctype html>
