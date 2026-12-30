@@ -1209,7 +1209,12 @@ html[data-lang="en"] .obj-hero h1 small { opacity: 0.65; }
 /* 太阳沿用已调好的 sun-sky-03，保持原色调 */
 .card-sky-sun.sky-star { --card-sky: url("../assets/backgrounds/sun-sky-03.webp"); --sky-cat-filter: saturate(1); --sky-bg-filter: saturate(1); }
 
-.astro-card--sky {
+/* 真图扩图试点（风车星系 M101）：复用整卡铺底骨架，隐藏重复小缩略图 */
+.card-photo-m101 { --card-sky: url("../assets/backgrounds/galaxy-m101.webp"); }
+.astro-card--photo .astro-img img { visibility: hidden; }
+
+.astro-card--sky,
+.astro-card--photo {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -1219,7 +1224,8 @@ html[data-lang="en"] .obj-hero h1 small { opacity: 0.65; }
   box-shadow: 0 10px 26px rgba(5, 8, 26, 0.22);
   color: #fff;
 }
-.astro-card--sky::before {
+.astro-card--sky::before,
+.astro-card--photo::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -1230,7 +1236,8 @@ html[data-lang="en"] .obj-hero h1 small { opacity: 0.65; }
   background-position: center 28%;
   filter: var(--sky-cat-filter, saturate(1)) var(--sky-bg-filter, saturate(1));
 }
-.astro-card--sky::after {
+.astro-card--sky::after,
+.astro-card--photo::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1242,36 +1249,53 @@ html[data-lang="en"] .obj-hero h1 small { opacity: 0.65; }
     rgba(5, 8, 24, 0.68) 58%,
     rgba(5, 8, 24, 0.90) 100%);
 }
-.astro-card--sky .astro-card-link {
+/* 真图扩图卡：星系已预置在上方，压暗从 40% 起，保证标题/简介对比度 */
+.astro-card--photo::before { background-position: center 0%; }
+.astro-card--photo::after {
+  background: linear-gradient(180deg,
+    rgba(5, 8, 24, 0.04) 0%,
+    rgba(5, 8, 24, 0.10) 36%,
+    rgba(5, 8, 24, 0.70) 56%,
+    rgba(5, 8, 24, 0.94) 100%);
+}
+.astro-card--sky .astro-card-link,
+.astro-card--photo .astro-card-link {
   position: relative;
   z-index: 2;
   color: inherit;
 }
-.astro-card--sky .astro-img {
+.astro-card--sky .astro-img,
+.astro-card--photo .astro-img {
   position: relative;
   background: transparent;
 }
-.astro-card--sky .astro-img img {
+.astro-card--sky .astro-img img,
+.astro-card--photo .astro-img img {
   position: relative;
   z-index: 1;
   filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
 }
-.astro-card--sky .astro-card-title {
+.astro-card--sky .astro-card-title,
+.astro-card--photo .astro-card-title {
   color: #fff;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 }
-.astro-card--sky .astro-card-tagline {
+.astro-card--sky .astro-card-tagline,
+.astro-card--photo .astro-card-tagline {
   color: rgba(235, 239, 255, 0.86);
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
 }
-.astro-card--sky .astro-card-stats { color: rgba(233, 237, 255, 0.9); }
-.astro-card--sky .astro-card-stats span {
+.astro-card--sky .astro-card-stats,
+.astro-card--photo .astro-card-stats { color: rgba(233, 237, 255, 0.9); }
+.astro-card--sky .astro-card-stats span,
+.astro-card--photo .astro-card-stats span {
   background: rgba(255, 255, 255, 0.10);
   border: 1px solid rgba(255, 255, 255, 0.16);
   color: rgba(242, 245, 255, 0.94);
   backdrop-filter: blur(4px);
 }
-.astro-card--sky .astro-badge { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); }
+.astro-card--sky .astro-badge,
+.astro-card--photo .astro-badge { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); }
 
 /* ---- 弹窗 hero：复用同一套类别星空底图，仅按宽幅规格裁剪 ---- */
 .obj-hero.astro-card--sky {
@@ -1323,7 +1347,8 @@ html[data-lang="en"] .obj-hero h1 small { opacity: 0.65; }
 .obj-hero.astro-card--sky .astro-badge { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); }
 
 @media (max-width: 599px) {
-  .astro-card--sky {
+  .astro-card--sky,
+  .astro-card--photo {
     margin: 0.4rem 0;
     border-radius: 0.8rem;
   }
@@ -1334,9 +1359,20 @@ html[data-lang="en"] .obj-hero h1 small { opacity: 0.65; }
       rgba(5, 8, 24, 0.56) 44%,
       rgba(5, 8, 24, 0.82) 100%);
   }
-  .astro-card--sky .astro-card-link { padding: 0.55rem 0.6rem; border-radius: 0; }
-  .astro-card--sky .astro-img { flex: 0 0 52px; width: 52px; height: 52px; padding: 0; }
-  .astro-card--sky .astro-img img { height: 44px; }
+  .astro-card--sky .astro-card-link,
+  .astro-card--photo .astro-card-link { padding: 0.55rem 0.6rem; border-radius: 0; }
+  .astro-card--sky .astro-img,
+  .astro-card--photo .astro-img { flex: 0 0 52px; width: 52px; height: 52px; padding: 0; }
+  .astro-card--sky .astro-img img,
+  .astro-card--photo .astro-img img { height: 44px; }
+  /* 移动端真图扩图卡：横排文字在左，左深右浅让右侧星系透出 */
+  .astro-card--photo::before { background-position: center 0%; }
+  .astro-card--photo::after {
+    background: linear-gradient(90deg,
+      rgba(5, 8, 24, 0.86) 0%,
+      rgba(5, 8, 24, 0.62) 48%,
+      rgba(5, 8, 24, 0.16) 100%);
+  }
   /* 弹窗 hero 移动端：竖排布局，改用自上而下的压暗渐变保证文字可读 */
   .obj-hero.astro-card--sky::before { background-position: center 30%; }
   .obj-hero.astro-card--sky::after {

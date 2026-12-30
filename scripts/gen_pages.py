@@ -105,6 +105,13 @@ SKY_GROUP_BY_CAT = {"planet": "planet", "moon": "moon", "dwarf_planet": "dwarf",
                     "black_hole": "blackhole", "star_system": "system"}
 SKY_BG_COUNT = 3
 SKY_FIXED_BG = {"sun": 1}        # 太阳沿用已调好的 sun-sky-03
+# ---- 真图 AI 扩图整卡铺底试点：保留 NASA 真图主体，四周无缝延展为卡片比例 ----
+PHOTO_BG_BY_ID = {"m101": "galaxy-m101.webp"}
+
+
+def card_photo_class(oid):
+    """返回整卡真图背景类名；仅试点对象返回非空。"""
+    return " astro-card--photo card-photo-%s" % oid if oid in PHOTO_BG_BY_ID else ""
 
 
 def card_sky_class(oid, cls):
@@ -575,7 +582,8 @@ def build_index(data, bright=None, dedup_ids=None):
         cls = SC.class_of_object(o)
         cls_zh, cls_en = SC.names(cls)
         sky_cls = card_sky_class(o["id"], cls)
-        L.append(f'  <article class="astro-card{sky_cls}" data-category="{cls}"'
+        photo_cls = card_photo_class(o["id"])
+        L.append(f'  <article class="astro-card{sky_cls}{photo_cls}" data-category="{cls}"'
                  f' data-name="{o["name"]} {o["name_en"]}"'
                  f' data-mass="{m if m is not None else ""}"'
                  f' data-radius="{r if r is not None else ""}"'
@@ -1355,7 +1363,7 @@ def build_csv(objs):
 
 # ---- 纯静态站点外壳（替代 MkDocs Material） ----
 SITE_URL = "https://astro-blog-eqt.pages.dev/"
-ASSET_VERSION = "4.7"
+ASSET_VERSION = "4.8"
 SITE_TITLE = "天体数据库"
 
 PAGE_TEMPLATE = """<!doctype html>
