@@ -246,11 +246,10 @@
 
     function side(r, px, isDot) {
       var col = colorFor(r)[0];
-      var bgCls = ' space-bg-' + ('0' + (r.bg == null ? 0 : r.bg)).slice(-2);
       if (isDot) {
         var big = (r === a) ? b : a;
         return '<div class="sizecmp-side">' +
-          '<div class="sizecmp-ball-wrap is-dot"><span class="sizecmp-dot" style="background:' + col + '"></span></div>' +
+          '<div class="sizecmp-ball-wrap"><span class="sizecmp-dot" style="background:' + col + '"></span></div>' +
           '<div class="sizecmp-name sizecmp-name-dot">' + esc(disp(r)) + estTag(r) + '</div>' +
           '<div class="sizecmp-sub">' + fmtDiameter(r) + '</div>' +
           '<div class="sizecmp-dot-note">' + T('cmpDotOnly', '按真实比例仅 ') +
@@ -274,7 +273,7 @@
           'px;background:' + col + '">' + esc((disp(r) || '?').charAt(0)) + '</span>';
       }
       return '<div class="sizecmp-side">' +
-        '<div class="sizecmp-ball-wrap' + bgCls + '">' + ball + '</div>' +
+        '<div class="sizecmp-ball-wrap">' + ball + '</div>' +
         '<div class="sizecmp-name">' + esc(disp(r)) + estTag(r) + '</div>' +
         '<div class="sizecmp-sub">' + fmtDiameter(r) + '</div>' +
         '</div>';

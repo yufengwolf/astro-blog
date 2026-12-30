@@ -576,7 +576,7 @@
 /* 类型筛选下拉：比天体下拉小一号，形成层级 */
 .sizecmp-select.sizecmp-cat { font-size: 0.9rem; padding: 0.5rem 0.7rem; }
 /* ---- 天体对比可视化（HTML 双列；移动端横排 A 左 B 右；字体不随缩放变小）---- */
-.sizecmp-viz { margin: 0 0 1rem; overflow: hidden; }
+.sizecmp-viz { margin: 0 0 1rem; }
 .sizecmp-viz-canvas { display: block; max-width: 900px; margin: 0 auto; }
 .sizecmp-viz-inner {
   display: flex;
@@ -1189,125 +1189,113 @@ html[data-lang="en"] .obj-hero h1 small { opacity: 0.65; }
 .astro-badge.variable_star { background: rgba(176, 106, 168, 0.9); }
 
 /* ---- 顶部标签栏样式（顶栏壳体见 base.css） ---- */
-
 /* ============================================================
- * 星空背景融合层（复用星空识字仓库 bg-v6 共享背景）
- * 原透明球体贴图不变，仍用于对比测量；背景仅作为展示层叠加在球体之后，
- * 通过模糊 + 径向羽化淡入卡片/弹窗背景，避免矩形拼贴感。
+ * 主界面整卡星空背景试点（只对规则球体生效；当前仅太阳卡片）
+ * 背景铺满整张卡片（含下方标题/简介/参数），球体仍用透明贴图。
  * ============================================================ */
-.space-bg-00 { --space-bg: url("../assets/backgrounds/bg_00.webp"); }
-.space-bg-01 { --space-bg: url("../assets/backgrounds/bg_01.webp"); }
-.space-bg-02 { --space-bg: url("../assets/backgrounds/bg_02.webp"); }
-.space-bg-03 { --space-bg: url("../assets/backgrounds/bg_03.webp"); }
-.space-bg-04 { --space-bg: url("../assets/backgrounds/bg_04.webp"); }
-.space-bg-05 { --space-bg: url("../assets/backgrounds/bg_05.webp"); }
-.space-bg-06 { --space-bg: url("../assets/backgrounds/bg_06.webp"); }
-.space-bg-07 { --space-bg: url("../assets/backgrounds/bg_07.webp"); }
-.space-bg-08 { --space-bg: url("../assets/backgrounds/bg_08.webp"); }
-.space-bg-09 { --space-bg: url("../assets/backgrounds/bg_09.webp"); }
-.space-bg-10 { --space-bg: url("../assets/backgrounds/bg_10.webp"); }
-.space-bg-11 { --space-bg: url("../assets/backgrounds/bg_11.webp"); }
-.space-bg-12 { --space-bg: url("../assets/backgrounds/bg_12.webp"); }
-.space-bg-13 { --space-bg: url("../assets/backgrounds/bg_13.webp"); }
-.space-bg-14 { --space-bg: url("../assets/backgrounds/bg_14.webp"); }
-.space-bg-15 { --space-bg: url("../assets/backgrounds/bg_15.webp"); }
-.space-bg-16 { --space-bg: url("../assets/backgrounds/bg_16.webp"); }
-.space-bg-17 { --space-bg: url("../assets/backgrounds/bg_17.webp"); }
-.space-bg-18 { --space-bg: url("../assets/backgrounds/bg_18.webp"); }
-.space-bg-19 { --space-bg: url("../assets/backgrounds/bg_19.webp"); }
-.space-bg-20 { --space-bg: url("../assets/backgrounds/bg_20.webp"); }
-.space-bg-21 { --space-bg: url("../assets/backgrounds/bg_21.webp"); }
-.space-bg-22 { --space-bg: url("../assets/backgrounds/bg_22.webp"); }
-.space-bg-23 { --space-bg: url("../assets/backgrounds/bg_23.webp"); }
-.space-bg-24 { --space-bg: url("../assets/backgrounds/bg_24.webp"); }
-.space-bg-25 { --space-bg: url("../assets/backgrounds/bg_25.webp"); }
-.space-bg-26 { --space-bg: url("../assets/backgrounds/bg_26.webp"); }
-.space-bg-27 { --space-bg: url("../assets/backgrounds/bg_27.webp"); }
-.space-bg-28 { --space-bg: url("../assets/backgrounds/bg_28.webp"); }
-.space-bg-29 { --space-bg: url("../assets/backgrounds/bg_29.webp"); }
-.space-bg-30 { --space-bg: url("../assets/backgrounds/bg_30.webp"); }
-.space-bg-31 { --space-bg: url("../assets/backgrounds/bg_31.webp"); }
-.space-bg-32 { --space-bg: url("../assets/backgrounds/bg_32.webp"); }
-.space-bg-33 { --space-bg: url("../assets/backgrounds/bg_33.webp"); }
-.space-bg-34 { --space-bg: url("../assets/backgrounds/bg_34.webp"); }
-.space-bg-35 { --space-bg: url("../assets/backgrounds/bg_35.webp"); }
-.space-bg-36 { --space-bg: url("../assets/backgrounds/bg_36.webp"); }
-.space-bg-37 { --space-bg: url("../assets/backgrounds/bg_37.webp"); }
-.space-bg-38 { --space-bg: url("../assets/backgrounds/bg_38.webp"); }
-.space-bg-39 { --space-bg: url("../assets/backgrounds/bg_39.webp"); }
+.card-sky-sun { --card-sky: url("../assets/backgrounds/sun-sky-03.webp"); }
 
-.astro-img,
-.cat-tex-box,
-.sizecmp-ball-wrap {
+.astro-card--sky {
   position: relative;
   isolation: isolate;
-  background: transparent;
+  overflow: hidden;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(168, 150, 255, 0.34);
+  background: #060a1b;
+  box-shadow: 0 10px 26px rgba(5, 8, 26, 0.22);
+  color: #fff;
 }
-.astro-img::before,
-.cat-tex-box::before,
-.sizecmp-ball-wrap::before {
+.astro-card--sky::before {
   content: "";
   position: absolute;
-  inset: -8%;
+  inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: var(--space-bg, none);
-  background-position: center;
+  background-image: var(--card-sky);
   background-size: cover;
-  filter: blur(2.4px) brightness(0.68) saturate(0.9);
-  transform: scale(1.1);
-  opacity: 0.94;
-  -webkit-mask-image: radial-gradient(ellipse closest-side at center,
-    #000 28%, rgba(0, 0, 0, 0.72) 55%, transparent 82%);
-  mask-image: radial-gradient(ellipse closest-side at center,
-    #000 28%, rgba(0, 0, 0, 0.72) 55%, transparent 82%);
+  background-position: center 28%;
+  transform: scale(1.02);
+  transition: transform 0.45s ease;
 }
-.astro-img::after,
-.cat-tex-box::after,
-.sizecmp-ball-wrap::after {
+.astro-card--sky::after {
   content: "";
   position: absolute;
-  inset: -8%;
+  inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: radial-gradient(ellipse closest-side at center,
-    transparent 44%, rgba(0, 0, 0, 0.34) 100%);
-  -webkit-mask-image: radial-gradient(ellipse closest-side at center,
-    #000 28%, rgba(0, 0, 0, 0.72) 55%, transparent 82%);
-  mask-image: radial-gradient(ellipse closest-side at center,
-    #000 28%, rgba(0, 0, 0, 0.72) 55%, transparent 82%);
+  background: linear-gradient(180deg,
+    rgba(5, 8, 24, 0.12) 0%,
+    rgba(5, 8, 24, 0.22) 34%,
+    rgba(5, 8, 24, 0.68) 58%,
+    rgba(5, 8, 24, 0.90) 100%);
 }
-.astro-img img,
-.astro-img-fallback span,
-.cat-tex-box .cat-tex,
-.sizecmp-ball-wrap > * {
+.astro-card--sky .astro-card-link {
   position: relative;
   z-index: 2;
+  color: inherit;
 }
-.astro-img img,
-.cat-tex-box .cat-tex {
-  filter: drop-shadow(0 0 10px rgba(148, 184, 255, 0.26));
+.astro-card--sky:hover {
+  border-color: rgba(214, 190, 255, 0.64);
+  box-shadow: 0 14px 32px rgba(9, 10, 36, 0.34);
 }
-.astro-img-fallback span {
-  filter: drop-shadow(0 0 8px rgba(148, 184, 255, 0.2));
+.astro-card--sky:hover::before { transform: scale(1.06); }
+.astro-card--sky .astro-img {
+  position: relative;
+  background: transparent;
 }
-.sizecmp-ball-wrap.is-dot::before,
-.sizecmp-ball-wrap.is-dot::after { display: none; }
-.sizecmp-ball-wrap:not(.is-dot)::before { inset: -18%; filter: blur(4px) brightness(0.64) saturate(0.9); }
-html[data-theme="light"] .sizecmp-ball-wrap:not(.is-dot)::before {
-  opacity: 0.55;
-  filter: blur(6px) brightness(0.82) saturate(0.88);
+.astro-card--sky .astro-img::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 140px;
+  height: 140px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 177, 86, 0.32), rgba(255, 160, 68, 0) 68%);
+  filter: blur(6px);
+  pointer-events: none;
+  z-index: 0;
 }
-.cat-tex-box {
-  width: clamp(140px, 26vw, 220px);
-  aspect-ratio: 1;
-  flex: 0 0 auto;
-  overflow: hidden;
-  border-radius: 1rem;
+.astro-card--sky .astro-img img {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 0 20px rgba(255, 164, 72, 0.42)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
 }
-.cat-tex-box .cat-tex {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+.astro-card--sky .astro-card-title {
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+.astro-card--sky .astro-card-tagline {
+  color: rgba(235, 239, 255, 0.86);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+}
+.astro-card--sky .astro-card-stats { color: rgba(233, 237, 255, 0.9); }
+.astro-card--sky .astro-card-stats span {
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(242, 245, 255, 0.94);
+  backdrop-filter: blur(4px);
+}
+.astro-card--sky .astro-badge { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); }
+
+@media (max-width: 599px) {
+  .astro-card--sky {
+    margin: 0.4rem 0;
+    border-radius: 0.8rem;
+  }
+  .astro-card--sky::before { background-position: center 30%; }
+  .astro-card--sky::after {
+    background: linear-gradient(90deg,
+      rgba(5, 8, 24, 0.24) 0%,
+      rgba(5, 8, 24, 0.56) 44%,
+      rgba(5, 8, 24, 0.82) 100%);
+  }
+  .astro-card--sky .astro-card-link { padding: 0.55rem 0.6rem; border-radius: 0; }
+  .astro-card--sky .astro-img { flex: 0 0 52px; width: 52px; height: 52px; padding: 0; }
+  .astro-card--sky .astro-img img { height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .astro-card--sky::before { transition: none; }
 }

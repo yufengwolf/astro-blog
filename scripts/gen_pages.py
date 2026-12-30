@@ -22,7 +22,6 @@ details-manifest.json 和对应分片懒加载。旧 /objects/<id>/、/catalog/<
 """
 import argparse
 import csv
-import hashlib
 import io
 import json
 import math
@@ -66,18 +65,9 @@ def fen(oid, field):
 
 # 页面版本戳：每次数据/贴图/页面布局批量更新时递增，用于访客（和自己）判断浏览器是否缓存了旧版
 VERSION = "2.6"
+# 主界面卡片整卡星空背景试点（只对规则球体生效；当前仅太阳，后续可逐项扩展）
+CARD_SKY_CLASS = {"sun": "astro-card--sky card-sky-sun"}
 VERIFIED = "2026-10-24"
-SPACE_BG_COUNT = 40
-
-
-def space_bg_index(seed):
-    """按天体 id 稳定分配一张共享星空背景，避免同类球体千篇一律。"""
-    h = hashlib.blake2b(str(seed).encode("utf-8"), digest_size=4).digest()
-    return int.from_bytes(h, "big") % SPACE_BG_COUNT
-
-
-def space_bg_class(seed):
-    return "space-bg-%02d" % space_bg_index(seed)
 SUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
 CAT_ZH = {"star": "恒星", "star_system": "聚星系统", "planet": "行星", "dwarf_planet": "矮行星",
           "moon": "卫星", "asteroid": "小行星", "exoplanet": "系外行星",
@@ -392,7 +382,7 @@ def img_block(o, base="", show_credit=False):
     img = o.get("image")
     credit_en = fen(o.get("id"), "image_credit") if show_credit else None
     if img:
-        inner = (f'<div class="astro-img {cat} {space_bg_class(o["id"])}">'
+        inner = (f'<div class="astro-img {cat}">'
                  f'<img src="{base}{img}" alt="{o["name"]}" loading="lazy"></div>')
         if show_credit and o.get("image_credit"):
             credit = o["image_credit"]
@@ -407,7 +397,7 @@ def img_block(o, base="", show_credit=False):
                       f'影像：{credit}</div>')
             return f'<div class="obj-hero-imgwrap">{inner}</div>'
         return inner
-    return (f'<div class="astro-img {cat} astro-img-fallback {space_bg_class(o["id"])}">'
+    return (f'<div class="astro-img {cat} astro-img-fallback">'
             f'<span>{o["name"][0]}</span></div>')
 
 
@@ -476,7 +466,7 @@ def _bright_card(o, dedup_ids):
         f' data-temp="{t_c if t_c is not None else ""}"'
         f' data-period="" data-moons="">',
         f'    <a class="astro-card-link" href="?object={s["id"]}">',
-        f'      <div class="astro-img star {space_bg_class(s["id"])}"><img src="assets/catalog/{s["tex"]}.webp" alt="{html_escape(name, quote=True)}" loading="lazy"></div>',
+        f'      <div class="astro-img star"><img src="assets/catalog/{s["tex"]}.webp" alt="{html_escape(name, quote=True)}" loading="lazy"></div>',
         '      <div class="astro-card-body">',
         f'        <div class="astro-card-title"><span data-en="{html_escape(name_en, quote=True)}">'
         f'{html_escape(name)}</span> '
@@ -562,7 +552,8 @@ def build_index(data, bright=None, dedup_ids=None):
         stats_html = "".join(f"<span>{s}</span>" for s in stats)
         cls = SC.class_of_object(o)
         cls_zh, cls_en = SC.names(cls)
-        L.append(f'  <article class="astro-card" data-category="{cls}"'
+        sky_cls = (" " + CARD_SKY_CLASS[o["id"]]) if o["id"] in CARD_SKY_CLASS else ""
+        L.append(f'  <article class="astro-card{sky_cls}" data-category="{cls}"'
                  f' data-name="{o["name"]} {o["name_en"]}"'
                  f' data-mass="{m if m is not None else ""}"'
                  f' data-radius="{r if r is not None else ""}"'
@@ -625,7 +616,6 @@ def sizecompare_payload(objs, bright=None, dedup_ids=None, img_prefix="../"):
         rows.append({
             "id": o["id"], "name": o["name"], "en": o["name_en"],
             "cat": CAT_ZH[cls], "cat_key": cls, "color": SC.color(cls),
-            "bg": space_bg_index(o["id"]),
             "estimated": False,
             "mass": ph.get("mass_kg"), "radius": ph.get("radius_km"),
             "density": ph.get("density_g_cm3"), "gravity": ph.get("gravity_m_s2"),
@@ -679,7 +669,6 @@ def sizecompare_payload(objs, bright=None, dedup_ids=None, img_prefix="../"):
             rows.append({
                 "id": s["id"], "name": name, "en": name_en,
                 "cat": CAT_ZH[cls], "cat_key": cls, "color": SC.color(cls),
-                "bg": space_bg_index(s["id"]),
                 "estimated": True,
                 "mass": mass_kg, "radius": radius_km,
                 "density": None, "gravity": None, "escape": None,
@@ -1203,9 +1192,8 @@ def build_catalog_object(s, meta):
     L.append("---")
     L.append("")
     L.append('<div class="obj-hero cat-hero">')
-    L.append(f'  <div class="cat-tex-box {space_bg_class(s["id"])}">'
-             f'<img class="cat-tex" src="../../assets/catalog/{s["tex"]}.webp" '
-             f'alt="{html_escape(name, quote=True)} 示意图" width="600" height="600" loading="lazy"></div>')
+    L.append(f'  <img class="cat-tex" src="../../assets/catalog/{s["tex"]}.webp" '
+             f'alt="{html_escape(name, quote=True)} 示意图" width="600" height="600" loading="lazy">')
     cls = SC.class_of_bright(s)
     cls_zh, cls_en = SC.names(cls)
     L.append('  <div class="obj-hero-info">')
