@@ -1209,8 +1209,7 @@ html[data-lang="en"] .obj-hero h1 small { opacity: 0.65; }
 /* 太阳沿用已调好的 sun-sky-03，保持原色调 */
 .card-sky-sun.sky-star { --card-sky: url("../assets/backgrounds/sun-sky-03.webp"); --sky-cat-filter: saturate(1); --sky-bg-filter: saturate(1); }
 
-/* 真图扩图试点（风车星系 M101）：复用整卡铺底骨架，隐藏重复小缩略图 */
-.card-photo-m101 { --card-sky: url("../assets/backgrounds/galaxy-m101.webp"); }
+/* 真图扩图卡（NASA 星系）：--card-sky 由 gen_pages.py 按 id 内联注入 */
 .astro-card--photo .astro-img img { visibility: hidden; }
 
 .astro-card--sky,
