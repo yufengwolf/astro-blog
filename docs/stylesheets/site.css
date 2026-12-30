@@ -1296,8 +1296,9 @@ html[data-lang="en"] .obj-hero h1 small { opacity: 0.65; }
 .astro-card--sky .astro-badge,
 .astro-card--photo .astro-badge { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); }
 
-/* ---- 弹窗 hero：复用同一套类别星空底图，仅按宽幅规格裁剪 ---- */
-.obj-hero.astro-card--sky {
+/* ---- 弹窗 hero：复用同一套类别星空底图 / 真图扩图，仅按宽幅规格裁剪 ---- */
+.obj-hero.astro-card--sky,
+.obj-hero.astro-card--photo {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -1306,7 +1307,8 @@ html[data-lang="en"] .obj-hero h1 small { opacity: 0.65; }
   border-radius: 1rem;
   color: #fff;
 }
-.obj-hero.astro-card--sky::before {
+.obj-hero.astro-card--sky::before,
+.obj-hero.astro-card--photo::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -1317,7 +1319,8 @@ html[data-lang="en"] .obj-hero h1 small { opacity: 0.65; }
   background-position: center 48%;
   filter: var(--sky-cat-filter, saturate(1)) var(--sky-bg-filter, saturate(1));
 }
-.obj-hero.astro-card--sky::after {
+.obj-hero.astro-card--sky::after,
+.obj-hero.astro-card--photo::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1330,20 +1333,55 @@ html[data-lang="en"] .obj-hero h1 small { opacity: 0.65; }
     rgba(5, 8, 24, 0.08) 100%);
 }
 /* flex 子项直接提层，避免给 .obj-hero-info 加 position 破坏徽章的右上绝对定位 */
-.obj-hero.astro-card--sky > * { z-index: 2; }
+.obj-hero.astro-card--sky > *,
+.obj-hero.astro-card--photo > * { z-index: 2; }
 .obj-hero.astro-card--sky .astro-img,
-.obj-hero.astro-card--sky .astro-img img { background: transparent; }
-.obj-hero.astro-card--sky .astro-img img { filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.5)); }
+.obj-hero.astro-card--sky .astro-img img,
+.obj-hero.astro-card--photo .astro-img,
+.obj-hero.astro-card--photo .astro-img img { background: transparent; }
+.obj-hero.astro-card--sky .astro-img img,
+.obj-hero.astro-card--photo .astro-img img { filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.5)); }
 .obj-hero.astro-card--sky .obj-hero-info h1,
 .obj-hero.astro-card--sky .obj-tagline,
 .obj-hero.astro-card--sky .obj-summary,
-.obj-hero.astro-card--sky .astro-img-credit {
+.obj-hero.astro-card--sky .astro-img-credit,
+.obj-hero.astro-card--photo .obj-hero-info h1,
+.obj-hero.astro-card--photo .obj-tagline,
+.obj-hero.astro-card--photo .obj-summary,
+.obj-hero.astro-card--photo .astro-img-credit {
   color: rgba(240, 243, 255, 0.94);
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
 }
 .obj-hero.astro-card--sky .obj-hero-info h1 small,
-.obj-hero.astro-card--sky .astro-img-credit { color: rgba(224, 230, 255, 0.78); }
-.obj-hero.astro-card--sky .astro-badge { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); }
+.obj-hero.astro-card--sky .astro-img-credit,
+.obj-hero.astro-card--photo .obj-hero-info h1 small,
+.obj-hero.astro-card--photo .astro-img-credit { color: rgba(224, 230, 255, 0.78); }
+.obj-hero.astro-card--sky .astro-badge,
+.obj-hero.astro-card--photo .astro-badge { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); }
+
+/* NASA 星系真图扩图：星系主体预置在上方，隐藏重复小缩略图，署名移到右下角 */
+.obj-hero.astro-card--photo::before { background-position: center 26%; }
+.obj-hero.astro-card--photo::after {
+  background: linear-gradient(90deg,
+    rgba(5, 8, 24, 0.84) 0%,
+    rgba(5, 8, 24, 0.56) 38%,
+    rgba(5, 8, 24, 0.12) 76%,
+    rgba(5, 8, 24, 0.04) 100%);
+}
+.obj-hero.astro-card--photo .obj-hero-imgwrap {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.65rem;
+  max-width: 48%;
+  order: 0;
+  align-items: flex-end;
+}
+.obj-hero.astro-card--photo .astro-img { height: 0; max-height: 0; }
+.obj-hero.astro-card--photo .astro-img img { visibility: hidden; }
+.obj-hero.astro-card--photo .astro-img-credit {
+  margin: 0;
+  text-align: right;
+}
 
 @media (max-width: 599px) {
   .astro-card--sky,
@@ -1373,13 +1411,31 @@ html[data-lang="en"] .obj-hero h1 small { opacity: 0.65; }
       rgba(5, 8, 24, 0.16) 100%);
   }
   /* 弹窗 hero 移动端：竖排布局，改用自上而下的压暗渐变保证文字可读 */
-  .obj-hero.astro-card--sky::before { background-position: center 45%; }
-  .obj-hero.astro-card--sky::after {
+  .obj-hero.astro-card--sky::before,
+  .obj-hero.astro-card--photo::before { background-position: center 45%; }
+  .obj-hero.astro-card--sky::after,
+  .obj-hero.astro-card--photo::after {
     background: linear-gradient(180deg,
       rgba(5, 8, 24, 0.18) 0%,
       rgba(5, 8, 24, 0.34) 38%,
       rgba(5, 8, 24, 0.78) 72%,
       rgba(5, 8, 24, 0.90) 100%);
   }
+  .obj-hero.astro-card--photo::before { background-position: center 22%; }
+  .obj-hero.astro-card--photo::after {
+    background: linear-gradient(180deg,
+      rgba(5, 8, 24, 0.44) 0%,
+      rgba(5, 8, 24, 0.62) 38%,
+      rgba(5, 8, 24, 0.86) 72%,
+      rgba(5, 8, 24, 0.94) 100%);
+  }
+  .obj-hero.astro-card--photo .obj-hero-imgwrap {
+    position: static;
+    order: 3;
+    align-self: flex-end;
+    max-width: 100%;
+    margin-top: -0.4rem;
+  }
+  .obj-hero.astro-card--photo .astro-img-credit { text-align: center; }
 }
 

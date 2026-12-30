@@ -114,7 +114,7 @@ def card_photo_attrs(oid, cat, image_source):
     if (cat == "galaxy" and image_source == "nasa"
             and (PHOTO_BG_DIR / ("galaxy-%s.webp" % oid)).exists()):
         return (" astro-card--photo",
-                ' style="--card-sky:url(\'../assets/backgrounds/galaxy-%s.webp\')"' % oid)
+                ' style="--card-sky:url(\'/assets/backgrounds/galaxy-%s.webp\')"' % oid)
     return ("", "")
 
 
@@ -862,7 +862,8 @@ def build_object(root, o, by_id, order, registry=None):
     L.append("---")
     L.append("")
     sky_cls = card_sky_class(o["id"], cat)
-    L.append(f'<div class="obj-hero{sky_cls}">')
+    photo_cls, photo_style = card_photo_attrs(o["id"], cat, o.get("image_source"))
+    L.append(f'<div class="obj-hero{sky_cls}{photo_cls}"{photo_style}>')
     L.append(f'  {img_block(o, "../../", show_credit=True)}')
     L.append('  <div class="obj-hero-info">')
     L.append(f'    <span class="astro-badge {cat}">{CAT_ZH[cat]}</span>')
@@ -1367,7 +1368,7 @@ def build_csv(objs):
 
 # ---- 纯静态站点外壳（替代 MkDocs Material） ----
 SITE_URL = "https://astro-blog-eqt.pages.dev/"
-ASSET_VERSION = "5.0"
+ASSET_VERSION = "5.2"
 SITE_TITLE = "天体数据库"
 
 PAGE_TEMPLATE = """<!doctype html>
