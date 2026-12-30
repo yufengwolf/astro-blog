@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """本地预览服务器：在 python -m http.server 基础上给所有响应加 Cache-Control: no-cache。
-原因：MkDocs 自定义 JS/CSS 不带内容 hash、URL 固定，浏览器/代理会长期缓存，
+原因：站内 JS/CSS URL 固定（仅带 v= 版本查询串），浏览器/代理可能长期缓存，
 导致「改了代码却显示旧版」。加 no-cache 让浏览器每次加载都向源站校验，内容变更即生效。
 用法: python scripts/serve_nocache.py [port] [directory]
 """

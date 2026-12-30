@@ -1,5 +1,5 @@
 // 全站双语覆盖率回归（常驻维护工具）
-// 用法：先 `mkdocs build --strict`，再执行 `node scripts/check_i18n_coverage.js`
+// 用法：先运行 `python scripts/gen_pages.py` 生成 site/，再执行 `node scripts/check_i18n_coverage.js`
 //
 // 按真实浏览器顺序加载 js/i18n-data.js -> js/i18n.js -> 业务脚本，切到英文，
 // 逐页统计「可见文本节点」里的中文字符残留，并列出具体残留元素。
@@ -14,7 +14,7 @@ const { JSDOM } = require('jsdom');
 const ROOT = 'site/';
 const DATA = fs.readFileSync(ROOT + 'js/i18n-data.js', 'utf8');
 const I18N = fs.readFileSync(ROOT + 'js/i18n.js', 'utf8');
-const EXTRA = ['js/astro-explore.js', 'js/compare.js', 'js/solar-embed.js'];
+const EXTRA = ['js/site-shell.js', 'js/astro-explore.js', 'js/compare.js', 'js/solar-embed.js'];
 
 const PAGES = [
   'index.html', 'data/index.html', 'compare/index.html',
@@ -68,7 +68,7 @@ for (const p of PAGES) {
     .filter(m => !/application\/json/.test(m[1]) && m[2].trim())
     .map(m => m[2]);
   for (const s of inline) { try { w.eval(s); } catch (e) { errs.push('inline:' + e.message); } }
-  // 严格按 mkdocs.yml 声明顺序：数据 -> 运行时 -> 业务脚本
+  // 严格按页面模板声明顺序：数据 -> 运行时 -> 外壳 -> 业务脚本
   try { w.eval(DATA); } catch (e) { errs.push('data:' + e.message); }
   try { w.eval(I18N); } catch (e) { errs.push('i18n:' + e.message); }
   for (const x of EXTRA) {

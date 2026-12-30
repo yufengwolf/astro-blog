@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""本地一键预览：生成页面 -> mkdocs build --strict -> no-cache 预览服务。
+"""本地一键预览：生成纯静态站点（site/）-> no-cache 预览服务。
 
 用法（在本仓库根目录）：
     python dev.py                 # 默认 8001，占用则自动 +1
     python dev.py --port 3000     # 指定起始端口
-    python dev.py --no-build      # 跳过构建，只启动已有的 site/
+    python dev.py --no-build      # 跳过生成，只启动已有的 site/
     python dev.py --no-open       # 不自动打开浏览器
 
 Ctrl+C 停止服务。
@@ -61,12 +61,11 @@ def main():
     args = ap.parse_args()
 
     env = os.environ.copy()
-    env["CODEBUDDY_SAFE_DELETE_ENABLED"] = "0"  # 沙箱内 build 清理 site/ 需要
+    env["CODEBUDDY_SAFE_DELETE_ENABLED"] = "0"  # 沙箱内清理 site/ 需要
     env["PYTHONIOENCODING"] = "utf-8"
 
     if not args.no_build:
         run([sys.executable, "scripts/gen_pages.py"], env)
-        run([sys.executable, "-m", "mkdocs", "build", "--strict", "-f", "mkdocs.yml"], env)
     if not SITE.is_dir():
         raise SystemExit("找不到 site/，请先不加 --no-build 运行一次")
 

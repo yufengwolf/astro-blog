@@ -19,8 +19,8 @@ add_object 写入 astro.json 成功后，**末尾会自动调用 sync_images.py 
   - 幂等：id 已存在则原地更新（不重复追加），并打印摘要
   - --dry-run 只打印将写入的对象 + 图片计划 + 人工审核标记，不落盘、不调 sync_images
   - 写入成功后自动调用 sync_images.py 为新对象出图（--no-sync 可关闭）
-  - 出图后自动重新生成站点页面并构建（gen_pages + mkdocs build --strict），
-    --no-pages 可关闭（关闭后需手动 gen_pages + mkdocs build 才能在网页看到）
+  - 出图后自动重新生成纯静态站点（gen_pages.py 直接输出 site/），
+    --no-pages 可关闭（关闭后需手动 gen_pages.py 才能在网页看到）
 
 图片计划（仅打印/标记，真正出图在 sync_images.py）：
   star/sun        → 模板（build_star_images 按 subtype→9 类套用，无需新图，不需审核）
@@ -616,12 +616,11 @@ def recheck_mode(args):
           f"其中含置空或填充变更 {n_change} 个；data_verified 均保持 False 待人工核定）。")
 
     if not args.no_pages:
-        print("重新生成页面并构建（一次性）...")
-        subprocess.run([sys.executable, "scripts/gen_pages.py"], cwd=str(ROOT), check=False)
-        build = subprocess.run([sys.executable, "-m", "mkdocs", "build", "--strict"],
+        print("重新生成纯静态站点（一次性）...")
+        build = subprocess.run([sys.executable, "scripts/gen_pages.py"],
                                cwd=str(ROOT), check=False)
         if build.returncode != 0:
-            print("[warn] mkdocs build 失败（数据已写入，可手动 `mkdocs build` 排查）")
+            print("[warn] 站点生成失败（数据已写入，可手动 python scripts/gen_pages.py 排查）")
     print("=" * 60)
     return 0
 
@@ -931,12 +930,11 @@ def batch_mode(args):
 
     # 阶段3：构建一次
     if not args.no_pages:
-        print("阶段3 重新生成页面并构建（一次性）...")
-        subprocess.run([sys.executable, "scripts/gen_pages.py"], cwd=str(ROOT), check=False)
-        build = subprocess.run([sys.executable, "-m", "mkdocs", "build", "--strict"],
+        print("阶段3 重新生成纯静态站点（一次性）...")
+        build = subprocess.run([sys.executable, "scripts/gen_pages.py"],
                                cwd=str(ROOT), check=False)
         if build.returncode != 0:
-            print("[warn] mkdocs build 失败（数据/图片已写入，可手动 mkdocs build 排查）")
+            print("[warn] 站点生成失败（数据/图片已写入，可手动 python scripts/gen_pages.py 排查）")
 
     # 待审核清单
     if reviewed:
@@ -965,7 +963,7 @@ def main():
                     help="已收录的对象也强制覆盖更新（默认跳过）；复校模式下忽略来源保护强制复校")
     ap.add_argument("--no-sync", action="store_true", help="写入后不自动调用 sync_images 出图")
     ap.add_argument("--no-pages", action="store_true",
-                    help="写入+出图后不自动重新生成页面/构建（仍可用 gen_pages + mkdocs build 手动）")
+                    help="写入+出图后不自动重新生成站点页面（仍可手动 python scripts/gen_pages.py）")
     args = ap.parse_args()
 
     if args.recheck:
@@ -1075,13 +1073,12 @@ def main():
     # 自动重新生成站点页面 + 构建，否则网页上不会显示新对象
     if not args.no_pages:
         try:
-            subprocess.run([sys.executable, "scripts/gen_pages.py"], cwd=str(ROOT), check=False)
-            build = subprocess.run([sys.executable, "-m", "mkdocs", "build", "--strict"],
+            build = subprocess.run([sys.executable, "scripts/gen_pages.py"],
                                    cwd=str(ROOT), check=False)
             if build.returncode != 0:
-                print("[warn] mkdocs build 失败（数据/图片已写入，可手动 `mkdocs build` 排查）")
+                print("[warn] 站点生成失败（数据/图片已写入，可手动 python scripts/gen_pages.py 排查）")
         except Exception as e:
-            print(f"[warn] 页面生成/构建失败（数据已写入，可手动 gen_pages + mkdocs build）：{e}")
+            print(f"[warn] 站点生成失败（数据已写入，可手动 python scripts/gen_pages.py）：{e}")
 
     # ----------------------------- 清晰总结块 -----------------------------
     ph = o.get("physical") or {}
@@ -1115,7 +1112,7 @@ def main():
     lines.append("【页面】已自动重新生成站点页面并构建；刷新网页即可看到。")
     if args.no_pages:
         lines.append("  ⚠ 本次跳过了页面生成（--no-pages）；需手动：")
-        lines.append("    python scripts/gen_pages.py && mkdocs build --strict")
+        lines.append("    python scripts/gen_pages.py")
     lines.append("=" * 60)
     print("\n".join(lines))
     return 0

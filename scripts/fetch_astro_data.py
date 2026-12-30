@@ -920,7 +920,7 @@ def write_report(rows: list[dict], astro: dict, fetched: dict,
         L.append("1. 逐条核对「显著差异明细」与「新增值」，确认是源更新还是本站口径差异；")
         L.append("2. 手动更新 `docs/data/astro.json`（同步更新对应 `sources`/`verified`）；")
         L.append("3. 跑 `python scripts/lint_data.py` → `python scripts/gen_pages.py` → "
-                 "`python scripts/gen_pages.py --check` → `mkdocs build --strict`；")
+                 "`python scripts/gen_pages.py`（直接生成 site/）→ `python scripts/gen_pages.py --check`；")
         L.append("4.  commit push（Cloudflare Pages 自动构建）。")
     else:
         L.append("无需动作：全部字段与 NASA 源一致（在阈值内）。下次核查建议按季度节奏。")

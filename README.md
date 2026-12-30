@@ -1,6 +1,6 @@
-# 星野笔记 · 天体数据库
+# 天体数据库
 
-基于 MkDocs + Material for MkDocs 的**静态天体数据库**：**287 个精档天体、12 类**（恒星 73 / 聚星系统 8 / 卫星 82 / 行星 32 / 星系 27 / 星云 16 / 黑洞 10 / 星团 11 / 矮行星 9 / 大尺度结构 13 / 小行星 5 / 彗星 1）的结构化数据（质量 / 半径 / 密度 / 温度 / 轨道 / 卫星 / 光谱型等），**外加 8,870 颗 HYG v3.7 肉眼亮星目录级条目**（独立详情页 `/catalog/hip_*/`，权威星表字段 + 程序化示意图）。覆盖太阳系天体到恒星、星云、星系、黑洞；首页支持搜索、分类筛选、按任意数值排序；每个天体有独立详情页（完整数据表 + 底部「延伸阅读」，笔记为附属）；另有独立 `/compare/` 对比页做多天体尺寸/参数对比。
+纯静态前端（零框架依赖、直接生成 HTML）的**天体数据库**：**287 个精档天体、12 类**（恒星 73 / 聚星系统 8 / 卫星 82 / 行星 32 / 星系 27 / 星云 16 / 黑洞 10 / 星团 11 / 矮行星 9 / 大尺度结构 13 / 小行星 5 / 彗星 1）的结构化数据（质量 / 半径 / 密度 / 温度 / 轨道 / 卫星 / 光谱型等），**外加 8,870 颗 HYG v3.7 肉眼亮星目录级条目**（独立详情页 `/catalog/hip_*/`，权威星表字段 + 程序化示意图）。覆盖太阳系天体到恒星、星云、星系、黑洞；首页支持搜索、分类筛选、按任意数值排序；顶栏提供全站轻量搜索（按名称 / 分类 / 简介检索）；每个天体有独立详情页（完整数据表 + 底部「延伸阅读」，笔记为附属）；另有独立 `/compare/` 对比页做多天体尺寸/参数对比。全站接入 yufeng 共享侧栏（`rail.css` / `rail.js`，`data-current="astro-blog"`），视觉与 qr-art / img-cropper / flow-analyzer 保持一致。
 
 > **维护者看这里**：[维护指南.md](维护指南.md) —— 自助维护全流程（AI 录入 / 图片编排 / NASA 真图 / 数据校验 / 收尾构建），含端到端流程图与命令速查，每条都是可直接复制的命令。**任何代码改动都必须同步更新该指南与本文档**（见文末「文档维护约定」）。
 
@@ -22,11 +22,10 @@
 
 ```text
 .
-├─ mkdocs.yml            # 站点配置（nav/主题/插件）
-├─ dev.py                # 本地一键预览：生成+构建+启动服务，端口占用自动 +1
+├─ dev.py                # 本地一键预览：生成纯静态站点 + 启动服务，端口占用自动 +1
 ├─ 维护指南.md           # 自助维护全流程（命令速查 + 踩坑 + 流程图）
 ├─ viz-manifest.json     # 3D 覆盖契约（gen_viz_manifest.py 生成；消费外部 links.json 快照；go.html?body=<id> 透传；详情页条件嵌入）
-├─ requirements.txt      # 锁定 mkdocs-material==9.7.7
+├─ requirements.txt      # 锁定 Markdown==3.11.4（仅用于把生成页正文转 HTML）
 ├─ articles/             # 科普内容源（合成进详情页，不在 docs/ 内）
 ├─ scripts/
 │  ├─ add_object.py      # 【AI 编排层】只给名字 → 自动分类/抽数据/写库 + 自动出图
@@ -38,7 +37,7 @@
 │  ├─ fetch_astro_data.py# 太阳系权威核查: status/--propose/--apply
 │  ├─ nasa_image.py      # NASA 真实影像: <id> <url> 手动安装 / --search / --auto-batch
 │  ├─ lint_data.py       # 数据 lint: 结构+派生量校验（不过则阻断）
-│  ├─ gen_pages.py       # 页面生成器 v2.4（--check 校验同步；物理参数分核心直显/进阶折叠，口径变体收 physical.variants 不展示；直径口径/单位统一唯一实现；详情页 3D 块按 viz-manifest 条件嵌入；产出 i18n-data.js 的 names/cats/taglines/fields 四表；同时生成 8870 个目录级独立页）
+│  ├─ gen_pages.py       # 纯静态站点生成器 v2.5（直接输出 site/ HTML / i18n-data.js / search-index.json / sitemap.xml；--check 校验同步；物理参数分核心直显/进阶折叠；直径口径统一唯一实现；详情页 3D 块按 viz-manifest 条件嵌入；同时生成 287 对象页 + 1539 亮星页）
 │  ├─ import_hyg.py      # 【目录级数据】HYG v3.7 → docs/data/catalog-hyg.json（mag≤6.5 + 唯一 HIP；--check 校验同步）
 │  ├─ import_moons.py    # 【卫星扩充】NASA NSSDC 卫星事实表 → astro.json（默认平均半径≥10km，跳过临时编号；--dry-run/--min-radius）
 │  ├─ gen_catalog_images.py # 【目录级图片】9 张光谱型模板 → docs/assets/catalog/*.webp（需 .venv 的 numpy/Pillow）
@@ -55,23 +54,24 @@
 │  ├─ serve_nocache.py   # 本地预览（带 Cache-Control:no-cache 头）
 │  ├─ test_fetch_astro.py# 解析器+合库回归测试
 │  └─ insert_*.py        # 历史一次性批录入（insert_stars/insert_bigscale/insert_bigscale2，已不再日常使用）
-└─ docs/
-   ├─ index.md           # 【生成】天体总览工具页（勿手改）
-   ├─ objects/           # 【生成】287 个天体详情页 + index.md 总表（勿手改）
-   ├─ data.md            # 【生成】数据集下载页（不挂导航，仅 URL/sitemap 可达）
+└─ docs/                 # 源文件（构建时拷贝到 site/；HTML 页面全部由 gen_pages.py 生成到 site/）
    ├─ data/astro.json    # 天体数据库（唯一事实源）
+   ├─ data/catalog-bright.json # 有名字亮星数据源（1539 颗）
    ├─ data/nasa_images.json # NASA 真实影像登记表
-   ├─ data/astro_flat.csv# 【生成】扁平 CSV
    ├─ data/i18n_fields.json # 数据层自由文本英文译稿（411 条去重，按 id + 字段索引，可人工审阅）
-   ├─ js/i18n-data.js    # 【生成】全站双语数据（names/cats/taglines/fields 四表，按 id 索引）
-   ├─ js/i18n.js         # 全站双语运行时：UI 词表 + 可逆 DOM 替换 + 顶栏语言按钮
+   ├─ js/i18n.js         # 全站双语运行时：UI 词表 + 可逆 DOM 替换 + 语言按钮绑定
+   ├─ js/site-shell.js   # 站点外壳交互：主题切换 / 顶栏高度 / 全站轻量搜索
    ├─ js/astro-explore.js# 首页交互（筛选/排序/搜索）+ 全局表格横滚包裹（按列数分宽/窄表）
    ├─ js/compare.js      # 独立对比页 /compare/ 逻辑
    ├─ js/solar-embed.js  # 3D 嵌入块：全屏切换 + 移动端横屏提示 + 多来源切换按钮
-   ├─ stylesheets/site.css   # 含 .solar-embed 嵌入块样式（详情页 3D 可视化块复用）
+   ├─ stylesheets/base.css   # 设计令牌 / 顶栏 / 搜索 / 页脚 / 基础排版
+   ├─ stylesheets/site.css   # 工具页组件样式 + .solar-embed 嵌入块样式
+   ├─ _headers           # Cloudflare Pages 响应头（全局 Cache-Control: no-cache）
    └─ assets/planets/*.webp  # 星球贴图（152/152，透明背景 600px）
    └─ assets/*.webp          # 正文插图（对象页引用，全站图片统一 WebP）
 ```
+
+> 构建产物统一在 `site/`（已 `.gitignore`）：`index.html` / `compare/index.html` / `data/index.html` / `objects/<id>/index.html` / `catalog/<id>/index.html` / `404.html` / `search-index.json` / `sitemap.xml` / `js/i18n-data.js` / `data/astro_flat.csv`，以及拷贝进站点的 js / stylesheets / assets / data 静态文件。
 
 ---
 
@@ -89,7 +89,7 @@ flowchart TD
     R -->|黑洞| F0["程序化 (不审核)"]
     R -->|星云/星系/星团/结构| F["豆包AI占位→回退程序化 (全幅)"]
     R -->|行星/卫星/矮行星/小行星/彗星| G["豆包AI生成→回退程序化 (裁圆)"]
-    E --> V["自动 gen_pages + mkdocs build"]
+    E --> V["自动 gen_pages.py 生成 site/"]
     F0 --> V
     F --> V
     G --> V
@@ -106,7 +106,7 @@ python scripts/add_object.py --recheck --category all    # AI 复校：全量重
 python scripts/add_object.py --recheck --category star   # 只复校恒星（也支持 planet / 具体名 --name / 名单 --batch）
 python scripts/add_object.py --recheck --dry-run         # 先预览将置空/填充的字段，不落盘
 ```
-> 默认一条命令搞定「数据→出图→页面→构建」；`--no-sync` 关闭出图、`--no-pages` 关闭页面/构建（关闭后需手动 `gen_pages + mkdocs build` 才能在网页看到）。批量模式三阶段解耦（并发抽数→写盘一次→统一出图+build），豆包 `:9090` 两发对拍筛掉随机幻觉；**两发不一致时逐字段合并——一致字段保留、争议字段置 null 不误填**。复校模式（`--recheck`）对已有对象重新抽数做数据清洗：相同字段级规则（争议置空、空缺补填），可按 `--category/--name/--batch` 筛选，官方 API 来源（`data_source=official_api`）默认跳过、`--force` 强制，整批可反复重跑（幂等）。
+> 默认一条命令搞定「数据→出图→生成站点」；`--no-sync` 关闭出图、`--no-pages` 关闭页面生成（关闭后需手动 `python scripts/gen_pages.py` 才能在网页看到）。批量模式三阶段解耦（并发抽数→写盘一次→统一出图+build），豆包 `:9090` 两发对拍筛掉随机幻觉；**两发不一致时逐字段合并——一致字段保留、争议字段置 null 不误填**。复校模式（`--recheck`）对已有对象重新抽数做数据清洗：相同字段级规则（争议置空、空缺补填），可按 `--category/--name/--batch` 筛选，官方 API 来源（`data_source=official_api`）默认跳过、`--force` 强制，整批可反复重跑（幂等）。
 
 写入后如需把程序化占位换成 NASA 真图（尤其行星/卫星）：
 
@@ -119,9 +119,9 @@ python scripts/nasa_image.py 共工星 ai --retries 5  # 改重试次数；--no-
 收尾校验与构建（每次维护必跑）：
 
 ```bash
-python scripts/lint_data.py && python scripts/gen_pages.py --check && mkdocs build --strict
-node scripts/check_site_i18n.js      # 全站双语回归（须先 build，读 site/ 产物）
-node scripts/check_i18n_coverage.js  # 4 页英文覆盖率 + 译表漂移（须先 build）
+python scripts/lint_data.py && python scripts/gen_pages.py && python scripts/gen_pages.py --check
+node scripts/check_site_i18n.js      # 全站双语回归（读 site/ 产物）
+node scripts/check_i18n_coverage.js  # 4 页英文覆盖率 + 译表漂移（读 site/ 产物）
 ```
 
 ---
@@ -130,14 +130,13 @@ node scripts/check_i18n_coverage.js  # 4 页英文覆盖率 + 译表漂移（须
 
 ```bash
 pip install -r requirements.txt
-python dev.py                 # 一条命令：生成页面 → mkdocs build → 启动预览，默认 http://localhost:8001/
+python dev.py                 # 一条命令：生成纯静态站点 → 启动预览，默认 http://localhost:8001/
 python dev.py --port 3000     # 指定起始端口；被占用自动 +1，不用手动改
 python dev.py --no-build      # 只启动已有的 site/（秒开，跳过构建）
 ```
 
-> `dev.py` 自动处理：端口占用探测 + 自动换端口、`CODEBUDDY_SAFE_DELETE_ENABLED=0`（沙箱构建需要）、no-cache 响应头（避免改 JS/CSS 看到旧版）、启动后自动打开浏览器（`--no-open` 可关）。Ctrl+C 停止。
-> **不要用 `mkdocs serve` 做日常预览**：它带 `--watch`，每次变动都全量重建 1830 页，且监控不到 `docs/` 外的数据源变更；只在改 `docs/` 下手写的 Markdown 想自动刷新时才有用。
-> 手动分步等价于：`python scripts/gen_pages.py` → `mkdocs build --strict` → `python scripts/serve_nocache.py <port> site`（后者仍可单独用）。`mkdocs build` 会清空并重建 `site/`，构建期间预览会短暂 404。
+> `dev.py` 自动处理：端口占用探测 + 自动换端口、`CODEBUDDY_SAFE_DELETE_ENABLED=0`（沙箱清理 `site/` 需要）、no-cache 响应头（避免改 JS/CSS 看到旧版）、启动后自动打开浏览器（`--no-open` 可关）。Ctrl+C 停止。
+> 手动分步等价于：`python scripts/gen_pages.py` → `python scripts/serve_nocache.py 8001 site`（后者仍可单独用）。`gen_pages.py` 会清空并重建 `site/`，构建期间预览会短暂 404；全站 1830 页生成通常几秒钟完成。
 
 ---
 
@@ -168,7 +167,7 @@ python dev.py --no-build      # 只启动已有的 site/（秒开，跳过构建
 - **统一天文分类（`scripts/star_classes.py`）**：废掉「亮星」这个数据源标签当分类，精档与亮星统一按 **MK 光谱分类（颜色 + 演化阶段）** 细分——黄矮星 / 红矮星 / 橙矮星 / 白矮星 / 中子星 / 红巨星 / 黄巨星 / 蓝超巨星 / 亚巨星…共 20 类。精档按 `subtype` 文本映射，亮星按 `spect`（如 `G2V → 黄矮星`、`M1III → 橙巨星`、`B8Ia → 蓝超巨星`）映射；详情页「推算参数」区写明分类依据。总览 chips、卡片徽章、对比页筛选三处共用同一套 key。
 - **对比页**：精档 287 + 亮星 1,512（去重后）全部可参与直径/体积/质量对比；估算天体带「估算」角标，缺失的密度/重力/逃逸速度留空不编造。
 - **示意图**：`python scripts/gen_catalog_images.py` 从 9 张光谱型模板裁成统一圆盘，9 张共享图服务 1,539 页。
-- **规模**：287 精档 + 1,539 亮星 − 27 去重 = **总览 1,799 卡片**；产物 1,831 文件（原 9,098），`mkdocs build --strict` 约 70–170 秒（Windows 冷/热缓存差异）。
+- **规模**：287 精档 + 1,539 亮星 − 27 去重 = **总览 1,799 卡片**；`site/` 生成 1,830 个 HTML 页面（总览 / 对比 / 数据集 / 对象 287 / 亮星 1,539 / 404）+ 搜索索引 / sitemap，本地全量生成通常几秒钟。
 
 ---
 
@@ -176,10 +175,10 @@ python dev.py --no-build      # 只启动已有的 site/（秒开，跳过构建
 
 1. 代码推送到 GitHub 仓库
 2. Cloudflare Pages → Connect to Git，选中仓库
-3. 构建设置：Framework preset `MkDocs`；Build command `pip install -r requirements.txt && python scripts/gen_pages.py && mkdocs build`；output `site`
+3. 构建设置：Framework preset `None`（纯静态）；Build command `pip install -r requirements.txt && python scripts/gen_pages.py`；output `site`
 4. 保存后每次 push 自动构建上线
 
-> 生成页面（`index.md` / `compare.md` / `data.md`、`objects/`、`catalog/`）已列入 `.gitignore`，**不入库**，由上面的构建命令在 CF 端重新生成。本地预览/构建前也必须先跑 `python scripts/gen_pages.py`（`--check` 仅校验、不生成）。
+> 所有 HTML 页面与 `search-index.json` / `sitemap.xml` / `js/i18n-data.js` / `data/astro_flat.csv` 都生成在 `site/`，`site/` 已列入 `.gitignore`、**不入库**，由上面的构建命令在 CF 端现场生成。本地预览/构建前也必须先跑 `python scripts/gen_pages.py`（`--check` 仅校验、不生成）。
 
 > **太阳系 3D 页面不在本仓库**：它们是另一个 Cloudflare Pages 站点，以 iframe 形式嵌进来，详见下一章。
 
@@ -206,7 +205,7 @@ python dev.py --no-build      # 只启动已有的 site/（秒开，跳过构建
 - 改嵌入样式 / 全屏 / 横屏提示 → 本仓库的 `docs/js/solar-embed.js` 与 `site.css` 的 `.solar-embed`
 
 **为什么不放本站目录**：产物约 20MB / 57 个文件。塞进本仓库会让每次 push 都带上这些静态文件，
-并连带触发 mkdocs 全量重建。拆开后两边构建彻底解耦，各自独立缓存。
+并连带触发本站全量重建。拆开后两边构建彻底解耦，各自独立缓存。
 
 **全屏实现**：按钮在本站页面上，调的是本站元素的 `requestFullscreen()`（同源，无需授权）；
 iframe 上的 `allow="fullscreen"` 只是兜底。移动端全屏会尝试锁定横屏，仍竖屏则显示旋转提示；
@@ -232,23 +231,23 @@ P3 给**每个天体详情页**加了一个条件渲染的「3D 交互可视化�
 
 ## 八、全站中英双语（顶栏切换）
 
-站点所有页面共用**一个语言状态**：顶栏 **中 / EN** 按钮位于 Material 明暗模式切换**左侧**，选择写入 `localStorage['astro-site-lang']`，刷新与跨页面均保持；`<html data-lang>` / `<html lang>` 同步切换。
+站点所有页面共用**一个语言状态**：顶栏 **中 / EN** 按钮由模板内置在明暗模式切换**左侧**（与 yufeng / qr-art 等仓库同一套控件），选择写入 `localStorage['astro-site-lang']`（并同步 `yf-lang`），刷新与跨页面均保持；`<html data-lang>` / `<html lang>` 同步切换。URL 上的 `?lang=` / `?theme=`（共享侧栏跨站接力）在 `<head>` 内联脚本中优先读取，避免首屏闪烁。
 
 | 层 | 事实源 | 职责 |
 |---|---|---|
-| 数据 | `astro.json` 的 `name_en` / `tagline_en`（213/213，`lint_data.py` 强制必填） | `gen_pages.py` 产出 `docs/js/i18n-data.js`，按 **id** 索引名称 / 分类 / 简介的中英双份 |
+| 数据 | `astro.json` 的 `name_en` / `tagline_en`（213/213，`lint_data.py` 强制必填） | `gen_pages.py` 产出 `site/js/i18n-data.js`，按 **id** 索引名称 / 分类 / 简介的中英双份 |
 | 数据译稿 | `docs/data/i18n_fields.json`（411 条去重「中文原文 → 英文」，按 **id + 字段** 索引） | 覆盖 `subtype` / `note` / `atmosphere` / `spectral_type` / `constellation` / `image_credit` / `members` / `host_star`，以及数据集页来源清单与待补充；`gen_pages.py` 拼成 `i18n-data.js` 的 `fields` 表，运行时按**整串精确**替换（不做名称匹配） |
 | 词表 | `docs/js/i18n.js` 的 `UI` + `CATS` | 站点名、导航、表头、字段、按钮、提示、单位的中英对照 |
-| 运行时 | `docs/js/i18n.js` | 可逆文本节点替换（WeakMap 存原文）、`BLOCKS` 静态块译表、`PATTERNS` / `CELL_SUB` 有界替换、`data-en` / `data-en-html` 精确属性、名称主次互换、`site:langchange` 事件、顶栏按钮注入、译表漂移检测 |
+| 运行时 | `docs/js/i18n.js` | 可逆文本节点替换（WeakMap 存原文）、`BLOCKS` 静态块译表、`PATTERNS` / `CELL_SUB` 有界替换、`data-en` / `data-en-html` 精确属性、名称主次互换、`site:langchange` 事件、顶栏按钮绑定、译表漂移检测 |
 | 业务脚本 | `astro-explore.js` / `compare.js` / `solar-embed.js` | 动态生成的计数 / 对比表 / 全屏按钮改用 `siteT()`，并监听语言变更重渲染 |
 
-**边界**：仅 `articles/` 科普长文正文仍保留中文（内容本地化，不做界面 i18n）；数据层自由文本已由 `i18n_fields.json` 全量翻译，实测 4 个主要页面英文模式中文残留 **0**。`data-en` 用于纯文本整块替换；**含 `<a>` 链接的块必须改用 `data-en-html`**（`textContent` 赋值会抹掉链接）。新增 UI 文案同步 `i18n.js` 的 `UI`；改任一 CSS/JS 必须递增 `mkdocs.yml` 的 `?v=3.5`。
+**边界**：仅 `articles/` 科普长文正文仍保留中文（内容本地化，不做界面 i18n）；数据层自由文本已由 `i18n_fields.json` 全量翻译，实测 4 个主要页面英文模式中文残留 **0**。`data-en` 用于纯文本整块替换；**含 `<a>` 链接的块必须改用 `data-en-html`**（`textContent` 赋值会抹掉链接）。新增 UI 文案同步 `i18n.js` 的 `UI`；改任一 CSS/JS 必须递增 `scripts/gen_pages.py` 的 `ASSET_VERSION`（模板据此生成 `?v=` 查询串）。
 
 ```mermaid
 flowchart LR
     FE["i18n_fields.json<br/>411 条自由文本译稿"] --> GP
     AS["astro.json<br/>name_en / tagline_en (202)"] --> GP["gen_pages.py"]
-    GP --> ID["docs/js/i18n-data.js<br/>names / cats / taglines / fields"]
+    GP --> ID["site/js/i18n-data.js<br/>names / cats / taglines / fields"]
     ID --> RT["i18n.js<br/>UI 词表 + 可逆 DOM 替换"]
     RT --> HDR["顶栏 中/EN 按钮<br/>localStorage 持久化"]
     HDR -. site:langchange .-> RT
@@ -258,7 +257,7 @@ flowchart LR
     CV["check_i18n_coverage.js<br/>4 页覆盖率 100% / 漂移 0"] -.校验.-> PG
 ```
 
-验证：`node scripts/check_site_i18n.js`（jsdom 实跑 55 项：顶栏位置、语言持久化、中文↔英文可逆、名称互换、徽章、简介、表头、影像署名链接保留、对比页表格）+ `node scripts/check_i18n_coverage.js`（4 页英文覆盖率 ≥99%、译表漂移 0），必须先 `mkdocs build --strict`。
+验证：`node scripts/check_site_i18n.js`（jsdom 实跑 55 项：顶栏位置、语言持久化、中文↔英文可逆、名称互换、徽章、简介、表头、影像署名链接保留、对比页表格）+ `node scripts/check_i18n_coverage.js`（4 页英文覆盖率 ≥99%、译表漂移 0），必须先运行 `python scripts/gen_pages.py` 生成 `site/`。
 
 ## 九、文档维护约定
 

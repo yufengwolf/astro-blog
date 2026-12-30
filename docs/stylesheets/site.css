@@ -1,4 +1,4 @@
-/* 天体数据库工具页样式（适配 Material 明暗双主题，使用 md CSS 变量）
+/* 天体数据库工具页样式（纯静态站点；明暗主题令牌见 base.css，--md-* 仅为兼容别名）
  *
  * 响应式策略：mobile-first + 渐进增强
  *   基线（< 600px）：移动布局——「紧凑列表行」取代卡片网格（去卡片外壳、
@@ -56,20 +56,7 @@
   min-width: 0;
   width: 100%;
 }
-/* Material 运行时会把 .md-typeset table 再包一层 .md-typeset__scrollwrap
-   （自带 margin:1em -0.8rem 负边距 + 内层 .md-typeset__table padding 0 16px），
-   与我们外层的 .table-scroll 叠加后向右撑出恒定 16px，桌面/手机都横溢。
-   横滚统一交给外层 .table-scroll：内层负边距、内边距、自身 overflow 全部归零。 */
-.table-scroll .md-typeset__scrollwrap {
-  margin: 0;
-  overflow-x: visible;
-}
-.table-scroll .md-typeset__table {
-  padding: 0;
-  margin: 0;
-  width: 100%;
-}
-/* 只有 3 列及以上的宽表（首页天体库 10 列总表、数据页 3 列字段说明表）才保留
+ /* 只有 3 列及以上的宽表（首页天体库 10 列总表、数据页 3 列字段说明表）才保留
    最小可读宽度：窄容器下保持列宽并横向滚动，而不是把每列压扁。
    旧规则给所有表强加 40rem，详情页两列参数表被撑到 780px，桌面/手机都横溢；
    2 列表现由 JS 不打 --wide，改为 100% 贴合容器 + 长文本折行。 */
@@ -755,7 +742,7 @@
  * ============================================================ */
 /* 天体贴图多取自黑底太空照，圆盘外残留的暗色边在浅色页面上很显眼；
    深色主题下整站铺星空底，残边自然融入，也契合天文站气质 */
-html[data-md-color-scheme="slate"] body {
+html[data-theme="dark"] body {
   background-color: #05070d;
   background-image:
     radial-gradient(1.6px 1.6px at 25px 55px, rgba(255, 255, 255, 0.9), transparent 60%),
@@ -773,17 +760,12 @@ html[data-md-color-scheme="slate"] body {
   background-attachment: fixed;
 }
 /* 内容容器半透明让星空从页缝间透出；卡片/工具栏等面板保持实底色保证可读性 */
-html[data-md-color-scheme="slate"] .md-main,
-html[data-md-color-scheme="slate"] .md-footer,
-html[data-md-color-scheme="slate"] .md-footer-meta {
+html[data-theme="dark"] .md-main,
+html[data-theme="dark"] .md-footer,
+html[data-theme="dark"] .md-footer-meta {
   background-color: color-mix(in srgb, var(--md-default-bg-color) 82%, transparent);
 }
-html[data-md-color-scheme="slate"] .md-header {
-  background-color: color-mix(in srgb, var(--md-default-bg-color) 82%, transparent);
-  backdrop-filter: blur(2px);
-}
-
-/* ============================================================
+ /* ============================================================
  * 平板增强（≥ 600px）：恢复卡片网格视觉（基线为列表行，此处显式还原）
  * ============================================================ */
 @media (min-width: 600px) {
@@ -1157,45 +1139,7 @@ html[data-md-color-scheme="slate"] .md-header {
 }
 .solar-embed.solar-show-rotate .solar-rotate { display: flex; }
 
-/* ===== 全站中英切换（按钮由 i18n.js 注入，紧邻顶栏明暗模式切换） ===== */
-.site-lang-option {
-  display: flex;
-  align-items: center;
-  flex: 0 0 auto;
-}
-.md-header__button.site-lang-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  width: auto;
-  min-width: 2.7rem;
-  padding: 0 0.45rem;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  border-radius: 0.2rem;
-  color: var(--md-header-fg-color);
-  transition: background-color 0.2s;
-}
-.md-header__button.site-lang-btn:hover,
-.md-header__button.site-lang-btn:focus-visible {
-  background-color: rgba(255, 255, 255, 0.12);
-}
-.site-lang-btn .sl-zh,
-.site-lang-btn .sl-en { opacity: 0.45; transition: opacity 0.2s; }
-.site-lang-btn:not(.is-en) .sl-zh,
-.site-lang-btn.is-en .sl-en { opacity: 1; }
-.site-lang-btn .sl-sep { opacity: 0.35; font-weight: 400; }
-html[data-md-color-scheme="default"] .md-header__button.site-lang-btn:hover,
-html[data-md-color-scheme="default"] .md-header__button.site-lang-btn:focus-visible {
-  background-color: rgba(0, 0, 0, 0.08);
-}
-@media screen and (max-width: 76.1875em) {
-  .site-lang-option { display: flex; }
-  .md-header__button.site-lang-btn { min-width: 2.4rem; font-size: 0.66rem; padding: 0 0.3rem; }
-}
-/* 英文模式：详情页小字别名的弱化样式（卡片标题只有单语言名） */
+ /* 英文模式：详情页小字别名的弱化样式（卡片标题只有单语言名） */
 html[data-lang="en"] .obj-hero h1 small { opacity: 0.65; }
 
 /* ============================================================
@@ -1292,4 +1236,4 @@ html[data-lang="en"] .obj-hero h1 small { opacity: 0.65; }
 /* 恒星细分 chips 过多时允许换行，避免撑破工具栏 */
 .astro-chips { flex-wrap: wrap; }
 
-/* ---- 顶部标签栏（与 Material header 视觉融合，见 rail-adapter.css） ---- */
+/* ---- 顶部标签栏样式（顶栏壳体见 base.css） ---- */

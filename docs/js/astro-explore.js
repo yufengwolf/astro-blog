@@ -8,7 +8,7 @@
   "use strict";
 
   // ---- 全局增强 1：表格横向滚动包裹 ----
-  // MkDocs 渲染的 Markdown 表格是裸 <table>（自身无法 overflow），移动端
+  // 生成页渲染的 Markdown 表格是裸 <table>（自身无法 overflow），移动端
   // 10 列总表会被挤压变形。包一层 .table-scroll（overflow-x:auto + 首列 sticky）。
   // 按列数加 --wide：只有 3 列及以上的宽表才需要 min-width:40rem 触发横滚；
   // 详情页的两列参数表不该被 40rem 撑宽（否则桌面/手机都会横溢），
@@ -28,7 +28,7 @@
     check();
     wrap.addEventListener("scroll", check, { passive: true });
     window.addEventListener("resize", check);
-    // Material 的表格包装脚本可能在本脚本之后才执行，load 后重算一次
+    // 页面资源全部加载完成后重算一次，避免字体/图片影响宽度判断
     window.addEventListener("load", check);
   });
 

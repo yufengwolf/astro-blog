@@ -1,6 +1,5 @@
-# MkDocs 构建产物（Cloudflare Pages 服务器上构建，不进仓库）
+# 纯静态站点构建产物（Cloudflare Pages 服务器上运行 python scripts/gen_pages.py 生成，不进仓库）
 site/
-mkdocs.log
 
 # Python
 __pycache__/
@@ -29,13 +28,3 @@ _venus_src.jpg
 
 # 外部参考样张（仅风格参考，不入库）
 /a.html
-
-# ---- 页面生成物（gen_pages.py 在构建时重生成，不入库）----
-# 部署时 Cloudflare Pages 构建命令须先运行 `python scripts/gen_pages.py` 再 `mkdocs build`
-docs/index.md
-docs/compare.md
-docs/data.md
-docs/objects/
-docs/catalog/
-docs/data/astro_flat.csv
-docs/js/i18n-data.js

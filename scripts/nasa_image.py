@@ -841,7 +841,7 @@ def do_ai_regen(names, retries=3, no_pages=False):
 
     - 复用 sync_images.regenerate_ai（豆包优先，全失败回退程序化）
     - NASA 锁定真图不覆盖（安全）
-    - 默认跑完重新 gen_pages + mkdocs build，避免网页不更新（--no-pages 跳过）
+    - 默认跑完重新 gen_pages.py（生成纯静态 site/），避免网页不更新（--no-pages 跳过）
     """
     sys_path0 = str(ROOT / "scripts")
     if sys_path0 not in sys.path:
@@ -872,26 +872,20 @@ def do_ai_regen(names, retries=3, no_pages=False):
           f"已锁定跳过：{len(locked)}　未找到：{len(miss)}")
 
     if not no_pages:
-        print("  重新生成页面并构建站点…")
+        print("  重新生成纯静态站点…")
         try:
-            subprocess.run([sys.executable, "scripts/gen_pages.py"],
-                           cwd=str(ROOT), check=False)
             env = dict(os.environ)
             env["CODEBUDDY_SAFE_DELETE_ENABLED"] = "0"
-            mkdocs = "C:/Users/99432/.venv/Scripts/mkdocs.exe"
-            rc = subprocess.run([mkdocs, "build", "--strict"], cwd=str(ROOT),
-                                 check=False, env=env)
+            rc = subprocess.run([sys.executable, "scripts/gen_pages.py"],
+                                cwd=str(ROOT), check=False, env=env)
             if rc.returncode == 0:
-                print("  页面已更新（mkdocs build 完成）")
+                print("  页面已更新（site/ 生成完成）")
             else:
-                print("  [warn] mkdocs build 失败，请手动运行 "
-                      "python scripts/gen_pages.py && mkdocs build")
+                print("  [warn] 站点生成失败，请手动运行 python scripts/gen_pages.py")
         except Exception as e:
-            print(f"  [warn] 自动构建失败：{e}；请手动运行 "
-                  "python scripts/gen_pages.py && mkdocs build")
+            print(f"  [warn] 自动构建失败：{e}；请手动运行 python scripts/gen_pages.py")
     else:
-        print("  （--no-pages：未重新生成页面/构建；如需上线请手动 "
-              "python scripts/gen_pages.py && mkdocs build）")
+        print("  （--no-pages：未重新生成页面；如需上线请手动 python scripts/gen_pages.py）")
     return 0
 
 

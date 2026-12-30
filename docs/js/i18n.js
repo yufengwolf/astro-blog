@@ -1,5 +1,5 @@
 /*!
- * i18n.js — 星野笔记全站中英双语运行时（原生 JS，无依赖）
+ * i18n.js — 天体数据库全站中英双语运行时（原生 JS，无依赖）
  *
  * 设计：静态 Markdown / 生成页保持中文为唯一源文本，本文件在客户端按
  * <html data-lang> 做可逆替换。切换回中文时从 WeakMap 恢复原文，绝不丢失
@@ -21,13 +21,17 @@
   // ---------------------------------------------------------------- UI 词表
   // [中文, English]。键供业务 JS 用 siteT() 取；中文列同时用于文本节点反查。
   var UI = {
-    siteName: ['星野笔记', 'Starfield Notes'],
+    siteName: ['天体数据库', 'Celestial Database'],
     navOverview: ['天体总览', 'Object Explorer'],
     navCompare: ['天体对比', 'Size Comparison'],
     navData: ['天体数据集', 'Dataset'],
-    headerAria: ['页眉', 'Header'],
+    headerAria: ['主导航', 'Main navigation'],
     toc: ['目录', 'On this page'],
     search: ['搜索', 'Search'],
+    searchSite: ['搜索天体、分类或简介…', 'Search objects, categories or descriptions…'],
+    searchLoading: ['搜索中…', 'Searching…'],
+    searchEmpty: ['没有匹配结果', 'No matching results'],
+    searchError: ['搜索索引加载失败', 'Failed to load search index'],
     prev: ['上一页', 'Previous'],
     next: ['下一页', 'Next'],
     paletteLight: ['切换浅色模式', 'Switch to light mode'],
@@ -313,7 +317,8 @@
   // 带 data-en 的元素由 translateDataEn() 按属性精确接管，同样跳过。
   var MANAGED = '.astro-card-title, .obj-hero h1, .astro-badge, .astro-card-tagline,' +
                 '.obj-tagline, #astro-count, #uh, .sizecmp-viz-note,' +
-                '.sizecmp-detail, .sizecmp-ratios, .sizecmp-share, .sizecmp-viz-canvas';
+                '.sizecmp-detail, .sizecmp-ratios, .sizecmp-share, .sizecmp-viz-canvas,' +
+                '#site-search-results, .site-search-status, .site-search-item';
   var ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
 
   var lang = 'zh';
@@ -555,20 +560,14 @@
     });
   }
 
-  // ---------------------------------------------------------------- 顶栏按钮
+  // ---------------------------------------------------------------- 顶栏按钮（模板内置，静态 HTML 即有无需 JS 注入）
   function mountLangButton() {
-    var palette = document.querySelector('form[data-md-component="palette"]');
-    if (!palette || document.getElementById('site-lang-btn')) return;
-    var wrap = document.createElement('div');
-    wrap.className = 'md-header__option site-lang-option';
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.id = 'site-lang-btn';
-    btn.className = 'md-header__button site-lang-btn';
-    btn.innerHTML = '<span class="sl-zh">中</span><span class="sl-sep">/</span><span class="sl-en">EN</span>';
-    btn.addEventListener('click', function () { setSiteLang(lang === 'zh' ? 'en' : 'zh'); });
-    wrap.appendChild(btn);
-    palette.parentNode.insertBefore(wrap, palette);
+    var btn = document.getElementById('site-lang-btn');
+    if (!btn) return;
+    if (btn.getAttribute('data-bound') !== '1') {
+      btn.setAttribute('data-bound', '1');
+      btn.addEventListener('click', function () { setSiteLang(lang === 'zh' ? 'en' : 'zh'); });
+    }
     updateLangButton();
   }
 
@@ -594,19 +593,20 @@
     // 业务脚本通过 site:langchange 重渲染，需要在事件之后再判定漂移；
     // 但 boot 的首次 applyAll 未派发事件，这里先记一次，load 阶段会再覆盖。
     detectDrift();
-    // 搜索框由 Material 动态注入，可能在首轮之后才出现
-    var search = document.querySelector('.md-search__input');
-    if (search && lang === 'en') search.setAttribute('placeholder', siteT('search'));
   }
 
   function setSiteLang(next, silent) {
     if (next !== 'zh' && next !== 'en') return;
     lang = next;
     window.SITE_LANG = lang;
-    try { localStorage.setItem(STORE_KEY, lang); } catch (e) { /* ignore */ }
+    try {
+      localStorage.setItem(STORE_KEY, lang);
+      localStorage.setItem('yf-lang', lang);
+    } catch (e) { /* ignore */ }
     applyAll();
     if (!silent) {
       document.dispatchEvent(new CustomEvent('site:langchange', { detail: { lang: lang } }));
+      window.dispatchEvent(new CustomEvent('langchange', { detail: { lang: lang } }));
     }
     // 业务脚本在 site:langchange 里重渲染，必须在事件之后再判定一次漂移
     detectDrift();

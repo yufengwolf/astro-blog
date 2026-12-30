@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """gen_pages.py — 从 docs/data/astro.json 生成站点页面。
 
-产物：
-  docs/index.md          首页天体总览（搜索/筛选/排序工具页，卡片预渲染）
-  docs/objects/<id>.md   天体详情页（结构化数据表 + 卫星链接 + 合成科普内容）
-  docs/data.md           数据集下载页
-  docs/data/astro_flat.csv  扁平 CSV（数据集下载用）
-  docs/js/i18n-data.js   全站双语数据（天体名 / 分类 / 简介，按 id 索引）
+产物（纯静态站点，直接生成到 site/，不依赖 MkDocs）：
+  site/index.html        首页天体总览（搜索/筛选/排序工具页，卡片预渲染）
+  site/compare/index.html    天体对比页
+  site/data/index.html       数据集下载页
+  site/objects/<id>/index.html   天体详情页（结构化数据表 + 卫星链接 + 合成科普内容）
+  site/catalog/<id>/index.html   目录级亮星详情页
+  site/data/astro_flat.csv       扁平 CSV（数据集下载用）
+  site/js/i18n-data.js           全站双语数据（天体名 / 分类 / 简介，按 id 索引）
+  site/search-index.json         全站轻量搜索索引（名称 / 分类 / 简介）
 
 内容约定：仓库根 articles/<slug>.md 的正文会被合成进对应详情页（astro.json 的 article 字段）。
 用法：python gen_pages.py [--root DIR] [--check]
@@ -18,9 +21,12 @@ import io
 import json
 import math
 import re
+import shutil
 import sys
 from html import escape as html_escape
 from pathlib import Path
+
+import markdown as md_lib
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import star_classes as SC   # 统一天文细分分类（精档 subtype / 亮星 spect 共用）
@@ -53,7 +59,7 @@ def fen(oid, field):
     return (FIELD_EN.get("objects", {}).get(oid) or {}).get(field)
 
 # 页面版本戳：每次数据/贴图/页面布局批量更新时递增，用于访客（和自己）判断浏览器是否缓存了旧版
-VERSION = "2.4"
+VERSION = "2.5"
 VERIFIED = "2026-10-24"
 SUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
 CAT_ZH = {"star": "恒星", "star_system": "聚星系统", "planet": "行星", "dwarf_planet": "矮行星",
@@ -316,7 +322,7 @@ def table_html(rows, en_map=None, head_en=None, row_head_en=None):
 
     用 HTML 而非 Markdown 表格：可精确控制 DOM 结构，供 .obj-data-grid
     在桌面排成双列；同时长文本里的 "|" 不会破坏表格语法。
-    表格不带 class，Material 的 .md-typeset table 样式照常生效。
+    表格不带 class，.md-typeset table 基础样式照常生效。
     """
     kept = [(k, v) for k, v in rows if v is not None and v != "" and v != "—"]
     if not kept:
@@ -1054,7 +1060,7 @@ def build_data_page(data, objs):
     meta = data["meta"]
     L = []
     L.append("---")
-    L.append('description: "下载星野笔记的天体数据集：%d 个天体的质量、半径、密度、温度、轨道与卫星数据，JSON 与 CSV 两种格式。"' % len(objs))
+    L.append('description: "下载天体数据库的天体数据集：%d 个天体的质量、半径、密度、温度、轨道与卫星数据，JSON 与 CSV 两种格式。"' % len(objs))
     L.append("---")
     L.append("")
     L.append("# 天体数据集")
@@ -1319,6 +1325,247 @@ def build_csv(objs):
     return buf.getvalue()
 
 
+# ---- 纯静态站点外壳（替代 MkDocs Material） ----
+SITE_URL = "https://astro-blog-eqt.pages.dev/"
+ASSET_VERSION = "4.1"
+SITE_TITLE = "天体数据库"
+
+PAGE_TEMPLATE = """<!doctype html>
+<html lang="zh-CN" data-theme="dark" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>%%TITLE%%</title>
+  <meta name="description" content="%%DESC%%">
+  <meta name="theme-color" content="#0a0b0f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%2367e8f9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='46' font-family='Arial,sans-serif' font-size='38' font-weight='800' text-anchor='middle' fill='%230a0b0f'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      try {
+        var q = new URLSearchParams(location.search);
+        var qt = q.get('theme');
+        var t = (qt === 'light' || qt === 'dark') ? qt : localStorage.getItem('yf-theme');
+        if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+        if (qt === 'light' || qt === 'dark') localStorage.setItem('yf-theme', qt);
+        var ql = q.get('lang');
+        if (ql === 'en' || ql === 'zh') {
+          localStorage.setItem('astro-site-lang', ql);
+          localStorage.setItem('yf-lang', ql);
+        }
+        var sl = localStorage.getItem('astro-site-lang');
+        if (sl === 'en' || sl === 'zh') {
+          d.setAttribute('lang', sl === 'en' ? 'en' : 'zh-CN');
+          d.setAttribute('data-lang', sl);
+        }
+      } catch (e) { /* ignore */ }
+    })();
+  </script>
+  <!-- 共享侧栏：单一来源在 yufeng 仓库；异步加载，不阻塞首屏与 DOMContentLoaded -->
+  <!-- 关键布局内联：侧栏宽度 + body 留白，避免远程 CSS 到达后布局跳动 -->
+  <style>
+    :root { --rail-w: 244px; }
+    body { padding-left: var(--rail-w); }
+    body.rail-collapsed { --rail-w: 92px; }
+    @media (max-width: 860px) { body { padding-left: 0; } }
+  </style>
+  <link rel="preload" as="style" href="https://yufeng-8x3.pages.dev/rail.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://yufeng-8x3.pages.dev/rail.css"></noscript>
+  <script>
+    (function () {
+      var s = document.createElement("script");
+      s.src = "https://yufeng-8x3.pages.dev/rail.js";
+      s.setAttribute("data-current", "astro-blog");
+      s.async = true;
+      document.head.appendChild(s);
+    })();
+  </script>
+  <link rel="stylesheet" href="%%ROOT%%stylesheets/base.css?v=%%VER%%">
+  <link rel="stylesheet" href="%%ROOT%%stylesheets/site.css?v=%%VER%%">
+</head>
+<body class="astro-site" data-page="%%PAGE_KIND%%">
+  <header class="site-header">
+    <div class="site-header-inner">
+      <div class="topbar-brand">
+        <a class="site-brand" href="%%ROOT%%" aria-label="天体数据库 · 首页">
+          <span class="site-brand-mark" aria-hidden="true">✦</span>
+          <span class="site-brand-name" data-en="Celestial Database">天体数据库</span>
+        </a>
+      </div>
+      <nav class="site-tabs" aria-label="主导航">
+        <a class="site-tab%%ACTIVE_OVERVIEW%%" href="%%ROOT%%"%%CURRENT_OVERVIEW%% data-en="Object Explorer">天体总览</a>
+        <a class="site-tab%%ACTIVE_COMPARE%%" href="%%ROOT%%compare/"%%CURRENT_COMPARE%% data-en="Size Comparison">天体对比</a>
+      </nav>
+      <div class="site-controls">
+        <div class="site-search" id="site-search" role="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          <input id="site-search-input" class="site-search-input" type="search" placeholder="搜索天体、分类或简介…" aria-label="全站搜索" autocomplete="off" spellcheck="false">
+          <div class="site-search-results" id="site-search-results" hidden></div>
+        </div>
+        <button id="site-lang-btn" class="site-lang-btn" type="button" aria-label="切换显示语言" title="切换显示语言"><span class="sl-zh">中</span><span class="sl-sep">/</span><span class="sl-en">EN</span></button>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换浅色模式" title="切换浅色模式">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"></path></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 15A8 8 0 1 1 10 5a6.5 6.5 0 0 0 10 10Z"></path></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="md-main">
+    <div class="md-grid">
+      <div class="md-typeset">
+%%BODY%%
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="md-copyright"><span data-en="Data: NASA NSSDC / JPL / HYG v3.7 (CC BY-SA 4.0) etc.">数据：NASA NSSDC / JPL / HYG v3.7（CC BY-SA 4.0）等公开天文源</span> · <a href="https://github.com/yufengwolf/astro-blog" target="_blank" rel="noopener">GitHub</a></div>
+    </div>
+  </footer>
+
+  <script>window.SITE_ROOT = "%%ROOT%%";</script>
+  <script src="%%ROOT%%js/i18n-data.js?v=%%VER%%"></script>
+  <script src="%%ROOT%%js/i18n.js?v=%%VER%%"></script>
+  <script src="%%ROOT%%js/site-shell.js?v=%%VER%%"></script>
+  <script src="%%ROOT%%js/astro-explore.js?v=%%VER%%"></script>
+  <script src="%%ROOT%%js/compare.js?v=%%VER%%"></script>
+  <script src="%%ROOT%%js/solar-embed.js?v=%%VER%%"></script>
+</body>
+</html>
+"""
+
+_MD = md_lib.Markdown(
+    extensions=["markdown.extensions.tables", "markdown.extensions.attr_list",
+                "markdown.extensions.md_in_html"],
+    output_format="html5",
+)
+
+
+def split_front_matter(text):
+    """拆出 YAML frontmatter 的 description 与正文，避免 Python-Markdown 把 frontmatter 当正文。"""
+    desc = ""
+    m = re.match(r"\A---[ \t]*\n(.*?)\n---[ \t]*\n?", text, re.S)
+    if not m:
+        return desc, text
+    fm = m.group(1)
+    dm = re.search(r'^description:[ \t]*(?:"([^"]*)"|\'([^\']*)\'|(.+))$', fm, re.M)
+    if dm:
+        desc = (dm.group(1) or dm.group(2) or dm.group(3) or "").strip()
+    return desc, text[m.end():]
+
+
+def markdown_to_html(text):
+    """把生成页正文（raw HTML + 少量 Markdown）转成静态 HTML。"""
+    _MD.reset()
+    return _MD.convert(text)
+
+
+def render_page(md_text, *, page_title, active="", root="", page_kind="page", description=""):
+    fm_desc, body_md = split_front_matter(md_text)
+    desc = description or fm_desc or "天体数据库：可筛选、可排序的天体数据、对比与科普内容。"
+    body_html = markdown_to_html(body_md).strip()
+    title = page_title if page_title else SITE_TITLE
+    html = PAGE_TEMPLATE
+    replacements = {
+        "%%TITLE%%": html_escape(title, quote=True),
+        "%%DESC%%": html_escape(desc, quote=True),
+        "%%ROOT%%": root,
+        "%%VER%%": ASSET_VERSION,
+        "%%PAGE_KIND%%": page_kind,
+        "%%BODY%%": body_html,
+        "%%ACTIVE_OVERVIEW%%": " is-active" if active == "overview" else "",
+        "%%ACTIVE_COMPARE%%": " is-active" if active == "compare" else "",
+        "%%CURRENT_OVERVIEW%%": ' aria-current="page"' if active == "overview" else "",
+        "%%CURRENT_COMPARE%%": ' aria-current="page"' if active == "compare" else "",
+    }
+    for k, v in replacements.items():
+        html = html.replace(k, v)
+    return html
+
+
+def build_search_index(data, bright=None, dedup_ids=None):
+    """生成全站轻量搜索索引：每条 [url, 中文名, 英文名, 中文分类, 英文分类, 中文简介, 英文简介]。"""
+    dedup_ids = dedup_ids or set()
+    items = [
+        ["", "天体总览", "Object Explorer", "页面", "Page",
+         "收录全部天体的可筛选、可排序总览", "Filterable, sortable overview of all objects"],
+        ["compare/", "天体对比", "Size Comparison", "页面", "Page",
+         "按真实直径比例对比两个天体的大小、体积与质量", "Compare two objects by true diameter, volume and mass"],
+        ["data/", "天体数据集", "Dataset", "页面", "Page",
+         "下载天体结构化数据 JSON 与扁平 CSV", "Download structured JSON and flat CSV datasets"],
+    ]
+    for o in data["objects"]:
+        cls = SC.class_of_object(o)
+        items.append([
+            f"objects/{o['id']}/",
+            o.get("name") or "",
+            o.get("name_en") or o.get("name") or "",
+            CAT_ZH.get(cls, cls),
+            CAT_EN.get(cls, cls),
+            o.get("tagline") or "",
+            o.get("tagline_en") or "",
+        ])
+    if bright:
+        for s in bright.get("stars", []):
+            if s["id"] in dedup_ids:
+                continue
+            proper = s.get("proper") or ""
+            zh_con = s.get("con_zh") or s.get("con") or "—"
+            en_con = s.get("con") or "—"
+            bayer = s.get("bayer") or ""
+            name = proper or (f"{zh_con}座 {bayer}" if bayer else f"HIP {s['hip']}")
+            name_en = proper or (f"{bayer} {en_con}" if bayer else f"HIP {s['hip']}")
+            cls = SC.class_of_bright(s)
+            desc_zh = (f"{zh_con}座 {bayer}" if bayer else f"{zh_con}座") + f" · HIP {s['hip']}"
+            desc_en = (f"{bayer} {en_con}" if bayer else en_con) + f" · HIP {s['hip']}"
+            items.append([
+                f"catalog/{s['id']}/", name, name_en,
+                CAT_ZH.get(cls, cls), CAT_EN.get(cls, cls),
+                desc_zh, desc_en,
+            ])
+    return json.dumps({"version": VERSION, "items": items}, ensure_ascii=False, separators=(",", ":"))
+
+
+def build_sitemap(urls):
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for u in urls:
+        lines.append(f"  <url><loc>{html_escape(u)}</loc></url>")
+    lines.append("</urlset>")
+    return "\n".join(lines) + "\n"
+
+
+def build_404_page(root="/"):
+    body = (
+        '<div class="astro-hero">'
+        '<h1>页面未找到</h1>'
+        '<p class="astro-hero-sub" data-en="The page you requested does not exist.">'
+        '你访问的页面不存在，或天体条目已被重命名。</p>'
+        '<p class="astro-hero-links"><a href="/" data-en="Back to Object Explorer">'
+        '返回天体总览</a><span class="sep">·</span>'
+        '<a href="/compare/" data-en="Size Comparison">天体对比</a></p>'
+        '</div>'
+    )
+    html = PAGE_TEMPLATE
+    repl = {
+        "%%TITLE%%": "页面未找到 · 天体数据库",
+        "%%DESC%%": "页面未找到",
+        "%%ROOT%%": root,
+        "%%VER%%": ASSET_VERSION,
+        "%%PAGE_KIND%%": "404",
+        "%%BODY%%": body,
+        "%%ACTIVE_OVERVIEW%%": "",
+        "%%ACTIVE_COMPARE%%": "",
+        "%%CURRENT_OVERVIEW%%": "",
+        "%%CURRENT_COMPARE%%": "",
+    }
+    for k, v in repl.items():
+        html = html.replace(k, v)
+    return html
+
+
 data_objs = []
 
 
@@ -1364,17 +1611,49 @@ def main():
     global VIZ_MANIFEST
     VIZ_MANIFEST = load_viz_manifest(root)
 
-    outputs = {"docs/index.md": build_index(data, cat, dedup_ids), "docs/data.md": build_data_page(data, objs),
-               "docs/compare.md": build_compare(data, cat, dedup_ids),
-               "docs/js/i18n-data.js": build_i18n_data(data)}
+    pages = {}
+    index_md = build_index(data, cat, dedup_ids)
+    pages["site/index.html"] = render_page(
+        index_md, page_title="天体数据库 · 天体总览", active="overview",
+        root="", page_kind="index")
+    compare_md = build_compare(data, cat, dedup_ids)
+    pages["site/compare/index.html"] = render_page(
+        compare_md, page_title="天体对比 · 天体数据库", active="compare",
+        root="../", page_kind="compare")
+    data_md = build_data_page(data, objs)
+    pages["site/data/index.html"] = render_page(
+        data_md, page_title="天体数据集 · 天体数据库", active="",
+        root="../", page_kind="data")
     for o in objs:
-        outputs[f"docs/objects/{o['id']}.md"] = build_object(
-            root, o, by_id, order, data.get("source_registry") or {})
+        oid = o["id"]
+        page_md = build_object(root, o, by_id, order, data.get("source_registry") or {})
+        en_name = o.get("name_en") or o["name"]
+        pages[f"site/objects/{oid}/index.html"] = render_page(
+            page_md, page_title=f"{o['name']}（{en_name}） · 天体数据库",
+            active="overview", root="../../", page_kind="object")
+    cat_page_count = 0
     if cat:
         for s in cat["stars"]:
-            outputs[f"docs/catalog/{s['id']}.md"] = build_catalog_object(s, cat["meta"])
-    csv_text = build_csv(objs)
-    outputs["docs/data/astro_flat.csv"] = csv_text
+            page_md = build_catalog_object(s, cat["meta"])
+            proper = s.get("proper") or ""
+            zh_con = s.get("con_zh") or s.get("con") or "—"
+            bayer = s.get("bayer") or ""
+            name = proper or (f"{zh_con}座 {bayer}" if bayer else f"HIP {s['hip']}")
+            pages[f"site/catalog/{s['id']}/index.html"] = render_page(
+                page_md, page_title=f"{name}（HIP {s['hip']}） · 天体数据库",
+                active="overview", root="../../", page_kind="catalog")
+            cat_page_count += 1
+    pages["site/404.html"] = build_404_page("/")
+
+    outputs = dict(pages)
+    outputs["site/js/i18n-data.js"] = build_i18n_data(data)
+    outputs["site/data/astro_flat.csv"] = build_csv(objs)
+    outputs["site/search-index.json"] = build_search_index(data, cat, dedup_ids)
+    sitemap_urls = [SITE_URL, SITE_URL + "compare/", SITE_URL + "data/"]
+    sitemap_urls += [f"{SITE_URL}objects/{o['id']}/" for o in objs]
+    if cat:
+        sitemap_urls += [f"{SITE_URL}catalog/{s['id']}/" for s in cat["stars"]]
+    outputs["site/sitemap.xml"] = build_sitemap(sitemap_urls)
 
     if args.check:
         stale = []
@@ -1385,32 +1664,33 @@ def main():
                 stale.append(rel)
         if stale:
             print("以下产物与 astro.json 不同步：")
-            for s in stale:
+            for s in stale[:30]:
                 print(f"  - {s}")
+            if len(stale) > 30:
+                print(f"  ... 另有 {len(stale) - 30} 个文件")
             print("请运行 python scripts/gen_pages.py 重新生成")
             return 1
-        print(f"产物同步校验通过（{len(outputs)} 个文件）✓")
+        print(f"站点产物同步校验通过（{len(outputs)} 个文件）✓")
         return 0
 
-    obj_dir = root / "docs" / "objects"
-    obj_dir.mkdir(exist_ok=True)
-    live = {f"docs/objects/{o['id']}.md" for o in objs}
-    for p in obj_dir.glob("*.md"):
-        rel = f"docs/objects/{p.name}"
-        if rel not in live:
-            p.unlink()
-            print(f"清理过期详情页: {rel}")
-    cat_live = {f"docs/catalog/{s['id']}.md" for s in (cat["stars"] if cat else [])}
-    cat_dir = root / "docs" / "catalog"
-    cat_dir.mkdir(exist_ok=True)
-    for p in cat_dir.glob("*.md"):
-        rel = f"docs/catalog/{p.name}"
-        if rel not in cat_live:
-            p.unlink()
+    site_dir = root / "site"
+    if site_dir.exists():
+        shutil.rmtree(site_dir)
+    site_dir.mkdir(parents=True, exist_ok=True)
+    docs_dir = root / "docs"
+    for sub in ("assets", "data", "js", "stylesheets"):
+        src = docs_dir / sub
+        if src.is_dir():
+            shutil.copytree(src, site_dir / sub)
+    headers = docs_dir / "_headers"
+    if headers.exists():
+        shutil.copy2(headers, site_dir / "_headers")
     for rel, content in outputs.items():
-        (root / rel).write_text(content, encoding="utf-8")
-    print(f"已生成 {len(outputs)} 个文件：index.md / data.md / objects×{len(objs)}"
-          f" / catalog×{len(cat_live)} / astro_flat.csv")
+        dest = root / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(content, encoding="utf-8")
+    print(f"已生成纯静态站点：{len(pages)} 个页面（总览 / 对比 / 数据集 / 对象×{len(objs)}"
+          f" / 亮星×{cat_page_count} / 404）+ search-index.json / sitemap.xml")
     return 0
 
 

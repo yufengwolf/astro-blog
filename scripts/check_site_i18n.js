@@ -1,5 +1,5 @@
 // 全站中英双语 jsdom 回归校验（常驻维护工具）
-// 用法：仓库根目录执行 `node scripts/check_site_i18n.js`（需先 mkdocs build）
+// 用法：仓库根目录执行 `node scripts/check_site_i18n.js`（需先运行 python scripts/gen_pages.py 生成 site/）
 // 直接加载 site/ 构建产物并手动 eval i18n 运行时，覆盖：
 //   顶栏按钮位置 / 语言持久化 / 中文↔英文可逆 / 导航 / 卡片名主次互换 /
 //   分类徽章 / 英文简介 / 筛选 chips / 计数文案 / 详情页表头 / 对比页表格。
@@ -50,10 +50,10 @@ ok(A.errors.length === 0, '首页无 JS 运行时错误', A.errors.join(' | ').s
 ok(A.window.SITE_LANG === 'zh', '默认语言为中文');
 ok(A.doc.documentElement.getAttribute('data-lang') === 'zh', 'html[data-lang=zh]');
 
-const palette = A.$('form[data-md-component="palette"]');
 const langBtn = A.$('#site-lang-btn');
-ok(!!palette && !!langBtn, '顶栏语言按钮已注入');
-ok(!!langBtn && !!palette && langBtn.parentNode.nextElementSibling === palette,
+const themeBtn = A.$('#theme-toggle');
+ok(!!langBtn, '顶栏语言按钮已渲染');
+ok(!!langBtn && !!themeBtn && langBtn.nextElementSibling === themeBtn,
    '语言按钮紧邻明暗模式切换（在其前一位）');
 ok(A.$('.astro-hero h1').textContent.trim() === '天体数据库', '中文首页标题');
 // 用固定 id 的卡片，避免 astro-explore.js 排序后「第一张卡片」漂移
@@ -74,7 +74,7 @@ ok(A.doc.documentElement.getAttribute('data-lang') === 'en', 'html[data-lang=en]
 ok(A.doc.documentElement.getAttribute('lang') === 'en', 'html[lang=en]');
 ok(A.window.localStorage.getItem('astro-site-lang') === 'en', '语言写入 localStorage');
 ok(A.$('.astro-hero h1').textContent.trim() === 'Celestial Object Database', '首页标题转英文');
-ok(A.$('.md-header__title .md-ellipsis').textContent.trim() === 'Starfield Notes', '顶栏站点名转英文');
+ok(A.$('.site-brand-name').textContent.trim() === 'Celestial Database', '顶栏站点名转英文');
 ok(A.doc.body.textContent.includes('Object Explorer'), '侧栏导航转英文');
 ok(firstTitle.textContent.trim() === 'Sun', '英文模式卡片只显示英文名');
 ok(!CJK.test(firstTitle.textContent), '英文模式卡片名不含中文');
