@@ -1190,10 +1190,19 @@ html[data-lang="en"] .obj-hero h1 small { opacity: 0.65; }
 
 /* ---- 顶部标签栏样式（顶栏壳体见 base.css） ---- */
 /* ============================================================
- * 主界面整卡星空背景试点（只对规则球体生效；当前仅太阳卡片）
- * 背景铺满整张卡片（含下方标题/简介/参数），球体仍用透明贴图。
+ * 主界面整卡星空背景（仅限类圆规则球体；按类别配色 + 按 id 稳定分配底图）
+ * 背景铺满整张卡片（含下方标题/简介/参数），球体仍用原透明贴图。
+ * 3 张底图 × 6 组色调 = 18 种观感；后续可为各类别直接替换专属底图。
  * ============================================================ */
-.card-sky-sun { --card-sky: url("../assets/backgrounds/sun-sky-03.webp"); }
+.sky-bg-0 { --card-sky: url("../assets/backgrounds/sun-sky-02.webp"); --sky-bg-filter: hue-rotate(0deg) saturate(1); }
+.sky-bg-1 { --card-sky: url("../assets/backgrounds/sun-sky-03.webp"); --sky-bg-filter: saturate(1); }
+.sky-bg-2 { --card-sky: url("../assets/backgrounds/sun-sky-04.webp"); --sky-bg-filter: hue-rotate(-24deg) saturate(1.06) brightness(0.90); }
+.sky-star      { --sky-cat-filter: saturate(1); }
+.sky-planet    { --sky-cat-filter: hue-rotate(175deg) saturate(0.82) brightness(0.90); }
+.sky-moon      { --sky-cat-filter: hue-rotate(195deg) saturate(0.52) brightness(0.76); }
+.sky-dwarf     { --sky-cat-filter: hue-rotate(208deg) saturate(0.72) brightness(0.86); }
+.sky-blackhole { --sky-cat-filter: hue-rotate(22deg) saturate(0.50) brightness(0.42); }
+.sky-system    { --sky-cat-filter: hue-rotate(-22deg) saturate(1.05) brightness(0.95); }
 
 .astro-card--sky {
   position: relative;
@@ -1214,8 +1223,7 @@ html[data-lang="en"] .obj-hero h1 small { opacity: 0.65; }
   background-image: var(--card-sky);
   background-size: cover;
   background-position: center 28%;
-  transform: scale(1.02);
-  transition: transform 0.45s ease;
+  filter: var(--sky-cat-filter, saturate(1)) var(--sky-bg-filter, saturate(1));
 }
 .astro-card--sky::after {
   content: "";
@@ -1234,33 +1242,14 @@ html[data-lang="en"] .obj-hero h1 small { opacity: 0.65; }
   z-index: 2;
   color: inherit;
 }
-.astro-card--sky:hover {
-  border-color: rgba(214, 190, 255, 0.64);
-  box-shadow: 0 14px 32px rgba(9, 10, 36, 0.34);
-}
-.astro-card--sky:hover::before { transform: scale(1.06); }
 .astro-card--sky .astro-img {
   position: relative;
   background: transparent;
 }
-.astro-card--sky .astro-img::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 140px;
-  height: 140px;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 177, 86, 0.32), rgba(255, 160, 68, 0) 68%);
-  filter: blur(6px);
-  pointer-events: none;
-  z-index: 0;
-}
 .astro-card--sky .astro-img img {
   position: relative;
   z-index: 1;
-  filter: drop-shadow(0 0 20px rgba(255, 164, 72, 0.42)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
 }
 .astro-card--sky .astro-card-title {
   color: #fff;
@@ -1296,6 +1285,3 @@ html[data-lang="en"] .obj-hero h1 small { opacity: 0.65; }
   .astro-card--sky .astro-img img { height: 44px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .astro-card--sky::before { transition: none; }
-}

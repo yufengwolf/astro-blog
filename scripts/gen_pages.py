@@ -22,6 +22,7 @@ details-manifest.json 和对应分片懒加载。旧 /objects/<id>/、/catalog/<
 """
 import argparse
 import csv
+import hashlib
 import io
 import json
 import math
@@ -64,9 +65,8 @@ def fen(oid, field):
     return (FIELD_EN.get("objects", {}).get(oid) or {}).get(field)
 
 # 页面版本戳：每次数据/贴图/页面布局批量更新时递增，用于访客（和自己）判断浏览器是否缓存了旧版
-VERSION = "2.6"
-# 主界面卡片整卡星空背景试点（只对规则球体生效；当前仅太阳，后续可逐项扩展）
-CARD_SKY_CLASS = {"sun": "astro-card--sky card-sky-sun"}
+VERSION = "2.7"
+VERIFIED = "2026-10-24"
 VERIFIED = "2026-10-24"
 SUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
 CAT_ZH = {"star": "恒星", "star_system": "聚星系统", "planet": "行星", "dwarf_planet": "矮行星",
@@ -98,6 +98,27 @@ DIAM_SUN_MIN_KM = 0.5 * D_SUN_KM
 MASS_SUN_MIN_KG = 0.01 * M_SUN_KG
 # 延展天体：以光年计径、参与对比页时按「全幅=等效球径」绘制（非真实形状，示意）
 EXT_CATS = {"nebula", "galaxy", "cluster", "structure"}
+# ---- 整卡星空背景：仅对类圆规则球体生效，按类别配色分组 + 按 id 稳定分配底图 ----
+# 排除星云/星系/星团/大尺度结构及不规则小天体（小行星/彗星）。
+SKY_EXCLUDE_CATS = EXT_CATS | {"asteroid", "comet"}
+SKY_GROUP_BY_CAT = {"planet": "planet", "moon": "moon", "dwarf_planet": "dwarf",
+                    "black_hole": "blackhole", "star_system": "system"}
+SKY_BG_COUNT = 3
+SKY_FIXED_BG = {"sun": 1}        # 太阳沿用已调好的 sun-sky-03
+
+
+def card_sky_class(oid, cls):
+    """返回整卡星空背景类名；非规则天体返回空串。"""
+    if cls in SKY_EXCLUDE_CATS:
+        return ""
+    group = SKY_GROUP_BY_CAT.get(cls, "star")
+    if oid in SKY_FIXED_BG:
+        idx = SKY_FIXED_BG[oid]
+    else:
+        h = hashlib.blake2b(str(oid).encode("utf-8"), digest_size=4).digest()
+        idx = int.from_bytes(h, "big") % SKY_BG_COUNT
+    return " astro-card--sky sky-%s sky-bg-%d" % (group, idx)
+
 # 只有实体固态/流体天体展示平均密度（黑洞/星云/星系等无意义）
 DENSITY_CATS = {"planet", "dwarf_planet", "moon", "asteroid", "comet"}
 # 有「表面温度」概念的类别：温度主单位统一 K，这些类别额外括注 ℃
@@ -458,7 +479,7 @@ def _bright_card(o, dedup_ids):
     if not stats:
         stats.append(f'<span>{s.get("mag") if s.get("mag") is not None else "—"} 等</span>')
     L = [
-        f'  <article class="astro-card astro-card--estimated" data-category="{cls}"'
+        f'  <article class="astro-card astro-card--estimated{card_sky_class(s["id"], cls)}" data-category="{cls}"'
         f' data-name="{html_escape(name, quote=True)} {html_escape(name_en, quote=True)}"'
         f' data-mass="{m_kg if m_kg is not None else ""}"'
         f' data-radius="{r_km if r_km is not None else ""}"'
@@ -552,7 +573,7 @@ def build_index(data, bright=None, dedup_ids=None):
         stats_html = "".join(f"<span>{s}</span>" for s in stats)
         cls = SC.class_of_object(o)
         cls_zh, cls_en = SC.names(cls)
-        sky_cls = (" " + CARD_SKY_CLASS[o["id"]]) if o["id"] in CARD_SKY_CLASS else ""
+        sky_cls = card_sky_class(o["id"], cls)
         L.append(f'  <article class="astro-card{sky_cls}" data-category="{cls}"'
                  f' data-name="{o["name"]} {o["name_en"]}"'
                  f' data-mass="{m if m is not None else ""}"'
@@ -1332,7 +1353,7 @@ def build_csv(objs):
 
 # ---- 纯静态站点外壳（替代 MkDocs Material） ----
 SITE_URL = "https://astro-blog-eqt.pages.dev/"
-ASSET_VERSION = "4.4"
+ASSET_VERSION = "4.5"
 SITE_TITLE = "天体数据库"
 
 PAGE_TEMPLATE = """<!doctype html>
