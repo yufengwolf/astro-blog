@@ -12,6 +12,10 @@
   if (!document.querySelector('.astro-grid')) return;
 
   var ROOT = typeof window.SITE_ROOT === 'string' ? window.SITE_ROOT : '';
+  var VER = typeof window.SITE_ASSET_VERSION === 'string' ? window.SITE_ASSET_VERSION : '';
+  function assetUrl(path) {
+    return ROOT + path + (VER ? '?v=' + encodeURIComponent(VER) : '');
+  }
   var root = document.documentElement;
   var baseTitle = document.title;
   var modal, body, scrollEl, titleEl, copyBtn, closeBtn, dialog;
@@ -146,7 +150,7 @@
 
   function loadManifest() {
     if (!manifestPromise) {
-      manifestPromise = fetch(ROOT + 'data/details-manifest.json')
+      manifestPromise = fetch(assetUrl('data/details-manifest.json'))
         .then(function (r) {
           if (!r.ok) throw new Error('HTTP ' + r.status);
           return r.json();
@@ -162,7 +166,7 @@
   function loadChunk(file) {
     if (chunkCache[file]) return Promise.resolve(chunkCache[file]);
     if (chunkPromises[file]) return chunkPromises[file];
-    var p = fetch(ROOT + file)
+    var p = fetch(assetUrl(file))
       .then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();

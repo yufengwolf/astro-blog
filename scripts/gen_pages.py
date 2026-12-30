@@ -1363,7 +1363,7 @@ def build_csv(objs):
 
 # ---- 纯静态站点外壳（替代 MkDocs Material） ----
 SITE_URL = "https://astro-blog-eqt.pages.dev/"
-ASSET_VERSION = "4.8"
+ASSET_VERSION = "4.9"
 SITE_TITLE = "天体数据库"
 
 PAGE_TEMPLATE = """<!doctype html>
@@ -1461,7 +1461,7 @@ PAGE_TEMPLATE = """<!doctype html>
     </div>
   </footer>
 
-  <script>window.SITE_ROOT = "%%ROOT%%";</script>
+  <script>window.SITE_ROOT = "%%ROOT%%"; window.SITE_ASSET_VERSION = "%%VER%%";</script>
   <script src="%%ROOT%%js/i18n-data.js?v=%%VER%%"></script>
   <script src="%%ROOT%%js/i18n.js?v=%%VER%%"></script>
   <script src="%%ROOT%%js/site-shell.js?v=%%VER%%"></script>
