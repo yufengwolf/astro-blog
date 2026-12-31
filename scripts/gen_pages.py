@@ -180,6 +180,9 @@ def card_photo_attrs(oid, cat, image_source, hero=False):
             and (PHOTO_BG_DIR / ("nebula-%s.webp" % oid)).exists()):
         return (" astro-card--photo astro-card--nebula",
                 ' style="--card-sky:url(\'/assets/backgrounds/nebula-%s.webp\')"' % oid)
+    if (PHOTO_BG_DIR / ("deepsky-%s.webp" % oid)).exists():
+        return (" astro-card--photo astro-card--deepsky",
+                ' style="--card-sky:url(\'/assets/backgrounds/deepsky-%s.webp\')"' % oid)
     if (not hero and cat == "black_hole"
             and (BRIGHT_BG_DIR / ("%s.webp" % oid)).exists()):
         return (" astro-card--photo astro-card--aiphoto",
@@ -1408,7 +1411,7 @@ def build_csv(objs):
 
 # ---- 纯静态站点外壳（替代 MkDocs Material） ----
 SITE_URL = "https://astro-blog-eqt.pages.dev/"
-ASSET_VERSION = "5.7"
+ASSET_VERSION = "5.8"
 SITE_TITLE = "天体数据库"
 
 PAGE_TEMPLATE = """<!doctype html>
