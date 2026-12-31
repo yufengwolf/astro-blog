@@ -169,7 +169,7 @@ BRIGHT_BG_DIR = FIELD_EN_FILE.parent.parent / "assets/bright"
 def card_photo_attrs(oid, cat, image_source, hero=False):
     """有整卡图产物时返回 (类名, --card-sky 内联样式)，否则空。
 
-    hero=True 时仅放行 NASA 星系扩图（弹窗已调好宽幅裁剪），黑洞 AI 卡图
+    hero=True 时仅放行 NASA 星系/星云扩图与深空整卡，亮星与黑洞 AI 卡图
     只用于总览卡片，避免弹窗影像署名与宽幅裁切失配。
     """
     if (cat == "galaxy" and image_source == "nasa"
@@ -183,6 +183,10 @@ def card_photo_attrs(oid, cat, image_source, hero=False):
     if (PHOTO_BG_DIR / ("deepsky-%s.webp" % oid)).exists():
         return (" astro-card--photo astro-card--deepsky",
                 ' style="--card-sky:url(\'/assets/backgrounds/deepsky-%s.webp\')"' % oid)
+    if (not hero and oid.startswith("hip_")
+            and (BRIGHT_BG_DIR / ("%s.webp" % oid)).exists()):
+        return (" astro-card--photo astro-card--aiphoto",
+                ' style="--card-sky:url(\'/assets/bright/%s.webp\')"' % oid)
     if (not hero and cat == "black_hole"
             and (BRIGHT_BG_DIR / ("%s.webp" % oid)).exists()):
         return (" astro-card--photo astro-card--aiphoto",
@@ -1411,7 +1415,7 @@ def build_csv(objs):
 
 # ---- 纯静态站点外壳（替代 MkDocs Material） ----
 SITE_URL = "https://astro-blog-eqt.pages.dev/"
-ASSET_VERSION = "5.8"
+ASSET_VERSION = "5.9"
 SITE_TITLE = "天体数据库"
 
 PAGE_TEMPLATE = """<!doctype html>
