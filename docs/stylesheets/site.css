@@ -1449,3 +1449,15 @@ html[data-lang="en"] .obj-hero h1 small { opacity: 0.65; }
   .obj-hero.astro-card--photo .astro-img-credit { text-align: center; }
 }
 
+/* 星云真图扩图：星云主体居中铺满（星系压在上方，星云不必偏移） */
+.astro-card--photo.astro-card--nebula::before,
+.obj-hero.astro-card--photo.astro-card--nebula::before {
+  background-position: center 50%;
+}
+@media (max-width: 599px) {
+  .astro-card--photo.astro-card--nebula::before,
+  .obj-hero.astro-card--photo.astro-card--nebula::before {
+    background-position: center 50%;
+  }
+}
+

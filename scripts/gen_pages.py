@@ -71,12 +71,16 @@ VERIFIED = "2026-10-24"
 SUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
 # ---- HYG 亮星：拜耳三字母缩写还原 + 专名/二十八宿中文映射 ----
 PROPER_ZH_FILE = Path(__file__).resolve().parent.parent / "docs/data/proper_zh.json"
-try:
-    _PZ = json.loads(PROPER_ZH_FILE.read_text(encoding="utf-8"))
-except (OSError, ValueError):
-    _PZ = {"proper": {}, "hip": {}}
-PROPER_ZH = _PZ.get("proper", {})
-HIP_ZH = _PZ.get("hip", {})
+ASTERISM_ZH_FILE = Path(__file__).resolve().parent.parent / "docs/data/asterism_zh.json"
+def _load_zh(path, key):
+    try:
+        return json.loads(path.read_text(encoding="utf-8")).get(key, {})
+    except (OSError, ValueError):
+        return {}
+
+PROPER_ZH = _load_zh(PROPER_ZH_FILE, "proper")
+HIP_ZH = _load_zh(PROPER_ZH_FILE, "hip")
+ASTERISM_ZH = _load_zh(ASTERISM_ZH_FILE, "stars")
 BAYER_GREEK = {
     "Alp": "α", "Bet": "β", "Gam": "γ", "Del": "δ", "Eps": "ε", "Zet": "ζ",
     "Eta": "η", "The": "θ", "Iot": "ι", "Kap": "κ", "Lam": "λ", "Mu": "μ",
@@ -106,15 +110,19 @@ def bright_names(s):
     en_con = s.get("con") or "—"
     hip = str(s.get("hip") or "")
     bayer = bayer_label(s.get("bayer") or "")
-    if proper:
-        name = HIP_ZH.get(hip) or PROPER_ZH.get(proper.lower(), proper)
-        name_en = proper
-        con_line = f"{zh_con}座 {bayer}" if bayer else f"{zh_con}座"
-        con_en_line = f"{bayer} {en_con}" if bayer else en_con
+    # 中文优先星宿/星官名：HIP 精定位 > 专名中文译名 > 传统星官名 > 星座+拜耳
+    zh_name = HIP_ZH.get(hip) or PROPER_ZH.get(proper.lower()) or (
+        ASTERISM_ZH.get(hip) or {}).get("name")
+    if zh_name:
+        name = zh_name
     else:
-        name = HIP_ZH.get(hip) or (f"{zh_con}座 {bayer}" if bayer else f"HIP {hip}")
+        name = f"{zh_con}座 {bayer}" if bayer else f"HIP {hip}"
+    if proper:
+        name_en = proper
+    else:
         name_en = f"{bayer} {en_con}" if bayer else f"HIP {hip}"
-        con_line, con_en_line = name, name_en
+    con_line = f"{zh_con}座 {bayer}" if bayer else f"{zh_con}座"
+    con_en_line = f"{bayer} {en_con}" if bayer else en_con
     return name, name_en, con_line, con_en_line
 
 CAT_ZH = {"star": "恒星", "star_system": "聚星系统", "planet": "行星", "dwarf_planet": "矮行星",
@@ -168,6 +176,10 @@ def card_photo_attrs(oid, cat, image_source, hero=False):
             and (PHOTO_BG_DIR / ("galaxy-%s.webp" % oid)).exists()):
         return (" astro-card--photo",
                 ' style="--card-sky:url(\'/assets/backgrounds/galaxy-%s.webp\')"' % oid)
+    if (cat == "nebula" and image_source == "nasa"
+            and (PHOTO_BG_DIR / ("nebula-%s.webp" % oid)).exists()):
+        return (" astro-card--photo astro-card--nebula",
+                ' style="--card-sky:url(\'/assets/backgrounds/nebula-%s.webp\')"' % oid)
     if (not hero and cat == "black_hole"
             and (BRIGHT_BG_DIR / ("%s.webp" % oid)).exists()):
         return (" astro-card--photo astro-card--aiphoto",
@@ -1396,7 +1408,7 @@ def build_csv(objs):
 
 # ---- 纯静态站点外壳（替代 MkDocs Material） ----
 SITE_URL = "https://astro-blog-eqt.pages.dev/"
-ASSET_VERSION = "5.6"
+ASSET_VERSION = "5.7"
 SITE_TITLE = "天体数据库"
 
 PAGE_TEMPLATE = """<!doctype html>
