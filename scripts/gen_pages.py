@@ -105,16 +105,20 @@ SKY_GROUP_BY_CAT = {"planet": "planet", "moon": "moon", "dwarf_planet": "dwarf",
                     "black_hole": "blackhole", "star_system": "system"}
 SKY_BG_COUNT = 3
 SKY_FIXED_BG = {"sun": 1}        # 太阳沿用已调好的 sun-sky-03
-# ---- 真图 AI 扩图整卡铺底：NASA 星系真图 + 对应 galaxy-<id>.webp 产物 ----
+# ---- 整卡图片铺底：NASA 星系扩图 + cosmic-hanzi 亮星 AI 卡图 ----
 PHOTO_BG_DIR = FIELD_EN_FILE.parent.parent / "assets/backgrounds"
+BRIGHT_BG_DIR = FIELD_EN_FILE.parent.parent / "assets/bright"
 
 
 def card_photo_attrs(oid, cat, image_source):
-    """有扩图产物的 NASA 星系真图返回 (类名, --card-sky 内联样式)，否则空。"""
+    """有整卡图产物时返回 (类名, --card-sky 内联样式)，否则空。"""
     if (cat == "galaxy" and image_source == "nasa"
             and (PHOTO_BG_DIR / ("galaxy-%s.webp" % oid)).exists()):
         return (" astro-card--photo",
                 ' style="--card-sky:url(\'/assets/backgrounds/galaxy-%s.webp\')"' % oid)
+    if oid.startswith("hip_") and (BRIGHT_BG_DIR / ("%s.webp" % oid)).exists():
+        return (" astro-card--photo",
+                ' style="--card-sky:url(\'/assets/bright/%s.webp\')"' % oid)
     return ("", "")
 
 
@@ -490,8 +494,9 @@ def _bright_card(o, dedup_ids):
         stats.append(f'<span title="估算：B−V 色指数换算">≈{temp_s}</span>')
     if not stats:
         stats.append(f'<span>{s.get("mag") if s.get("mag") is not None else "—"} 等</span>')
+    photo_cls, photo_style = card_photo_attrs(s["id"], "star", "cosmic")
     L = [
-        f'  <article class="astro-card astro-card--estimated{card_sky_class(s["id"], cls)}" data-category="{cls}"'
+        f'  <article class="astro-card astro-card--estimated{card_sky_class(s["id"], cls)}{photo_cls}"{photo_style} data-category="{cls}"'
         f' data-name="{html_escape(name, quote=True)} {html_escape(name_en, quote=True)}"'
         f' data-mass="{m_kg if m_kg is not None else ""}"'
         f' data-radius="{r_km if r_km is not None else ""}"'
@@ -1368,7 +1373,7 @@ def build_csv(objs):
 
 # ---- 纯静态站点外壳（替代 MkDocs Material） ----
 SITE_URL = "https://astro-blog-eqt.pages.dev/"
-ASSET_VERSION = "5.2"
+ASSET_VERSION = "5.3"
 SITE_TITLE = "天体数据库"
 
 PAGE_TEMPLATE = """<!doctype html>

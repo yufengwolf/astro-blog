@@ -1257,6 +1257,11 @@ html[data-lang="en"] .obj-hero h1 small { opacity: 0.65; }
     rgba(5, 8, 24, 0.70) 56%,
     rgba(5, 8, 24, 0.94) 100%);
 }
+/* 亮星 AI 卡图（cosmic-hanzi）：保留原色调、隐藏光谱色小模板占位框；
+   3:4 卡图 cover 到横卡会裁掉上下约一半，垂直 48% 使恒星主体落在卡片上方 */
+.astro-card--estimated.astro-card--photo { --sky-cat-filter: saturate(1); --sky-bg-filter: saturate(1); }
+.astro-card--estimated.astro-card--photo::before { background-position: center 48%; }
+.astro-card--estimated.astro-card--photo .astro-img { display: none; }
 .astro-card--sky .astro-card-link,
 .astro-card--photo .astro-card-link {
   position: relative;
