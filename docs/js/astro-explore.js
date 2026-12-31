@@ -1,7 +1,8 @@
 /**
  * astro-explore.js — 天体总览页交互（原生 JS，无依赖）
- * 首屏预渲染第一页卡片，随后按需加载 data/cards.json 并接管筛选/排序/分页，
- * 只把当前页的卡片 HTML 注入 DOM，避免上万条卡片撑爆首屏。
+ * 首屏预渲染第一页卡片，随后按需加载 data/cards.json（全量元数据索引）与
+ * data/cards-chunk-XX.json（HTML 分片），只把当前页所需分片注入 DOM，
+ * 避免上万条卡片撑爆首屏或一次性下载全量 HTML。
  * 另含一段全局增强（每页注入，先于页面逻辑执行）：
  *   Markdown 表格包进横向滚动容器（移动端多列表格必需，附首列固定）
  */
@@ -56,7 +57,10 @@
   var emptyEl = document.getElementById('astro-empty');
   var pagerEl = document.getElementById('astro-pager');
   var state = { cat: 'all', sort: 'radius', page: 1, pageSize: 48 };
-  var cards = [];       // data/cards.json 全量卡片元数据 + HTML
+  var cards = [];       // data/cards.json 全量卡片元数据（含 chunk 号，不含 HTML）
+  var htmlCache = window.ASTRO_CARD_HTML || {}; // 已加载分片的 id → HTML
+  var pendingChunks = {};
+  var renderSeq = 0;    // 避免异步分片返回覆盖更新的筛选/翻页结果
   var useIndex = false; // cards.json 是否加载完成并接管渲染
 
   // 分类选项的显示文案随全站语言切换重建，计数保留在 data-count。
@@ -161,47 +165,77 @@
     pagerEl.innerHTML = parts.join('');
   }
 
+  function loadChunk(ci) {
+    if (pendingChunks[ci]) return pendingChunks[ci];
+    var name = ci < 10 ? '0' + ci : String(ci);
+    pendingChunks[ci] = fetch(assetUrl('data/cards-chunk-' + name + '.json'))
+      .then(function (r) { if (!r.ok) throw new Error('cards-chunk-' + name + ' ' + r.status); return r.json(); })
+      .then(function (d) {
+        if (d && d.html) {
+          Object.keys(d.html).forEach(function (id) { htmlCache[id] = d.html[id]; });
+        }
+      });
+    return pendingChunks[ci];
+  }
+
+  function setCount(shownCount, total) {
+    if (!countEl) return;
+    var tpl = t('objectCount', '显示 {shown} / {total} 个天体');
+    countEl.textContent = tpl.replace('{shown}', shownCount).replace('{total}', total);
+  }
+
+  function paint(slice, pages, shownCount) {
+    grid.innerHTML = slice.map(function (c) { return htmlCache[c.id] || ''; }).join('');
+    if (emptyEl) emptyEl.hidden = shownCount > 0;
+    renderPager(pages);
+    setCount(shownCount, cards.length);
+    if (window.applyI18nTo) window.applyI18nTo(grid);
+  }
+
   function apply() {
-    var shownCount = 0;
     if (useIndex) {
       var shown = sortedCards();
-      shownCount = shown.length;
       var pages = Math.max(1, Math.ceil(shown.length / state.pageSize));
       if (state.page > pages) state.page = pages;
       var start = (state.page - 1) * state.pageSize;
       var slice = shown.slice(start, start + state.pageSize);
-      grid.innerHTML = slice.map(function (c) { return c.html; }).join('');
-      if (emptyEl) emptyEl.hidden = shown.length > 0;
-      renderPager(pages);
-    } else {
-      // cards.json 尚未到达：仅按首屏预渲染卡片筛选，不显示分页
-      var domCards = Array.prototype.slice.call(grid.querySelectorAll('.astro-card'));
-      var shownDom = domCards.filter(function (c) {
-        return state.cat === 'all' || c.getAttribute('data-category') === state.cat;
+      var seq = ++renderSeq;
+      setCount(shown.length, cards.length);
+      var missing = [];
+      slice.forEach(function (c) {
+        if (!htmlCache[c.id] && missing.indexOf(c.chunk) < 0) missing.push(c.chunk);
       });
-      shownDom.sort(function (a, b) {
-        if (state.sort === 'name') {
-          return (a.getAttribute('data-name') || '').localeCompare(b.getAttribute('data-name') || '', 'zh');
-        }
-        var va = num(a, state.sort), vb = num(b, state.sort);
-        if (va === null && vb === null) return 0;
-        if (va === null) return 1;
-        if (vb === null) return -1;
-        return vb - va;
+      if (!missing.length) { paint(slice, pages, shown.length); return; }
+      Promise.all(missing.map(loadChunk)).then(function () {
+        if (seq === renderSeq) paint(slice, pages, shown.length);
+      }).catch(function (err) {
+        console.warn('[astro-explore] 卡片分片加载失败', err);
+        if (seq === renderSeq) paint(slice, pages, shown.length);
       });
-      var inShown = {};
-      shownDom.forEach(function (c) { inShown[c.getAttribute('data-name')] = true; });
-      domCards.forEach(function (c) { c.hidden = !inShown[c.getAttribute('data-name')]; });
-      shownCount = shownDom.length;
-      if (emptyEl) emptyEl.hidden = shownDom.length > 0;
-      renderPager(1);
+      return;
     }
 
-    if (countEl) {
-      var tpl = t('objectCount', '显示 {shown} / {total} 个天体');
-      var total = useIndex ? cards.length : grid.querySelectorAll('.astro-card').length;
-      countEl.textContent = tpl.replace('{shown}', shownCount).replace('{total}', total);
-    }
+    // cards.json 尚未到达：仅按首屏预渲染卡片筛选，不显示分页
+    var domCards = Array.prototype.slice.call(grid.querySelectorAll('.astro-card'));
+    var shownDom = domCards.filter(function (c) {
+      return state.cat === 'all' || c.getAttribute('data-category') === state.cat;
+    });
+    shownDom.sort(function (a, b) {
+      if (state.sort === 'name') {
+        return (a.getAttribute('data-name') || '').localeCompare(b.getAttribute('data-name') || '', 'zh');
+      }
+      var va = num(a, state.sort), vb = num(b, state.sort);
+      if (va === null && vb === null) return 0;
+      if (va === null) return 1;
+      if (vb === null) return -1;
+      return vb - va;
+    });
+    var inShown = {};
+    shownDom.forEach(function (c) { inShown[c.getAttribute('data-name')] = true; });
+    domCards.forEach(function (c) { c.hidden = !inShown[c.getAttribute('data-name')]; });
+    if (emptyEl) emptyEl.hidden = shownDom.length > 0;
+    renderPager(1);
+    setCount(shownDom.length, domCards.length);
   }
 
   function goPage(p) {
@@ -233,7 +267,7 @@
   fillCatOptions();
   apply();
 
-  // 加载全量卡片清单后接管渲染（失败或无 fetch 环境则保留首屏预渲染卡片，不白屏）
+  // 加载全量卡片索引后接管渲染（失败或无 fetch 环境则保留首屏预渲染卡片，不白屏）
   if (typeof fetch !== 'function') return;
   fetch(assetUrl('data/cards.json'))
     .then(function (r) { if (!r.ok) throw new Error('cards.json ' + r.status); return r.json(); })

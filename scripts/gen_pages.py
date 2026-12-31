@@ -65,9 +65,11 @@ def fen(oid, field):
     return (FIELD_EN.get("objects", {}).get(oid) or {}).get(field)
 
 # 页面版本戳：每次数据/贴图/页面布局批量更新时递增，用于访客（和自己）判断浏览器是否缓存了旧版
-VERSION = "2.9"
-# 首页每页卡片数：首屏只预渲染第一页，其余由 cards.json 按需注入 DOM
+VERSION = "2.10"
+# 首页每页卡片数：首屏只预渲染第一页，其余由 cards.json 索引 + 分片按需注入 DOM
 PAGE_SIZE = 48
+CARD_CHUNK_SIZE = 300
+DETAIL_CHUNK_SIZE = 500
 VERIFIED = "2026-10-24"
 VERIFIED = "2026-10-24"
 SUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
@@ -117,12 +119,16 @@ def bright_names(s):
         ASTERISM_ZH.get(hip) or {}).get("name")
     if zh_name:
         name = zh_name
+    elif bayer:
+        name = f"{zh_con}座 {bayer}"
     else:
-        name = f"{zh_con}座 {bayer}" if bayer else f"HIP {hip}"
+        name = f"{zh_con}座 HIP {hip}"
     if proper:
         name_en = proper
+    elif bayer:
+        name_en = f"{bayer} {en_con}"
     else:
-        name_en = f"{bayer} {en_con}" if bayer else f"HIP {hip}"
+        name_en = f"HIP {hip} ({en_con})"
     con_line = f"{zh_con}座 {bayer}" if bayer else f"{zh_con}座"
     con_en_line = f"{bayer} {en_con}" if bayer else en_con
     return name, name_en, con_line, con_en_line
@@ -592,6 +598,49 @@ def _bright_card(o, dedup_ids):
     }, "\n".join(L))
 
 
+def _catalog_card(s):
+    """目录级肉眼星（HYG 全表减去已有名字/精档）：仅星表实测，无质量/直径/温度估算。
+
+    目的是「查询」而非「对比」：data-mass / data-radius 一律留空，
+    不参与对比库，也不带「估算」徽章或 ≈ 数值。
+    """
+    name, name_en, con_line, con_en_line = bright_names(s)
+    cls = SC.class_of_bright(s)
+    cls_zh, cls_en = SC.names(cls)
+    mag = s.get("mag")
+    dist = s.get("dist_ly")
+    tag_zh = con_line
+    tag_en = con_en_line
+    stats = []
+    if mag is not None:
+        stats.append(f'<span title="Apparent magnitude">mag {mag:g}</span>')
+    if dist is not None:
+        stats.append(f'<span data-en="{dist:g} light-years" title="Distance">{dist:g} 光年</span>')
+    stats_html = f'        <div class="astro-card-stats">{"".join(stats)}</div>' if stats else ''
+    L = [
+        f'  <article class="astro-card astro-card--catalog{card_sky_class(s["id"], cls)}" data-id="{s["id"]}" data-category="{cls}"'
+        f' data-name="{html_escape(name, quote=True)} {html_escape(name_en, quote=True)}"'
+        f' data-mass="" data-radius="" data-density="" data-temp="" data-period="" data-moons="">',
+        f'    <a class="astro-card-link" href="?object={s["id"]}">',
+        f'      <div class="astro-img star"><img src="assets/catalog/{s["tex"]}.webp" alt="{html_escape(name, quote=True)}" loading="lazy"></div>',
+        '      <div class="astro-card-body">',
+        f'        <div class="astro-card-title"><span data-en="{html_escape(name_en, quote=True)}">'
+        f'{html_escape(name)}</span></div>',
+        f'        <p class="astro-card-tagline" data-en="{html_escape(tag_en, quote=True)}">'
+        f'{html_escape(tag_zh)}</p>',
+        stats_html,
+        '      </div>',
+        f'      <span class="astro-badge {cls}" data-en="{html_escape(cls_en, quote=True)}">{cls_zh}</span>',
+        '    </a>',
+        '  </article>',
+    ]
+    return ({
+        "id": s["id"], "cat": cls, "name": f"{name} {name_en}",
+        "mass": None, "radius": None, "density": None,
+        "temp": None, "period": None, "moons": None,
+    }, "\n".join(L))
+
+
 def _object_card(o):
     """精档天体的总览卡片。返回 (meta, html)。"""
     ph, orb = o.get("physical") or {}, o.get("orbit") or {}
@@ -635,7 +684,7 @@ def _object_card(o):
     }, "\n".join(L))
 
 
-def build_cards(data, bright=None, dedup_ids=None):
+def build_cards(data, bright=None, dedup_ids=None, hyg=None):
     """生成全量总览卡片（排序元数据 + HTML 片段），供首屏与 cards.json 共用。"""
     dedup_ids = dedup_ids or set()
     cards = [_object_card(o) for o in data["objects"]]
@@ -644,32 +693,38 @@ def build_cards(data, bright=None, dedup_ids=None):
             rec = _bright_card(s, dedup_ids)
             if rec is not None:
                 cards.append(rec)
+    if hyg:
+        bright_ids = {s["id"] for s in (bright or {}).get("stars", [])}
+        for s in hyg["stars"]:
+            if s["id"] in bright_ids or s["id"] in dedup_ids:
+                continue
+            cards.append(_catalog_card(s))
     return cards
 
 
-def build_index(data, bright=None, dedup_ids=None, cards=None):
+def build_index(data, bright=None, dedup_ids=None, cards=None, hyg=None):
     objs = data["objects"]
     dedup_ids = dedup_ids or set()
-    n = len(objs) + (len(bright["stars"]) if bright else 0) - len(dedup_ids)
+    n = len(objs) + (len(hyg["stars"]) if hyg else 0) - len(dedup_ids) if hyg else \
+        len(objs) + (len(bright["stars"]) if bright else 0) - len(dedup_ids)
     cats = {}
     for o in objs:
         c = SC.class_of_object(o)
         cats[c] = cats.get(c, 0) + 1
-    if bright:
-        for s in bright["stars"]:
-            if s["id"] in dedup_ids:
-                continue
-            c = SC.class_of_bright(s)
-            cats[c] = cats.get(c, 0) + 1
+    for s in (hyg or bright or {}).get("stars", []):
+        if s["id"] in dedup_ids:
+            continue
+        c = SC.class_of_bright(s)
+        cats[c] = cats.get(c, 0) + 1
     if cards is None:
-        cards = build_cards(data, bright, dedup_ids)
-    # 首屏只预渲染默认排序（直径 ↓）第一页，其余卡片由 cards.json 前端按需注入
+        cards = build_cards(data, bright, dedup_ids, hyg)
+    # 首屏只预渲染默认排序（直径 ↓）第一页，其余卡片由 cards.json 索引 + 分片按需注入
     first = sorted(cards, key=lambda c: (c[0]["radius"] is None,
                                          -(c[0]["radius"] if c[0]["radius"] is not None else 0)))[:PAGE_SIZE]
     L = []
     L.append("---")
     L.append('description: "收录 %d 个天体的结构化数据：质量、直径、密度、表面温度、'
-             '轨道周期与卫星数量，支持按分类筛选、按任意数值排序、分页浏览。"' % n)
+             '轨道周期与卫星数量，以及 HYG 肉眼亮星实测目录；支持按分类筛选、按数值排序、分页浏览。"' % n)
     L.append("---")
     L.append("")
     L.append('<div class="astro-toolbar">')
@@ -711,10 +766,13 @@ def build_index(data, bright=None, dedup_ids=None, cards=None):
                f'Each page lists its source and verification date (last: {meta["updated"]}). '
                f'Parameters marked "estimated" are derived from spectral type / luminosity / '
                f'colour index via physical formulas, not direct measurement — open a card for the method. '
+               f'Catalogue stars (HIP) carry observed catalog fields only; without a radius they are '
+               f'excluded from the size comparison tool. '
                f'Found an error? Report via <a href="{REPO_URL}/issues" target="_blank" rel="noopener">GitHub Issues</a>.')
     L.append(f'  <p data-en-html="{html_escape(note_en, quote=True)}">'
              f'数值整理自 NASA / JPL / HYG v3.7 等公开天文资料，每个页面均标注来源与核对日期（最近核对：{meta["updated"]}）。'
              f'标有「估算」的亮星参数由光谱型 / 光度 / 色指数按物理公式推算，非直接测量；点开卡片可查看推算依据。'
+             f'HYG 目录星（HIP）只收录星表实测字段，无体积数据，不参与「天体对比」。'
              f'发现数据错误？欢迎到 <a href="{REPO_URL}/issues">GitHub Issues</a> 反馈。</p>')
     L.append("</section>")
     L.append("")
@@ -1417,10 +1475,17 @@ def build_catalog_object(s, meta):
 
     L.append('<section class="obj-source cat-source">')
     L.append('  <h2 data-en="Source">数据来源</h2>')
+    est_sentence = ('物理量由实测的色指数、距离与星等按物理公式推算，依据见上。'
+                    if est_rows else
+                    '本条目仅列星表实测字段，无质量 / 直径 / 温度估算，不参与天体大小对比。')
+    est_sentence_en = ('Physical parameters are inferred from observed colour index, distance and magnitude; '
+                       'methods are listed above.' if est_rows else
+                       'This entry lists observed catalog fields only, with no estimated mass, diameter or '
+                       'temperature; it is excluded from the size comparison tool.')
     L.append(f'  <p><span class="src-badge" data-en="HYG v3.7 · CC BY-SA 4.0">权威星表 · HYG v3.7</span> '
              f'<a href="{meta["url"]}" target="_blank" rel="noopener">HYG Database v3.7</a>'
              f'（CC BY-SA 4.0）。视星等 ≤ {meta["mag_limit"]:g} 且有唯一 HIP 编号。'
-             f'物理量由实测的色指数、距离与星等按物理公式推算，依据见上。</p>')
+             f'<span data-en="{html_escape(est_sentence_en, quote=True)}">{est_sentence}</span></p>')
     L.append("</section>")
     L.append("")
     L.append('<p class="obj-version" data-en="%s">%s</p>' % (
@@ -1626,7 +1691,7 @@ def render_page(md_text, *, page_title, active="", root="", page_kind="page", de
     return html
 
 
-def build_search_index(data, bright=None, dedup_ids=None):
+def build_search_index(data, bright=None, dedup_ids=None, hyg=None):
     """生成全站轻量搜索索引：每条 [url, 中文名, 英文名, 中文分类, 英文分类, 中文简介, 英文简介]。"""
     dedup_ids = dedup_ids or set()
     items = [
@@ -1648,19 +1713,18 @@ def build_search_index(data, bright=None, dedup_ids=None):
             o.get("tagline") or "",
             o.get("tagline_en") or "",
         ])
-    if bright:
-        for s in bright.get("stars", []):
-            if s["id"] in dedup_ids:
-                continue
-            name, name_en, con_line, con_en_line = bright_names(s)
-            cls = SC.class_of_bright(s)
-            desc_zh = con_line + f" · HIP {s['hip']}"
-            desc_en = con_en_line + f" · HIP {s['hip']}"
-            items.append([
-                f"?object={s['id']}", name, name_en,
-                CAT_ZH.get(cls, cls), CAT_EN.get(cls, cls),
-                desc_zh, desc_en,
-            ])
+    for s in (hyg or bright or {}).get("stars", []):
+        if s["id"] in dedup_ids:
+            continue
+        name, name_en, con_line, con_en_line = bright_names(s)
+        cls = SC.class_of_bright(s)
+        desc_zh = con_line + f" · HIP {s['hip']}"
+        desc_en = con_en_line + f" · HIP {s['hip']}"
+        items.append([
+            f"?object={s['id']}", name, name_en,
+            CAT_ZH.get(cls, cls), CAT_EN.get(cls, cls),
+            desc_zh, desc_en,
+        ])
     return json.dumps({"version": VERSION, "items": items}, ensure_ascii=False, separators=(",", ":"))
 
 
@@ -1711,14 +1775,19 @@ def main():
     ap.add_argument("--check", action="store_true", help="只校验产物与 JSON 同步，不写盘")
     args = ap.parse_args()
     root = Path(args.root)
-    # 目录级亮星：HYG v3.7 中有专名/拜耳编号的 1539 颗，物理量带估算标注。
-    # 与 223 精档靠专名/HIP 去重（27 颗以精档为准），避免同一天体两张卡。
+    # 目录级亮星：HYG v3.7 中有专名/拜耳编号的 1539 颗，物理量带估算标注（用于大小对比）。
+    # 肉眼星全表：8870 颗，其中 1539 颗已由上者覆盖，其余 7331 颗仅收星表实测（用于查询）。
+    # 与精档靠专名/HIP 去重（27 颗以精档为准），避免同一天体两张卡。
     cat_path = root / "docs" / "data" / "catalog-bright.json"
     cat = json.loads(cat_path.read_text(encoding="utf-8")) if cat_path.exists() else None
+    hyg_path = root / "docs" / "data" / "catalog-hyg.json"
+    hyg = json.loads(hyg_path.read_text(encoding="utf-8")) if hyg_path.exists() else None
     import os
     cat_limit = int(os.environ.get("HYG_LIMIT", "0"))
     if cat and cat_limit > 0:
         cat = dict(cat, stars=cat["stars"][:cat_limit])
+    if hyg and cat_limit > 0:
+        hyg = dict(hyg, stars=hyg["stars"][:cat_limit])
     data = load_data(root)
     objs = data["objects"]
     data_objs[:] = objs
@@ -1748,8 +1817,8 @@ def main():
     VIZ_MANIFEST = load_viz_manifest(root)
 
     pages = {}
-    cards = build_cards(data, cat, dedup_ids)
-    index_md = build_index(data, cat, dedup_ids, cards)
+    cards = build_cards(data, cat, dedup_ids, hyg)
+    index_md = build_index(data, cat, dedup_ids, cards, hyg)
     pages["site/index.html"] = render_page(
         index_md, page_title="天体数据库 · 天体总览", active="overview",
         root="", page_kind="index")
@@ -1773,10 +1842,26 @@ def main():
         detail_manifest["files"][oid] = "data/details-objects.json"
     pages["site/404.html"] = build_404_page("/")
     outputs = dict(pages)
+    # 卡片清单拆为轻量元数据索引 + 按默认排序（直径 ↓）划分的 HTML 分片，
+    # 首屏只拉索引与第 0 片，后续按当前页所需分片惰性加载。
+    default_sorted = sorted(cards, key=lambda c: (c[0]["radius"] is None,
+                                                  -(c[0]["radius"] if c[0]["radius"] is not None else 0)))
+    card_index = []
+    card_chunks = []
+    for i, (meta, html) in enumerate(default_sorted):
+        ci = i // CARD_CHUNK_SIZE
+        card_index.append(dict(meta, chunk=ci))
+        while len(card_chunks) <= ci:
+            card_chunks.append({})
+        card_chunks[ci][meta["id"]] = html
     outputs["site/data/cards.json"] = json.dumps(
-        {"version": VERSION, "pageSize": PAGE_SIZE,
-         "cards": [dict(c[0], html=c[1]) for c in cards]},
+        {"version": VERSION, "pageSize": PAGE_SIZE, "total": len(card_index),
+         "cards": card_index},
         ensure_ascii=False, separators=(",", ":"))
+    for ci, html_map in enumerate(card_chunks):
+        outputs[f"site/data/cards-chunk-{ci:02d}.json"] = json.dumps(
+            {"version": VERSION, "html": html_map},
+            ensure_ascii=False, separators=(",", ":"))
     outputs["site/data/details-objects.json"] = json.dumps(
         {"version": VERSION, "items": object_details}, ensure_ascii=False, separators=(",", ":"))
     catalog_chunks = {}
@@ -1794,11 +1879,33 @@ def main():
                 {"version": VERSION, "items": items}, ensure_ascii=False, separators=(",", ":"))
             for sid in items:
                 detail_manifest["files"][sid] = rel
+    # 目录星（无估算）：按光谱类细分，每片最多 DETAIL_CHUNK_SIZE 条，避免单片过大。
+    if hyg:
+        bright_ids = {s["id"] for s in (cat or {}).get("stars", [])}
+        raw_chunks = {}
+        for s in hyg["stars"]:
+            if s["id"] in bright_ids or s["id"] in dedup_ids:
+                continue
+            page_md = build_catalog_object(s, hyg["meta"])
+            frag = build_modal_fragment(page_md)
+            cls = SC.class_of_bright(s)
+            bucket = raw_chunks.setdefault(cls, [])
+            bucket.append((s["id"], frag))
+        for cls, items in raw_chunks.items():
+            for start in range(0, len(items), DETAIL_CHUNK_SIZE):
+                part = items[start:start + DETAIL_CHUNK_SIZE]
+                idx = start // DETAIL_CHUNK_SIZE
+                rel = f"data/details-catalog-raw-{cls}-{idx:02d}.json"
+                outputs[f"site/{rel}"] = json.dumps(
+                    {"version": VERSION, "items": dict(part)},
+                    ensure_ascii=False, separators=(",", ":"))
+                for sid, _ in part:
+                    detail_manifest["files"][sid] = rel
     outputs["site/data/details-manifest.json"] = json.dumps(
         detail_manifest, ensure_ascii=False, separators=(",", ":"))
     outputs["site/js/i18n-data.js"] = build_i18n_data(data)
     outputs["site/data/astro_flat.csv"] = build_csv(objs)
-    outputs["site/search-index.json"] = build_search_index(data, cat, dedup_ids)
+    outputs["site/search-index.json"] = build_search_index(data, cat, dedup_ids, hyg)
     # 详情已改为弹窗：sitemap 只保留可独立索引的核心页面，不再提交旧详情 URL。
     sitemap_urls = [SITE_URL, SITE_URL + "compare/", SITE_URL + "data/"]
     outputs["site/sitemap.xml"] = build_sitemap(sitemap_urls)
@@ -1839,7 +1946,8 @@ def main():
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(content, encoding="utf-8")
     print(f"已生成纯静态站点：{len(pages)} 个页面（总览 / 对比 / 数据集 / 404）"
-          f" + {len(objs) + cat_page_count} 个弹窗详情片段（按需加载）"
+          f" + {len(detail_manifest['files'])} 个弹窗详情片段（按需加载）"
+          f" + {len(card_index)} 张卡片 / {len(card_chunks)} 个分片"
           f" + search-index.json / sitemap.xml")
     return 0
 

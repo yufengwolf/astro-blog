@@ -12,6 +12,15 @@ const I18N = fs.readFileSync('site/js/i18n.js', 'utf8');
 const EXPLORE = fs.readFileSync('site/js/astro-explore.js', 'utf8');
 const COMPARE = fs.readFileSync('site/js/compare.js', 'utf8');
 const CARDS = JSON.parse(fs.readFileSync('site/data/cards.json', 'utf8'));
+const CARD_HTML = {};
+const CHUNK_FILES = {};
+for (const f of fs.readdirSync('site/data')) {
+  if (/^cards-chunk-\d+\.json$/.test(f)) {
+    const d = JSON.parse(fs.readFileSync('site/data/' + f, 'utf8'));
+    CHUNK_FILES[f] = d;
+    Object.assign(CARD_HTML, d.html);
+  }
+}
 
 const fail = [];
 const ok = (cond, label, extra = '') => {
@@ -22,9 +31,9 @@ const CJK = /[\u4e00-\u9fff]/;
 // 总览天体数 = 精档 + 有名字亮星 − 去重。从唯一事实源动态读取，避免假 FAIL。
 const ASTRO_COUNT = JSON.parse(
   fs.readFileSync('docs/data/astro.json', 'utf8')).objects.length;
-const BRIGHT_COUNT = JSON.parse(
-  fs.readFileSync('docs/data/catalog-bright.json', 'utf8')).stars.length;
-const OBJ_COUNT = ASTRO_COUNT + BRIGHT_COUNT - 27; // 27 颗亮星与精档重复（gen_pages dedup）
+const HYG_COUNT = JSON.parse(
+  fs.readFileSync('docs/data/catalog-hyg.json', 'utf8')).stars.length;
+const OBJ_COUNT = ASTRO_COUNT + HYG_COUNT - 27; // 27 颗 HYG 亮星与精档重复（gen_pages dedup）
 
 function boot(htmlFile, extraScripts = []) {
   const html = fs.readFileSync(htmlFile, 'utf8');
@@ -33,12 +42,17 @@ function boot(htmlFile, extraScripts = []) {
   const errors = [];
   window.addEventListener('error', e => errors.push(String(e.error || e.message)));
   try {
-    // jsdom 无 fetch：注入同步 then 的 cards.json 桩，使分页索引与真浏览器一致
+    // jsdom 无 fetch：注入同步 then 的 cards.json 桩 + 预载 HTML 分片，
+    // 使分页索引与真浏览器一致且断言可同步执行
     const syncThen = (v) => ({
       then: (fn) => { const r = fn(v); return r && typeof r.then === 'function' ? r : syncThen(r); },
       catch: () => {}
     });
-    window.fetch = () => syncThen({ ok: true, json: () => syncThen(CARDS) });
+    window.ASTRO_CARD_HTML = CARD_HTML;
+    window.fetch = (url) => {
+      const f = String(url).split('?')[0].split('/').pop();
+      return syncThen({ ok: true, json: () => syncThen(CHUNK_FILES[f] || CARDS) });
+    };
     window.eval(I18N_DATA);
     window.eval(I18N);
     window.eval(EXPLORE);
