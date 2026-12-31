@@ -69,6 +69,54 @@ VERSION = "2.8"
 VERIFIED = "2026-10-24"
 VERIFIED = "2026-10-24"
 SUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
+# ---- HYG 亮星：拜耳三字母缩写还原 + 专名/二十八宿中文映射 ----
+PROPER_ZH_FILE = Path(__file__).resolve().parent.parent / "docs/data/proper_zh.json"
+try:
+    _PZ = json.loads(PROPER_ZH_FILE.read_text(encoding="utf-8"))
+except (OSError, ValueError):
+    _PZ = {"proper": {}, "hip": {}}
+PROPER_ZH = _PZ.get("proper", {})
+HIP_ZH = _PZ.get("hip", {})
+BAYER_GREEK = {
+    "Alp": "α", "Bet": "β", "Gam": "γ", "Del": "δ", "Eps": "ε", "Zet": "ζ",
+    "Eta": "η", "The": "θ", "Iot": "ι", "Kap": "κ", "Lam": "λ", "Mu": "μ",
+    "Nu": "ν", "Xi": "ξ", "Omi": "ο", "Pi": "π", "Rho": "ρ", "Sig": "σ",
+    "Tau": "τ", "Ups": "υ", "Phi": "φ", "Chi": "χ", "Psi": "ψ", "Ome": "ω",
+}
+BAYER_SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹"
+
+
+def bayer_label(bayer):
+    """HYG 拜耳缩写还原为希腊字母 + 上标数字：Chi -> χ，Pi-2 -> π²。"""
+    if not bayer:
+        return ""
+    base, sep, num = bayer.partition("-")
+    greek = BAYER_GREEK.get(base)
+    if greek is None:
+        return bayer
+    if sep and num.isdigit() and 1 <= int(num) <= 9:
+        return greek + BAYER_SUP[int(num)]
+    return greek
+
+
+def bright_names(s):
+    """亮星命名四元组：(中文名, 英文名, 星座行中文, 星座行英文)。"""
+    proper = s.get("proper") or ""
+    zh_con = s.get("con_zh") or s.get("con") or "—"
+    en_con = s.get("con") or "—"
+    hip = str(s.get("hip") or "")
+    bayer = bayer_label(s.get("bayer") or "")
+    if proper:
+        name = HIP_ZH.get(hip) or PROPER_ZH.get(proper.lower(), proper)
+        name_en = proper
+        con_line = f"{zh_con}座 {bayer}" if bayer else f"{zh_con}座"
+        con_en_line = f"{bayer} {en_con}" if bayer else en_con
+    else:
+        name = HIP_ZH.get(hip) or (f"{zh_con}座 {bayer}" if bayer else f"HIP {hip}")
+        name_en = f"{bayer} {en_con}" if bayer else f"HIP {hip}"
+        con_line, con_en_line = name, name_en
+    return name, name_en, con_line, con_en_line
+
 CAT_ZH = {"star": "恒星", "star_system": "聚星系统", "planet": "行星", "dwarf_planet": "矮行星",
           "moon": "卫星", "asteroid": "小行星", "exoplanet": "系外行星",
           "black_hole": "黑洞", "nebula": "星云", "galaxy": "星系",
@@ -113,14 +161,14 @@ BRIGHT_BG_DIR = FIELD_EN_FILE.parent.parent / "assets/bright"
 def card_photo_attrs(oid, cat, image_source, hero=False):
     """有整卡图产物时返回 (类名, --card-sky 内联样式)，否则空。
 
-    hero=True 时仅放行 NASA 星系扩图（弹窗已调好宽幅裁剪），cosmic-hanzi 的
-    亮星/黑洞 AI 卡图只用于总览卡片，避免弹窗影像署名与宽幅裁切失配。
+    hero=True 时仅放行 NASA 星系扩图（弹窗已调好宽幅裁剪），黑洞 AI 卡图
+    只用于总览卡片，避免弹窗影像署名与宽幅裁切失配。
     """
     if (cat == "galaxy" and image_source == "nasa"
             and (PHOTO_BG_DIR / ("galaxy-%s.webp" % oid)).exists()):
         return (" astro-card--photo",
                 ' style="--card-sky:url(\'/assets/backgrounds/galaxy-%s.webp\')"' % oid)
-    if (not hero and (oid.startswith("hip_") or cat == "black_hole")
+    if (not hero and cat == "black_hole"
             and (BRIGHT_BG_DIR / ("%s.webp" % oid)).exists()):
         return (" astro-card--photo astro-card--aiphoto",
                 ' style="--card-sky:url(\'/assets/bright/%s.webp\')"' % oid)
@@ -480,11 +528,7 @@ def _bright_card(o, dedup_ids):
     t_c = (est.get("temp_k") or {}).get("temp_c")
     if t_c is None and t is not None:
         t_c = t - 273.15
-    proper = s.get("proper") or ""
-    bayer = s.get("bayer") or ""
-    con = s.get("con_zh") or s.get("con") or ""
-    name = proper or (f"{con}座 {bayer}" if bayer else f"HIP {s['hip']}")
-    name_en = proper or (f"{bayer} {s.get('con') or ''}" if bayer else f"HIP {s['hip']}")
+    name, name_en, con_line, con_en_line = bright_names(s)
     cls = SC.class_of_bright(s)
     cls_zh, cls_en = SC.names(cls)
     # 卡片只展示质量 + 直径两项；温度/光度等估算保留在弹窗内
@@ -511,8 +555,8 @@ def _bright_card(o, dedup_ids):
         f'        <div class="astro-card-title"><span data-en="{html_escape(name_en, quote=True)}">'
         f'{html_escape(name)}</span> '
         f'<span class="est-flag" title="物理量均为估算值" data-en="est.">估算</span></div>',
-        f'        <p class="astro-card-tagline" data-en="{html_escape(s.get("con") or "", quote=True)} · HIP {s["hip"]}">'
-        f'{html_escape(con)}座 · HIP {s["hip"]}</p>',
+        f'        <p class="astro-card-tagline" data-en="{html_escape(con_en_line + " · HIP " + str(s["hip"]), quote=True)}">'
+        f'{html_escape(con_line)} · HIP {s["hip"]}</p>',
         stats_html,
         '      </div>',
         f'      <span class="astro-badge {cls}" data-en="{html_escape(cls_en, quote=True)}">{cls_zh}</span>',
@@ -684,11 +728,7 @@ def sizecompare_payload(objs, bright=None, dedup_ids=None, img_prefix="../"):
                 temp_c = t_k - 273.15
             if radius_km is None:
                 continue
-            proper = s.get("proper") or ""
-            bayer = s.get("bayer") or ""
-            con = s.get("con_zh") or s.get("con") or ""
-            name = proper or (f"{con}座 {bayer}" if bayer else f"HIP {s['hip']}")
-            name_en = proper or (f"{bayer} {s.get('con') or ''}" if bayer else f"HIP {s['hip']}")
+            name, name_en, _, _ = bright_names(s)
             cls = SC.class_of_bright(s)
             # 亮度用估算热光度；没有估算时退回 HYG 的 V 波段光度
             lum_val = (est.get("lum_bol_sun") or {}).get("value")
@@ -1206,15 +1246,8 @@ def build_catalog_object(s, meta):
     双语用 data-en 属性精确给出，避免中文名机器翻译。
     """
     L = []
-    proper = s.get("proper") or ""
-    zh_con = s.get("con_zh") or s.get("con") or "—"
-    en_con = s.get("con") or "—"
-    bayer = s.get("bayer") or ""
-    # 有专名：中英同形（Sirius 不译）；无专名：中文「大犬座 α」/英文「α CMa」
-    name = proper or (f"{zh_con}座 {bayer}" if bayer else f"HIP {s['hip']}")
-    name_en = proper or (f"{bayer} {en_con}" if bayer else f"HIP {s['hip']}")
-    con_line = f"{zh_con}座 {bayer}" if bayer else f"{zh_con}座"
-    con_en_line = f"{bayer} {en_con}" if bayer else en_con
+    name, name_en, con_line, con_en_line = bright_names(s)
+    # 目录页只显示一种语言的名字；有权威中文名的用中文，英文名保留在 data-en
     L.append("---")
     L.append(f'description: "{name}（HIP {s["hip"]}）的观测数据：视星等 {s.get("mag") or "—"}、'
              f'光谱型 {s.get("spect") or "—"}、距离 {s.get("dist_ly") or "—"} 光年。'
@@ -1234,7 +1267,6 @@ def build_catalog_object(s, meta):
     L.append(f'    <h1><span class="cat-name" data-en="{html_escape(name_en, quote=True)}">'
              f'{html_escape(name)}</span> <small class="cat-kind" data-en="{html_escape(cls_en, quote=True)} · HYG v3.7">'
              f'{cls_zh} · HYG v3.7</small></h1>')
-    con_line = f"{zh_con}座 {bayer}" if bayer else f"{zh_con}座"
     L.append(f'    <p class="obj-tagline" data-cat-id="{s["id"]}" '
              f'data-en="{html_escape(con_en_line, quote=True)} · HIP {s["hip"]}">'
              f'{html_escape(con_line)} · HIP {s["hip"]}</p>')
@@ -1364,7 +1396,7 @@ def build_csv(objs):
 
 # ---- 纯静态站点外壳（替代 MkDocs Material） ----
 SITE_URL = "https://astro-blog-eqt.pages.dev/"
-ASSET_VERSION = "5.4"
+ASSET_VERSION = "5.6"
 SITE_TITLE = "天体数据库"
 
 PAGE_TEMPLATE = """<!doctype html>
@@ -1564,15 +1596,10 @@ def build_search_index(data, bright=None, dedup_ids=None):
         for s in bright.get("stars", []):
             if s["id"] in dedup_ids:
                 continue
-            proper = s.get("proper") or ""
-            zh_con = s.get("con_zh") or s.get("con") or "—"
-            en_con = s.get("con") or "—"
-            bayer = s.get("bayer") or ""
-            name = proper or (f"{zh_con}座 {bayer}" if bayer else f"HIP {s['hip']}")
-            name_en = proper or (f"{bayer} {en_con}" if bayer else f"HIP {s['hip']}")
+            name, name_en, con_line, con_en_line = bright_names(s)
             cls = SC.class_of_bright(s)
-            desc_zh = (f"{zh_con}座 {bayer}" if bayer else f"{zh_con}座") + f" · HIP {s['hip']}"
-            desc_en = (f"{bayer} {en_con}" if bayer else en_con) + f" · HIP {s['hip']}"
+            desc_zh = con_line + f" · HIP {s['hip']}"
+            desc_en = con_en_line + f" · HIP {s['hip']}"
             items.append([
                 f"?object={s['id']}", name, name_en,
                 CAT_ZH.get(cls, cls), CAT_EN.get(cls, cls),
