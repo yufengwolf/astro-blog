@@ -12,6 +12,8 @@ const I18N = fs.readFileSync('site/js/i18n.js', 'utf8');
 const EXPLORE = fs.readFileSync('site/js/astro-explore.js', 'utf8');
 const COMPARE = fs.readFileSync('site/js/compare.js', 'utf8');
 const CARDS = JSON.parse(fs.readFileSync('site/data/cards.json', 'utf8'));
+const SIZECOMPARE = fs.existsSync('site/data/sizecompare.json')
+  ? JSON.parse(fs.readFileSync('site/data/sizecompare.json', 'utf8')) : null;
 const CARD_HTML = {};
 const CHUNK_FILES = {};
 for (const f of fs.readdirSync('site/data')) {
@@ -51,7 +53,8 @@ function boot(htmlFile, extraScripts = []) {
     window.ASTRO_CARD_HTML = CARD_HTML;
     window.fetch = (url) => {
       const f = String(url).split('?')[0].split('/').pop();
-      return syncThen({ ok: true, json: () => syncThen(CHUNK_FILES[f] || CARDS) });
+      const payload = f === 'sizecompare.json' ? SIZECOMPARE : (CHUNK_FILES[f] || CARDS);
+      return syncThen({ ok: true, json: () => syncThen(payload) });
     };
     window.eval(I18N_DATA);
     window.eval(I18N);

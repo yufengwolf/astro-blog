@@ -65,7 +65,7 @@ def fen(oid, field):
     return (FIELD_EN.get("objects", {}).get(oid) or {}).get(field)
 
 # 页面版本戳：每次数据/贴图/页面布局批量更新时递增，用于访客（和自己）判断浏览器是否缓存了旧版
-VERSION = "2.10"
+VERSION = "2.11"
 # 首页每页卡片数：首屏只预渲染第一页，其余由 cards.json 索引 + 分片按需注入 DOM
 PAGE_SIZE = 48
 CARD_CHUNK_SIZE = 300
@@ -534,15 +534,14 @@ def article_entries(root, o):
     return entries
 
 
-def _bright_card(o, dedup_ids):
-    """目录级亮星的总览卡片（估算值带醒目标注）。返回 (meta, html) 或 None。"""
-    if o["id"] in dedup_ids:
-        return None  # 精档已有该天体，以精档为准
-    s = o
+def _estimate_values(s):
+    """从 estimate 块读出统一单位（km / kg / ℃ / W）的估算值。
+
+    卡片的 data-* 与展示一律用 km / kg / ℃（与精档 astro.json 同口径），
+    否则 R☉/M☉ 与 km/kg 混在 data-radius 里做排序会把估算星全排到最后。
+    新字段由 estimate_stellar.py 产出；旧数据兜底按常数换算。
+    """
     est = s.get("estimate") or {}
-    # 统一单位：卡片的 data-* 与展示一律用 km / kg / ℃（与精档 astro.json 同口径），
-    # 否则 R☉/M☉ 与 km/kg 混在 data-radius 里做排序会把估算亮星全排到最后。
-    # 新字段由 estimate_stellar.py 产出；旧数据兜底按常数换算。
     r = (est.get("radius_sun") or {}).get("value")
     m = (est.get("mass_sun") or {}).get("value")
     t = (est.get("temp_k") or {}).get("value")
@@ -555,6 +554,19 @@ def _bright_card(o, dedup_ids):
     t_c = (est.get("temp_k") or {}).get("temp_c")
     if t_c is None and t is not None:
         t_c = t - 273.15
+    lum_val = (est.get("lum_bol_sun") or {}).get("value")
+    if lum_val is None:
+        lum_val = s.get("lum")
+    lum_w = lum_val * L_SUN_W if lum_val is not None else None
+    return est, r_km, m_kg, t_c, lum_w
+
+
+def _bright_card(o, dedup_ids):
+    """目录级亮星的总览卡片（估算值带醒目标注）。返回 (meta, html) 或 None。"""
+    if o["id"] in dedup_ids:
+        return None  # 精档已有该天体，以精档为准
+    s = o
+    est, r_km, m_kg, t_c, _ = _estimate_values(s)
     name, name_en, con_line, con_en_line = bright_names(s)
     cls = SC.class_of_bright(s)
     cls_zh, cls_en = SC.names(cls)
@@ -599,11 +611,12 @@ def _bright_card(o, dedup_ids):
 
 
 def _catalog_card(s):
-    """目录级肉眼星（HYG 全表减去已有名字/精档）：仅星表实测，无质量/直径/温度估算。
+    """目录级肉眼星（HYG 全表减去已有名字/精档）：与亮星同口径的估算值。
 
-    目的是「查询」而非「对比」：data-mass / data-radius 一律留空，
-    不参与对比库，也不带「估算」徽章或 ≈ 数值。
+    v2.11 起全表统一推算：data-mass / data-radius 填 km / kg 估算值，
+    与精档、亮星一起参与排序与对比；极少数缺少推算条件的星回退显示星等/距离。
     """
+    est, r_km, m_kg, t_c, _ = _estimate_values(s)
     name, name_en, con_line, con_en_line = bright_names(s)
     cls = SC.class_of_bright(s)
     cls_zh, cls_en = SC.names(cls)
@@ -612,20 +625,34 @@ def _catalog_card(s):
     tag_zh = con_line
     tag_en = con_en_line
     stats = []
-    if mag is not None:
-        stats.append(f'<span title="Apparent magnitude">mag {mag:g}</span>')
-    if dist is not None:
-        stats.append(f'<span data-en="{dist:g} light-years" title="Distance">{dist:g} 光年</span>')
+    mass_s = fmt_mass(m_kg, "star", True)
+    if mass_s:
+        stats.append(f'<span title="估算：主序质量">≈{mass_s}</span>')
+    diam_s = fmt_diameter(r_km, "star", True)
+    if diam_s:
+        stats.append(f'<span title="估算：斯特藩-玻尔兹曼反推">≈{diam_s}</span>')
+    if not stats:
+        if mag is not None:
+            stats.append(f'<span title="Apparent magnitude">mag {mag:g}</span>')
+        if dist is not None:
+            stats.append(f'<span data-en="{dist:g} light-years" title="Distance">{dist:g} 光年</span>')
     stats_html = f'        <div class="astro-card-stats">{"".join(stats)}</div>' if stats else ''
+    est_flag = (' <span class="est-flag" title="物理量均为估算值" data-en="est.">估算</span>'
+                if (r_km is not None or m_kg is not None) else '')
+    est_cls = " astro-card--estimated" if est_flag else ""
     L = [
-        f'  <article class="astro-card astro-card--catalog{card_sky_class(s["id"], cls)}" data-id="{s["id"]}" data-category="{cls}"'
+        f'  <article class="astro-card astro-card--catalog{est_cls}{card_sky_class(s["id"], cls)}" data-id="{s["id"]}" data-category="{cls}"'
         f' data-name="{html_escape(name, quote=True)} {html_escape(name_en, quote=True)}"'
-        f' data-mass="" data-radius="" data-density="" data-temp="" data-period="" data-moons="">',
+        f' data-mass="{m_kg if m_kg is not None else ""}"'
+        f' data-radius="{r_km if r_km is not None else ""}"'
+        f' data-density=""'
+        f' data-temp="{t_c if t_c is not None else ""}"'
+        f' data-period="" data-moons="">',
         f'    <a class="astro-card-link" href="?object={s["id"]}">',
         f'      <div class="astro-img star"><img src="assets/catalog/{s["tex"]}.webp" alt="{html_escape(name, quote=True)}" loading="lazy"></div>',
         '      <div class="astro-card-body">',
         f'        <div class="astro-card-title"><span data-en="{html_escape(name_en, quote=True)}">'
-        f'{html_escape(name)}</span></div>',
+        f'{html_escape(name)}</span>{est_flag}</div>',
         f'        <p class="astro-card-tagline" data-en="{html_escape(tag_en, quote=True)}">'
         f'{html_escape(tag_zh)}</p>',
         stats_html,
@@ -636,8 +663,8 @@ def _catalog_card(s):
     ]
     return ({
         "id": s["id"], "cat": cls, "name": f"{name} {name_en}",
-        "mass": None, "radius": None, "density": None,
-        "temp": None, "period": None, "moons": None,
+        "mass": m_kg, "radius": r_km, "density": None,
+        "temp": t_c, "period": None, "moons": None,
     }, "\n".join(L))
 
 
@@ -724,7 +751,7 @@ def build_index(data, bright=None, dedup_ids=None, cards=None, hyg=None):
     L = []
     L.append("---")
     L.append('description: "收录 %d 个天体的结构化数据：质量、直径、密度、表面温度、'
-             '轨道周期与卫星数量，以及 HYG 肉眼亮星实测目录；支持按分类筛选、按数值排序、分页浏览。"' % n)
+             '轨道周期与卫星数量，以及 HYG 肉眼亮星全表（含推算参数与依据）；支持按分类筛选、按数值排序、分页浏览。"' % n)
     L.append("---")
     L.append("")
     L.append('<div class="astro-toolbar">')
@@ -764,15 +791,15 @@ def build_index(data, bright=None, dedup_ids=None, cards=None, hyg=None):
     L.append("  <h2>数据说明</h2>")
     note_en = (f'Values compiled from NASA / JPL / HYG v3.7 public astronomical sources. '
                f'Each page lists its source and verification date (last: {meta["updated"]}). '
-               f'Parameters marked "estimated" are derived from spectral type / luminosity / '
-               f'colour index via physical formulas, not direct measurement — open a card for the method. '
-               f'Catalogue stars (HIP) carry observed catalog fields only; without a radius they are '
-               f'excluded from the size comparison tool. '
+               f'Parameters marked "estimated" (including all HYG catalogue stars) are derived from '
+               f'spectral type / luminosity / colour index via physical formulas, not direct measurement '
+               f'— open a card for the method. Stars without a derivable radius are excluded from the '
+               f'size comparison tool. '
                f'Found an error? Report via <a href="{REPO_URL}/issues" target="_blank" rel="noopener">GitHub Issues</a>.')
     L.append(f'  <p data-en-html="{html_escape(note_en, quote=True)}">'
              f'数值整理自 NASA / JPL / HYG v3.7 等公开天文资料，每个页面均标注来源与核对日期（最近核对：{meta["updated"]}）。'
-             f'标有「估算」的亮星参数由光谱型 / 光度 / 色指数按物理公式推算，非直接测量；点开卡片可查看推算依据。'
-             f'HYG 目录星（HIP）只收录星表实测字段，无体积数据，不参与「天体对比」。'
+             f'标有「估算」的恒星参数（含 HYG 全表目录星）由光谱型 / 光度 / 色指数按物理公式推算，非直接测量；点开卡片可查看推算依据。'
+             f'极少数缺少推算条件的星不入「天体对比」。'
              f'发现数据错误？欢迎到 <a href="{REPO_URL}/issues">GitHub Issues</a> 反馈。</p>')
     L.append("</section>")
     L.append("")
@@ -783,15 +810,47 @@ def build_index(data, bright=None, dedup_ids=None, cards=None, hyg=None):
     return "\n".join(L)
 
 
-def sizecompare_payload(objs, bright=None, dedup_ids=None, img_prefix="../"):
-    """天体对比页内嵌精简数据（含相对图片路径，供前端按真实比例绘制球体）。
+def _star_compare_rows(stars, seen, img_prefix="../"):
+    """把带 estimate 的目录星（亮星 / 肉眼星全表）转为对比库条目。"""
+    rows = []
+    for s in stars:
+        if s["id"] in seen:
+            continue
+        _, radius_km, mass_kg, temp_c, lum_w = _estimate_values(s)
+        if radius_km is None:
+            continue
+        seen.add(s["id"])
+        name, name_en, _, _ = bright_names(s)
+        cls = SC.class_of_bright(s)
+        rows.append({
+            "id": s["id"], "name": name, "en": name_en,
+            "cat": CAT_ZH[cls], "cat_key": cls, "color": SC.color(cls),
+            "estimated": True,
+            "mass": mass_kg, "radius": radius_km,
+            "density": None, "gravity": None, "escape": None,
+            "temp": temp_c, "lum": lum_w, "distance": s.get("dist_ly"),
+            "rotation": None, "subtype": CAT_ZH[cls],
+            "rings": False,
+            "image": f"{img_prefix}assets/catalog/{s.get('tex', 'white')}.webp",
+            "ext": False,
+            "diameter_text": fmt_diameter(radius_km, "star", True),
+            "mass_text": fmt_mass(mass_kg, "star", True),
+            "temp_text": fmt_temp(temp_c, "star", True),
+            "lum_text": fmt_lum(lum_w, "star", True),
+        })
+    return rows
+
+
+def sizecompare_payload(objs, bright=None, dedup_ids=None, hyg=None, img_prefix="../"):
+    """天体对比页精简数据（含相对图片路径，供前端按真实比例绘制球体）。
 
     仅收录有半径（体积）数据的对象，避免新增天体缺少尺寸时在下拉列表里造成困扰。
-    亮星的估算半径为 R☉ 单位、质量为 M☉ 单位，在此换算为 km / kg 与精档同口径；
-    缺失的密度、重力、逃逸速度留空（估算未覆盖），前端显示「—」而不是编造。
+    目录星估算半径/质量统一为 km / kg 与精档同口径；缺失的密度、重力、逃逸速度留空
+    （估算未覆盖），前端显示「—」而不是编造。v2.11 起全表 HYG 均参与对比。
     """
     rows = []
     dedup_ids = dedup_ids or set()
+    seen = set(dedup_ids)
     for o in objs:
         ph, orb = o.get("physical") or {}, o.get("orbit") or {}
         if ph.get("radius_km") is None:
@@ -823,60 +882,16 @@ def sizecompare_payload(objs, bright=None, dedup_ids=None, img_prefix="../"):
             "lum_text": fmt_lum(o.get("luminosity_w"), o["category"]),
         })
     if bright:
-        for s in bright["stars"]:
-            if s["id"] in dedup_ids:
-                continue
-            est = s.get("estimate") or {}
-            r_sun = (est.get("radius_sun") or {}).get("value")
-            m_sun = (est.get("mass_sun") or {}).get("value")
-            t_k = (est.get("temp_k") or {}).get("value")
-            # 优先读 estimate_stellar.py 产出的统一单位字段（km/kg/℃），旧数据按常数兜底
-            radius_km = (est.get("radius_sun") or {}).get("radius_km")
-            if radius_km is None and r_sun is not None:
-                radius_km = r_sun * R_SUN_KM
-            mass_kg = (est.get("mass_sun") or {}).get("mass_kg")
-            if mass_kg is None and m_sun is not None:
-                mass_kg = m_sun * M_SUN_KG
-            temp_c = (est.get("temp_k") or {}).get("temp_c")
-            if temp_c is None and t_k is not None:
-                temp_c = t_k - 273.15
-            if radius_km is None:
-                continue
-            name, name_en, _, _ = bright_names(s)
-            cls = SC.class_of_bright(s)
-            # 亮度用估算热光度；没有估算时退回 HYG 的 V 波段光度
-            lum_val = (est.get("lum_bol_sun") or {}).get("value")
-            if lum_val is None:
-                lum_val = s.get("lum")
-            lum_w = lum_val * L_SUN_W if lum_val is not None else None
-            dist_ly = s.get("dist_ly")
-            rows.append({
-                "id": s["id"], "name": name, "en": name_en,
-                "cat": CAT_ZH[cls], "cat_key": cls, "color": SC.color(cls),
-                "estimated": True,
-                "mass": mass_kg, "radius": radius_km,
-                "density": None, "gravity": None, "escape": None,
-                "temp": temp_c, "lum": lum_w, "distance": dist_ly,
-                "rotation": None, "subtype": CAT_ZH[cls],
-                "rings": False,
-                "image": f"{img_prefix}assets/catalog/{s.get('tex', 'white')}.webp",
-                "ext": False,
-                "diameter_text": fmt_diameter(radius_km, "star", True),
-                "mass_text": fmt_mass(mass_kg, "star", True),
-                "temp_text": fmt_temp(temp_c, "star", True),
-                "lum_text": fmt_lum(lum_w, "star", True),
-            })
-    return json.dumps({"rows": rows}, ensure_ascii=False)
+        rows.extend(_star_compare_rows(bright["stars"], seen, img_prefix))
+    if hyg:
+        rows.extend(_star_compare_rows(hyg["stars"], seen, img_prefix))
+    return json.dumps({"rows": rows}, ensure_ascii=False, separators=(",", ":"))
 
 
-def build_compare(data, bright=None, dedup_ids=None):
+def build_compare(data, n):
     """docs/compare.md — 天体对比工具页：两个天体选择框 + 按真实直径比例绘制球体 +
-    体积/质量等直观倍数数据。纯前端渲染（内嵌数据），无后台。
-    仅收录有体积（半径）数据的精档与目录亮星，缺失尺寸者不入对比库。"""
-    objs = data["objects"]
-    dedup_ids = dedup_ids or set()
-    payload = sizecompare_payload(objs, bright, dedup_ids)
-    n = len(json.loads(payload)["rows"])
+    体积/质量等直观倍数数据。纯前端渲染，对比数据由 data/sizecompare.json 懒加载。
+    仅收录有体积（半径）数据的精档与目录星，缺失尺寸者不入对比库。"""
     L = []
     L.append("---")
     L.append('description: "选择任意两个天体，按真实直径比例直观对比大小、体积与质量，支持一键交换与分享链接。"')
@@ -920,8 +935,6 @@ def build_compare(data, bright=None, dedup_ids=None):
     L.append('<div class="sizecmp-ratios" id="sizecmp-ratios"></div>')
     L.append("")
     L.append('<p class="sizecmp-share" id="sizecmp-share"></p>')
-    L.append("")
-    L.append(f'<script type="application/json" id="astro-sizecompare-data">{payload}</script>')
     L.append("")
     return "\n".join(L)
 
@@ -1477,11 +1490,11 @@ def build_catalog_object(s, meta):
     L.append('  <h2 data-en="Source">数据来源</h2>')
     est_sentence = ('物理量由实测的色指数、距离与星等按物理公式推算，依据见上。'
                     if est_rows else
-                    '本条目仅列星表实测字段，无质量 / 直径 / 温度估算，不参与天体大小对比。')
+                    '本星缺少可靠的色指数 / 距离 / 星等，无法推算质量 / 直径 / 温度，不参与天体大小对比。')
     est_sentence_en = ('Physical parameters are inferred from observed colour index, distance and magnitude; '
                        'methods are listed above.' if est_rows else
-                       'This entry lists observed catalog fields only, with no estimated mass, diameter or '
-                       'temperature; it is excluded from the size comparison tool.')
+                       'This star lacks reliable colour index, distance or magnitude to infer mass, diameter '
+                       'or temperature; it is excluded from the size comparison tool.')
     L.append(f'  <p><span class="src-badge" data-en="HYG v3.7 · CC BY-SA 4.0">权威星表 · HYG v3.7</span> '
              f'<a href="{meta["url"]}" target="_blank" rel="noopener">HYG Database v3.7</a>'
              f'（CC BY-SA 4.0）。视星等 ≤ {meta["mag_limit"]:g} 且有唯一 HIP 编号。'
@@ -1775,12 +1788,14 @@ def main():
     ap.add_argument("--check", action="store_true", help="只校验产物与 JSON 同步，不写盘")
     args = ap.parse_args()
     root = Path(args.root)
-    # 目录级亮星：HYG v3.7 中有专名/拜耳编号的 1539 颗，物理量带估算标注（用于大小对比）。
-    # 肉眼星全表：8870 颗，其中 1539 颗已由上者覆盖，其余 7331 颗仅收星表实测（用于查询）。
+    # 目录级亮星：HYG v3.7 中有专名/拜耳编号的 1539 颗（全量估算的子集）。
+    # 肉眼星全表：8870 颗全部带估算物理量（与亮星同口径），去重后与精档共同排序/对比。
     # 与精档靠专名/HIP 去重（27 颗以精档为准），避免同一天体两张卡。
     cat_path = root / "docs" / "data" / "catalog-bright.json"
     cat = json.loads(cat_path.read_text(encoding="utf-8")) if cat_path.exists() else None
-    hyg_path = root / "docs" / "data" / "catalog-hyg.json"
+    hyg_path = root / "docs" / "data" / "catalog-hyg-estimated.json"
+    if not hyg_path.exists():
+        hyg_path = root / "docs" / "data" / "catalog-hyg.json"
     hyg = json.loads(hyg_path.read_text(encoding="utf-8")) if hyg_path.exists() else None
     import os
     cat_limit = int(os.environ.get("HYG_LIMIT", "0"))
@@ -1822,10 +1837,13 @@ def main():
     pages["site/index.html"] = render_page(
         index_md, page_title="天体数据库 · 天体总览", active="overview",
         root="", page_kind="index")
-    compare_md = build_compare(data, cat, dedup_ids)
+    compare_payload = sizecompare_payload(objs, cat, dedup_ids, hyg)
+    compare_count = len(json.loads(compare_payload)["rows"])
+    compare_md = build_compare(data, compare_count)
     pages["site/compare/index.html"] = render_page(
         compare_md, page_title="天体对比 · 天体数据库", active="compare",
         root="../", page_kind="compare")
+    outputs_init = {"site/data/sizecompare.json": compare_payload}
     data_md = build_data_page(data, objs)
     pages["site/data/index.html"] = render_page(
         data_md, page_title="天体数据集 · 天体数据库", active="",
@@ -1841,7 +1859,7 @@ def main():
         object_details[oid] = build_modal_fragment(page_md)
         detail_manifest["files"][oid] = "data/details-objects.json"
     pages["site/404.html"] = build_404_page("/")
-    outputs = dict(pages)
+    outputs = dict(pages, **outputs_init)
     # 卡片清单拆为轻量元数据索引 + 按默认排序（直径 ↓）划分的 HTML 分片，
     # 首屏只拉索引与第 0 片，后续按当前页所需分片惰性加载。
     default_sorted = sorted(cards, key=lambda c: (c[0]["radius"] is None,
@@ -1936,7 +1954,10 @@ def main():
     for sub in ("assets", "data", "js", "stylesheets"):
         src = docs_dir / sub
         if src.is_dir():
-            shutil.copytree(src, site_dir / sub)
+            # 全量 HYG 原始/估算表只是构建输入，站点运行时不直接读取，避免发布 12 MB 冗余数据
+            shutil.copytree(src, site_dir / sub,
+                            ignore=shutil.ignore_patterns("catalog-hyg.json",
+                                                          "catalog-hyg-estimated.json"))
     for static_file in ("_headers", "_redirects"):
         src_file = docs_dir / static_file
         if src_file.exists():

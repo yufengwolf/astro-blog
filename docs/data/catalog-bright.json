@@ -1,15 +1,15 @@
 {
   "meta": {
-    "name": "HYG v3.7 · 有名字亮星（含估算物理量）",
     "source": "HYG Database v3.7 (astronexus/HYG-Database)",
     "url": "https://github.com/astronexus/HYG-Database",
     "license": "CC BY-SA 4.0",
-    "count": 1539,
     "mag_limit": 6.5,
-    "parent_catalog": "catalog-hyg.json",
-    "selection": "有专名(proper)或拜耳编号(bayer)的恒星",
     "estimate_note": "温度/半径/质量为推算值，均带 method 与 confidence；质量基于主序假设，巨星/白矮星会明显偏离。HYG 的 lum 为 V 波段，半径与热光度先用 Flower(1996) 热改正换算（并设 −10 等 / 3000 R☉ 物理护栏）；距离未知（HYG 100000 pc 哨兵）的星不出热光度与半径。另附 radius_km / diameter_km / mass_kg / temp_c 统一单位字段，与 astro.json 同口径。",
-    "t_sun_k": 5772.0
+    "t_sun_k": 5772.0,
+    "name": "HYG v3.7 · 有名字亮星（含估算物理量）",
+    "count": 1539,
+    "parent_catalog": "catalog-hyg-estimated.json",
+    "selection": "有专名(proper)或拜耳编号(bayer)的恒星"
   },
   "stars": [
     {

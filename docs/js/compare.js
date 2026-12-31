@@ -10,14 +10,13 @@
  *   3) 详细数据表：直径、体积、质量、密度、表面重力、逃逸速度、温度、自转、类型，逐行 A÷B 倍数。
  * 状态同步到 location.hash（#cmp=a,b），刷新/分享保持对比组合。
  *
- * 数据来自页面内嵌的 #astro-sizecompare-data（gen_pages 注入，含相对图片路径）。
+ * 数据由 data/sizecompare.json 懒加载（gen_pages 生成，含相对图片路径），
+ * 使页面本体不随 9000+ 目录星膨胀。
  * v1.8 起直径/质量/光度/温度的单位字符串也在 payload 里预生成（*_text），
  * 本文件不再自带第二套单位实现，改单位规则只需改 gen_pages.py 的 fmt_*。
  */
 (function () {
   "use strict";
-  var dataEl = document.getElementById("astro-sizecompare-data");
-  if (!dataEl) return;
   var vizEl = document.getElementById("sizecmp-viz-canvas");
   var selA = document.getElementById("sizecmp-a");
   var selB = document.getElementById("sizecmp-b");
@@ -28,8 +27,8 @@
   var noteEl = document.getElementById("sizecmp-viz-note");
   var shareEl = document.getElementById("sizecmp-share");
   if (!vizEl || !selA || !selB || !catSelA || !catSelB) return;
-  var data;
-  try { data = JSON.parse(dataEl.textContent); } catch (e) { return; }
+
+  function boot(data) {
   var rows = data.rows || [];
   var byId = {};
   rows.forEach(function (r) { byId[r.id] = r; });
@@ -439,4 +438,12 @@
     render();
   });
   maybeRender();   // 无图片时 pending 已为 0，立即渲染；有图片等 onload
+  }
+
+  fetch((window.SITE_ROOT || "../") + "data/sizecompare.json")
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (data) { boot(data); })
+    .catch(function (e) {
+      if (noteEl) noteEl.textContent = "对比数据加载失败：" + e.message;
+    });
 })();

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""estimate_stellar.py — 为 HYG 有名字亮星推算温度/半径/质量，并把「依据」写进数据。
+"""estimate_stellar.py — 为 HYG 全表 8870 星推算温度/半径/质量，并把「依据」写进数据。
 
-用户 2026-12-07 拍板：天体物理量允许估算，但必须标注是估算 + 给出依据。
+用户 2026-12-07 拍板：天体物理量允许估算，但必须标注是估算 + 给出依据；
+2026-12-31 扩展为全表统一估算（原先只有 1539 颗有名字亮星带估算）。
 本脚本只做「有物理公式/经验关系兜底」的推算，不臆造数值：
 
   温度 T_eff  ← B−V 色指数，Ballesteros(2012) 经验公式
@@ -14,8 +15,10 @@
   medium — 物理定律直接换算（半径）、经验公式（温度）
   low    — 依赖主序假设（质量），巨星/白矮星会显著偏离
 
-输入：docs/data/catalog-hyg.json（8870 条 HYG v3.7）
-输出：docs/data/catalog-bright.json（1539 条有专名或拜耳编号的亮星）
+输入：docs/data/catalog-hyg.json（8870 条 HYG v3.7 星表原样导入，由 import_hyg.py 校验）
+输出：
+  docs/data/catalog-hyg-estimated.json（8870 条全量，含 estimate）
+  docs/data/catalog-bright.json（1539 条有专名或拜耳编号的亮星，全量估算的子集）
 幂等：输出无变化则跳过写出。
 
 用法:
@@ -34,6 +37,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "docs" / "data" / "catalog-hyg.json"
+HYG_EST = ROOT / "docs" / "data" / "catalog-hyg-estimated.json"
 OUT = ROOT / "docs" / "data" / "catalog-bright.json"
 
 T_SUN = 5772.0  # K，太阳有效温度（IAU 2015 推荐值）
@@ -217,52 +221,73 @@ def main() -> int:
     args = ap.parse_args()
 
     src = json.loads(SRC.read_text(encoding="utf-8"))
-    stars = [s for s in src["stars"] if s.get("proper") or s.get("bayer")]
+    stars = src["stars"]
     if args.limit:
         stars = stars[: args.limit]
 
-    result = []
+    # 全表统一推算：一条公式链产出，亮星表只是其中有名字/拜耳编号的子集，
+    # 保证两层数据源的估算口径完全一致。
+    estimated = []
     for s in stars:
         item = dict(s)
         est = estimate(s)
         if est:
             item["estimate"] = est
-        result.append(item)
+        estimated.append(item)
+    bright_stars = [s for s in estimated if s.get("proper") or s.get("bayer")]
 
-    payload = {
-        "meta": {
-            "name": "HYG v3.7 · 有名字亮星（含估算物理量）",
-            "source": src["meta"].get("source"),
-            "url": src["meta"].get("url"),
-            "license": src["meta"].get("license"),
-            "count": len(result),
-            "mag_limit": src["meta"].get("mag_limit", 6.5),
-            "parent_catalog": "catalog-hyg.json",
-            "selection": "有专名(proper)或拜耳编号(bayer)的恒星",
-            "estimate_note": "温度/半径/质量为推算值，均带 method 与 confidence；质量基于主序假设，巨星/白矮星会明显偏离。HYG 的 lum 为 V 波段，半径与热光度先用 Flower(1996) 热改正换算（并设 −10 等 / 3000 R☉ 物理护栏）；距离未知（HYG 100000 pc 哨兵）的星不出热光度与半径。另附 radius_km / diameter_km / mass_kg / temp_c 统一单位字段，与 astro.json 同口径。",
-            "t_sun_k": T_SUN,
-        },
-        "stars": result,
+    note = ("温度/半径/质量为推算值，均带 method 与 confidence；质量基于主序假设，巨星/白矮星会明显偏离。"
+            "HYG 的 lum 为 V 波段，半径与热光度先用 Flower(1996) 热改正换算（并设 −10 等 / 3000 R☉ 物理护栏）；"
+            "距离未知（HYG 100000 pc 哨兵）的星不出热光度与半径。"
+            "另附 radius_km / diameter_km / mass_kg / temp_c 统一单位字段，与 astro.json 同口径。")
+    base_meta = {
+        "source": src["meta"].get("source"),
+        "url": src["meta"].get("url"),
+        "license": src["meta"].get("license"),
+        "mag_limit": src["meta"].get("mag_limit", 6.5),
+        "estimate_note": note,
+        "t_sun_k": T_SUN,
     }
-
-    text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    hyg_payload = {
+        "meta": dict(base_meta, name="HYG v3.7 · 肉眼亮星全表（含估算物理量）",
+                     count=len(estimated), parent_catalog="catalog-hyg.json",
+                     selection="视星等 ≤ 6.5 且有唯一 HIP 编号的全部恒星"),
+        "stars": estimated,
+    }
+    bright_payload = {
+        "meta": dict(base_meta, name="HYG v3.7 · 有名字亮星（含估算物理量）",
+                     count=len(bright_stars), parent_catalog="catalog-hyg-estimated.json",
+                     selection="有专名(proper)或拜耳编号(bayer)的恒星"),
+        "stars": bright_stars,
+    }
+    outputs = {
+        # 全表 8870 含大量重复 method 文本，用紧凑 JSON 控制体积（约 6 MB）
+        HYG_EST: json.dumps(hyg_payload, ensure_ascii=False, separators=(",", ":")) + "\n",
+        OUT: json.dumps(bright_payload, ensure_ascii=False, indent=2) + "\n",
+    }
     if args.check:
-        if not OUT.exists():
-            print("[check] 输出不存在：", OUT)
-            return 1
-        if OUT.read_text(encoding="utf-8") != text:
-            print("[check] 输出已过期，请重跑 estimate_stellar.py")
-            return 1
-        print("[check] 输出最新：%d 颗" % len(result))
+        for path, text in outputs.items():
+            if not path.exists():
+                print("[check] 输出不存在：", path)
+                return 1
+            if path.read_text(encoding="utf-8") != text:
+                print("[check] 输出已过期，请重跑 estimate_stellar.py：", path)
+                return 1
+        print("[check] 输出最新：全表 %d 颗 / 亮星 %d 颗" % (len(estimated), len(bright_stars)))
         return 0
 
-    if OUT.exists() and OUT.read_text(encoding="utf-8") == text:
-        print("[skip] 输出无变化：%d 颗" % len(result))
+    changed = False
+    for path, text in outputs.items():
+        if path.exists() and path.read_text(encoding="utf-8") == text:
+            print("[skip] 输出无变化：%s" % path.relative_to(ROOT))
+            continue
+        path.write_text(text, encoding="utf-8")
+        print("[write] %s：%d 颗" % (path.relative_to(ROOT), len(estimated if path == HYG_EST else bright_stars)))
+        changed = True
+    if not changed:
         return 0
-    OUT.write_text(text, encoding="utf-8")
-    print("[write] %s：%d 颗" % (OUT.relative_to(ROOT), len(result)))
-    n = sum(1 for s in result if "estimate" in s)
-    print("[done] %d/%d 颗带估算值" % (n, len(result)))
+    n = sum(1 for s in estimated if "estimate" in s)
+    print("[done] 全表 %d/%d 颗带估算值；亮星 %d 颗" % (n, len(estimated), len(bright_stars)))
     return 0
 
 

@@ -15,6 +15,15 @@ const ROOT = 'site/';
 const DATA = fs.readFileSync(ROOT + 'js/i18n-data.js', 'utf8');
 const I18N = fs.readFileSync(ROOT + 'js/i18n.js', 'utf8');
 const EXTRA = ['js/site-shell.js', 'js/astro-explore.js', 'js/compare.js', 'js/solar-embed.js'];
+// 对比页数据改为懒加载，jsdom 无 fetch：注入同步桩
+const SIZECOMPARE = JSON.parse(fs.readFileSync(ROOT + 'data/sizecompare.json', 'utf8'));
+function stubFetch(w) {
+  const syncThen = (v) => ({
+    then: (fn) => { const r = fn(v); return r && typeof r.then === 'function' ? r : syncThen(r); },
+    catch: () => {}
+  });
+  w.fetch = () => syncThen({ ok: true, json: () => syncThen(SIZECOMPARE) });
+}
 
 const PAGES = [
   'index.html', 'data/index.html', 'compare/index.html'
@@ -60,6 +69,7 @@ for (const p of PAGES) {
     url: 'https://example.test/' + p.replace(/index\.html$/, '')
   });
   const w = dom.window, doc = w.document;
+  if (p === 'compare/index.html') stubFetch(w);
   const errs = [];
   // 页面内嵌逻辑脚本（排除 type=application/json 的数据块）
   const inline = [...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)]
