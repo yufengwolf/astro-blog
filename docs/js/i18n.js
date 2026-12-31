@@ -63,6 +63,7 @@
     articlesIntro: ['每颗天体的数据页之下，附一篇深度科普：', 'Each object data page includes an in-depth article:'],
     aboutData: ['数据说明', 'About the Data'],
     objectCount: ['显示 {shown} / {total} 个天体', 'Showing {shown} of {total} objects'],
+    pageInfo: ['第 {page} / {pages} 页', 'Page {page} of {pages}'],
 
     sectionPhysical: ['物理参数', 'Physical Properties'],
     sectionOrbit: ['轨道参数', 'Orbital Properties'],

@@ -65,7 +65,9 @@ def fen(oid, field):
     return (FIELD_EN.get("objects", {}).get(oid) or {}).get(field)
 
 # 页面版本戳：每次数据/贴图/页面布局批量更新时递增，用于访客（和自己）判断浏览器是否缓存了旧版
-VERSION = "2.8"
+VERSION = "2.9"
+# 首页每页卡片数：首屏只预渲染第一页，其余由 cards.json 按需注入 DOM
+PAGE_SIZE = 48
 VERIFIED = "2026-10-24"
 VERIFIED = "2026-10-24"
 SUP = str.maketrans("0123456789-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻")
@@ -527,9 +529,9 @@ def article_entries(root, o):
 
 
 def _bright_card(o, dedup_ids):
-    """目录级亮星的总览卡片（估算值带醒目标注）。返回 HTML 行列表。"""
+    """目录级亮星的总览卡片（估算值带醒目标注）。返回 (meta, html) 或 None。"""
     if o["id"] in dedup_ids:
-        return []  # 精档已有该天体，以精档为准
+        return None  # 精档已有该天体，以精档为准
     s = o
     est = s.get("estimate") or {}
     # 统一单位：卡片的 data-* 与展示一律用 km / kg / ℃（与精档 astro.json 同口径），
@@ -560,8 +562,9 @@ def _bright_card(o, dedup_ids):
         stats.append(f'<span title="估算：斯特藩-玻尔兹曼反推">≈{diam_s}</span>')
     stats_html = f'        <div class="astro-card-stats">{"".join(stats)}</div>' if stats else ''
     photo_cls, photo_style = card_photo_attrs(s["id"], "star", "cosmic")
+    name_full = f'{name} {name_en}'
     L = [
-        f'  <article class="astro-card astro-card--estimated{card_sky_class(s["id"], cls)}{photo_cls}"{photo_style} data-category="{cls}"'
+        f'  <article class="astro-card astro-card--estimated{card_sky_class(s["id"], cls)}{photo_cls}"{photo_style} data-id="{s["id"]}" data-category="{cls}"'
         f' data-name="{html_escape(name, quote=True)} {html_escape(name_en, quote=True)}"'
         f' data-mass="{m_kg if m_kg is not None else ""}"'
         f' data-radius="{r_km if r_km is not None else ""}"'
@@ -582,10 +585,69 @@ def _bright_card(o, dedup_ids):
         '    </a>',
         '  </article>',
     ]
-    return L
+    return ({
+        "id": s["id"], "cat": cls, "name": name_full,
+        "mass": m_kg, "radius": r_km, "density": None,
+        "temp": t_c, "period": None, "moons": None,
+    }, "\n".join(L))
 
 
-def build_index(data, bright=None, dedup_ids=None):
+def _object_card(o):
+    """精档天体的总览卡片。返回 (meta, html)。"""
+    ph, orb = o.get("physical") or {}, o.get("orbit") or {}
+    m, r = ph.get("mass_kg"), ph.get("radius_km")
+    cat = o["category"]
+    # 卡片只展示质量 + 直径两项，保证全站卡片高度一致；温度/光度/密度等详见弹窗
+    stats = [s for s in (fmt_mass(m, cat, True), fmt_diameter(r, cat, True)) if s]
+    stats_html = "".join(f"<span>{s}</span>" for s in stats)
+    cls = SC.class_of_object(o)
+    cls_zh, cls_en = SC.names(cls)
+    sky_cls = card_sky_class(o["id"], cls)
+    photo_cls, photo_style = card_photo_attrs(o["id"], cat, o.get("image_source"))
+    dens = ph.get("density_g_cm3")
+    temp = ph.get("mean_temp_c")
+    period = orb.get("orbital_period_days")
+    moons = (o.get("moons") or {}).get("count")
+    L = [
+        f'  <article class="astro-card{sky_cls}{photo_cls}"{photo_style} data-id="{o["id"]}" data-category="{cls}"'
+        f' data-name="{o["name"]} {o["name_en"]}"'
+        f' data-mass="{m if m is not None else ""}"'
+        f' data-radius="{r if r is not None else ""}"'
+        f' data-density="{dens if dens is not None else ""}"'
+        f' data-temp="{temp if temp is not None else ""}"'
+        f' data-period="{period if period is not None else ""}"'
+        f' data-moons="{moons if moons is not None else ""}">',
+        f'    <a class="astro-card-link" href="?object={o["id"]}">',
+        f'      {img_block(o)}',
+        '      <div class="astro-card-body">',
+        f'        <div class="astro-card-title">{o["name"]}</div>',
+        f'        <p class="astro-card-tagline">{o["tagline"]}</p>',
+        f'        <div class="astro-card-stats">{stats_html}</div>',
+        '      </div>',
+        f'      <span class="astro-badge {cls}" data-en="{html_escape(cls_en, quote=True)}">{cls_zh}</span>',
+        '    </a>',
+        '  </article>',
+    ]
+    return ({
+        "id": o["id"], "cat": cls, "name": f'{o["name"]} {o["name_en"]}',
+        "mass": m, "radius": r, "density": dens,
+        "temp": temp, "period": period, "moons": moons,
+    }, "\n".join(L))
+
+
+def build_cards(data, bright=None, dedup_ids=None):
+    """生成全量总览卡片（排序元数据 + HTML 片段），供首屏与 cards.json 共用。"""
+    dedup_ids = dedup_ids or set()
+    cards = [_object_card(o) for o in data["objects"]]
+    if bright:
+        for s in bright["stars"]:
+            rec = _bright_card(s, dedup_ids)
+            if rec is not None:
+                cards.append(rec)
+    return cards
+
+
+def build_index(data, bright=None, dedup_ids=None, cards=None):
     objs = data["objects"]
     dedup_ids = dedup_ids or set()
     n = len(objs) + (len(bright["stars"]) if bright else 0) - len(dedup_ids)
@@ -599,10 +661,15 @@ def build_index(data, bright=None, dedup_ids=None):
                 continue
             c = SC.class_of_bright(s)
             cats[c] = cats.get(c, 0) + 1
+    if cards is None:
+        cards = build_cards(data, bright, dedup_ids)
+    # 首屏只预渲染默认排序（直径 ↓）第一页，其余卡片由 cards.json 前端按需注入
+    first = sorted(cards, key=lambda c: (c[0]["radius"] is None,
+                                         -(c[0]["radius"] if c[0]["radius"] is not None else 0)))[:PAGE_SIZE]
     L = []
     L.append("---")
     L.append('description: "收录 %d 个天体的结构化数据：质量、直径、密度、表面温度、'
-             '轨道周期与卫星数量，支持按分类筛选、按任意数值排序。"' % n)
+             '轨道周期与卫星数量，支持按分类筛选、按任意数值排序、分页浏览。"' % n)
     L.append("---")
     L.append("")
     L.append('<div class="astro-toolbar">')
@@ -631,41 +698,11 @@ def build_index(data, bright=None, dedup_ids=None):
     L.append('<p class="astro-count" id="astro-count"></p>')
     L.append("")
     L.append('<div class="astro-grid">')
-    for o in objs:
-        ph, orb = o.get("physical") or {}, o.get("orbit") or {}
-        m, r = ph.get("mass_kg"), ph.get("radius_km")
-        cat = o["category"]
-        # 卡片只展示质量 + 直径两项，保证全站卡片高度一致；温度/光度/密度等详见弹窗
-        stats = [s for s in (fmt_mass(m, cat, True), fmt_diameter(r, cat, True)) if s]
-        stats_html = "".join(f"<span>{s}</span>" for s in stats)
-        cls = SC.class_of_object(o)
-        cls_zh, cls_en = SC.names(cls)
-        sky_cls = card_sky_class(o["id"], cls)
-        photo_cls, photo_style = card_photo_attrs(o["id"], cat, o.get("image_source"))
-        L.append(f'  <article class="astro-card{sky_cls}{photo_cls}"{photo_style} data-category="{cls}"'
-                 f' data-name="{o["name"]} {o["name_en"]}"'
-                 f' data-mass="{m if m is not None else ""}"'
-                 f' data-radius="{r if r is not None else ""}"'
-                 f' data-density="{ph.get("density_g_cm3") if ph.get("density_g_cm3") is not None else ""}"'
-                 f' data-temp="{ph.get("mean_temp_c") if ph.get("mean_temp_c") is not None else ""}"'
-                 f' data-period="{orb.get("orbital_period_days") if orb.get("orbital_period_days") is not None else ""}"'
-                 f' data-moons="{(o.get("moons") or {}).get("count") if (o.get("moons") or {}).get("count") is not None else ""}">')
-        L.append(f'    <a class="astro-card-link" href="?object={o["id"]}">')
-        L.append(f'      {img_block(o)}')
-        L.append('      <div class="astro-card-body">')
-        L.append(f'        <div class="astro-card-title">{o["name"]}</div>')
-        L.append(f'        <p class="astro-card-tagline">{o["tagline"]}</p>')
-        L.append(f'        <div class="astro-card-stats">{stats_html}</div>')
-        L.append("      </div>")
-        L.append(f'      <span class="astro-badge {cls}" data-en="{html_escape(cls_en, quote=True)}">{cls_zh}</span>')
-        L.append("    </a>")
-        L.append("  </article>")
-    # 目录级亮星（HYG v3.7）：并入统一总览，估算值带标注；与精档重复的 27 颗跳过
-    if bright:
-        for s in bright["stars"]:
-            L.extend(_bright_card(s, dedup_ids))
+    for _, html in first:
+        L.append(html)
     L.append("</div>")
     L.append('<p class="astro-empty" id="astro-empty" hidden>没有匹配的天体，换个分类试试。</p>')
+    L.append('<nav class="astro-pager" id="astro-pager" aria-label="分页导航" hidden></nav>')
     L.append("")
     meta = data["meta"]
     L.append('<section class="astro-note">')
@@ -1711,7 +1748,8 @@ def main():
     VIZ_MANIFEST = load_viz_manifest(root)
 
     pages = {}
-    index_md = build_index(data, cat, dedup_ids)
+    cards = build_cards(data, cat, dedup_ids)
+    index_md = build_index(data, cat, dedup_ids, cards)
     pages["site/index.html"] = render_page(
         index_md, page_title="天体数据库 · 天体总览", active="overview",
         root="", page_kind="index")
@@ -1735,6 +1773,10 @@ def main():
         detail_manifest["files"][oid] = "data/details-objects.json"
     pages["site/404.html"] = build_404_page("/")
     outputs = dict(pages)
+    outputs["site/data/cards.json"] = json.dumps(
+        {"version": VERSION, "pageSize": PAGE_SIZE,
+         "cards": [dict(c[0], html=c[1]) for c in cards]},
+        ensure_ascii=False, separators=(",", ":"))
     outputs["site/data/details-objects.json"] = json.dumps(
         {"version": VERSION, "items": object_details}, ensure_ascii=False, separators=(",", ":"))
     catalog_chunks = {}

@@ -11,6 +11,7 @@ const I18N_DATA = fs.readFileSync('site/js/i18n-data.js', 'utf8');
 const I18N = fs.readFileSync('site/js/i18n.js', 'utf8');
 const EXPLORE = fs.readFileSync('site/js/astro-explore.js', 'utf8');
 const COMPARE = fs.readFileSync('site/js/compare.js', 'utf8');
+const CARDS = JSON.parse(fs.readFileSync('site/data/cards.json', 'utf8'));
 
 const fail = [];
 const ok = (cond, label, extra = '') => {
@@ -32,6 +33,12 @@ function boot(htmlFile, extraScripts = []) {
   const errors = [];
   window.addEventListener('error', e => errors.push(String(e.error || e.message)));
   try {
+    // jsdom 无 fetch：注入同步 then 的 cards.json 桩，使分页索引与真浏览器一致
+    const syncThen = (v) => ({
+      then: (fn) => { const r = fn(v); return r && typeof r.then === 'function' ? r : syncThen(r); },
+      catch: () => {}
+    });
+    window.fetch = () => syncThen({ ok: true, json: () => syncThen(CARDS) });
     window.eval(I18N_DATA);
     window.eval(I18N);
     window.eval(EXPLORE);
@@ -59,15 +66,25 @@ ok(!A.$('.astro-hero'), '首页中间 hero 卡片已移除（顶栏左上角已�
 ok(!!A.$('#site-search-input'), '保留顶栏全站搜索');
 ok(!A.$('#astro-search'), '首页不再保留中间搜索框');
 ok(!!A.$('#astro-cat') && !A.$('.astro-chips .chip'), '分类筛选改为下拉选择而非平铺 chips');
-// 用固定 id 的卡片，避免 astro-explore.js 排序后「第一张卡片」漂移
-const sunCard = A.$('a.astro-card-link[href="?object=sun"]');
-const firstTitle = sunCard.querySelector('.astro-card-title');
-const firstTag = sunCard.querySelector('.astro-card-tagline');
-const firstBadge = sunCard.querySelector('.astro-badge');
-ok(firstTitle.textContent.trim() === '太阳', '中文卡片只显示中文名');
-ok(!firstTitle.querySelector('.en'), '中文卡片无英文副名');
-ok(firstBadge.textContent === '黄矮星', '中文分类徽章');
-ok(CJK.test(firstTag.textContent), '中文简介为中文');
+// 首页改为分页后，卡片按当前页动态渲染：读取当前页首卡并对照 i18n-data 真值
+function cardNodes() {
+  const link = A.$('.astro-card-link');
+  return {
+    id: link.getAttribute('href').replace('?object=', ''),
+    title: link.querySelector('.astro-card-title'),
+    tag: link.querySelector('.astro-card-tagline'),
+    badge: link.querySelector('.astro-badge')
+  };
+}
+let c0 = cardNodes();
+const pair = A.window.SITE_I18N_DATA.names[c0.id];
+const zhName = pair[0], enName = pair[1];
+const zhBadge = c0.badge.textContent.trim();
+const enBadge = c0.badge.getAttribute('data-en');
+ok(c0.title.textContent.trim() === zhName, '中文卡片只显示中文名');
+ok(!c0.title.querySelector('.en'), '中文卡片无英文副名');
+ok(!!zhBadge, '中文分类徽章');
+ok(CJK.test(c0.tag.textContent), '中文简介为中文');
 ok(A.$('#astro-cat option').textContent.trim() === `全部 ${OBJ_COUNT}`, '中文分类下拉首项');
 const planetCount = A.$('#astro-cat option[value="planet"]').getAttribute('data-count');
 const catSel = A.$('#astro-cat');
@@ -78,6 +95,7 @@ ok(A.$('#astro-count').textContent.trim() === `显示 ${planetCount} / ${OBJ_COU
 ok(A.$$('.astro-card').filter(c => !c.hidden).length === Number(planetCount), '筛选后仅显示对应分类卡片');
 catSel.value = 'all';
 catSel.dispatchEvent(new A.window.Event('change'));
+c0 = cardNodes(); // 重渲染后重新取节点
 
 // 切到英文
 langBtn.dispatchEvent(new A.window.Event('click'));
@@ -87,10 +105,10 @@ ok(A.doc.documentElement.getAttribute('lang') === 'en', 'html[lang=en]');
 ok(A.window.localStorage.getItem('astro-site-lang') === 'en', '语言写入 localStorage');
 ok(A.$('.site-brand-name').textContent.trim() === 'Celestial Database', '顶栏站点名转英文');
 ok(A.doc.body.textContent.includes('Object Explorer'), '侧栏导航转英文');
-ok(firstTitle.textContent.trim() === 'Sun', '英文模式卡片只显示英文名');
-ok(!CJK.test(firstTitle.textContent), '英文模式卡片名不含中文');
-ok(firstBadge.textContent === 'Yellow dwarf', '英文分类徽章');
-ok(!CJK.test(firstTag.textContent), '英文简介不含中文', firstTag.textContent.slice(0, 60));
+ok(c0.title.textContent.trim() === enName, '英文模式卡片只显示英文名');
+ok(!CJK.test(c0.title.textContent), '英文模式卡片名不含中文');
+ok(c0.badge.textContent === enBadge, '英文分类徽章');
+ok(!CJK.test(c0.tag.textContent), '英文简介不含中文', c0.tag.textContent.slice(0, 60));
 ok(A.$('#astro-cat option').textContent.trim() === `All ${OBJ_COUNT}`, '英文分类下拉首项');
 ok(A.$('#site-search-input').getAttribute('placeholder') === 'Search objects, categories or descriptions…',
    '顶栏搜索框占位符转英文');
@@ -102,10 +120,11 @@ ok(/HYG v3\.7/.test(A.$('.md-copyright').textContent), '页脚统一来源声明
 langBtn.dispatchEvent(new A.window.Event('click'));
 ok(A.window.SITE_LANG === 'zh', '再次点击切回中文');
 ok(A.$('#astro-cat option').textContent.trim() === `全部 ${OBJ_COUNT}`, '分类下拉恢复中文');
-ok(firstTitle.textContent.trim() === '太阳', '卡片名恢复中文');
-ok(!firstTitle.querySelector('.en'), '卡片名恢复后无副名');
-ok(firstBadge.textContent === '黄矮星', '徽章恢复中文');
-ok(CJK.test(firstTag.textContent), '简介恢复中文');
+c0 = cardNodes();
+ok(c0.title.textContent.trim() === zhName, '卡片名恢复中文');
+ok(!c0.title.querySelector('.en'), '卡片名恢复后无副名');
+ok(c0.badge.textContent === zhBadge, '徽章恢复中文');
+ok(CJK.test(c0.tag.textContent), '简介恢复中文');
 ok(/显示 \d+ \/ \d+ 个天体/.test(A.$('#astro-count').textContent), '计数恢复中文');
 
 // 重新加载时读取持久化偏好

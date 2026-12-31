@@ -161,6 +161,35 @@
   font-size: 0.76rem;
   color: var(--md-default-fg-color--light);
 }
+.astro-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  margin: 1rem 0 1.4rem;
+}
+.astro-pager[hidden] { display: none; }
+.astro-pager-btn {
+  min-width: 2.1rem;
+  padding: 0.38rem 0.65rem;
+  font: inherit;
+  font-size: 0.82rem;
+  color: var(--md-default-fg-color);
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+.astro-pager-btn:hover:not(:disabled) { border-color: var(--md-primary-fg-color); }
+.astro-pager-btn.is-current {
+  color: var(--md-primary-fg-color);
+  border-color: var(--md-primary-fg-color);
+  font-weight: 500;
+}
+.astro-pager-btn:disabled { opacity: 0.45; cursor: default; }
+.astro-pager-gap { padding: 0 0.15rem; color: var(--md-default-fg-color--light); }
+.astro-pager-info { margin-left: 0.4rem; font-size: 0.76rem; color: var(--md-default-fg-color--light); }
 
 /* ============================================================
  * 天体列表（基线：移动——去卡片化的紧凑列表行）
