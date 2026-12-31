@@ -110,14 +110,19 @@ PHOTO_BG_DIR = FIELD_EN_FILE.parent.parent / "assets/backgrounds"
 BRIGHT_BG_DIR = FIELD_EN_FILE.parent.parent / "assets/bright"
 
 
-def card_photo_attrs(oid, cat, image_source):
-    """有整卡图产物时返回 (类名, --card-sky 内联样式)，否则空。"""
+def card_photo_attrs(oid, cat, image_source, hero=False):
+    """有整卡图产物时返回 (类名, --card-sky 内联样式)，否则空。
+
+    hero=True 时仅放行 NASA 星系扩图（弹窗已调好宽幅裁剪），cosmic-hanzi 的
+    亮星/黑洞 AI 卡图只用于总览卡片，避免弹窗影像署名与宽幅裁切失配。
+    """
     if (cat == "galaxy" and image_source == "nasa"
             and (PHOTO_BG_DIR / ("galaxy-%s.webp" % oid)).exists()):
         return (" astro-card--photo",
                 ' style="--card-sky:url(\'/assets/backgrounds/galaxy-%s.webp\')"' % oid)
-    if oid.startswith("hip_") and (BRIGHT_BG_DIR / ("%s.webp" % oid)).exists():
-        return (" astro-card--photo",
+    if (not hero and (oid.startswith("hip_") or cat == "black_hole")
+            and (BRIGHT_BG_DIR / ("%s.webp" % oid)).exists()):
+        return (" astro-card--photo astro-card--aiphoto",
                 ' style="--card-sky:url(\'/assets/bright/%s.webp\')"' % oid)
     return ("", "")
 
@@ -482,6 +487,7 @@ def _bright_card(o, dedup_ids):
     name_en = proper or (f"{bayer} {s.get('con') or ''}" if bayer else f"HIP {s['hip']}")
     cls = SC.class_of_bright(s)
     cls_zh, cls_en = SC.names(cls)
+    # 卡片只展示质量 + 直径两项；温度/光度等估算保留在弹窗内
     stats = []
     mass_s = fmt_mass(m_kg, "star", True)
     if mass_s:
@@ -489,11 +495,7 @@ def _bright_card(o, dedup_ids):
     diam_s = fmt_diameter(r_km, "star", True)
     if diam_s:
         stats.append(f'<span title="估算：斯特藩-玻尔兹曼反推">≈{diam_s}</span>')
-    temp_s = fmt_temp(t_c, "star", True)
-    if temp_s:
-        stats.append(f'<span title="估算：B−V 色指数换算">≈{temp_s}</span>')
-    if not stats:
-        stats.append(f'<span>{s.get("mag") if s.get("mag") is not None else "—"} 等</span>')
+    stats_html = f'        <div class="astro-card-stats">{"".join(stats)}</div>' if stats else ''
     photo_cls, photo_style = card_photo_attrs(s["id"], "star", "cosmic")
     L = [
         f'  <article class="astro-card astro-card--estimated{card_sky_class(s["id"], cls)}{photo_cls}"{photo_style} data-category="{cls}"'
@@ -511,7 +513,7 @@ def _bright_card(o, dedup_ids):
         f'<span class="est-flag" title="物理量均为估算值" data-en="est.">估算</span></div>',
         f'        <p class="astro-card-tagline" data-en="{html_escape(s.get("con") or "", quote=True)} · HIP {s["hip"]}">'
         f'{html_escape(con)}座 · HIP {s["hip"]}</p>',
-        f'        <div class="astro-card-stats">{"".join(stats)}</div>',
+        stats_html,
         '      </div>',
         f'      <span class="astro-badge {cls}" data-en="{html_escape(cls_en, quote=True)}">{cls_zh}</span>',
         '    </a>',
@@ -570,23 +572,8 @@ def build_index(data, bright=None, dedup_ids=None):
         ph, orb = o.get("physical") or {}, o.get("orbit") or {}
         m, r = ph.get("mass_kg"), ph.get("radius_km")
         cat = o["category"]
-        # 卡片用 compact 格式（只给主单位），避免辅单位把三行 stats 撑得过长
-        if cat in STAR_LIKE:
-            key_stat = fmt_lum(o.get("luminosity_w"), cat, True) or fmt_temp(ph.get("mean_temp_c"), cat, True)
-        elif cat == "galaxy":
-            key_stat = fmt_lum(o.get("luminosity_w"), cat, True) or fmt_diameter(r, cat, True)
-        elif cat == "black_hole":
-            key_stat = fmt_mass(m, cat, True)
-        elif cat in EXT_CATS:
-            key_stat = fmt_temp(ph.get("mean_temp_c"), cat, True) or fmt_diameter(r, cat, True)
-        else:
-            key_stat = fmt_temp(ph.get("mean_temp_c"), cat, True) or (
-                f"{ph['density_g_cm3']:g} g/cm³" if ph.get("density_g_cm3") else None)
-        # stats 去重：key_stat 回退到 fmt_diameter 时会与直径重复（如星云"300 光年"×2）
-        stats = []
-        for s in (fmt_mass(m, cat, True), fmt_diameter(r, cat, True), key_stat):
-            if s and s not in stats:
-                stats.append(s)
+        # 卡片只展示质量 + 直径两项，保证全站卡片高度一致；温度/光度/密度等详见弹窗
+        stats = [s for s in (fmt_mass(m, cat, True), fmt_diameter(r, cat, True)) if s]
         stats_html = "".join(f"<span>{s}</span>" for s in stats)
         cls = SC.class_of_object(o)
         cls_zh, cls_en = SC.names(cls)
@@ -641,14 +628,16 @@ def build_index(data, bright=None, dedup_ids=None):
 def sizecompare_payload(objs, bright=None, dedup_ids=None, img_prefix="../"):
     """天体对比页内嵌精简数据（含相对图片路径，供前端按真实比例绘制球体）。
 
-    精档 223 + 目录亮星 1539（去重 27）全部可参与对比。亮星的估算半径为
-    R☉ 单位、质量为 M☉ 单位，在此换算为 km / kg 与精档同口径；缺失的密度、
-    重力、逃逸速度留空（估算未覆盖），前端显示「—」而不是编造。
+    仅收录有半径（体积）数据的对象，避免新增天体缺少尺寸时在下拉列表里造成困扰。
+    亮星的估算半径为 R☉ 单位、质量为 M☉ 单位，在此换算为 km / kg 与精档同口径；
+    缺失的密度、重力、逃逸速度留空（估算未覆盖），前端显示「—」而不是编造。
     """
     rows = []
     dedup_ids = dedup_ids or set()
     for o in objs:
         ph, orb = o.get("physical") or {}, o.get("orbit") or {}
+        if ph.get("radius_km") is None:
+            continue
         img = o.get("image")
         r = o.get("rings")
         cls = SC.class_of_object(o)
@@ -693,6 +682,8 @@ def sizecompare_payload(objs, bright=None, dedup_ids=None, img_prefix="../"):
             temp_c = (est.get("temp_k") or {}).get("temp_c")
             if temp_c is None and t_k is not None:
                 temp_c = t_k - 273.15
+            if radius_km is None:
+                continue
             proper = s.get("proper") or ""
             bayer = s.get("bayer") or ""
             con = s.get("con_zh") or s.get("con") or ""
@@ -727,10 +718,11 @@ def sizecompare_payload(objs, bright=None, dedup_ids=None, img_prefix="../"):
 def build_compare(data, bright=None, dedup_ids=None):
     """docs/compare.md — 天体对比工具页：两个天体选择框 + 按真实直径比例绘制球体 +
     体积/质量等直观倍数数据。纯前端渲染（内嵌数据），无后台。
-    精档 223 + 目录亮星 1539（去重 27）全部可参与对比。"""
+    仅收录有体积（半径）数据的精档与目录亮星，缺失尺寸者不入对比库。"""
     objs = data["objects"]
     dedup_ids = dedup_ids or set()
-    n = len(objs) + ((len(bright["stars"]) - len(dedup_ids)) if bright else 0)
+    payload = sizecompare_payload(objs, bright, dedup_ids)
+    n = len(json.loads(payload)["rows"])
     L = []
     L.append("---")
     L.append('description: "选择任意两个天体，按真实直径比例直观对比大小、体积与质量，支持一键交换与分享链接。"')
@@ -741,10 +733,10 @@ def build_compare(data, bright=None, dedup_ids=None):
     en_intro = (f"Pick any two objects (filterable by type); below, spheres are drawn to true diameter scale, "
                f"listing intuitive multiples of volume, mass and other key data. When sizes differ vastly, "
                f"the smaller one is scaled to a dot (with actual ratio noted), avoiding distortion; "
-               f"all {n} catalogued objects can be compared.")
+               f"all {n} objects with known size can be compared.")
     zh_intro = (f"选择任意两个天体（可按类型筛选），下方会按<strong>真实直径比例</strong>绘制它们的球体，"
                f"并列出体积、质量等关键数据的直观倍数。尺寸悬殊时较小的一方会按比例缩为<strong>一个点</strong>"
-               f"（附实际倍数说明），不再失真放大；本站收录的 {n} 个天体均可参与对比。"
+               f"（附实际倍数说明），不再失真放大；已有体积数据的 {n} 个天体均可参与对比。"
                f"标有「估算」的恒星，其半径 / 质量 / 温度由光谱型与光度推算，非直接测量。")
     en_intro += " Parameters marked 'est.' are inferred from spectral type and luminosity, not measured."
     L.append(f'<p data-en="{en_intro}">{zh_intro}</p>')
@@ -775,7 +767,6 @@ def build_compare(data, bright=None, dedup_ids=None):
     L.append("")
     L.append('<p class="sizecmp-share" id="sizecmp-share"></p>')
     L.append("")
-    payload = sizecompare_payload(objs, bright, dedup_ids)
     L.append(f'<script type="application/json" id="astro-sizecompare-data">{payload}</script>')
     L.append("")
     return "\n".join(L)
@@ -867,7 +858,7 @@ def build_object(root, o, by_id, order, registry=None):
     L.append("---")
     L.append("")
     sky_cls = card_sky_class(o["id"], cat)
-    photo_cls, photo_style = card_photo_attrs(o["id"], cat, o.get("image_source"))
+    photo_cls, photo_style = card_photo_attrs(o["id"], cat, o.get("image_source"), hero=True)
     L.append(f'<div class="obj-hero{sky_cls}{photo_cls}"{photo_style}>')
     L.append(f'  {img_block(o, "../../", show_credit=True)}')
     L.append('  <div class="obj-hero-info">')
@@ -1373,7 +1364,7 @@ def build_csv(objs):
 
 # ---- 纯静态站点外壳（替代 MkDocs Material） ----
 SITE_URL = "https://astro-blog-eqt.pages.dev/"
-ASSET_VERSION = "5.3"
+ASSET_VERSION = "5.4"
 SITE_TITLE = "天体数据库"
 
 PAGE_TEMPLATE = """<!doctype html>

@@ -749,11 +749,13 @@ html[data-theme="dark"] .md-footer-meta {
   .astro-pick { flex: 0 1 15rem; }
   .astro-pick-label { font-size: 0.8rem; }
   .astro-select { font-size: 0.9rem; padding: 0.5rem 0.7rem; }
-  /* 恢复双列横卡（图左文右）：完整还原历史平板视觉 */
+  /* 平板双列竖卡：与桌面同一套卡型，固定高度、文字沉底、徽章右上不压名字 */
   .astro-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
   .astro-card {
     position: relative;
-    display: flex;
+    display: block;
+    height: 340px;
+    box-sizing: border-box;
     border: 1px solid var(--md-default-fg-color--lightest);
     background: var(--md-default-bg-color);
     border-radius: 0.9rem;
@@ -762,8 +764,10 @@ html[data-theme="dark"] .md-footer-meta {
   .astro-card + .astro-card { border-top: 1px solid var(--md-default-fg-color--lightest); }
   .astro-card-link {
     display: flex;
+    flex-direction: column;
     flex: 1;
     min-width: 0;
+    height: 100%;
     align-items: stretch;
     gap: 0;
     padding: 0;
@@ -772,11 +776,11 @@ html[data-theme="dark"] .md-footer-meta {
   }
   .astro-card-link:active { background: transparent; }
   .astro-img {
-    flex: 0 0 118px;
-    width: 118px;
-    height: auto;
-    min-height: 128px;
-    padding: 0.5rem;
+    flex: 0 0 165px;
+    width: auto;
+    height: 165px;
+    min-height: 0;
+    padding: 0;
     border-radius: 0;
     background: transparent;
   }
@@ -787,12 +791,12 @@ html[data-theme="dark"] .md-footer-meta {
     filter: drop-shadow(0 2px 6px color-mix(in srgb, var(--md-default-fg-color) 18%, transparent));
   }
   .astro-img-fallback span { width: 84px; height: 84px; font-size: 1.8rem; }
-  .astro-card-body { flex: 1; min-width: 0; padding: 0.7rem 0.85rem 0.8rem; }
-  .astro-card-title { font-size: 1rem; }
-  .astro-card-tagline { font-size: 0.78rem; -webkit-line-clamp: 2; margin: 0.25rem 0 0.45rem; }
+  .astro-card-body { flex: 0 0 auto; min-width: 0; margin-top: auto; padding: 0.7rem 0.85rem 0.8rem; }
+  .astro-card-title { font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .astro-card-tagline { font-size: 0.78rem; -webkit-line-clamp: 1; margin: 0.25rem 0 0.45rem; }
   .astro-card-stats { font-size: 0.72rem; gap: 0.28rem 0.45rem; }
   .astro-card-stats span { padding: 0.1rem 0.42rem; }
-  /* 徽章恢复卡角绝对定位 */
+  /* 徽章恢复卡角绝对定位（标题在底部，绝不重叠） */
   .astro-badge {
     position: absolute;
     top: 0.5rem;
@@ -887,22 +891,23 @@ html[data-theme="dark"] .md-footer-meta {
   .astro-toolbar { padding: 0.85rem 1rem; }
   .astro-count { margin: 0.3rem 0 1rem; }
   .astro-grid { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; }
-  /* 桌面竖卡：图上文下 */
-  .astro-card { display: block; }
-  .astro-card-link { display: block; }
+  /* 桌面竖卡：图上文下；固定卡片高度，文字沉底，保证全站等高等宽且不与右上徽章重叠 */
+  .astro-card { display: block; height: 340px; box-sizing: border-box; }
+  .astro-card-link { display: flex; flex-direction: column; height: 100%; }
   .astro-img {
     display: flex;
+    flex: 0 0 165px;
     width: auto;
-    flex: none;
-    height: 150px;
+    height: 165px;
     min-height: 0;
     padding: 0;
   }
   .astro-img img { height: 108px; }
   .astro-img-fallback span { width: 92px; height: 92px; font-size: 2rem; }
-  .astro-card-body { padding: 0.7rem 0.95rem 0.95rem; }
-  .astro-card-title { font-size: 1.05rem; }
-  .astro-card-tagline { font-size: 0.8rem; margin: 0.3rem 0 0.55rem; }
+  .astro-card-body { flex: 0 0 auto; margin-top: auto; padding: 0.7rem 0.95rem 0.95rem; }
+  .astro-card-title { font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .astro-card--estimated .astro-card-title > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .astro-card-tagline { font-size: 0.8rem; margin: 0.3rem 0 0.55rem; -webkit-line-clamp: 1; }
   .astro-card-stats { font-size: 0.74rem; gap: 0.3rem 0.6rem; }
   .astro-card-stats span { padding: 0.12rem 0.45rem; }
   .astro-badge { top: 0.6rem; right: 0.6rem; font-size: 0.7rem; padding: 0.14rem 0.55rem; }
@@ -1257,11 +1262,11 @@ html[data-lang="en"] .obj-hero h1 small { opacity: 0.65; }
     rgba(5, 8, 24, 0.70) 56%,
     rgba(5, 8, 24, 0.94) 100%);
 }
-/* 亮星 AI 卡图（cosmic-hanzi）：保留原色调、隐藏光谱色小模板占位框；
-   3:4 卡图 cover 到横卡会裁掉上下约一半，垂直 48% 使恒星主体落在卡片上方 */
-.astro-card--estimated.astro-card--photo { --sky-cat-filter: saturate(1); --sky-bg-filter: saturate(1); }
-.astro-card--estimated.astro-card--photo::before { background-position: center 48%; }
-.astro-card--estimated.astro-card--photo .astro-img { display: none; }
+/* cosmic-hanzi AI 卡图（亮星 + 黑洞）：保留原色调、隐藏重复小缩略图；
+   3:4 卡图 cover 到竖卡时垂直 48% 使天体主体落在卡片上方 */
+.astro-card--aiphoto { --sky-cat-filter: saturate(1); --sky-bg-filter: saturate(1); }
+.astro-card--aiphoto::before { background-position: center 48%; }
+.astro-card--aiphoto .astro-img { display: none; }
 .astro-card--sky .astro-card-link,
 .astro-card--photo .astro-card-link {
   position: relative;
