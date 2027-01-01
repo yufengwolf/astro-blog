@@ -1,15 +1,16 @@
-"""star_classes.py — 统一恒星细分分类（天文学「颜色 + 演化阶段」口径）。
+"""star_classes.py — 统一恒星分类（一维「演化阶段」口径，2027-01-01 用户定案）。
 
-背景：HYG 亮星此前用数据源标签 `bright_star`（亮星）当分类，既非天文学
-分类，也把 1512 颗恒星压成一个没信息量的桶。本模块把精档（astro.json 的
-subtype 文本）与目录亮星（catalog-bright.json 的 spect 光谱型 + 光度级）
-映射到同一套细分 key，供总览分类下拉 / 卡片 badge / 详情页 / 对比页共用。
+背景：此前按「颜色 × 演化阶段」切了 20 个桶（橙巨星 / 白巨星 / 红矮星…），
+HYG 光谱型精度撑不起二维细分，且造成颜色错标、维度交叉（变星混入演化阶段）。
+现收成一维：主序星 / 亚巨星 / 巨星 / 超巨星 / 白矮星 / 中子星 / 沃尔夫-拉叶星 /
+高光度蓝变星 / 变星 / 恒星（兜底）；颜色只作展示副标（color_zh），不进筛选键。
 
 设计原则：
-- 只有恒星（category=star）才细分；聚星系统（star_system）保留原大类，
-  因为「双星/三合星」描述的是系统结构，不是单星演化阶段。
+- 只有恒星（category=star）才细分；聚星系统（star_system）保留原大类。
 - 非恒星（行星/星系/星云…）原样返回其 category。
-- 每个 key 都有 zh/en 双语名和一组配色，避免 i18n / CSS 漂移。
+- 光谱型没写光度级时，用推算半径（estimate.radius_sun）定阶段：
+  R < 3 R☉ → 主序；3–8 → 亚巨星；8–60 → 巨星；≥60 → 超巨星；
+  无推算半径才回退主序星（HYG 仅个位数）。
 - 映射是纯函数、无副作用，可安全在 gen_pages.py 内重复调用。
 """
 
@@ -18,145 +19,166 @@ from __future__ import annotations
 import re
 
 # ---- 分类词表：key -> (中文, 英文, badge 颜色 RGBA) ----
-# 颜色语义：蓝=高温、白=中高温、黄=太阳型、橙/红=低温；矮/巨/超巨按阶段加深。
+# 一维演化阶段：主序 / 亚巨 / 巨 / 超巨 / 白矮 / 中子星 / WR / LBV / 变星 / 兜底
 STAR_CLASSES: dict[str, tuple[str, str, str]] = {
-    "blue_main_sequence": ("蓝色主序星", "Blue main-sequence star", "rgba(74, 144, 217, 0.88)"),
-    "white_main_sequence": ("白色主序星", "White main-sequence star", "rgba(196, 214, 232, 0.9)"),
-    "yellow_dwarf":        ("黄矮星", "Yellow dwarf", "rgba(232, 201, 75, 0.9)"),
-    "orange_dwarf":        ("橙矮星", "Orange dwarf", "rgba(224, 140, 60, 0.9)"),
-    "red_dwarf":           ("红矮星", "Red dwarf", "rgba(200, 74, 74, 0.9)"),
-    "blue_giant":          ("蓝巨星", "Blue giant", "rgba(56, 108, 200, 0.92)"),
-    "white_giant":         ("白巨星", "White giant", "rgba(168, 190, 212, 0.92)"),
-    "yellow_giant":        ("黄巨星", "Yellow giant", "rgba(214, 168, 48, 0.92)"),
-    "orange_giant":        ("橙巨星", "Orange giant", "rgba(206, 112, 44, 0.92)"),
-    "red_giant":           ("红巨星", "Red giant", "rgba(178, 56, 56, 0.92)"),
-    "blue_supergiant":     ("蓝超巨星", "Blue supergiant", "rgba(38, 78, 180, 0.95)"),
-    "yellow_supergiant":   ("黄超巨星", "Yellow supergiant", "rgba(190, 142, 32, 0.95)"),
-    "red_supergiant":      ("红超巨星", "Red supergiant", "rgba(150, 38, 38, 0.95)"),
-    "subgiant":            ("亚巨星", "Subgiant", "rgba(162, 122, 184, 0.9)"),
-    "white_dwarf":         ("白矮星", "White dwarf", "rgba(223, 232, 255, 0.95)"),
-    "neutron_star":        ("中子星", "Neutron star", "rgba(122, 122, 184, 0.95)"),
-    "wolf_rayet":          ("沃尔夫-拉叶星", "Wolf-Rayet star", "rgba(150, 84, 190, 0.92)"),
+    "main_sequence": ("主序星", "Main-sequence star", "rgba(74, 144, 217, 0.88)"),
+    "subgiant":      ("亚巨星", "Subgiant", "rgba(162, 122, 184, 0.9)"),
+    "giant":         ("巨星", "Giant star", "rgba(206, 112, 44, 0.92)"),
+    "supergiant":    ("超巨星", "Supergiant", "rgba(150, 38, 38, 0.95)"),
+    "white_dwarf":   ("白矮星", "White dwarf", "rgba(223, 232, 255, 0.95)"),
+    "neutron_star":  ("中子星", "Neutron star", "rgba(122, 122, 184, 0.95)"),
+    "wolf_rayet":    ("沃尔夫-拉叶星", "Wolf-Rayet star", "rgba(150, 84, 190, 0.92)"),
     "luminous_blue_variable": ("高光度蓝变星", "Luminous blue variable", "rgba(74, 122, 210, 0.95)"),
-    "variable_star":       ("变星", "Variable star", "rgba(176, 106, 168, 0.9)"),
-    "star":                ("恒星", "Star", "rgba(224, 108, 0, 0.88)"),
+    "variable_star": ("变星", "Variable star", "rgba(176, 106, 168, 0.9)"),
+    "star":          ("恒星", "Star", "rgba(224, 108, 0, 0.88)"),
 }
 
-# 精档 subtype 文本 → 细分 key。顺序即优先级（先匹配到的胜出）：
-# 致密、特殊星优先；「红巨星（M7IIIe 变星）」这类含「变星」字样的必须先判颜色阶段。
+# 精档 subtype 文本 → 一维 key。顺序即优先级：致密/特殊星最先，超巨星先于巨星，
+# 亚巨星先于巨星；「红巨星（M7IIIe 变星）」归巨星（变星维度不再参与分类）。
 _SUBTYPE_RULES: list[tuple[tuple[str, ...], str]] = [
     (("白矮星", "dwarf nova", "da2", "da4"), "white_dwarf"),
-    (("中子星", "脉冲星", "磁星", "sgr", "pulsar"), "neutron_star"),
-    (("沃尔夫", "wol", "wc", "wn"), "wolf_rayet"),
+    (("中子星", "脉冲星", "磁星", "pulsar"), "neutron_star"),
+    (("沃尔夫", "wc", "wn"), "wolf_rayet"),
     (("高光度蓝变星", "lbv"), "luminous_blue_variable"),
-    (("红特超巨星", "红超巨星", "橙黄特超巨星", "蓝白超巨星", "蓝超巨星",
-      "黄白超巨星", "黄超巨星", "蓝白亮巨星"), "red_supergiant"),  # 细分见下方覆写
-    (("红矮星", "dm1", "dm"), "red_dwarf"),
-    (("黄矮星",), "yellow_dwarf"),
-    (("橙矮星", "橙黄矮星"), "orange_dwarf"),
-    (("蓝白主序星", "白主序星", "a 型主序星", "a型主序星", "a7v", "a9"), "white_main_sequence"),
-    (("蓝超巨星", "蓝白超巨星", "蓝白亮巨星"), "blue_supergiant"),
-    (("黄白超巨星", "黄超巨星"), "yellow_supergiant"),
-    (("红巨星",), "red_giant"),
-    (("橙巨星",), "orange_giant"),
-    (("黄巨星",), "yellow_giant"),
-    (("蓝白巨星", "蓝巨星", "白巨星"), "blue_giant"),
-    (("黄次巨星", "亚巨星", "蓝白亚巨星"), "subgiant"),
+    (("特超巨星", "超巨星"), "supergiant"),
+    (("亚巨星", "次巨星"), "subgiant"),
+    (("巨星",), "giant"),
+    (("主序星", "矮星", "金属线星"), "main_sequence"),
     (("食双星", "食变星", "耀星", "变星", "by dra"), "variable_star"),
-    (("主序星",), "star"),
 ]
 
-# 上面把超巨星聚成一条是为了处理优先级，这里按颜色再做一次精确覆写。
-_SUPG_RULES: list[tuple[tuple[str, ...], str]] = [
-    (("红特超巨星", "橙黄特超巨星", "红超巨星"), "red_supergiant"),
-    (("黄白超巨星", "黄超巨星"), "yellow_supergiant"),
-    (("蓝白超巨星", "蓝超巨星", "蓝白亮巨星"), "blue_supergiant"),
-]
+# 光谱首字母 → 颜色族（仅用于展示副标，不参与分类）
+_SPECTRAL_FAMILY = {"O", "B", "A", "F", "G", "K", "M", "C", "S", "N", "R"}
 
-# 光谱型首字母 -> 颜色族
-_SPECTRAL_FAMILY = {
-    "O": "blue", "B": "blue", "WR": "wolf_rayet", "W": "wolf_rayet",
-    "A": "white", "F": "white", "G": "yellow", "K": "orange", "M": "red",
-    "D": "white_dwarf", "DA": "white_dwarf", "DB": "white_dwarf",
+_SPECTRAL_COLOR_ZH = {
+    "O": "蓝色", "B": "蓝白色", "A": "白色", "F": "黄白色",
+    "G": "黄色", "K": "橙色", "M": "红色",
+    "C": "红色", "S": "红色", "N": "红色", "R": "红色",
+}
+_SPECTRAL_COLOR_EN = {
+    "O": "blue", "B": "blue-white", "A": "white", "F": "yellow-white",
+    "G": "yellow", "K": "orange", "M": "red",
     "C": "red", "S": "red", "N": "red", "R": "red",
 }
 
-_FAMILY_DWARF = {
-    "blue": "blue_main_sequence", "white": "white_main_sequence",
-    "yellow": "yellow_dwarf", "orange": "orange_dwarf", "red": "red_dwarf",
+
+def _color_letter(spect: str) -> str:
+    sp = (spect or "").strip().upper()
+    if not sp:
+        return ""
+    if sp.startswith("W"):
+        return "B"
+    if re.match(r"^D[ABQZOCX]", sp):
+        return "B"
+    m = re.match(r"^D?([OBAFGKMCSNR])", sp)
+    return m.group(1) if m else ""
+
+# MK 光度级：Ia/Ib/Iab → 超巨星（II 亮巨星并入巨星，III 巨星，IV 亚巨星，V 主序）
+_LUM_TO_STAGE = {
+    "IAB": "supergiant", "IA": "supergiant", "IB": "supergiant",
+    "II": "giant", "III": "giant", "IV": "subgiant", "V": "main_sequence",
 }
-_FAMILY_GIANT = {
-    "blue": "blue_giant", "white": "white_giant",
-    "yellow": "yellow_giant", "orange": "orange_giant", "red": "red_giant",
-}
-_FAMILY_SUPER = {
-    "blue": "blue_supergiant", "white": "yellow_supergiant",
-    "yellow": "yellow_supergiant", "orange": "red_supergiant", "red": "red_supergiant",
-}
+# 光谱串里识别光度级（长的先匹配；"III" 不能被 "II" 抢先、"IV" 不能被 "I" 抢先）
+_LUM_RE = re.compile(r"(IAB|IA|IB|III|II|IV|V)")
+# 没有光度级时的推算半径阈值（R☉），由 HYG 显式标了光度级的样本校准：
+# V 中位 2.4 / IV 中位 3.3 / III 中位 14.6 / Ia–II 中位 27–47。
+_R_MAIN_MAX = 3.0
+_R_SUBGIANT_MAX = 8.0
+_R_GIANT_MAX = 60.0
+
+
+def color_zh(spect: str) -> str:
+    """光谱型 → 颜色中文名（展示副标用，如「白色」「橙色」；未知返回空串）。"""
+    return _SPECTRAL_COLOR_ZH.get(_color_letter(spect), "")
+
+
+def color_zh_en(spect: str) -> str:
+    """光谱型 → 颜色英文名（data-en 用）。"""
+    return _SPECTRAL_COLOR_EN.get(_color_letter(spect), "")
+
+
+def _stage_by_radius(r_sun: float | None) -> str:
+    """无光度级时按推算半径定阶段；无推算值回退主序星。"""
+    if r_sun is None:
+        return "main_sequence"
+    if r_sun < _R_MAIN_MAX:
+        return "main_sequence"
+    if r_sun < _R_SUBGIANT_MAX:
+        return "subgiant"
+    if r_sun < _R_GIANT_MAX:
+        return "giant"
+    return "supergiant"
 
 
 def class_of_object(o: dict) -> str:
-    """精档天体 -> 细分 key（非恒星原样返回 category）。"""
+    """精档天体 -> 一维 key（非恒星原样返回 category）。"""
     cat = o.get("category", "star")
     if cat != "star":
         return cat
     sub = (o.get("subtype") or "").lower()
     if not sub:
-        # 无 subtype 时退回光谱型解析（如只有 spectral_type 的对象）
         sp = (o.get("spectral_type") or "").strip().upper()
         return class_of_spectral(sp) if sp else "star"
     for kws, key in _SUBTYPE_RULES:
         if any(kw in sub for kw in kws):
-            if key == "red_supergiant":  # 超巨星按颜色精确覆写
-                for skws, skey in _SUPG_RULES:
-                    if any(kw in sub for kw in skws):
-                        return skey
             return key
+    # subtype 里只有英文光谱码（如 dM1e）：按光谱型解析兜底
+    if re.search(r"[OBAFGKM]\d", sub.upper()):
+        return class_of_spectral(sub.upper())
     return "star"
 
 
-def class_of_spectral(spect: str) -> str:
-    """HYG 光谱型字符串 -> 细分 key。
+def class_of_spectral(spect: str, radius_sun: float | None = None) -> str:
+    """HYG 光谱型字符串 -> 一维 key。
 
-    支持 'G2V' / 'M1.5III' / 'B8Ia' / 'F5IV-V' / 'WC' / 'A0m...' 等写法。
-    光度级取第一个出现的罗马数字串；没有光度级的化学特殊星（Am/Ap）按
-    主序星处理（它们是 A 型主序星的光谱异常子类）。
+    支持 'G2V' / 'M1.5III' / 'B8Ia' / 'F5IV-V' / 'WC' / 'A4:p' 等写法。
+    有光度级按 MK 光度级：Ia/Ib/Iab → 超巨星，II/III → 巨星，IV → 亚巨星，V → 主序。
+    没有光度级时用推算半径定阶段（见 _stage_by_radius），避免把巨星误当主序星。
     """
     sp = (spect or "").strip().upper()
     if not sp:
         return "star"
+    # 白矮星光谱型 D A/B/Q/Z/O/C/X…（DA2、DB4 等）
+    if re.match(r"^D[ABQZOCX]", sp):
+        return "white_dwarf"
+    # dM1e 这类红矮星常被写成 DM1E，去掉前导 D 再按 M 型解析
+    if re.match(r"^DM\d", sp):
+        sp = sp[1:]
     m = re.match(r"^([A-Z]{1,2})", sp)
     if not m:
         return "star"
     letter = m.group(1)
-    if letter in ("WC", "WN", "WR"):
+    if letter in ("WC", "WN", "WR") or re.match(r"^W[CNOR]", sp):
         return "wolf_rayet"
-    if letter in ("DA", "DB", "DQ", "DZ"):
-        return "white_dwarf"
-    family = _SPECTRAL_FAMILY.get(letter)
-    if family is None:
-        # 单字母兜底（个别罕见光谱型）
-        family = _SPECTRAL_FAMILY.get(letter[:1], "white")
-    if family == "wolf_rayet":
-        return "wolf_rayet"
-    if family == "white_dwarf":
-        return "white_dwarf"
-    # 光度级：I/II 超巨、III 巨、IV 亚巨、V 主序；复合如 IV-V / Iab 取首个
-    lum = re.search(r"(IV|I+|V)", sp[1:])
-    lvl = lum.group(1) if lum else "V"
-    # III / IV 都以 I 开头，必须排在 I/II 之前，否则巨星与亚巨星会被超巨星吞掉
-    if lvl == "III":
-        return _FAMILY_GIANT.get(family, "star")
-    if lvl == "IV":
-        return "subgiant"
-    if lvl.startswith("I"):   # I / II / Ia / Ib / Iab 等亮巨星与超巨星
-        return _FAMILY_SUPER.get(family, "star")
-    return _FAMILY_DWARF.get(family, "star")
+    tail = sp[m.end():]
+    lum = _LUM_RE.search(tail)
+    if lum:
+        return _LUM_TO_STAGE.get(lum.group(1), "main_sequence")
+    if letter[:1] not in _SPECTRAL_FAMILY:
+        return "star"
+    return _stage_by_radius(radius_sun)
+
+
+def has_luminosity_class(spect: str) -> bool:
+    """光谱型是否写明了 MK 光度级（III/IV/V/Ia…）。"""
+    sp = (spect or "").strip().upper()
+    if not sp:
+        return False
+    m = re.match(r"^([A-Z]{1,2})", sp)
+    if not m:
+        return False
+    return bool(_LUM_RE.search(sp[m.end():]))
+
+
+def _estimate_value(s: dict, key: str):
+    e = (s.get("estimate") or {}).get(key) or {}
+    v = e.get("value")
+    return v if isinstance(v, (int, float)) else None
 
 
 def class_of_bright(s: dict) -> str:
-    """目录亮星 -> 细分 key。"""
-    return class_of_spectral(s.get("spect") or "")
+    """目录星（亮星 / HYG 全表） -> 一维 key。"""
+    return class_of_spectral(s.get("spect") or "", _estimate_value(s, "radius_sun"))
 
 
 def zh(key: str, fallback: str = "天体") -> str:
@@ -172,7 +194,7 @@ def color(key: str, fallback: str = "rgba(136,136,136,0.85)") -> str:
 
 
 def names(key: str) -> tuple[str, str]:
-    """任意分类 key（细分或大类）-> (中文, 英文)。大类回落到通用名表。"""
+    """任意分类 key（演化阶段或大类）-> (中文, 英文)。大类回落到通用名表。"""
     if key in STAR_CLASSES:
         return STAR_CLASSES[key][0], STAR_CLASSES[key][1]
     return _GENERAL_NAMES.get(key, (key, key))

@@ -53,14 +53,9 @@
     cluster: ["#d9a5ff", "#6a3a8a"],
     structure: ["#7fd4ff", "#2a6a8a"],
     comet: ["#7fe0d0", "#1f7a6a"],
-    // 恒星细分（颜色 + 演化阶段）：与 scripts/star_classes.py 同口径
-    blue_main_sequence: ["#4a90d9", "#2b5f9e"], white_main_sequence: ["#c4d6e8", "#8a9db0"],
-    yellow_dwarf: ["#e8c94b", "#b89020"], orange_dwarf: ["#e08c3c", "#a85c18"],
-    red_dwarf: ["#c84a4a", "#8a2828"], blue_giant: ["#386cc8", "#1f428a"],
-    white_giant: ["#a8bed4", "#708a9e"], yellow_giant: ["#d6a830", "#966c10"],
-    orange_giant: ["#ce702c", "#944818"], red_giant: ["#b23838", "#7a1f1f"],
-    blue_supergiant: ["#264eb4", "#142c78"], yellow_supergiant: ["#be8e20", "#825c08"],
-    red_supergiant: ["#962626", "#5e1414"], subgiant: ["#a27ab8", "#6e4a82"],
+    // 恒星一维分类（演化阶段）：与 scripts/star_classes.py 同口径
+    main_sequence: ["#4a90d9", "#2b5f9e"], subgiant: ["#a27ab8", "#6e4a82"],
+    giant: ["#ce702c", "#944818"], supergiant: ["#962626", "#5e1414"],
     white_dwarf: ["#dfe8ff", "#9aa8cc"], neutron_star: ["#7a7ab8", "#3a3a6a"],
     wolf_rayet: ["#9654be", "#5e2e82"], luminous_blue_variable: ["#4a7ad2", "#284690"],
     variable_star: ["#b06aa8", "#744070"]

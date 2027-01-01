@@ -65,7 +65,7 @@ def fen(oid, field):
     return (FIELD_EN.get("objects", {}).get(oid) or {}).get(field)
 
 # 页面版本戳：每次数据/贴图/页面布局批量更新时递增，用于访客（和自己）判断浏览器是否缓存了旧版
-VERSION = "2.11"
+VERSION = "2.12"
 # 首页每页卡片数：首屏只预渲染第一页，其余由 cards.json 索引 + 分片按需注入 DOM
 PAGE_SIZE = 48
 CARD_CHUNK_SIZE = 300
@@ -1462,14 +1462,30 @@ def build_catalog_object(s, meta):
     if est.get("mass_unavailable"):
         est_rows.append(("质量（推算）", "—"))
         est_notes.append(f'<li><b>质量</b>：{est["mass_unavailable"].get("reason")}</li>')
-    # 分类依据：从光谱型（颜色 + 光度级）推出细分类型，与总览徽章同口径
+    # 分类依据：光谱型 -> 一维演化阶段；颜色只作副标（不进筛选键）
     cls_zh, cls_en = SC.names(cls)
     spec = s.get("spect") or "—"
+    col_zh = SC.color_zh(str(spec))
+    col_part = f"，颜色：{col_zh}" if col_zh else ""
+    col_part_en = f", colour: {SC.color_zh_en(str(spec))}" if col_zh else ""
+    if cls in ("main_sequence", "subgiant", "giant", "supergiant"):
+        if SC.has_luminosity_class(str(spec)):
+            stage_basis_zh, stage_basis_en = "按 MK 光度级判定", "luminosity class from MK classification"
+        elif est.get("radius_sun"):
+            rsun = (est.get("radius_sun") or {}).get("value")
+            stage_basis_zh = f"光谱型未标光度级，按推算半径 ≈{rsun:g} R☉ 判定"
+            stage_basis_en = (f"no luminosity class in spectral type; inferred from estimated radius "
+                              f"≈{rsun:g} R☉")
+        else:
+            stage_basis_zh, stage_basis_en = "光谱型未标光度级且缺推算半径，回退主序星", \
+                "no luminosity class and no estimated radius; fallback to main sequence"
+    else:
+        stage_basis_zh, stage_basis_en = "按光谱型 / 特殊类别判定", "spectral type / special class"
     est_notes.insert(0,
         f'<li data-en="Type: spectral type {html_escape(str(spec), quote=True)} &rarr; {html_escape(cls_en, quote=True)}'
-        f' (MK spectral classification: colour + luminosity class)">'
-        f'<b>类型</b>：光谱型 {html_escape(str(spec))} → {cls_zh}'
-        f'（按光谱颜色 + 光度级归类，依据 MK 光谱分类）</li>')
+        f'{html_escape(col_part_en, quote=True)} ({html_escape(stage_basis_en, quote=True)})">'
+        f'<b>类型</b>：光谱型 {html_escape(str(spec))} → {cls_zh}{col_part}'
+        f'（{stage_basis_zh}）</li>')
     if est_rows:
         est_en = {"热光度（推算）": "Bolometric luminosity (estimated)",
                   "质量（推算）": "Mass (estimated)", "直径（推算）": "Diameter (estimated)",
@@ -1530,7 +1546,7 @@ def build_csv(objs):
 
 # ---- 纯静态站点外壳（替代 MkDocs Material） ----
 SITE_URL = "https://astro-blog-eqt.pages.dev/"
-ASSET_VERSION = "5.9"
+ASSET_VERSION = "6.0"
 SITE_TITLE = "天体数据库"
 
 PAGE_TEMPLATE = """<!doctype html>
