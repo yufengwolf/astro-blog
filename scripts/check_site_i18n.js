@@ -322,5 +322,16 @@ if (fs.existsSync(cmp)) {
   ok(false, '对比页构建产物存在');
 }
 
+// ---------------------------------------------------------------- 恒星 AI 素材池
+console.log('--- AI 素材池 ---');
+const aiDisks = fs.readdirSync('site/assets/catalog/ai').filter(f => f.endsWith('.webp'));
+const starBgs = fs.readdirSync('site/assets/backgrounds').filter(f => /^sky-star(-[b-p])?\.webp$/.test(f));
+ok(aiDisks.length === 27, '27 张豆包 AI 星体圆盘', aiDisks.length);
+ok(starBgs.length === 16, '16 张豆包 AI 星空背景', starBgs.length);
+const chunkHtml = fs.readdirSync('site/data').filter(f => /^cards-chunk-\d+\.json$/.test(f))
+  .map(f => fs.readFileSync('site/data/' + f, 'utf8')).join('');
+ok(!/assets\/catalog\/(blue|white|yellow_white|yellow|orange|red_giant|red_dwarf|white_dwarf|neutron)\.webp/.test(chunkHtml),
+   '全站卡片星体图已切换为 AI 圆盘池');
+
 console.log(fail.length ? `\nFAILED: ${fail.length}\n - ${fail.join('\n - ')}` : '\nALL PASS');
 process.exit(fail.length ? 1 : 0);

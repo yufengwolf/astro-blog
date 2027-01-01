@@ -65,7 +65,7 @@ def fen(oid, field):
     return (FIELD_EN.get("objects", {}).get(oid) or {}).get(field)
 
 # 页面版本戳：每次数据/贴图/页面布局批量更新时递增，用于访客（和自己）判断浏览器是否缓存了旧版
-VERSION = "2.17"
+VERSION = "2.18"
 # 首页每页卡片数：首屏只预渲染第一页，其余由 cards.json 索引 + 分片按需注入 DOM
 PAGE_SIZE = 48
 CARD_CHUNK_SIZE = 300
@@ -258,11 +258,12 @@ EXT_CATS = {"nebula", "galaxy", "cluster", "structure"}
 SKY_EXCLUDE_CATS = EXT_CATS | {"asteroid", "comet"}
 SKY_GROUP_BY_CAT = {"planet": "planet", "moon": "moon", "dwarf_planet": "dwarf",
                     "black_hole": "blackhole", "star_system": "system"}
-SKY_BG_COUNT = 3
+SKY_BG_COUNT = 16
 SKY_FIXED_BG = {"sun": 1}        # 太阳沿用已调好的 sun-sky-03
 # ---- 整卡图片铺底：NASA 星系扩图 + cosmic-hanzi 亮星 AI 卡图 ----
 PHOTO_BG_DIR = FIELD_EN_FILE.parent.parent / "assets/backgrounds"
 BRIGHT_BG_DIR = FIELD_EN_FILE.parent.parent / "assets/bright"
+AI_STAR_DIR = FIELD_EN_FILE.parent.parent / "assets/catalog/ai"
 
 
 def card_photo_attrs(oid, cat, image_source, hero=False):
@@ -282,7 +283,7 @@ def card_photo_attrs(oid, cat, image_source, hero=False):
     if (PHOTO_BG_DIR / ("deepsky-%s.webp" % oid)).exists():
         return (" astro-card--photo astro-card--deepsky",
                 ' style="--card-sky:url(\'/assets/backgrounds/deepsky-%s.webp\')"' % oid)
-    if (not hero and oid.startswith("hip_")
+    if (not hero and (oid.startswith("hip_") or cat in ("star", "star_system"))
             and (BRIGHT_BG_DIR / ("%s.webp" % oid)).exists()):
         return (" astro-card--photo astro-card--aiphoto",
                 ' style="--card-sky:url(\'/assets/bright/%s.webp\')"' % oid)
@@ -291,6 +292,23 @@ def card_photo_attrs(oid, cat, image_source, hero=False):
         return (" astro-card--photo astro-card--aiphoto",
                 ' style="--card-sky:url(\'/assets/bright/%s.webp\')"' % oid)
     return ("", "")
+
+
+def ai_star_tex(oid, tex, mag=None):
+    """按亮度档 + id 稳定哈希从 27 张豆包 AI 星体圆盘池中取图。
+
+    未生成时回退旧 9 类共享模板，保证构建在素材缺失时仍可完成。
+    """
+    tex = tex or "white"
+    try:
+        mag = float(mag)
+    except (TypeError, ValueError):
+        mag = 5.0
+    tier = 0 if mag < 4.5 else (1 if mag < 5.5 else 2)
+    h = hashlib.blake2b(str(oid).encode("utf-8"), digest_size=4).digest()
+    variant = (tier + int.from_bytes(h, "big") % 3) % 3
+    name = "%s-a%d.webp" % (tex, variant)
+    return ("assets/catalog/ai/" + name) if (AI_STAR_DIR / name).exists() else ("assets/catalog/%s.webp" % tex)
 
 
 def card_sky_class(oid, cls):
@@ -683,7 +701,7 @@ def _bright_card(o, dedup_ids):
         f' data-temp="{t_c if t_c is not None else ""}"'
         f' data-period="" data-moons="">',
         f'    <a class="astro-card-link" href="?object={s["id"]}">',
-        f'      <div class="astro-img star"><img src="assets/catalog/{s["tex"]}.webp" alt="{html_escape(name, quote=True)}" loading="lazy"></div>',
+        f'      <div class="astro-img star"><img src="{ai_star_tex(s["id"], s["tex"], s.get("mag"))}" alt="{html_escape(name, quote=True)}" loading="lazy"></div>',
         '      <div class="astro-card-body">',
         f'        <div class="astro-card-title"><span data-en="{html_escape(name_en, quote=True)}">'
         f'{html_escape(name)}</span> '
@@ -744,7 +762,7 @@ def _catalog_card(s):
         f' data-temp="{t_c if t_c is not None else ""}"'
         f' data-period="" data-moons="">',
         f'    <a class="astro-card-link" href="?object={s["id"]}">',
-        f'      <div class="astro-img star"><img src="assets/catalog/{s["tex"]}.webp" alt="{html_escape(name, quote=True)}" loading="lazy"></div>',
+        f'      <div class="astro-img star"><img src="{ai_star_tex(s["id"], s["tex"], s.get("mag"))}" alt="{html_escape(name, quote=True)}" loading="lazy"></div>',
         '      <div class="astro-card-body">',
         f'        <div class="astro-card-title"><span data-en="{html_escape(name_en, quote=True)}">'
         f'{html_escape(name)}</span>{est_flag}</div>',
@@ -982,7 +1000,7 @@ def _star_compare_rows(stars, seen, img_prefix="../"):
             "temp": temp_c, "lum": lum_w, "distance": s.get("dist_ly"),
             "rotation": None, "subtype": CAT_ZH[cls],
             "rings": False,
-            "image": f"{img_prefix}assets/catalog/{s.get('tex', 'white')}.webp",
+            "image": f"{img_prefix}{ai_star_tex(s['id'], s.get('tex'), s.get('mag'))}",
             "ext": False,
             "diameter_text": fmt_diameter(radius_km, "star", True),
             "mass_text": fmt_mass(mass_kg, "star", True),
@@ -1614,7 +1632,7 @@ def build_catalog_object(s, meta):
     L.append("---")
     L.append("")
     L.append('<div class="obj-hero cat-hero%s">' % card_sky_class(s["id"], "star"))
-    L.append(f'  <img class="cat-tex" src="../../assets/catalog/{s["tex"]}.webp" '
+    L.append(f'  <img class="cat-tex" src="../../{ai_star_tex(s["id"], s["tex"], s.get("mag"))}" '
              f'alt="{html_escape(name, quote=True)} 示意图" width="600" height="600" loading="lazy">')
     cls = SC.class_of_bright(s)
     cls_zh, cls_en = SC.names(cls)
@@ -1788,7 +1806,7 @@ def build_csv(objs):
 
 # ---- 纯静态站点外壳（替代 MkDocs Material） ----
 SITE_URL = "https://astro-blog-eqt.pages.dev/"
-ASSET_VERSION = "6.4"
+ASSET_VERSION = "6.5"
 SITE_TITLE = "天体数据库"
 
 PAGE_TEMPLATE = """<!doctype html>

@@ -1238,12 +1238,26 @@ html[data-lang="en"] .obj-hero h1 small { opacity: 0.65; }
 /* ============================================================
  * 主界面整卡星空背景（仅限类圆规则球体；按类别专属底图 + 按 id 稳定微差）
  * 背景铺满整张卡片（含下方标题/简介/参数），球体仍用原透明贴图。
- * 6 组类别各有专属深空底图（sky-<group>.webp），同组内 3 种细微色调变体。
+ * 6 组类别各有专属深空底图（sky-<group>.webp）；恒星组扩为 16 张豆包 AI 星空背景，
+ * 与 27 张 AI 星体圆盘按亮度档 × id 稳定排列组合。
  * ============================================================ */
 .sky-star      { --card-sky: url("../assets/backgrounds/sky-star.webp");      --sky-cat-filter: saturate(1); }
 .sky-star.sky-bg-0 { --card-sky: url("../assets/backgrounds/sky-star.webp"); }
 .sky-star.sky-bg-1 { --card-sky: url("../assets/backgrounds/sky-star-b.webp"); }
 .sky-star.sky-bg-2 { --card-sky: url("../assets/backgrounds/sky-star-c.webp"); }
+.sky-star.sky-bg-3 { --card-sky: url("../assets/backgrounds/sky-star-d.webp"); }
+.sky-star.sky-bg-4 { --card-sky: url("../assets/backgrounds/sky-star-e.webp"); }
+.sky-star.sky-bg-5 { --card-sky: url("../assets/backgrounds/sky-star-f.webp"); }
+.sky-star.sky-bg-6 { --card-sky: url("../assets/backgrounds/sky-star-g.webp"); }
+.sky-star.sky-bg-7 { --card-sky: url("../assets/backgrounds/sky-star-h.webp"); }
+.sky-star.sky-bg-8 { --card-sky: url("../assets/backgrounds/sky-star-i.webp"); }
+.sky-star.sky-bg-9 { --card-sky: url("../assets/backgrounds/sky-star-j.webp"); }
+.sky-star.sky-bg-10 { --card-sky: url("../assets/backgrounds/sky-star-k.webp"); }
+.sky-star.sky-bg-11 { --card-sky: url("../assets/backgrounds/sky-star-l.webp"); }
+.sky-star.sky-bg-12 { --card-sky: url("../assets/backgrounds/sky-star-m.webp"); }
+.sky-star.sky-bg-13 { --card-sky: url("../assets/backgrounds/sky-star-n.webp"); }
+.sky-star.sky-bg-14 { --card-sky: url("../assets/backgrounds/sky-star-o.webp"); }
+.sky-star.sky-bg-15 { --card-sky: url("../assets/backgrounds/sky-star-p.webp"); }
 .sky-planet    { --card-sky: url("../assets/backgrounds/sky-planet.webp");    --sky-cat-filter: saturate(1); }
 .sky-moon      { --card-sky: url("../assets/backgrounds/sky-moon.webp");      --sky-cat-filter: saturate(1); }
 .sky-dwarf     { --card-sky: url("../assets/backgrounds/sky-dwarf.webp");     --sky-cat-filter: saturate(1); }
@@ -1252,6 +1266,9 @@ html[data-lang="en"] .obj-hero h1 small { opacity: 0.65; }
 .sky-bg-0 { --sky-bg-filter: hue-rotate(0deg) saturate(1); }
 .sky-bg-1 { --sky-bg-filter: hue-rotate(10deg) saturate(0.94) brightness(0.96); }
 .sky-bg-2 { --sky-bg-filter: hue-rotate(-12deg) saturate(1.05) brightness(0.93); }
+.sky-bg-3, .sky-bg-4, .sky-bg-5, .sky-bg-6, .sky-bg-7,
+.sky-bg-8, .sky-bg-9, .sky-bg-10, .sky-bg-11, .sky-bg-12,
+.sky-bg-13, .sky-bg-14, .sky-bg-15 { --sky-bg-filter: saturate(1); }
 /* 太阳沿用已调好的 sun-sky-03，保持原色调 */
 .card-sky-sun.sky-star { --card-sky: url("../assets/backgrounds/sun-sky-03.webp"); --sky-cat-filter: saturate(1); --sky-bg-filter: saturate(1); }
 
@@ -1325,6 +1342,38 @@ html[data-lang="en"] .obj-hero h1 small { opacity: 0.65; }
   z-index: 1;
   filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
 }
+/* 27 张豆包 AI 星体圆盘按光谱分类叠加柔和辉光 + 细十字星芒，与 bright 专属 AI 整卡图视觉统一 */
+.astro-card--sky .astro-img.star { position: relative; }
+.astro-card--sky .astro-img.star::after {
+  content: "";
+  position: absolute;
+  inset: -58%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at center, var(--star-glow, rgba(255, 210, 155, 0.70)) 0%, transparent 46%),
+    linear-gradient(0deg, transparent 49.4%, var(--star-glow, rgba(255, 210, 155, 0.70)) 50%, transparent 50.6%),
+    linear-gradient(90deg, transparent 49.4%, var(--star-glow, rgba(255, 210, 155, 0.70)) 50%, transparent 50.6%);
+  opacity: 0.45;
+  mix-blend-mode: screen;
+  filter: blur(1.2px);
+}
+.astro-card--sky .astro-img.star img {
+  filter: drop-shadow(0 0 22px var(--star-glow, rgba(255, 210, 155, 0.70)))
+          drop-shadow(0 0 48px var(--star-glow, rgba(255, 210, 155, 0.32)))
+          drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+}
+.astro-card--sky[data-category="main_sequence"] .astro-img.star img { --star-glow: rgba(255, 226, 180, 0.68); }
+.astro-card--sky[data-category="subgiant"] .astro-img.star img { --star-glow: rgba(255, 208, 150, 0.72); }
+.astro-card--sky[data-category="giant"] .astro-img.star img { --star-glow: rgba(255, 168, 100, 0.76); }
+.astro-card--sky[data-category="supergiant"] .astro-img.star img { --star-glow: rgba(255, 140, 96, 0.78); }
+.astro-card--sky[data-category="white_dwarf"] .astro-img.star img { --star-glow: rgba(180, 226, 255, 0.82); }
+.astro-card--sky[data-category="neutron_star"] .astro-img.star img { --star-glow: rgba(150, 215, 255, 0.85); }
+.astro-card--sky[data-category="wolf_rayet"] .astro-img.star img { --star-glow: rgba(130, 200, 255, 0.84); }
+.astro-card--sky[data-category="luminous_blue_variable"] .astro-img.star img { --star-glow: rgba(140, 205, 255, 0.82); }
+.astro-card--sky[data-category="variable_star"] .astro-img.star img { --star-glow: rgba(255, 196, 128, 0.72); }
+.astro-card--sky[data-category="star_system"] .astro-img.star img { --star-glow: rgba(210, 205, 255, 0.70); }
+.cat-tex { filter: drop-shadow(0 0 20px rgba(255, 200, 140, 0.40)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45)); }
 .astro-card--sky .astro-card-title,
 .astro-card--photo .astro-card-title {
   color: #fff;
