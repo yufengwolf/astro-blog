@@ -65,7 +65,7 @@ def fen(oid, field):
     return (FIELD_EN.get("objects", {}).get(oid) or {}).get(field)
 
 # 页面版本戳：每次数据/贴图/页面布局批量更新时递增，用于访客（和自己）判断浏览器是否缓存了旧版
-VERSION = "2.16"
+VERSION = "2.17"
 # 首页每页卡片数：首屏只预渲染第一页，其余由 cards.json 索引 + 分片按需注入 DOM
 PAGE_SIZE = 48
 CARD_CHUNK_SIZE = 300
@@ -107,6 +107,12 @@ XIU_OF_OBJ = SKY_GROUPS.get("obj_region", {})
 AST_OF_HIP = SKY_GROUPS.get("hip_asterism", {})
 AST_OF_OBJ = SKY_GROUPS.get("obj_asterism", {})
 XIU_ORDER_KEYS = [r["key"] for r in XIU_ROWS]
+SKY_INTROS_FILE = Path(__file__).resolve().parent.parent / "docs/data/sky-intros.json"
+SKY_INTROS = json.loads(SKY_INTROS_FILE.read_text(encoding="utf-8")) if SKY_INTROS_FILE.exists() \
+    else {"asterisms": {}, "regions": {}, "constellations": {}}
+INTRO_AST = SKY_INTROS.get("asterisms", {})
+INTRO_REG = SKY_INTROS.get("regions", {})
+INTRO_CON = SKY_INTROS.get("constellations", {})
 
 
 def sky_of_object(o):
@@ -133,6 +139,50 @@ def sky_of_star(s):
     abbr = s.get("con") if s.get("con") in CON_CONSTS else None
     hip_s = str(s["hip"]) if s.get("hip") is not None else None
     return abbr, XIU_OF_HIP.get(hip_s), AST_OF_HIP.get(hip_s)
+
+
+def sky_intro_block(abbr, reg, ast_id, con_zh, con_en, star_zh=None, star_en=None):
+    """详情弹窗的「星官 / 古天区 / 星座」双语背景简介（静态固化，无运行时 API）。
+
+    中国星官优先；无星官归属时退回古天区；再无则给 IAU 西方星座简介。
+    结构化归属句由站内数据拼装，文化背景段由 gen_sky_intros.py 生成，两者均不编造恒星物理参数。
+    """
+    intro = None
+    if ast_id and INTRO_AST.get(ast_id):
+        intro, head_zh, head_en = INTRO_AST[ast_id], "星官与天区简介", "Asterism & Sky Region"
+    elif reg and INTRO_REG.get(reg):
+        intro, head_zh, head_en = INTRO_REG[reg], "古天区简介", "Chinese Sky Region"
+    elif abbr and INTRO_CON.get(abbr):
+        intro, head_zh, head_en = INTRO_CON[abbr], "星座简介", "Constellation Background"
+    else:
+        return []
+    who_zh, who_en = star_zh or "本星", star_en or "This star"
+    ast_meta = AST_META.get(ast_id) or {}
+    reg_meta = XIU_META.get(reg) or {}
+    ast_zh = ast_meta.get("display") or ""
+    ast_en = ast_meta.get("en") or ast_meta.get("pinyin") or ""
+    reg_zh, reg_en = reg_meta.get("zh") or "", reg_meta.get("en") or ""
+    if ast_id and ast_zh:
+        line_zh = f"{who_zh}属{reg_zh}「{ast_zh}」星官，西方记作{con_zh}。"
+        line_en = (f"{who_en} belongs to the {ast_en or 'Chinese'} asterism in the {reg_en}; "
+                   f"in Western astronomy it is {con_en}.")
+    elif reg and reg_zh:
+        line_zh = f"{who_zh}位于古天区「{reg_zh}」，西方记作{con_zh}。"
+        line_en = (f"{who_en} lies in the Chinese sky region of {reg_en}; "
+                   f"in Western astronomy it is {con_en}.")
+    else:
+        line_zh = f"{who_zh}位于{con_zh}，不属于中国传统三垣二十八宿天区。"
+        line_en = (f"{who_en} lies in {con_en} and has no assigned traditional "
+                   f"Chinese sky region in this catalogue.")
+    q = lambda x: html_escape(x, quote=True)
+    return [
+        '<section class="obj-intro-block">',
+        f'  <h2 data-en="{q(head_en)}">{head_zh}</h2>',
+        f'  <p data-en="{q(line_en)}">{q(line_zh)}</p>',
+        f'  <p data-en="{q(intro["en"])}">{q(intro["zh"])}</p>',
+        '</section>',
+        '',
+    ]
 
 
 def bayer_label(bayer):
@@ -1153,6 +1203,13 @@ def build_object(root, o, by_id, order, registry=None):
                  f' · 分类：{CAT_ZH[cat]}</p>')
     else:
         L.append(f'<p class="obj-parent">分类：{CAT_ZH[cat]}</p>')
+    if cat in ("star", "star_system"):
+        abbr, reg, ast_id = sky_of_object(o)
+        if abbr or reg or ast_id:
+            con_en = CON_CONSTS[abbr]["en"] if abbr else (o.get("name_en") or "")
+            con_zh = o.get("constellation") or (CON_CONSTS[abbr]["zh"] if abbr else "")
+            L.extend(sky_intro_block(abbr, reg, ast_id, con_zh, con_en,
+                                     o.get("name"), o.get("name_en")))
 
     def albedo_text():
         # 主值即展示值；Bond 口径等变体保留在 physical.variants 备查，不再平铺
@@ -1573,6 +1630,8 @@ def build_catalog_object(s, meta):
     L.append("  </div>")
     L.append("</div>")
     L.append("")
+    abbr, reg, ast_id = sky_of_star(s)
+    L.extend(sky_intro_block(abbr, reg, ast_id, con_line, con_en_line, name, name_en))
     CAT_ROW_EN = {"视星等": "Apparent magnitude", "绝对星等": "Absolute magnitude",
                   "距离": "Distance", "光谱型": "Spectral type", "光度（V 波段）": "Luminosity (V band)",
                   "色指数 B−V": "Colour index B−V", "赤经 J2000": "Right ascension J2000",
@@ -1580,7 +1639,6 @@ def build_catalog_object(s, meta):
                   "HD 编号": "HD number", "古天区": "Chinese Region", "星官": "Chinese Asterism"}
     dist_zh = f'{s["dist_ly"]:g} 光年' if s.get("dist_ly") is not None else None
     dist_en = f'{s["dist_ly"]:g} light-years' if s.get("dist_ly") is not None else None
-    _, reg, ast_id = sky_of_star(s)
     reg_zh = XIU_META[reg]["zh"] if reg in XIU_META else None
     reg_en = XIU_META[reg]["en"] if reg in XIU_META else None
     ast_zh = AST_META[ast_id]["display"] if ast_id in AST_META else None
@@ -1730,7 +1788,7 @@ def build_csv(objs):
 
 # ---- 纯静态站点外壳（替代 MkDocs Material） ----
 SITE_URL = "https://astro-blog-eqt.pages.dev/"
-ASSET_VERSION = "6.3"
+ASSET_VERSION = "6.4"
 SITE_TITLE = "天体数据库"
 
 PAGE_TEMPLATE = """<!doctype html>
@@ -2156,8 +2214,9 @@ def main():
         if src.is_dir():
             # 全量 HYG 原始/估算表只是构建输入，站点运行时不直接读取，避免发布 12 MB 冗余数据
             shutil.copytree(src, site_dir / sub,
-                            ignore=shutil.ignore_patterns("catalog-hyg.json",
-                                                          "catalog-hyg-estimated.json"))
+            ignore=shutil.ignore_patterns("catalog-hyg.json",
+                                          "catalog-hyg-estimated.json",
+                                          "sky-intros.json"))
     for static_file in ("_headers", "_redirects"):
         src_file = docs_dir / static_file
         if src_file.exists():

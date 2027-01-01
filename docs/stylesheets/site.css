@@ -517,6 +517,28 @@
   color: var(--md-default-fg-color--light);
   margin: 0 0 0.9rem;
 }
+.obj-intro-block {
+  margin: 0 0 1.1rem;
+  padding: 0.65rem 0.9rem;
+  border-left: 3px solid var(--md-primary-fg-color);
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0 4px 4px 0;
+}
+.obj-intro-block h2 {
+  margin: 0 0 0.45rem;
+  padding: 0;
+  border: 0;
+  font-size: 0.98rem;
+  color: var(--md-primary-fg-color);
+}
+.obj-intro-block p {
+  margin: 0 0 0.45rem;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--md-default-fg-color--light);
+}
+.obj-intro-block p:first-of-type { color: var(--md-default-fg-color); }
+.obj-intro-block p:last-child { margin-bottom: 0; }
 .obj-nav {
   font-size: 0.86rem;
   color: var(--md-default-fg-color--light);

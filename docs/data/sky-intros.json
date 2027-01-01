@@ -1,0 +1,1750 @@
+{
+  "meta": {
+    "generator": "scripts/gen_sky_intros.py",
+    "model": "doubao-2.1-turbo",
+    "source": "本地豆包 OpenAI 兼容 API（静态固化，站点运行时不调用）",
+    "policy": "星官/古天区/星座文化通识简介；不含具体恒星物理参数"
+  },
+  "asterisms": {
+    "CON chinese 001": {
+      "zh": "毕宿为西方白虎七宿之一，“毕”本义为古代捕兽用的长柄网，星官形象如网，主田猎、掩捕等意象。其天区大致对应金牛座一带，是二十八宿中的重要宿，古代常以其昏见或晨见判断时节与农事。",
+      "en": "Bi, the Net, is one of the seven mansions of the White Tiger of the West. Its name refers to an ancient long-handled hunting net, and the asterism evokes hunting and capture. Its region corresponds broadly to Taurus. As one of the Twenty-eight Mansions, it was traditionally used to mark seasons and agricultural timing through its rising and setting."
+    },
+    "CON chinese 002": {
+      "zh": "壁宿为北方玄武七宿之一，又称东壁，“壁”指墙壁，星官象征藏书、文治与文化庇护。其天区主要位于飞马座及仙女座附近，与室宿相邻，古代天文文献常将其与室宿并提，共同代表营室、东壁这一组天区。",
+      "en": "Bi, the Wall, also called Dongbi, is one of the seven mansions of the Black Tortoise of the North. The name means wall and suggests libraries, learning, and cultural protection. Its region lies mainly around Pegasus and Andromeda, beside the mansion Shi. Ancient texts often pair it with Shi as the encampment and eastern wall."
+    },
+    "CON chinese 003": {
+      "zh": "参宿为西方白虎七宿之一，“参”有三星并列之意，星官以参宿三星及周围星群为核心，象征白虎之身。其天区主要对应猎户座及周边星座，是中国古代最著名的冬季星官之一，也常与伐、觜等星官共同构成西方白虎天区。",
+      "en": "Shen, the Three Stars, is one of the seven mansions of the White Tiger of the West. The name refers to three stars arranged together, and the asterism represents the body of the White Tiger. Its region corresponds mainly to Orion and neighboring constellations. It is among the best-known winter asterisms in Chinese astronomy and is associated with nearby stars such as Fa and Zi."
+    },
+    "CON chinese 004": {
+      "zh": "氐宿为东方苍龙七宿之一，“氐”可解作根柢、足部或骨架，星官被视为苍龙的前足与根基，又称天根。其天区主要对应天秤座一带，位于角、亢之后，是古代划分东方苍龙形象与观测日月五星运行的重要宿。",
+      "en": "Di, the Root, is one of the seven mansions of the Azure Dragon of the East. The name suggests a root, foot, or skeletal base, and the asterism represents the dragon’s forelegs and foundation, also called Tian Gen. Its region corresponds mainly to Libra. It follows Jiao and Kang and was important for depicting the dragon and observing planetary motion."
+    },
+    "CON chinese 005": {
+      "zh": "斗宿为北方玄武七宿之一，俗称南斗，“斗”指古代盛酒或量米的斗器，星官形似斗勺。其天区主要对应人马座，与北斗七星不同，二者虽都称“斗”，但分属不同天区。古代常以南斗与北斗对举，用于纪时、占候和民俗叙事。",
+      "en": "Dou, the Dipper, commonly called the Southern Dipper, is one of the seven mansions of the Black Tortoise of the North. Its name refers to an ancient measuring or wine vessel, and its stars form a ladle shape. It corresponds mainly to Sagittarius. It is distinct from the Big Dipper, though both are called Dou; the two were often contrasted in timekeeping and folklore."
+    },
+    "CON chinese 006": {
+      "zh": "房宿为东方苍龙七宿之一，“房”指房室、腹房，星官被视作苍龙的腹部或房舍，又称天驷。其天区主要对应天蝎座北部一带，位于氐宿与心宿之间。古代将房宿与龙身、车马等意象联系，是东方苍龙七宿中具有重要占候意义的星官。",
+      "en": "Fang, the Room, is one of the seven mansions of the Azure Dragon of the East. The name means chamber or belly, and the asterism represents the dragon’s abdominal region or a room; it is also called Tian Si. Its region lies mainly in northern Scorpius, between Di and Xin. It was associated with the dragon and chariots and held important divinatory significance."
+    },
+    "CON chinese 007": {
+      "zh": "鬼宿为南方朱雀七宿之一，“鬼”指鬼魂、幽冥，星官位于朱雀头部附近，古代以其名称关联祭祀、死亡与神秘意象。其天区主要对应巨蟹座，邻近井宿与柳宿。鬼宿又称舆鬼，是二十八宿中名称较具神秘色彩的星官之一。",
+      "en": "Gui, the Ghosts, is one of the seven mansions of the Vermilion Bird of the South. The name refers to spirits or the underworld, and the asterism lies near the bird’s head, evoking sacrifice, death, and mystery. Its region corresponds mainly to Cancer, between Jing and Liu. Also called Yu Gui, it is one of the more mysterious named mansions."
+    },
+    "CON chinese 008": {
+      "zh": "箕宿为东方苍龙七宿之一，“箕”指簸箕，星官形似簸扬谷物的器具，象征农事与风的意象。其天区主要对应人马座南部，位于尾宿之后，是东方苍龙七宿的末宿。古代文献常以箕宿与风、农事及民俗占卜相联系。",
+      "en": "Ji, the Winnowing Basket, is one of the seven mansions of the Azure Dragon of the East. The name refers to a winnowing basket, and the stars resemble a grain-sifting tool, suggesting agriculture and wind. Its region lies mainly in southern Sagittarius, after Wei. As the final mansion of the eastern dragon, it was associated with wind, farming, and traditional divination."
+    },
+    "CON chinese 009": {
+      "zh": "角宿为东方苍龙七宿之首，“角”指兽角，星官被视为苍龙的双角，象征龙首。其天区主要对应室女座及附近天区，是二十八宿的起始宿之一。古代以角宿的昏见、晨见作为季节与历法观测的重要标志，也常与苍龙整体形象相连。",
+      "en": "Jiao, the Horn, is the first of the seven mansions of the Azure Dragon of the East. The name means horn, and the asterism represents the dragon’s two horns and head. Its region corresponds mainly to Virgo and nearby areas. As a starting mansion of the Twenty-eight Mansions, it was used to mark seasons and calendar observations and is central to the dragon imagery."
+    },
+    "CON chinese 010": {
+      "zh": "井宿为南方朱雀七宿之一，又称东井，“井”指水井，星官形象如井栏或水井。其天区主要对应双子座，位于鬼宿之前，是二十八宿中跨度较大的宿。古代常以井宿与水、井泉、南方朱雀等意象相联系，并用于观测日月五星的运行。",
+      "en": "Jing, the Well, also called Dongjing, is one of the seven mansions of the Vermilion Bird of the South. The name means well, and the asterism resembles a well or its railing. Its region corresponds mainly to Gemini, before Gui. It was one of the wider mansions and was associated with water, springs, and the southern bird, while also serving in observations of the Sun, Moon, and planets."
+    },
+    "CON chinese 011": {
+      "zh": "亢宿是东方苍龙七宿的第二宿，位于苍龙的颈部，“亢”即颈项、咽喉之意。古人以其象征龙颈，主疾疫、咽喉等事，是古代二十八宿体系中的重要星官，与西方星座体系并无直接对应。",
+      "en": "Kang is the second mansion of the Eastern Azure Dragon, representing the dragon's neck; kang means neck or throat. In Chinese astronomy it was associated with illness and throat matters, and it belongs to the traditional Twenty-Eight Mansions rather than the Western constellation system."
+    },
+    "CON chinese 012": {
+      "zh": "奎宿为西方白虎七宿之首宿，“奎”原指胯部，后世又附会为文曲、文运之星，象征文章、文事与库藏。其星群形状如破裤，故有“奎为文曲”之说，是二十八宿中主管文运的重要星官。",
+      "en": "Kui is the first mansion of the Western White Tiger. The name originally referred to the hip or crotch, but later it came to be associated with literature and scholarship, and its stars were likened to a torn garment. It is a prominent mansion linked to literary fortune in the Twenty-Eight Mansions."
+    },
+    "CON chinese 013": {
+      "zh": "柳宿是南方朱雀七宿的第三宿，“柳”指柳树，古人以其为朱雀之喙，象征鸟嘴与草木。柳宿主草木、酒食与烹饪之事，其名称与南方朱雀的形象相联系，是二十八宿中的南方星官。",
+      "en": "Liu is the third mansion of the Southern Vermilion Bird. The name means willow, and the asterism was seen as the bird's beak, linked to plants and vegetation. It was associated with herbs, food and cooking, and belongs to the southern group of the Twenty-Eight Mansions."
+    },
+    "CON chinese 014": {
+      "zh": "娄宿为西方白虎七宿的第二宿，“娄”有聚集、拴系之意，古人将其比作天狱、苑牧，主聚众、牧养与兴兵。其星官位于西方白虎天区，与奎、胃等宿相邻，是二十八宿之一。",
+      "en": "Lou is the second mansion of the Western White Tiger. The name suggests gathering or tying, and the asterism was interpreted as a celestial prison or pasture, associated with assembly, herding and military affairs. It lies near Kui and Wei in the western sky."
+    },
+    "CON chinese 015": {
+      "zh": "昴宿是西方白虎七宿的第四宿，“昴”又称旄头，象征古代仪仗中的旄旗。其星群即著名的昴星团，古人视为胡星、旄头，主边事与兵革，是二十八宿中辨识度很高的星官。",
+      "en": "Mao is the fourth mansion of the Western White Tiger. Also called Maotou, it evokes the feathered banners of ancient processions. The asterism corresponds to the well-known Pleiades cluster and was linked to frontier affairs and warfare, making it a highly recognizable mansion."
+    },
+    "CON chinese 016": {
+      "zh": "牛宿为北方玄武七宿的第二宿，“牛”指牛，象征祭祀所用的牺牲与牵牛之象。需注意它与河鼓、牵牛等星官并非同一概念，牛宿位于北方玄武天区，主祭祀、牛畜与相关农事。",
+      "en": "Niu is the second mansion of the Northern Black Tortoise. The name means ox, symbolizing sacrificial animals and the ox-herding image. It should not be confused with the separate He Gu or Qian Niu asterisms. It belongs to the northern sky and was associated with sacrifice and livestock."
+    },
+    "CON chinese 017": {
+      "zh": "女宿为北方玄武七宿的第三宿，又称须女、婺女，“女”指女子，象征织布、缝补与妇女之事。其星官位于北方玄武天区，与虚、危等宿相邻，主布帛、婚嫁及女工，是二十八宿之一。",
+      "en": "Nü is the third mansion of the Northern Black Tortoise, also called Xu Nü or Wu Nü. The name means woman, and it was associated with weaving, sewing and women's work. It lies near Xu and Wei in the northern sky and governed textiles, marriage and female crafts."
+    },
+    "CON chinese 018": {
+      "zh": "室宿为北方玄武七宿的第六宿，又称营室，“室”指房屋、宫室。古人以其象征营筑宫室与营造之事，其星群如房屋的轮廓，位于北方玄武天区，与壁宿相邻，是二十八宿之一。",
+      "en": "Shi is the sixth mansion of the Northern Black Tortoise, also called Ying Shi. The name means room or chamber, and the asterism represented the building of palaces and dwellings. Its stars resemble a house outline, and it lies beside Bi in the northern sky."
+    },
+    "CON chinese 019": {
+      "zh": "太微右垣是太微垣的右侧垣墙，太微垣为天帝的朝廷与南宫，右垣象征朝廷右侧的藩臣与将相。该星官位于三垣之一的太微垣，由多颗恒星组成，是古代星官体系中代表朝班的重要部分。",
+      "en": "Taiwei Youyuan is the right wall of the Supreme Palace enclosure. The Supreme Palace represented the celestial court, and the right wall symbolized the ministers and officials on the court's right side. It belongs to the Taiwei enclosure, one of the Three Enclosures, and reflects the imperial court hierarchy."
+    },
+    "CON chinese 020": {
+      "zh": "太微左垣是太微垣的左侧垣墙，太微垣象征天帝的朝堂，左垣代表朝廷左侧的辅弼大臣，其中包含左执法等星官。它位于三垣中的太微垣，与右垣相对，共同围合天庭的政治空间。",
+      "en": "Taiwei Zuoyuan is the left wall of the Supreme Palace enclosure. The enclosure represented the celestial court, and the left wall stood for the chief assistants on the court's left, including the Left Law Enforcer. Together with the right wall it framed the heavenly court."
+    },
+    "CON chinese 021": {
+      "zh": "天市右垣是天市垣的右侧垣墙，天市垣象征天子的市集与诸侯之地，右垣多以古代诸侯国命名，代表地方诸侯与藩王。它位于三垣之一的天市垣，是古代星官中反映人间社会结构的一组星官。",
+      "en": "Tianshi Youyuan is the right wall of the Heavenly Market enclosure. The enclosure symbolized the imperial market and the lands of feudal lords; the right wall was named after ancient states and represented regional nobles. It belongs to the Heavenly Market, one of the Three Enclosures."
+    },
+    "CON chinese 022": {
+      "zh": "天市左垣是天市垣的左侧垣墙，天市垣为天上的市集，左垣诸星多以诸侯国命名，象征诸侯、官吏与市井秩序。它与右垣相对，位于三垣中的天市垣，是古代星官体系中模拟人间集市与政治格局的部分。",
+      "en": "Tianshi Zuoyuan is the left wall of the Heavenly Market enclosure. The enclosure represented a celestial marketplace, and its left-wall stars were named after feudal states, symbolizing lords, officials and market order. It faces the right wall within the Heavenly Market, one of the Three Enclosures."
+    },
+    "CON chinese 023": {
+      "zh": "危宿为北方玄武七宿的第五宿，“危”指屋栋、屋脊，也有高峻之意。古人以其象征屋顶与房屋的高处，主营造、宫室等事，位于北方玄武天区，与虚、室等宿相邻，是二十八宿之一。",
+      "en": "Wei is the fifth mansion of the Northern Black Tortoise. The name refers to a roof ridge or high point, and the asterism represented the upper part of a house, associated with construction and palaces. It lies near Xu and Shi in the northern sky and is one of the Twenty-Eight Mansions."
+    },
+    "CON chinese 024": {
+      "zh": "尾宿为东方苍龙七宿的第六宿，“尾”即龙尾，象征苍龙的尾部。古人以其主后宫、子嗣与九子等事，星群呈弯曲的尾形，位于东方苍龙天区，与箕、心等宿相邻，是二十八宿之一。",
+      "en": "Wei is the sixth mansion of the Eastern Azure Dragon. The name means tail, representing the dragon's tail. It was associated with the inner palace, descendants and the nine sons, and its stars form a curved tail shape. It lies near Ji and Xin in the eastern sky."
+    },
+    "CON chinese 025": {
+      "zh": "胃宿为西方白虎七宿的第三宿，“胃”指胃袋，古人又将其比作天仓，象征储藏粮食的仓库。它主五谷、仓廪与收获之事，位于西方白虎天区，与娄、昴等宿相邻，是二十八宿之一。",
+      "en": "Wei is the third mansion of the Western White Tiger. The name means stomach, and the asterism was also seen as a celestial granary storing grain. It was linked to harvests, food supplies and storehouses, and lies near Lou and Mao in the western sky."
+    },
+    "CON chinese 026": {
+      "zh": "心宿为东方苍龙七宿的第五宿，“心”指龙心，其中著名的大火星即位于此。古人以心宿象征天王、明堂与政事，主王者的德政与祭祀，位于东方苍龙天区，与房、尾等宿相邻。",
+      "en": "Xin is the fifth mansion of the Eastern Azure Dragon. The name means heart, and the bright star Da Huo lies within it. The mansion represented the ruler, the Mingtang hall and governance, and was associated with royal virtue and ritual. It lies near Fang and Wei."
+    },
+    "CON chinese 028": {
+      "zh": "虚宿为北方玄武七宿的第四宿，“虚”有丘墟、空墟之意，古人以其象征虚梁、坟墓与丧祭之事。它主哭泣、死丧与祭祀，位于北方玄武天区，与女、危等宿相邻，是二十八宿之一。",
+      "en": "Xu is the fourth mansion of the Northern Black Tortoise. The name means emptiness or ruins, and it was associated with mounds, tombs and mourning rites. It governed weeping, death and sacrifices, and lies near Nü and Wei in the northern sky."
+    },
+    "CON chinese 029": {
+      "zh": "翼宿为南方朱雀七宿的第六宿，“翼”指鸟翼，象征朱雀的翅膀。古人以其主文翮、音乐与乐府之事，星群数量较多，位于南方朱雀天区，与张、轸等宿相邻，是二十八宿之一。",
+      "en": "Yi is the sixth mansion of the Southern Vermilion Bird. The name means wing, representing the bird's wings. It was associated with literary talent, music and the imperial music office, and contains many stars. It lies near Zhang and Zhen in the southern sky."
+    },
+    "CON chinese 030": {
+      "zh": "张宿为南方朱雀七宿的第五宿，“张”有张开、张网之意，古人以其象征朱雀的嗉囊，也比作张网与厨食。它主珍宝、宴饮与饮食之事，位于南方朱雀天区，与柳、翼等宿相邻，是二十八宿之一。",
+      "en": "Zhang is the fifth mansion of the Southern Vermilion Bird. The name means to spread or set a net, and it was seen as the bird's crop or a net, also linked to food and banquets. It governed treasures and dining, and lies near Liu and Yi in the southern sky."
+    },
+    "CON chinese 031": {
+      "zh": "轸宿为南方朱雀七宿的第七宿，“轸”指车箱底部的横木，也代指车舆。古人以其象征车骑、车马与风，主车驾、出行等事，位于南方朱雀天区，与翼、角等宿相邻，是二十八宿之一。",
+      "en": "Zhen is the seventh mansion of the Southern Vermilion Bird. The name refers to the crossbar at the bottom of a chariot and came to mean the chariot itself. It was associated with horses, travel and wind, and lies near Yi and Jiao in the southern sky."
+    },
+    "CON chinese 032": {
+      "zh": "紫微右垣位于紫微垣西侧，又称西藩，由右枢、少尉、上辅、少辅、上卫、少卫、上丞等星组成，象征天帝宫阙的右墙与护卫群臣。古人以其环列北极，喻天子居所的藩卫，与东垣相对。",
+      "en": "The Right Wall of Purple Forbidden is the western barrier of the Purple Forbidden Enclosure, comprising stars named after court officials and guards. It represents the right wall and protective ministers of the celestial emperor's palace, encircling the northern pole and facing the eastern Left Wall."
+    },
+    "CON chinese 033": {
+      "zh": "紫微左垣位于紫微垣东侧，又称东藩，含左枢、上宰、少宰、上弼、少弼、上卫、少卫、少丞等星，象征天帝宫阙的左墙与辅佐大臣。它与西藩右垣夹峙阊阖门，共同构成紫微宫的藩卫，是古代中宫星官体系的重要部分。",
+      "en": "The Left Wall of Purple Forbidden is the eastern barrier of the Purple Forbidden Enclosure, with stars bearing titles of prime ministers, ministers and guards. Together with the Right Wall it flanks the gate of Changhe and forms the palace's protective enclosure in the central sky."
+    },
+    "CON chinese 034": {
+      "zh": "觜宿是西方白虎七宿之一，位于参宿之西，由三星组成。“觜”本指猫头鹰的嘴或器物的尖角，古人以其为白虎之首，象征虎吻，主收敛野生可食之物。它是二十八宿之一，与参宿相邻，在古代星占中常与参宿并称。",
+      "en": "Turtle Beak is one of the seven mansions of the White Tiger in the west, lying beside the Three Stars mansion. The name refers to a beak or pointed mouth, and the asterism was seen as the head and snout of the White Tiger, associated with gathering wild food. It is one of the twenty-eight mansions."
+    },
+    "CON chinese 035": {
+      "zh": "八谷位于紫微垣，由多组星官组成，名称指八种谷物。古人将其视为天上的谷仓与农事象征，主五谷丰歉与农耕相关事务。它反映了中国古代以农业为本、将作物种类纳入星官体系的天文观念，与紫微垣中的其他官署星官并列。",
+      "en": "Eight Kinds of Crops lies in the Purple Forbidden Enclosure and is named after eight grain varieties. It was regarded as a celestial granary governing harvests and farming, reflecting the agrarian basis of Chinese astronomy and the practice of placing agricultural affairs among the central palace asterisms."
+    },
+    "CON chinese 036": {
+      "zh": "八魁位于室宿，“魁”有网、魁网之意，古人将其想象为捕鸟的大网。它属于北方玄武七宿中的室宿天区，与营室、离宫等星官相邻。其名称体现了古人以日常器具和捕猎场景命名星群的习惯，在传统星占中与禽鸟、网捕之事相联系。",
+      "en": "Eight Nets lies in the Encampment mansion of the northern Black Tortoise. Its name suggests a large net for catching birds, and it appears near the encampment and separate palace asterisms. The name reflects the ancient habit of naming star groups after everyday tools and hunting scenes, linked to birds and netting."
+    },
+    "CON chinese 037": {
+      "zh": "败瓜位于女宿，“败瓜”指衰败、破损的瓜，是古人以瓜类作物命名的星官，与女宿中的布帛、织造等意象同属一个天区。它象征瓜田与作物的生长、枯败，反映农耕生活在星图中的投影。传统星占多将其与农事、收成相联系。",
+      "en": "Rotten Gourd lies in the Girl mansion of the northern Black Tortoise. The name refers to a withered or damaged gourd, and the asterism belongs to the same region as weaving and textile imagery. It evokes melon fields and the rise and decay of crops, reflecting agricultural life projected onto the sky and linked to harvests."
+    },
+    "CON chinese 038": {
+      "zh": "败臼位于虚宿，“臼”是舂米的石臼，“败臼”即残破的臼。古人以其象征舂米器具，与虚宿附近的杵、离瑜等星官相呼应。虚宿为北方玄武七宿之一，传统上主祭祀、丧哭等事，败臼则体现了以日常器物命名星官的传统。",
+      "en": "Decayed Mortar lies in the Emptiness mansion of the northern Black Tortoise. A mortar was used for pounding grain, and the name denotes a worn or broken one, paired with the pestle and nearby asterisms. The mansion of Emptiness was associated with rituals and mourning, while the name shows everyday tools in the star map."
+    },
+    "CON chinese 039": {
+      "zh": "北斗位于紫微垣，由天枢至摇光七星组成，形如斗勺。古人视其为天帝的车驾，称“帝车”，并以斗柄指向判断季节、确定时辰。它是中国古代最重要的星官之一，也是辨向、授时与历法的重要标志。",
+      "en": "The Northern Dipper lies in the Purple Forbidden Enclosure and consists of seven stars shaped like a ladle. It was seen as the celestial emperor's chariot, and the direction of its handle was used to mark seasons and time. It is one of the most important asterisms for orientation, timekeeping and calendar making in ancient China."
+    },
+    "CON chinese 040": {
+      "zh": "北河位于井宿，与南河相对，由北河二、北河三等星组成，名称意为北方的河。古人以南北两河象征天河或河流的两岸，井宿属南方朱雀七宿。北河在传统星占中与水患、河川及交通等意象相关，是黄道附近重要的星官。",
+      "en": "North River lies in the Well mansion of the southern Vermilion Bird, opposite South River. Its name means the northern river, and the pair was interpreted as the two banks of a celestial river. In traditional astrology it was linked to water, rivers and travel, and it is an important asterism near the ecliptic."
+    },
+    "CON chinese 041": {
+      "zh": "北极位于紫微垣，是环绕北天极的星官，古人以北极星为天帝所居的中心。它由北极五星等组成，象征天子之座与天的中枢，与北斗、勾陈等构成中宫体系。因岁差，历代北极星不同，古人借此确定北方与中天。",
+      "en": "The Northern Pole lies in the Purple Forbidden Enclosure and groups stars around the north celestial pole, where the emperor was believed to dwell. It includes the five pole stars and symbolizes the imperial seat and the center of the sky, forming the central palace with the Dipper and Curved Array. Precession changed the pole star over time."
+    },
+    "CON chinese 042": {
+      "zh": "北落师门位于室宿，意为北方军阵的营门，“北落”指北方藩落，“师门”即军门。古人视其为军营北门的标志，主兵事与守备。它是室宿天区中较亮的星官，传统星占多将其与军事、边境和征伐相联系，名称富有军营色彩。",
+      "en": "North Gate of the Military Camp lies in the Encampment mansion. Its name means the northern gate of a military camp, and it was regarded as a marker of the army's northern entrance, governing warfare and defense. It is a bright asterism in this region and was traditionally linked to military affairs, borders and campaigns."
+    },
+    "CON chinese 043": {
+      "zh": "鳖位于斗宿，是北方玄武七宿中斗宿天区的星官，“鳖”即甲鱼、团鱼。古人以鳖的形象命名星群，与斗宿中的天龟、天籥等水族、器物星官相邻。它反映了古人观察动物形态并将其纳入星空的做法，传统星占中常与水、龟鳖等意象相关。",
+      "en": "River Turtle lies in the Dipper mansion of the northern Black Tortoise. The name refers to a soft-shelled turtle, and the asterism sits near other water-animal and utensil stars. It shows the ancient practice of naming star groups after animals, and in astrology it was associated with water and turtles."
+    },
+    "CON chinese 044": {
+      "zh": "波斯位于近南极天区，以古代波斯国（今伊朗一带）命名，是明末清初西方天文学传入后新增的星官。它见于《崇祯历书》等所补入的近南极星官体系，用以填补传统星图难以观测的南天区域，体现中西星图的交流融合。",
+      "en": "Persia lies near the south celestial pole and is named after the ancient Persian region. It was added during the late Ming and early Qing period when Western astronomy reached China, appearing in works such as the Chongzhen Calendar. It fills the southern sky that traditional Chinese charts could not easily observe, reflecting cultural exchange."
+    },
+    "CON chinese 045": {
+      "zh": "帛度位于天市垣，“帛”指丝织品，“度”为度量，即量度布帛的尺度。它处在象征市集商贸的天市垣，与屠肆、列肆等相邻，反映古代纺织、交易与度量的社会生活，是该垣中以市井器物命名的星官。",
+      "en": "Textile Ruler lies in the Celestial Market Enclosure. The name refers to a measure for silk and cloth, and the asterism stands among market-related stars such as the butcher's shop and shops. It reflects ancient textile production, trade and measurement, and is one of the everyday objects named in this enclosure."
+    },
+    "CON chinese 046": {
+      "zh": "参旗位于毕宿，“参”指参宿，“旗”为旗帜，即参宿的旌旗。古人将其想象为军旗，与天节、天廪等星官同属西方白虎七宿。它象征军旅仪仗与号令，传统星占多与兵事、征伐相联系，是古代军事意象在星图中的体现。",
+      "en": "Banner of Three Stars lies in the Net mansion of the western White Tiger. Its name means the banner of the Three Stars mansion, and it was imagined as a military flag among stars such as the celestial festival and granary. It symbolized army standards and commands, and was linked to warfare and campaigns in traditional astrology."
+    },
+    "CON chinese 047": {
+      "zh": "厕位于参宿，又称天厕，是古人以厕所命名的星官，位于参宿南侧。它与参宿、伐（罚）等星官同属西方白虎天区，名称取自日常起居设施。传统星占中，天厕常被赋予与污秽、排泄及疾病相关的象征，体现了古人将生活场所纳入星空的朴素想象。",
+      "en": "Toilet lies in the Three Stars mansion of the western White Tiger, also called the Celestial Toilet, south of the main stars. It was named after an everyday latrine and appears near the punishment stars. In astrology it was associated with filth, excretion and illness, showing how ordinary living spaces were mapped onto the sky."
+    },
+    "CON chinese 048": {
+      "zh": "策位于奎宿，“策”指马鞭，是以马鞭命名的星官。奎宿为西方白虎七宿之一，被视为天之武库，主兵禁与沟渎。策星在奎宿附近，名称与驾车御马的器具相关，传统星占多联系车马、征战，是奎宿天区的组成部分。",
+      "en": "Whip lies in the Legs mansion of the western White Tiger. The name refers to a horsewhip, and the asterism is a single star near the mansion, which was seen as a celestial armory governing military prohibitions and waterways. It was associated with chariots, horses and warfare in traditional astrology."
+    },
+    "CON chinese 049": {
+      "zh": "常陈位于太微垣，“常陈”意为常驻的仪仗、禁军，古人以其象征帝王的护卫与仪仗队伍。太微垣是三垣之一，象征朝廷与百官，常陈位于其中，与将相、执法等星官共同构成天上的朝堂。它反映了古代宫廷宿卫制度在星官体系中的投射。",
+      "en": "Royal Guards lies in the Supreme Subtle Enclosure, one of the Three Enclosures. Its name means a permanent guard or honor guard, representing the emperor's escort and ceremonial troops. Within this celestial court, it joins stars of ministers and law enforcement, reflecting the imperial guard system projected onto the sky."
+    },
+    "CON chinese 050": {
+      "zh": "车府位于危宿，“车府”是管理车辆、车马的府署，古人以此命名星官，象征掌管车驾的机构。危宿属北方玄武七宿，车府与入星、杵、臼等相邻。它反映了古代车马制度与官府分工，传统星占中常与车马、出行、工匠营造等事务相联系。",
+      "en": "Big Yard for Chariots lies in the Rooftop mansion of the northern Black Tortoise. The name denotes an office that managed carriages and horses, and the asterism stands near human stars, pestles and mortars. It reflects ancient carriage administration and was linked to travel, vehicles and construction in astrology."
+    },
+    "CON chinese 051": {
+      "zh": "车骑位于氐宿，“车骑”指车马与骑兵，是古代军队的车骑部队或车骑将军一类的职官。氐宿属东方苍龙七宿，车骑与骑官等星官相邻，象征军旅仪仗与骑兵。它体现了古代军事编制和武官制度，传统星占中多与兵事、征战、车马相关。",
+      "en": "Chariots and Cavalry lies in the Root mansion of the eastern Azure Dragon. The name refers to chariots and mounted troops, or a military rank such as the general of chariots and cavalry. It appears near the cavalry officer asterism and symbolizes military formations, reflecting ancient armed forces and warfare in the sky."
+    },
+    "CON chinese 052": {
+      "zh": "车肆是中国古代星官，位于天市垣南门之内。“车”指车驾，“肆”为市肆、店铺，古人以其象征市中车马交易与百货聚集之所，故有主车驾、主众贾之区的说法。天市垣整体象征天上的繁华街市。",
+      "en": "Che Si (Commodity Market) is a Chinese asterism within the Heavenly Market Enclosure, near its southern gate. Its name refers to carriages and market stalls, symbolizing trade in vehicles and goods. The enclosure as a whole represents a bustling celestial marketplace."
+    },
+    "CON chinese 053": {
+      "zh": "刍藁是中国古代星官，属昴宿，位于天苑以西、天囷以南。“刍藁”指喂牲畜的干草、饲料，古占以为主积储草料、供给牛马，又称“天积”，被视为天子的藏府，是古代农牧仓储观念在星空中的反映。",
+      "en": "Chu Gao (Hay) belongs to the Hairy Head mansion, west of the Celestial Garden and south of the Heavenly Granary. Its name means fodder or dry hay, and it was believed to store feed for livestock. Also called Heavenly Store, it reflects ancient farming and storage beliefs."
+    },
+    "CON chinese 054": {
+      "zh": "杵是中国古代星官，此条属箕宿，位于箕宿之下。箕形如簸箕，杵为舂米的木棒，古人将其与簸箕、糠秕相配，构成舂米、簸扬谷物的劳动场景。另有同名“杵”星官见于危宿，二者分属不同宿，不可混淆。",
+      "en": "Chu (Pestle) in the Winnowing Basket mansion lies below the basket-shaped Ji. A pestle is used for pounding grain, paired with the winnowing basket and chaff in a scene of grain processing. A separate pestle asterism appears in the Rooftop mansion, so the two should not be confused."
+    },
+    "CON chinese 055": {
+      "zh": "杵是中国古代星官，此条属危宿，在人星之旁，与臼星相对，合称杵臼。杵为舂捣谷物的木棒，臼为盛米的容器，古人以这组星象模拟舂米劳作。箕宿亦有同名“杵”星官，二者分属箕、危二宿，需加以区分。",
+      "en": "Chu (Pestle) in the Rooftop mansion stands beside the Human stars and opposite the Mortar, together forming a pestle-and-mortar pair. The pestle pounds grain in the mortar, evoking ancient milling work. Another pestle asterism belongs to the Winnowing Basket mansion, so they must be distinguished."
+    },
+    "CON chinese 056": {
+      "zh": "长沙是中国古代星官，附于轸宿之中。轸宿被视为车，主风与死丧；长沙一星古占以为主寿命，亦有“为木棺”之说。其名或与地名长沙相关，是古代以星象占候帝王寿数、生死的观念体现。",
+      "en": "Changsha is a Chinese asterism attached to the Chariot mansion. The Chariot was associated with wind and death, while Changsha was believed to govern longevity and was also likened to a coffin. Its name may relate to the place name Changsha, reflecting ancient life-and-death divination."
+    },
+    "CON chinese 057": {
+      "zh": "传舍是中国古代星官，位于紫微垣华盖、奚仲以北，临近天河。“传舍”本为古代供使者、官员歇宿的驿馆客舍，故象征接待宾客的馆驿，古占以为主宾客之馆、北使入中国，是紫微垣中司接待的星官。",
+      "en": "Chuan She (Guest House) lies in the Purple Forbidden Enclosure, north of the Canopy and Xi Zhong, near the Milky Way. A chuan she was an ancient inn for traveling envoys and officials. The asterism symbolizes a hostel for guests and was associated with foreign envoys arriving in China."
+    },
+    "CON chinese 058": {
+      "zh": "从官是中国古代星官，此条属房宿，在房宿西南。“从官”指随从、侍从之臣，古占以为主疾病、巫医之事，与房宿所象征的天子布政、车马府库等观念相联系。太微垣中另有同名“从官”，二者分属不同天区，不可混同。",
+      "en": "Cong Guan (Retinue) in the Room mansion lies southwest of it. The name means attendant or retinue; it was associated with illness and shamans or physicians, within the Room mansion's symbolism of governance and horses. A separate Retinue asterism appears in the Supreme Palace Enclosure."
+    },
+    "CON chinese 059": {
+      "zh": "从官是中国古代星官，此条属太微垣，位于垣内。太微垣象征天帝处理政务的朝廷，“从官”即随侍帝王的侍从官员，与谒者、幸臣等星官共同构成天上的朝班。房宿另有同名“从官”，二者分属太微垣与房宿，需注意区分。",
+      "en": "Cong Guan (Retinue) belongs to the Supreme Palace Enclosure, the celestial court where the emperor governs. It represents the attendants who follow the ruler, joining heralds and favored ministers in the heavenly court. Another Retinue asterism lies in the Room mansion, so the two are distinct."
+    },
+    "CON chinese 060": {
+      "zh": "大角是中国古代星官，属亢宿，位于摄提之间。《史记》称“大角者，天王帝廷”，又有天栋、正经纪之说，象征帝王的朝廷与纲纪。其名取角宿的芒角之意，是东方苍龙体系中地位重要的亮星，常与摄提并论。",
+      "en": "Da Jiao (Great Horn) belongs to the Neck mansion, among the She Ti stars. The Records of the Grand Historian calls it the emperor's court and a heavenly pillar that maintains order. Its name refers to the horn-like ray of the Horn mansion, and it is a prominent star in the Azure Dragon system."
+    },
+    "CON chinese 061": {
+      "zh": "大理是中国古代星官，位于紫微垣。“大理”本为古代掌管刑狱司法的官员，星官以法官之象列于天帝宫廷，象征审理刑讼、执法断狱，是紫微垣中代表司法职能的星官，体现古人将朝廷官署搬上星空的命名方式。",
+      "en": "Da Li (Chief Judge) lies in the Purple Forbidden Enclosure. The name refers to an ancient official in charge of law and prisons. As a judge in the emperor's celestial court, it symbolizes the hearing of cases and the administration of justice, reflecting the ancient practice of mapping government offices onto the sky."
+    },
+    "CON chinese 062": {
+      "zh": "大陵是中国古代星官，属胃宿，在胃宿以北，又名积京。“陵”指陵墓，大陵象征宏大的陵墓与丧葬礼制，古占以为主大丧、死亡之事。胃宿本身为天仓、主五谷仓储，大陵则是其中与丧葬相关的星官，体现古人对生死的占候。",
+      "en": "Da Ling (Mausoleum) belongs to the Stomach mansion, north of it, and is also called Ji Jing. Its name means a great tomb, symbolizing grand burials and mourning rites. It was associated with major funerals and death. While the Stomach mansion represented granaries, Da Ling concerned mortality and burial."
+    },
+    "CON chinese 063": {
+      "zh": "天庙是中国古代星官，附于张宿。张宿为朱雀之嗉，古有天庙、明堂之称，主宗庙祭祀、珍宝服饰与天子赏赉。“天庙”即天上宗庙，象征祭祀祖先与礼制之所。南斗等宿亦有同名之称，此条特指张宿所附者。",
+      "en": "Tian Miao (Celestial Temple) is attached to the Extended Net mansion. That mansion, the Vermilion Bird's crop, was also called the Celestial Temple or Bright Hall, governing ancestral rites, treasures, and royal rewards. The name denotes a heavenly ancestral temple. Other mansions also use the name, so this entry specifically refers to the one in Zhang."
+    },
+    "CON chinese 064": {
+      "zh": "帝席是中国古代星官，属氐宿。“帝席”即帝王的座席，象征天子宴享、会见宾客时所设的席位，与氐宿作为天子舍室、后妃之府的含义相联系。氐宿为东方苍龙七宿之一，帝席是其中表现宫廷宴饮礼仪的星官。",
+      "en": "Di Xi (Mattress of the Emperor) belongs to the Root mansion. Its name means the emperor's seat or mat, symbolizing the place where the ruler feasts and receives guests. It fits the Root mansion's role as the imperial residence and palace of consorts. It represents court banquet etiquette among the Azure Dragon mansions."
+    },
+    "CON chinese 065": {
+      "zh": "帝座是中国古代星官，位于天市垣中。“帝座”即天帝的宝座，是天市垣的中心象征，古占以为天子之位。天市垣整体象征天上的街市与诸侯聚居之所，帝座则为其中至尊的座位，与宦者、候星等共同构成天市的朝廷格局。",
+      "en": "Di Zuo (Emperor's Seat) lies in the Heavenly Market Enclosure. It is the throne of the celestial ruler and the enclosure's central symbol. The market enclosure represented a bustling city and the gathering of regional lords, while the Emperor's Seat stood as its most honored position, surrounded by attendants and watchers."
+    },
+    "CON chinese 066": {
+      "zh": "东咸是中国古代星官，属房宿，与西咸相对。“咸”有皆、同之意，东咸、西咸被视为房宿两侧的门户，象征宫廷的门禁与防卫。房宿为天子布政之宫、天驷，东咸是其旁守护门户的星官，古占与阴阳、奸邪之事相关。",
+      "en": "Dong Xian (Eastern Door) belongs to the Room mansion and pairs with the Western Door. Together they were seen as the gates flanking the Room mansion, symbolizing palace entrances and guards. The Room mansion was the emperor's hall of governance and the heavenly horses, and the Eastern Door guarded its threshold."
+    },
+    "CON chinese 067": {
+      "zh": "斗是中国古代星官，位于天市垣帝座之前，与斛星相对。“斗”本为量器，古以斗、斛计量粮食，故象征度量与交易中的量器。需注意此星官属天市垣，与北方玄武七宿中的南斗（斗宿）不同，二者名称相近而天区有别。",
+      "en": "Dou (Dipper for Liquids) lies before the Emperor's Seat in the Heavenly Market Enclosure, paired with the Hu measure. A dou was a grain measuring vessel, so it symbolizes measurement and trade. It should not be confused with the Southern Dipper of the Northern Black Tortoise mansions, which shares the same name but lies elsewhere."
+    },
+    "CON chinese 068": {
+      "zh": "顿顽是中国古代星官，属亢宿。亢宿为天子内朝，主奏事、听讼、理狱。“顿顽”之名含顿滞、顽梗之意，古占以为与狱讼、察奸纠劾相关，是亢宿中象征督察刑讼的星官。各书占验略有出入，其名仍与司法监察相联系。",
+      "en": "Dun Wan (Trials) belongs to the Neck mansion, which represented the emperor's inner court and governed petitions, lawsuits, and justice. The name suggests obstruction and stubbornness, and it was associated with legal cases and the detection of wrongdoing. Its exact divination varies among texts, but it relates to judicial oversight."
+    },
+    "CON chinese 069": {
+      "zh": "伐是中国古代星官，附于参宿，即参宿中三星，古亦写作“罚”。“伐”为征伐、攻伐，《史记》称其“为斩艾事”，象征诛杀、刑戮与军事征伐。参宿为白虎之体，伐星位于其下，是古代以星象占候兵刑的星官。",
+      "en": "Fa (Send Armed Forces To Suppress) is attached to the Three Stars mansion, comprising three stars and also written as Punishment. The name means military attack; the Records of the Grand Historian associates it with cutting and killing, symbolizing execution and warfare. It lies beneath the White Tiger's body and was used to divine military and penal matters."
+    },
+    "CON chinese 070": {
+      "zh": "罚是中国古代星官，属房宿，在东咸、西咸正南。“罚”即刑罚、罚赎，古占以为主受金罚赎，与刑律、赎罪相关。需注意参宿中亦有同名“罚”（又作伐），二者分属房宿与参宿，含义相近而天区不同，不可混为一谈。",
+      "en": "Fa (Punishment) belongs to the Room mansion, directly south of the Eastern and Western Doors. Its name means penalty or redemption by fine, and it was associated with receiving fines and atonement. A similarly named Punishment asterism appears in the Three Stars mansion; the two share a meaning but lie in different regions."
+    },
+    "CON chinese 071": {
+      "zh": "飞鱼是中国古代星官，位于近南极天区，为明末《崇祯历书》据西方星表新增的近南极星官之一。其名取自飞鱼，对应大航海时代以来西方航海者在南天所见的飞鱼座。它不属于传统三垣二十八宿体系，而是中西天文交流的产物。",
+      "en": "Fei Yu (Flying Fish) lies near the south celestial pole and was added in the late Ming dynasty's Chongzhen Calendar, based on Western star catalogues. Named after the flying fish, it corresponds to the southern constellation Volans observed by European navigators. It is not part of the traditional Three Enclosures and Twenty-eight Mansions system."
+    },
+    "CON chinese 072": {
+      "zh": "坟墓为危宿附属星官，位于北方玄武七宿的危宿天区。古天文志以其象征墓葬、丧祭与丧葬之事，与危宿所主的宗庙祭祀、土功等观念相联系；须注意它与其他同名星官的区别。",
+      "en": "Tomb is an auxiliary asterism of the Rooftop mansion in the northern Black Tortoise system. Ancient Chinese astronomy associated it with graves, mourning rites and funerary affairs, linked to the mansion's concerns with ancestral sacrifices and construction. It should not be confused with other asterisms bearing the same name."
+    },
+    "CON chinese 073": {
+      "zh": "鈇钺属室宿天区，名称指古代斧钺类刑具与兵器。传统星占将其与斩伐、诛罚、军事行动相联系，也有记载称其用于斩刍稿以饲牛马；不同文献对其所属宿度存在异说，此处依所标室宿说明。",
+      "en": "Axe belongs to the Encampment mansion. Its name refers to an ancient axe-like weapon and instrument of punishment. Traditional astrology connected it with execution, warfare and cutting, while some texts describe it as cutting fodder for cattle and horses. Sources differ on its exact mansion assignment."
+    },
+    "CON chinese 074": {
+      "zh": "鈇锧位于壁宿天区，名称中的锧为古代腰斩刑具，鈇则指斧类器具。它与刑罚、刑戮的象征有关，是古代星官以人间刑具命名的例子；需与室宿的鈇钺相区分，二者名称相近但所属天区不同。",
+      "en": "Sickle belongs to the Wall mansion. Its name evokes an ancient execution block and axe-like instrument, symbolizing punishment and judicial severity. It is one of the Chinese asterisms named after human implements of punishment. It should be distinguished from Axe in the Encampment mansion."
+    },
+    "CON chinese 075": {
+      "zh": "扶筐属女宿天区，名称指盛放桑叶的筐具。古天文志称其为盛桑之器，主劝蚕、采桑与丝织之事，也与后妃亲蚕等礼仪观念相关；其星官位置在传统文献中曾有不同归属，本条目依女宿标注。",
+      "en": "Basket for Mulberry Leaves belongs to the Girl mansion. The name denotes a basket used to hold mulberry leaves. Ancient texts associated it with encouraging sericulture, gathering leaves and silk production, and with the ritual of the empress and consorts tending silkworms. Its placement varied in earlier sources."
+    },
+    "CON chinese 076": {
+      "zh": "附白位于近南极星区，是明末清初西学东渐后，依据西方星表增补的南天星官之一。名称中的“附”表示依附、邻近，“白”或指白色区域；其传统星占含义较少，不宜与三垣二十八宿中的古星官混同。",
+      "en": "White Patched Nearby lies in the Southern Asterisms near the south celestial pole. It was added during the late Ming and early Qing period through the introduction of Western star catalogues. The name suggests a nearby white patch, but little traditional astrological meaning survives. It is not part of the older Three Enclosures and Twenty-eight Mansions system."
+    },
+    "CON chinese 077": {
+      "zh": "附路属奎宿天区，名称意为道路旁的辅助星。《步天歌》有“附路一星道傍明”之句，将其置于阁道附近，象征道路的附属或辅助部分；它与奎宿中的阁道等星官共同构成古代道路与交通意象。",
+      "en": "Auxiliary Road belongs to the Legs mansion. Its name means an auxiliary star beside a road. The Song-dynasty verse describes it as shining beside the road, near the Flying Corridor. Together with other asterisms in the mansion, it forms an ancient celestial imagery of roads and travel."
+    },
+    "CON chinese 078": {
+      "zh": "傅说属尾宿天区，名称来自商代名臣傅说。古文献有“傅说骑箕尾”的传说，将其与箕、尾附近的星象联系起来；但也有学者认为该星官本与后宫祷祠等职能有关，不能简单等同于历史人物的直接化身。",
+      "en": "Fu Yue belongs to the Tail mansion. Its name comes from Fu Yue, a famous minister of the Shang dynasty. Tradition tells of Fu Yue riding the Winnowing-basket and Tail stars. Some scholars, however, interpret the asterism through palace ritual functions rather than as a direct personification of the historical figure."
+    },
+    "CON chinese 079": {
+      "zh": "盖屋属危宿天区，名称指建造屋顶或覆盖屋宇。古天文志称其主天子所居宫室、土功与营建之事，与危宿“架屋”的象征相呼应；《史记》等文献对危宿与盖屋的关系表述略有差异，本条目依所标危宿说明。",
+      "en": "Roofing belongs to the Rooftop mansion. Its name refers to constructing or covering a roof. Ancient texts associated it with imperial palaces, construction and earthworks, echoing the Rooftop mansion's symbolism of building. Early sources differ slightly on whether the roof image belongs to the mansion itself or to this auxiliary asterism."
+    },
+    "CON chinese 080": {
+      "zh": "杠是紫微垣中华盖的附属星官，名称指伞盖的柄或支撑结构。古星图以华盖象征帝王车驾的伞盖，杠则为其支撑部分，共同构成帝王仪仗与宫廷威仪的天象；它属于中宫紫微垣，而非二十八宿。",
+      "en": "Canopy Support is an auxiliary asterism of the Canopy of the Emperor in the Purple Forbidden Enclosure. Its name refers to the handle or support of a canopy. In ancient star maps, the canopy represented an imperial ceremonial umbrella, while the support formed part of that royal imagery. It belongs to the central enclosure rather than the mansions."
+    },
+    "CON chinese 081": {
+      "zh": "阁道属奎宿天区，名称指楼阁之间的空中通道。古文献称其为飞阁之道，象征天子前往别宫的道路；《史记·天官书》将其置于中宫或营室附近，后世星表的归属与星数有所调整，本条目依奎宿标注。",
+      "en": "Flying Corridor belongs to the Legs mansion. Its name denotes an elevated passage between towers. Ancient texts described it as a flying corridor for the emperor to travel to detached palaces. Earlier records placed it near the central palace or Encampment, and later catalogues changed its assignment and star count."
+    },
+    "CON chinese 082": {
+      "zh": "梗河属氐宿天区，古星占又称天矛、天锋或天楯，象征兵器与边防武力。文献以“士卒更递，担持天矛”解释其名，认为它与边境军事、征伐和兵灾有关；它与招摇、玄戈等兵器类星官相邻，均属古代军事天象。",
+      "en": "Celestial Lance belongs to the Root mansion. It was also called the Heavenly Spear, Heavenly Blade or Heavenly Shield. Ancient texts interpreted its name as soldiers alternately carrying a celestial spear and associated it with border defense, warfare and military danger. It stood among other weapon-like asterisms such as Zhaoyao and Xuange."
+    },
+    "CON chinese 083": {
+      "zh": "勾陈位于紫微垣，名称可理解为弯曲排列的星阵，也常写作“钩陈”。古星官以其象征帝王后宫、禁卫与中枢护卫，《步天歌》有“勾陈尾指北极颠”的描述；它是北天极附近重要的宫廷与仪仗类星官。",
+      "en": "Curved Array lies in the Purple Forbidden Enclosure. Its name suggests a curved formation and is also written as Gouchén. Ancient astronomy associated it with the imperial harem, guards and central protection. The Song verse describes its tail pointing toward the north celestial pole, making it an important palace-related asterism near the pole."
+    },
+    "CON chinese 084": {
+      "zh": "钩钤为房宿附属星官，名称中的钩、钤均与锁钥、机关有关。古天文志称其位于房宿附近，象征启闭、锁闭与机要管理，也与房宿作为明堂、天驷及交通要道的职能相联系；需注意它不是独立的二十八宿。",
+      "en": "Lock is an auxiliary asterism of the Room mansion. The name evokes hooks, locks and mechanisms. Ancient texts placed it near the Room mansion and associated it with opening and closing, security and key administration. It also relates to the mansion's roles as a celestial hall, heavenly horse and thoroughfare, but it is not itself one of the twenty-eight mansions."
+    },
+    "CON chinese 085": {
+      "zh": "狗属斗宿天区，是古代以动物命名的星官。传统星占将其与犬类、守卫或边地事务相联系；它与同宿的狗国、鬼宿的天狗等名称相近，但所属天区和象征对象不同，不应混为同一星官。",
+      "en": "Dog belongs to the Dipper mansion and is named after an animal. Traditional astrology linked it with dogs, guarding and frontier affairs. It is distinct from Territory of Dog in the same mansion and Heavenly Dog in the Ghosts mansion, despite their similar names and animal imagery."
+    },
+    "CON chinese 086": {
+      "zh": "狗国属斗宿天区，名称意为犬族或犬国，是古代以方国、族群命名的星官。传统解释常将其与边远族群、方国及地域象征联系起来；它与斗宿中的狗星相邻但并非同一星官，也不同于鬼宿的天狗。",
+      "en": "Territory of Dog belongs to the Dipper mansion. Its name suggests a dog people or dog state, representing a distant land or ethnic group in ancient celestial geography. It is adjacent to Dog in the same mansion but is a separate asterism, and it should also be distinguished from Heavenly Dog in the Ghosts mansion."
+    },
+    "CON chinese 087": {
+      "zh": "贯索位于天市垣，古又称连索、连营、天牢或贱人之牢。其名指贯穿的绳索，星群形如连环，传统星占以其象征法律、牢狱、囚禁与刑罚；牢口一星被视为门，星象变化被用于占验狱讼、赦免和刑狱繁简。",
+      "en": "Coiled Thong lies in the Celestial Market Enclosure. It was also called Linked Cord, Linked Camp, Heavenly Prison or Prison of Commoners. Its name refers to a cord, and its stars form a ring. Traditional astrology associated it with law, imprisonment and punishment, while the star at the opening represented the prison gate."
+    },
+    "CON chinese 088": {
+      "zh": "爟属鬼宿天区，名称指烽火、火炬或报警之火。古天文志称其为烽爟，主烽火与边警，星象明暗、摇动被用于占验边境紧急军情；它与鬼宿所主的疾病、死丧等观念不同，是军事警戒类星官。",
+      "en": "Beacon Fire belongs to the Ghosts mansion. Its name denotes a torch or signal fire. Ancient texts called it Fengguan and associated it with beacon fires and border warnings. Its brightness or movement was interpreted as an omen of urgent military news. It differs from the Ghosts mansion's associations with illness and death."
+    },
+    "CON chinese 090": {
+      "zh": "海山位于近南极星区，是明末清初增补的南天星官，名称指海中的山或海岛。它反映了西方航海与地理知识进入中国天文体系后的命名方式，传统三垣二十八宿中并无对应古星官；其具体星数在不同星表中有所增删。",
+      "en": "Sea and Mountain lies in the Southern Asterisms near the south celestial pole. It was added in the late Ming and early Qing period and is named after mountains or islands in the sea. Its naming reflects the introduction of Western navigation and geography into Chinese astronomy. It has no counterpart in the older Three Enclosures and Twenty-eight Mansions system."
+    },
+    "CON chinese 091": {
+      "zh": "海石位于近南极星区，为明末清初依据西方星表增设的南天星官，名称可理解为海中的岩石或礁石。它与海山同属近南极星区，是中国传统星官体系在南天扩展时形成的名称；古代中原观测者长期难以见到这片天区。",
+      "en": "Sea Rock belongs to the Southern Asterisms near the south celestial pole. It was added during the late Ming and early Qing period from Western star catalogues, and its name suggests rocks or reefs in the sea. Together with Sea and Mountain, it represents the extension of Chinese star nomenclature into the southern sky, which was largely invisible from central China."
+    },
+    "CON chinese 092": {
+      "zh": "军门属轸宿天区，名称指军营的大门。《步天歌》以“军门两黄近翼是”描述其位置，传统星占将其与军事、营门和出入军旅的意象相联系；该星官在后世星表中的星数记载存在差异，本条目依所标轸宿说明。",
+      "en": "Military Gate belongs to the Chariot mansion. Its name means the gate of an army camp. The Song verse describes two yellow stars near the Wings mansion. Traditional astrology connected it with military affairs and the passage of troops. Later catalogues differ in their recorded star count, so this entry follows the assigned Chariot mansion."
+    },
+    "CON chinese 093": {
+      "zh": "河鼓位于牛宿天区，古称“河鼓”，亦有牵牛之名，象征天河之鼓或军中鼓角。它与二十八宿中的牛宿（牵牛）并非同一星官，后世常借牛郎织女传说将其与织女相配。",
+      "en": "Hegu lies in the Ox mansion. Its name means the drum at the river, evoking a celestial or military drum. It is distinct from the Ox mansion itself, though later tradition associated it with the Cowherd and the Weaver Girl legend."
+    },
+    "CON chinese 094": {
+      "zh": "鹤属近南极星区，是明末依西方星表补入的南天星官，以鹤这种水鸟命名。它不在传统三垣二十八宿体系内，名称取其禽鸟形象，与北方星官中可能出现的鹤类意象不同。",
+      "en": "Crane belongs to the Southern Asterisms near the south celestial pole. It was added in the late Ming dynasty using Western star catalogues. The name refers to the bird, and it is not part of the traditional Three Enclosures and Twenty-eight Mansions system."
+    },
+    "CON chinese 095": {
+      "zh": "衡位于角宿，星官名取衡木、横栏之意，旧籍以其形如栏杆。它与《史记·天官书》中作为太微别称的“衡”并非同一概念，后者是天庭与法度的象征。",
+      "en": "Heng belongs to the Horn mansion. The name suggests a horizontal beam or railing. It should not be confused with the broader term Heng used in the Shiji to describe the Supreme Subtlety Enclosure as a celestial court and symbol of justice."
+    },
+    "CON chinese 096": {
+      "zh": "候位于天市垣，是帝座附近的星官。“候”有伺望、候察之意，古天文志称其主伺阴阳，象征观察天象与气候的官员。天市垣被想象为天帝的市场与都会，候星居于其中。",
+      "en": "Hou belongs to the Celestial Market Enclosure, near the Emperor's Seat. The name means an observer or watcher. Ancient texts say it watches yin and yang, representing an official who observes celestial signs and seasonal changes within the imagined imperial market."
+    },
+    "CON chinese 097": {
+      "zh": "弧矢位于井宿，名称意为弓与箭，是古代星官中象征武备、射猎的一组星。古星图常将其与天狼等星联系，形成弓矢拟射的意象；它与西方星座体系中的弓箭形象并不完全等同。",
+      "en": "Hushi belongs to the Well mansion. Its name means bow and arrow, representing military preparedness and hunting. Traditional charts often depict it as a bow aimed at a bright star, but its boundaries and associations differ from Western constellation imagery."
+    },
+    "CON chinese 098": {
+      "zh": "斛位于天市垣，是古代量器名，用于计量粮食。天市垣被视为天帝的市场，斗、斛等星官象征度量货物与粮谷的器具，体现古代天文对市集交易、仓储和度量制度的想象。",
+      "en": "Hu belongs to the Celestial Market Enclosure. A hu was an ancient grain measure. Within the imagined imperial market, the Dou and Hu asterisms represent measuring vessels used for goods and grain, reflecting concerns about trade, storage, and standards."
+    },
+    "CON chinese 099": {
+      "zh": "虎贲位于太微垣，“虎贲”是古代宫廷精锐卫士的称号，取如猛虎奔逐之意。太微垣象征天帝朝廷，虎贲星官因此被理解为护卫帝王的武士，与其他宫廷、百官星官共同构成天上朝堂。",
+      "en": "Huben belongs to the Supreme Subtlety Enclosure. The term refers to elite imperial guards, named for their fierce tiger-like vigor. In the imagined celestial court, this asterism represents the emperor's bodyguard alongside other officials and palace figures."
+    },
+    "CON chinese 100": {
+      "zh": "瓠瓜位于女宿，亦写作匏瓜，指葫芦。古星志称其为天子果园，象征瓜果种植与收获；它与女宿主体的织妇、布帛意象不同，名称来自植物，是女宿天区中的果园星官。",
+      "en": "Hugua belongs to the Girl mansion and is also written Paogua. It means gourd. Ancient records describe it as the emperor's orchard, symbolizing fruit cultivation and harvest. Unlike the weaving and textile imagery of the Girl mansion itself, this asterism is named after a plant."
+    },
+    "CON chinese 101": {
+      "zh": "华盖位于紫微垣，是帝王车驾上的伞盖。古天文志称其覆盖帝座，华盖下的杠则为伞柄。紫微垣象征天帝居所，因此这一星官以皇家仪仗器物，表现帝王出行与宫廷威仪。",
+      "en": "Huagai belongs to the Purple Forbidden Enclosure. It denotes the canopy of an imperial carriage. Ancient texts say it covers the Emperor's Seat, while the adjacent Gang represents its handle. In the celestial palace, it symbolizes royal ceremony and travel."
+    },
+    "CON chinese 102": {
+      "zh": "宦者位于天市垣，古志称其在帝座西南，象征侍奉帝王的宦官。天市垣虽以市场为核心，也包含帝座、宗正、宦者等宫廷人物星官，形成市集与朝廷并存的天上社会。",
+      "en": "Huanzhe belongs to the Celestial Market Enclosure. Ancient texts place it southwest of the Emperor's Seat and identify it with palace eunuchs serving the ruler. The enclosure combines market imagery with court figures such as the imperial seat and officials."
+    },
+    "CON chinese 103": {
+      "zh": "火鸟属近南极星区，是明末引入西方星表后设立的南天星官，名称意为火色之鸟。它对应西方凤凰座的部分天区，并非中国传统三垣二十八宿中的古老星官，名称是中西天文交流的产物。",
+      "en": "Huoniao belongs to the Southern Asterisms near the south celestial pole. It was introduced after Western star catalogues reached China in the late Ming period. Its name means firebird and corresponds partly to Phoenix; it was not part of the older Chinese mansion system."
+    },
+    "CON chinese 104": {
+      "zh": "积尸位于鬼宿，古志以鬼宿中央白色星气为积尸，主死丧、祠祀等占候。它与胃宿中的同名星官分属不同宿，不能混为一谈；其名称反映古代星占中对丧葬与祭祀的联想。",
+      "en": "Jishi belongs to the Ghost mansion. Ancient texts identify the pale central star cloud as accumulated corpses, associated with mourning and ritual. It must be distinguished from the similarly named asterism in the Stomach mansion. The name reflects ancient astrological associations with death and sacrifice."
+    },
+    "CON chinese 105": {
+      "zh": "积尸位于胃宿，是胃宿天区中的星官。胃宿被视为天之厨藏与仓廪，而积尸之名则带有死亡、丧葬的象征。它与鬼宿的积尸同名但所属天区不同，古代星图中应分别标注。",
+      "en": "Jishi belongs to the Stomach mansion. That mansion was imagined as a celestial kitchen and granary, while this asterism carries associations with death and burial. It shares a name with the Jishi in the Ghost mansion, but the two belong to different mansions and should not be conflated."
+    },
+    "CON chinese 106": {
+      "zh": "积水位于胃宿，名称意为积聚的水，象征储水或水府。它与井宿中另一处“积水”星官所属天区不同。胃宿本身主仓廪五谷，而此星官以水的储藏意象参与古代天象占候。",
+      "en": "Jishui belongs to the Stomach mansion. Its name means stored water, suggesting a water reservoir or water office. It differs from another Jishui asterism in the Well mansion. Although the Stomach mansion concerns grain stores, this star group uses the imagery of accumulated water."
+    },
+    "CON chinese 107": {
+      "zh": "积薪位于井宿，意为堆积的柴薪。井宿位于南方朱雀天区，古星图将其与积水、弧矢等星官并列。积薪象征燃料储备，体现古代把仓储、物资和日常生产生活搬入星空的命名方式。",
+      "en": "Jixin belongs to the Well mansion. Its name means a pile of firewood, representing stored fuel. It appears alongside asterisms such as Jishui and Hushi. The name reflects the ancient practice of mapping stores, supplies, and everyday life onto the sky."
+    },
+    "CON chinese 108": {
+      "zh": "积卒位于心宿，意为聚集的士卒，象征军队。心宿为东宫苍龙的重要天区，中央大星被视为天王之位，周围星官则有太子、庶子等身份。积卒以兵众形象护卫这一宫廷式星区。",
+      "en": "Jizu belongs to the Heart mansion. The name means gathered soldiers and symbolizes an army. The Heart mansion is central to the Azure Dragon of the East, with its bright star representing the ruler and nearby stars representing heirs. Jizu depicts military forces around this celestial court."
+    },
+    "CON chinese 109": {
+      "zh": "夹白属近南极星区，是明末依据西方星表补入的南天星官，与“附白”相邻。其名称描述白色星群或星气的附缀形态，并非传统二十八宿中的古老官名，主要用于标示南天的可见星象。",
+      "en": "Jiabai belongs to the Southern Asterisms near the south celestial pole. It was added in the late Ming period from Western star catalogues and appears near Fubai. The name describes attached white stars or nebulous light. It was not an ancient mansion asterism and mainly marks southern sky features."
+    },
+    "CON chinese 110": {
+      "zh": "建位于斗宿，名称有建立、设置之意，古星图常将其视为斗宿附近的星群。斗宿属北方玄武，象征天庙、爵禄与政事；建星的具体占候解释随文献略有差异，不宜与其他同名概念混淆。",
+      "en": "Jian belongs to the Dipper mansion. Its name means establishment or setting up. The Dipper mansion was associated with a celestial temple, rank, and governance. Interpretations of Jian vary among ancient texts, so it should not be confused with other terms sharing the same character."
+    },
+    "CON chinese 111": {
+      "zh": "渐台位于牛宿，是古代观测天象的高台，也可指漏刻、水钟一类计时设施。牛宿天区与银河、织女等意象相连，渐台因此象征天文观测与计时，是古代皇家天文机构的星象投影。",
+      "en": "Jiantai belongs to the Ox mansion. It denotes a terrace for observing the heavens and may also evoke a water clock or clepsydra. The Ox region is associated with the Milky Way and the Weaver Girl. Jiantai symbolizes astronomical observation and timekeeping."
+    },
+    "CON chinese 112": {
+      "zh": "键闭位于房宿，名称意为门闩、门栓。房宿被视为天府、天驷，并有天门、车驾等象征；键闭以关门之器命名，表现天家门扉的闭锁与守卫，是房宿天区中具有建筑器物意象的星官。",
+      "en": "Jianbi belongs to the Room mansion. Its name means a door bolt or latch. The Room mansion was imagined as a celestial storehouse and chariot, with gates and ceremonial imagery. Jianbi represents the locking device of a heavenly door, adding an architectural symbol to this region."
+    },
+    "CON chinese 113": {
+      "zh": "金鱼是近南极星官，属明末清初随西方星表传入的南极诸星，名称取金鱼之象，对应西方剑鱼座一带。它不在传统三垣二十八宿体系中，与其他以鱼为名的星官分属不同天区。",
+      "en": "Goldfish is a southern asterism near the south celestial pole. It entered Chinese star catalogues during the late Ming and early Qing periods through Western star charts, and its name evokes a goldfish. It lies in the region associated with Dorado and is distinct from other fish-named asterisms in the traditional system."
+    },
+    "CON chinese 114": {
+      "zh": "进贤位于角宿天区，名称意为进荐贤才，古代星占以其象征卿相举荐逸士、搜求贤能。《晋书·天文志》等文献将其与荐贤、举逸才的职官相联系，是传统星官中人才选拔观念的天象表达。",
+      "en": "Recommending Virtuous Men lies in the mansion of Horn. Its name refers to recommending worthy people, and ancient astronomy associated it with ministers selecting talented scholars. It expresses the traditional ideal of recruiting capable men through official recommendation."
+    },
+    "CON chinese 115": {
+      "zh": "此处的积水属井宿，在北河西北，古志称其为供酒食之正，与积薪等星官相邻。另有天船中的积水，主候水灾、舟船之用；二者名称相同而天区和占义不同，须按井宿这一归属区分。",
+      "en": "This Accumulated Water belongs to the Well mansion, northwest of the Northern River. Ancient records describe it as governing wine and food supplies. Another asterism of the same name lies in the Heavenly Boat and concerns floods and boats; the two should be distinguished by their mansions and meanings."
+    },
+    "CON chinese 116": {
+      "zh": "九坎位于牛宿以南，坎指沟渠、水泉，古志称其主沟渠导引泉源、疏泄盈溢，也与水旱有关。它是传统农事水利观念在星空中的投射，与其他以坎、井为名的星官并不相同。",
+      "en": "Nine Water Wells lies south of the Ox mansion. The character kan denotes ditches and water channels. Ancient texts associated it with irrigation, springs, drainage, and floods or droughts. It reflects traditional concerns about water management and agriculture, rather than representing literal wells."
+    },
+    "CON chinese 117": {
+      "zh": "九卿位于太微垣，象征古代朝廷的九位高级官员，古志称其在三公之北，主治万事。太微垣被视为天子庭、百官朝会之所，九卿星官因此成为中央政务与官僚体系的天象映射。",
+      "en": "Nine Senior Officers belongs to the Supreme Subtle Enclosure. It represents the nine high officials of the ancient court and was placed north of the Three Dukes, governing all affairs. The enclosure was imagined as the imperial court, so this asterism reflects the central bureaucracy."
+    },
+    "CON chinese 118": {
+      "zh": "九斿又作九游，按本图鉴归属毕宿，古志称其为天子之兵旗，主天下兵旗，也有导引军队进退的说法。它与军事仪仗、天子出征相关，是古代军礼和旗制在星官中的象征。",
+      "en": "Imperial Military Flag, also written Jiuyou, is assigned here to the Net mansion. Ancient records call it the emperor’s military banner, governing military flags and guiding the advance and retreat of armies. It symbolizes imperial military ceremony and campaign organization."
+    },
+    "CON chinese 119": {
+      "zh": "九州殊口位于毕宿，古志称其为通晓各地习俗、辗转翻译的官员，象征沟通九州方言与异域语言的使者。它与边地往来、译语传译有关，体现古代对多民族、多语言交流的认识。",
+      "en": "Interpreters of Nine Dialects belongs to the Net mansion. Ancient texts described it as officials who understood local customs and served as translators between different languages. It symbolizes communication across regions and peoples, especially diplomatic and frontier exchange."
+    },
+    "CON chinese 120": {
+      "zh": "酒旗按《步天歌》等归属柳宿，位于轩辕右角南，是酒官之旗，主宴享饮食。古志将其与帝王宴饮、礼仪节制相联系；不同文献对其宿属有差异，本条目依给定天区写作柳宿。",
+      "en": "Banner of Wine Shop is assigned to the Willow mansion, south of the right horn of Xuanyuan. It represents the banner of the wine official and governs banquets and food and drink. Ancient texts linked it to royal feasting and moderation, though some sources place it elsewhere."
+    },
+    "CON chinese 121": {
+      "zh": "臼位于危宿，是古代舂米器具的象征，常与杵星官相配，体现粮食加工和军粮准备的意象。古天文文献以杵臼描述谷物舂捣，反映传统农耕、仓储与饮食生产中的日常器物。",
+      "en": "Mortar belongs to the Danger mansion. It represents a grain-pounding vessel and is traditionally paired with the Pestle asterism. Together they evoke the processing of grain and the preparation of food supplies, reflecting agricultural labor and storage in ancient society."
+    },
+    "CON chinese 122": {
+      "zh": "卷舌按本图鉴归属昴宿，位于昴北，名称取卷曲之舌，古志称其主口舌、言语，也与谗佞、机谋有关。它是古代以星象观察言论、谗言和人际纷争的星官，与天谗等星官意象相近。",
+      "en": "Rolled Tongue is assigned to the Pleiades mansion and lies north of the Pleiades. Its name evokes a curled tongue, and ancient texts associated it with speech, gossip, intrigue, and slander. It reflects traditional concerns about words, false accusations, and court politics."
+    },
+    "CON chinese 123": {
+      "zh": "军井位于参宿，在玉井东南，意为军营中的水井。古志称其主供给军队、救济疲乏，《晋书·天文志》还以行军之井解释其名。它象征军旅饮水与后勤保障，不是普通民间水井。",
+      "en": "Military Well belongs to the Three Stars mansion, southeast of Jade Well. It represents a well within an army camp and was associated with supplying troops and relieving exhaustion. The Jin Shu describes it as a well for marching soldiers, emphasizing military logistics rather than a civilian well."
+    },
+    "CON chinese 124": {
+      "zh": "军南门按《步天歌》等归属奎宿，位于天大将军南，被视为天大将军的南门。古志称其主盘查出入，星象变动与外国叛服、兵事相关，是古代军营门禁和边防警戒的象征。",
+      "en": "Southern Military Gate is assigned to the Legs mansion and lies south of the Great General of Heaven. It represents the southern gate of the celestial general’s camp and governed the inspection of those entering and leaving. Its movements were linked to border security, foreign relations, and military affairs."
+    },
+    "CON chinese 125": {
+      "zh": "军市位于井宿，古志称其状如天钱，是天军贸易的集市，主互通有无；星众被解释为军粮充足，星小则可能饥荒。它把军队后勤、交易和物资交换的社会场景映射到天上。",
+      "en": "Market for Soldiers belongs to the Well mansion. Ancient records describe it as a celestial market for the army, shaped like heavenly coins, where goods were exchanged. A dense group of stars was interpreted as abundant military supplies, while faint stars suggested scarcity."
+    },
+    "CON chinese 126": {
+      "zh": "糠位于箕宿，在箕舌前、杵西北，名称指谷物脱壳后的糠秕。古志以其明暗占丰歉，常与箕、杵等星官共同构成簸扬、舂米的农事意象，体现粮食加工与年成好坏的关联。",
+      "en": "Chaff belongs to the Winnowing Basket mansion, before its tongue and northwest of the Pestle. It represents the husk or bran left after grain processing. Its brightness was linked to harvest abundance, and it joins the basket and pestle in an agricultural image of winnowing and pounding grain."
+    },
+    "CON chinese 127": {
+      "zh": "亢池按本图鉴归属氐宿，古志称亢为舟、池为水，主渡水往来、送迎。它以舟船与水泽为意象，反映古代交通、渡河和迎送使者的活动；不同文献对其宿属和占义存在异说。",
+      "en": "Boats and Lake is assigned to the Di mansion. Ancient texts explain Kang as a boat and Chi as water, associating the asterism with crossing water, travel, and receiving or seeing off visitors. It evokes river transport and diplomatic movement, though sources differ on its placement and interpretation."
+    },
+    "CON chinese 128": {
+      "zh": "孔雀是近南极星官，明末清初随西方星表传入，对应西方孔雀座一带。它以孔雀这一南方鸟类命名，是中国传统三垣二十八宿体系之外新增的南极星官，与古已有之的鸟形星官不同。",
+      "en": "Peafowl is a southern asterism near the south celestial pole, introduced with Western star charts in the late Ming and early Qing periods. It corresponds to the region of Pavo and was added outside the traditional Three Enclosures and Twenty-Eight Mansions system, using a southern bird as its name."
+    },
+    "CON chinese 129": {
+      "zh": "哭位于虚宿，在虚南，古志称其主哭泣、死丧，与泣星同占。虚宿本身也有死丧哭泣的象征，哭星官进一步强化丧葬、哀恸和祭祀相关的意象，是古代丧礼观念的天象表达。",
+      "en": "Crying belongs to the Emptiness mansion and lies south of it. Ancient records associated it with weeping, mourning, and death, sharing interpretations with the Weeping asterism. Together with the Emptiness mansion, it reflects traditional funeral rites, grief, and ritual observance."
+    },
+    "CON chinese 130": {
+      "zh": "库楼位于角宿以南，古志称其为天库、兵车之府，六大星为库，南四星为楼；旁有柱、衡等星官。它象征储藏兵器、兵车和军用物资的府库，与古代军事后勤和武备制度相关。",
+      "en": "Arsenal lies south of the Horn mansion. Ancient texts called it the Heavenly Storehouse and the office of war chariots, with six stars forming the store and four southern stars the tower. Nearby stars represented pillars and a balance. It symbolizes military equipment and supplies."
+    },
+    "CON chinese 131": {
+      "zh": "郎将位于太微垣，在郎位以北，古志称其主检阅器械、准备武备，类比汉代左右中郎将。它是天子宫廷护卫体系中的将领形象，与郎位共同构成太微垣内的宿卫人员。",
+      "en": "Captain of the Bodyguards belongs to the Supreme Subtle Enclosure, north of the Officers of the Imperial Guard. Ancient records associated it with inspecting weapons and preparing military equipment, comparable to the Han dynasty’s central generals. It represents a commander of palace guards."
+    },
+    "CON chinese 132": {
+      "zh": "郎位位于太微垣帝坐东北，古志称其为依乌郎府，类比周代元士及汉代光禄、谏议、郎中诸官，主卫守。它象征天子身边的侍从郎官和宫廷宿卫，是太微垣朝会与护卫体系的一部分。",
+      "en": "Officers of the Imperial Guard lies northeast of the Emperor’s Seat in the Supreme Subtle Enclosure. Ancient texts compared it to the Yuan shi of Zhou and Han officials such as the Guanglu and Langzhong, who guarded the court. It represents palace attendants and imperial security personnel."
+    },
+    "CON chinese 133": {
+      "zh": "老人位于井宿天区，名称象征长寿的老者，古星占中常与寿星、长寿吉祥相联系。它是中国传统星官之一，主要见于南方星空，与井宿中的丈人、子、孙等星官共同构成家庭式的星象组合。",
+      "en": "Old Man lies in the Well mansion and symbolizes a long-lived elder, traditionally associated with longevity and good fortune. It is part of the Chinese asterism system in the southern sky, grouped with Grandfather, Son and Grandson in the Well region."
+    },
+    "CON chinese 134": {
+      "zh": "雷电位于室宿天区，名称取雷电之象，古人以其主兴雷动蛰、预示雷雨等天象。该星官与室宿中的离宫、垒壁阵等并列，是古代观察天气变化和进行星占解释的一组星官。",
+      "en": "Thunder and Lightning belongs to the Encampment mansion. Its name evokes thunder and lightning, and ancient astrology associated it with storms and the awakening of creatures after winter. It appears alongside Resting Palace and Line of Ramparts."
+    },
+    "CON chinese 135": {
+      "zh": "垒壁阵位于室宿天区，名称指军营外围的壁垒与阵列，象征天子军营和防御工事。古代星占将其视为军阵、兵事与边防的象征，与羽林军等星官共同构成天军体系。",
+      "en": "Line of Ramparts lies in the Encampment mansion. Its name refers to the walls and formations of a military camp, symbolizing the imperial army and defensive works. In ancient astrology it represented military affairs and border defense."
+    },
+    "CON chinese 136": {
+      "zh": "离宫附属于室宿，名称意为帝王出行时临时居住的宫室，是室宿所象征的宫室体系中的附属建筑。它位于室宿附近，与营室、雷电、垒壁阵等星官共同组成古代天上的宫殿与军营图景。",
+      "en": "Resting Palace is attached to the Encampment mansion. The name denotes a temporary palace for the ruler’s travels, forming part of the celestial palace complex. It lies near Encampment, together with Thunder and Lightning and Line of Ramparts."
+    },
+    "CON chinese 137": {
+      "zh": "离瑜位于虚宿天区，名称指女子服饰上的玉饰，属于古代以服饰器物命名的星官。它与离珠等星官名称相近，但分属不同宿；在传统星象中，常被理解为女性装饰或礼仪器物的象征。",
+      "en": "Jade Ornament on Ladies’ Wear belongs to the Emptiness mansion. Its name refers to jade adornments on women’s clothing, reflecting the ancient practice of naming asterisms after objects. It resembles Pearls on Ladies’ Wear but belongs to a different mansion."
+    },
+    "CON chinese 138": {
+      "zh": "离珠位于女宿天区，名称指女子佩戴的珠饰，象征服饰与装饰之美。它与虚宿的离瑜名称相近，却分属女宿；在传统星官体系中，常被视为女性生活器物在天上的对应。",
+      "en": "Pearls on Ladies’ Wear lies in the Girl mansion. Its name means pearls worn by women, symbolizing adornment and clothing. It is similar in name to Jade Ornament on Ladies’ Wear, but belongs to the Girl mansion rather than Emptiness."
+    },
+    "CON chinese 139": {
+      "zh": "砺石位于昴宿天区，名称即磨刀石，是古代以日常工具命名的星官。它与昴宿中的天阿、卷舌等星官并列，反映中国古代将生产工具和生活器物投射到星空的命名方式。",
+      "en": "Whetstone belongs to the Hairy Head mansion. The name means a sharpening stone, an everyday tool used as an asterism name. It appears with celestial objects such as Celestial River and Rolled Tongue, showing how ancient China mapped tools onto the sky."
+    },
+    "CON chinese 140": {
+      "zh": "列肆位于天市垣，名称指排列的店铺或市集摊位，象征市场中的商铺。天市垣整体被视为天上的都市与贸易中心，列肆与车肆、市楼等星官共同表现古代市井商业景象。",
+      "en": "Jewel Market lies in the Heavenly Market Enclosure. Its name denotes rows of shops or market stalls, representing commercial establishments. The enclosure was imagined as a celestial city and trading center, with Jewel Market alongside Carriage Market and Market Tower."
+    },
+    "CON chinese 141": {
+      "zh": "灵台位于太微垣，名称指古代观测天象、占卜星变的高台或机构。它是传统天文观测与历法活动的象征，与明堂等星官相邻，体现了古代朝廷重视天文、礼制和政教的观念。",
+      "en": "Astronomical Observatory belongs to the Supreme Palace Enclosure. Its name refers to an ancient platform or institution for observing celestial phenomena and interpreting omens. It stands near the Hall of Glory and reflects court astronomy and ritual."
+    },
+    "CON chinese 142": {
+      "zh": "六甲位于紫微垣，名称源自干支中的六甲，即六十甲子中以甲为首的六个组合。紫微垣象征帝王宫阙，六甲在其中与帝王、后宫及百官星官并列，体现古代历法、干支与宫廷秩序的结合。",
+      "en": "Six Jia lies in the Purple Forbidden Enclosure. The name comes from the six Jia combinations in the sexagenary cycle. The enclosure represents the imperial palace, and Six Jia appears among court figures, linking calendrical cycles with celestial order."
+    },
+    "CON chinese 143": {
+      "zh": "罗堰位于牛宿天区，名称指网状的堤堰或灌溉设施，象征农田水利工程。它与牛宿中的河鼓、织女、天田等星官相邻，反映古代农耕社会对灌溉、田畴和水利的重视。",
+      "en": "Network of Dykes belongs to the Ox mansion. Its name suggests a network of embankments or irrigation works, symbolizing agricultural water management. It lies near the Drum at the River, Weaving Girl and Celestial Farmland, reflecting farming life."
+    },
+    "CON chinese 144": {
+      "zh": "马腹位于近南极星区，名称指马的腹部，是明代以后补入的近南极星官之一。它与马尾等星官共同构成马的身体意象，反映中国传统星官在南方天空的扩展，而非古代二十八宿体系中的核心星官。",
+      "en": "Horse’s Abdomen lies in the southern polar region. Its name means the belly of a horse and belongs to asterisms added for the southern sky after the Ming dynasty. Together with Horse’s Tail it forms part of a horse image, outside the core twenty-eight mansions."
+    },
+    "CON chinese 145": {
+      "zh": "马尾位于近南极星区，名称即马的尾巴，是明清时期补充的近南极星官。它与马腹相邻，共同组成马的形象，用于完善南方星空的星官体系，体现中国天文图对南天区域的观测与整理。",
+      "en": "Horse’s Tail is in the southern polar region. The name means the tail of a horse and is one of the southern asterisms added in later Chinese astronomy. It accompanies Horse’s Abdomen to form a horse figure and helps complete the southern sky."
+    },
+    "CON chinese 146": {
+      "zh": "蜜蜂位于近南极星区，名称即蜜蜂，是明清时期为补全南天而增设的星官。它以昆虫形象命名，与其他近南极星官并列，反映中国古代将动物、器物和自然景象纳入星图的传统。",
+      "en": "Bee lies in the southern polar region. Its name denotes a bee, added during later periods to fill out the southern sky. It joins other southern asterisms named after animals and objects, continuing the Chinese tradition of mapping natural forms onto stars."
+    },
+    "CON chinese 147": {
+      "zh": "明堂位于太微垣，名称指古代天子举行朝会、祭祀和布政的礼制建筑。它与灵台相邻，象征政教、礼制和天文观测的结合；在传统星占中，也常与帝王政令和国家制度相联系。",
+      "en": "The Hall of Glory belongs to the Supreme Palace Enclosure. Its name refers to a ritual building where rulers held court, sacrifices and administrative ceremonies. Near the Astronomical Observatory, it symbolizes governance, ritual and astronomy."
+    },
+    "CON chinese 148": {
+      "zh": "南船位于近南极星区，名称指南方的船只，是明清时期补入的南天星官。它以舟船为意象，与海山、海石等星官共同表现南方海域和航海相关的图景，是中国星图扩展至南天的一部分。",
+      "en": "Southern Boat lies in the southern polar region. Its name means a southern vessel and was added in later Chinese star catalogues. Alongside Sea and Mountain and Sea Rock, it evokes southern seas and navigation, reflecting the expansion of Chinese star maps."
+    },
+    "CON chinese 149": {
+      "zh": "南河位于井宿天区，名称指南方的河流，与北河相对，是井宿附近的重要星官。它与天狼、军市等星官相邻，古人常以河、水等意象组织星空，象征天上的水道与河川。",
+      "en": "South River belongs to the Well mansion. Its name means the southern river, paired with North River. It lies near Celestial Wolf and Military Market, reflecting the ancient Chinese habit of organizing the sky through rivers and waterways."
+    },
+    "CON chinese 150": {
+      "zh": "东瓯位于翼宿天区，名称来自古代东南沿海的地域或族群名称，是将地理与族群意象引入星官的例子。它与翼宿中的其他星官并列，体现古代分野观念，即把天上星区与地上地域相联系。",
+      "en": "Dongou belongs to the Wings mansion. Its name derives from an ancient southeastern coastal region or people, showing how geography entered Chinese asterism names. It reflects the traditional correspondence between celestial regions and terrestrial territories."
+    },
+    "CON chinese 151": {
+      "zh": "南门位于角宿天区，名称指南方的城门，象征天界的门户。它与角宿中的其他星官相邻，和亢宿附近的南门类星官名称相近，需结合所属宿区分；在星占中常与出入、边界和门禁意象相关。",
+      "en": "Southern Gate belongs to the Horn mansion. Its name means the southern city gate, symbolizing a celestial entrance. It is near other Horn asterisms and may be confused with similarly named gates elsewhere. In astrology it evokes passage, boundaries and access."
+    },
+    "CON chinese 152": {
+      "zh": "内厨位于紫微垣，名称指宫廷内部的厨房，是帝王宫阙体系中的饮食与厨膳场所。它与天厨等星官名称相近，但所属天区和位置不同；在紫微垣中，它象征皇家日常供给与宫廷生活。",
+      "en": "Inner Kitchen lies in the Purple Forbidden Enclosure. Its name denotes the palace kitchen, part of the imperial household’s food service. It resembles Celestial Kitchen but occupies a different position. Within the enclosure it represents royal daily provisions and court life."
+    },
+    "CON chinese 153": {
+      "zh": "内阶属紫微垣，位于文昌东北，古星占称天皇之阶，也有上帝临幸文馆内阶之说。它象征帝庭中的阶梯与文馆通道，是紫微垣宫廷建筑意象的一部分，与其他表示台阶、道路的星官相区别。",
+      "en": "Inner Steps belongs to the Purple Forbidden Enclosure, northeast of Wenchang. Ancient astrology called it the heavenly emperor's steps, or the inner steps of the imperial library. It symbolizes the staircase and passage of the celestial court and belongs to the palace architecture of the Purple Forbidden Enclosure, distinguishing it from other road or staircase asterisms."
+    },
+    "CON chinese 154": {
+      "zh": "内平属星宿，古文献称其为执法平罪之官，位于三台南、轩辕北一带。名称取公平断罪、明正刑罚之意，是古代将司法职官映射到星空的星官；与紫微垣中的内阶、内屏等宫廷星官不同。",
+      "en": "High Judge belongs to the Star Mansion. Ancient texts describe it as an official who enforces law and judges crimes fairly, located south of the Three Terraces and north of Xuanyuan. Its name reflects impartial justice and punishment. It is distinct from palace asterisms such as Inner Steps and Inner Screen in the Purple Forbidden Enclosure."
+    },
+    "CON chinese 155": {
+      "zh": "内屏属太微垣，位于端门内、近右执法，古说认为屏可拥蔽帝庭。它象征帝座前的屏风或屏障，用以分隔朝堂、维护威仪，是太微垣天庭制度的组成部分；与参宿的屏、奎宿的外屏等同名星官不同。",
+      "en": "Inner Screen belongs to the Supreme Subtlety Enclosure, inside the Duan Gate near the Right Law Enforcer. Ancient sources regarded it as a screen shielding the imperial court. It symbolizes the barrier before the emperor's seat, separating the court and preserving dignity. It differs from the Screen in Shen and Outer Screen in Kui."
+    },
+    "CON chinese 156": {
+      "zh": "辇道属牛宿，靠近织女、渐台，古文献中也有将其系于太微垣或斗宿的不同说法。辇指帝王车驾，辇道即车驾通行之道，象征天子出行的道路，是古代宫廷车舆与交通制度在星空中的反映。",
+      "en": "Imperial Passageway belongs to the Ox Mansion, near Weaving Girl and Gradual Terrace. Some older sources place it in the Supreme Subtlety Enclosure or Dipper Mansion. The name refers to the route for an imperial carriage, symbolizing the emperor's travel road and reflecting ancient court transport arrangements."
+    },
+    "CON chinese 157": {
+      "zh": "鸟喙是明清之际引入西方南天星座后形成的中国星官，位于近南极天区，旧图未载。其名以鸟喙为象，对应西方鸟喙座的名称与形象，是中西星图交流中按中国风物习惯译定的南天星官。",
+      "en": "Bird's Beak was introduced during the late Ming and early Qing period, when Western southern constellations were incorporated into Chinese star charts. It lies near the south celestial pole and was absent from older Chinese charts. Its name uses a bird's beak as an image, reflecting the translation and adaptation of a southern constellation during Sino-Western astronomical exchange."
+    },
+    "CON chinese 158": {
+      "zh": "农丈人属斗宿，位于南斗西南。《晋书·天文志》称其为老农，主穑事，象征从事农耕、熟悉农事的长者。它把农业生产与田稼收成的观念投射到星空，是传统农本社会星官体系的一部分。",
+      "en": "Peasant belongs to the Dipper Mansion, southwest of the Southern Dipper. The Jin Shu describes it as an old farmer governing grain cultivation. It represents an elder experienced in agriculture and reflects the importance of farming and harvests in traditional Chinese society, where agricultural concerns were mapped onto the heavens."
+    },
+    "CON chinese 159": {
+      "zh": "女床属天市垣，位于天纪以北。古文献称其为后宫御女侍从官，主女事，也可理解为后宫女官居所或床帐之象。它与紫微垣中表示宫廷寝处的天床等星官名称相近，但所属天区和职司不同。",
+      "en": "Woman's Bed belongs to the Heavenly Market Enclosure, north of Tianji. Ancient texts describe it as a palace attendant responsible for women's affairs, and it may also represent the quarters or bedchamber of palace women. Although its name resembles celestial bed asterisms in the Purple Forbidden Enclosure, its enclosure and role differ."
+    },
+    "CON chinese 160": {
+      "zh": "女史属紫微垣，位于柱史以北。女史是古代宫中女官，传统上掌记宫禁动静、传漏计时；星官取此职官为名，象征宫廷文书与计时事务。它与天市垣的女床、星宿的内平等职官星官分属不同天区。",
+      "en": "Female Protocol belongs to the Purple Forbidden Enclosure, north of the Column Scribe. A nüshi was a palace woman official who recorded court affairs and announced the time. The asterism takes its name from this office and symbolizes palace documentation and timekeeping. It differs from Woman's Bed and High Judge in other enclosures."
+    },
+    "CON chinese 161": {
+      "zh": "霹雳属壁宿，位于云雨、雷电附近。古星占以霹雳象征阳气大盛、雷电轰击万物，与云雨、雷电等星官共同构成天象中的气象意象。它是北方七宿中表现雷暴自然现象的星官，并非神话人物。",
+      "en": "Thunderbolt belongs to the Wall Mansion, near Cloud Rain and Thunder and Lightning. Ancient astrology associated it with strong yang energy and lightning striking all things. Together with neighboring weather asterisms, it represents thunderstorms in the sky. It is a natural meteorological image rather than a mythological figure."
+    },
+    "CON chinese 163": {
+      "zh": "平道属角宿，位于左右角之间。古文献称其为平道之官，又有天子八达之衢、主车辙与车轼的说法，象征平坦通达的道路和天子车驾出行的通道。它与表示道路的辇道等星官在所属宿度上不同。",
+      "en": "Flat Road belongs to the Horn Mansion, between the left and right horns. Ancient sources called it the official of level roads and described it as the emperor's broad crossroads, governing carriage tracks and fittings. It symbolizes a smooth route for imperial travel and differs from Imperial Passageway in its mansion."
+    },
+    "CON chinese 164": {
+      "zh": "屏属参宿，位于玉井、天厕附近。古星官以屏为遮蔽之物，可能用于隔挡厕星等不洁意象。它与太微垣的内屏、奎宿的外屏名称相近，但分属不同天区，象征意义也各有侧重。",
+      "en": "Screen belongs to the Shen Mansion, near Jade Well and Heavenly Toilet. In ancient Chinese astronomy, it represented a barrier or screen, possibly separating the toilet asterism from other stars. It resembles Inner Screen in the Supreme Subtlety Enclosure and Outer Screen in Kui, but belongs to a different mansion and has a distinct context."
+    },
+    "CON chinese 165": {
+      "zh": "七公属天市垣，位于招摇以东。《宋史·天文志》称其为天相、三公之象，主七政，象征辅佐朝政的高级大臣。它与紫微垣中的三公、相星等职官星官相呼应，但在天市垣的市垣制度中另有位置。",
+      "en": "Seven Excellencies belongs to the Heavenly Market Enclosure, east of Yaoyao. The Song Shu describes it as a celestial minister and an image of the Three Dukes, governing the seven luminaries. It symbolizes high officials assisting the court and echoes other ministerial asterisms, while occupying a distinct place in the market enclosure."
+    },
+    "CON chinese 166": {
+      "zh": "器府属轸宿，位于轸宿以南。古文献称其为乐器之府，主八音和畅，象征存放、管理乐器的府库，也与礼乐秩序相关。它是南方朱雀七宿中的音乐文化星官，与表示车骑、风的轸宿主体形成配合。",
+      "en": "House for Musical Instruments belongs to the Chariot Mansion, south of its principal stars. Ancient texts called it the storehouse of musical instruments and associated it with harmony among the eight tones. It symbolizes the preservation and management of instruments and the order of ritual music, complementing the Chariot Mansion's themes of carriages and wind."
+    },
+    "CON chinese 167": {
+      "zh": "骑官属氐宿，古文献亦记其在房宿以南。《晋书》《宋史》等称其为天子虎贲、宿卫骑士，象征护卫帝王的骑兵与禁卫。它与骑阵将军同属军旅星官，但骑官侧重宿卫骑士群体，而非单独的将领。",
+      "en": "Imperial Guards belongs to the Di Mansion and was also recorded south of the Fang Mansion. The Jin and Song histories describe it as the emperor's tiger guards and mounted escorts. It symbolizes cavalry protecting the ruler. Together with Chariots and Cavalry General, it forms a military group, but it represents the guard force rather than a single commander."
+    },
+    "CON chinese 168": {
+      "zh": "骑阵将军属氐宿，位于骑官东端。古文献称其为车骑将军，是统率骑兵与车阵的将领之象。它与骑官共同构成古代宫廷宿卫和军旅制度的星空映射，强调将领指挥、统兵御敌的角色。",
+      "en": "Chariots and Cavalry General belongs to the Di Mansion at the eastern end of Imperial Guards. Ancient sources identify it as the general of chariots and cavalry, representing a commander leading mounted troops and battle formations. Alongside Imperial Guards, it maps ancient court defense and military organization onto the sky, emphasizing command."
+    },
+    "CON chinese 169": {
+      "zh": "泣属虚宿，与哭星相邻，古文献称其近坟墓，主哭泣之事。虚宿本身也与死丧、祭祀相关，泣星则表现无声悲伤或哀哭的意象。它是北方玄武七宿中丧葬与哀思主题的组成部分。",
+      "en": "Weeping belongs to the Emptiness Mansion, near the Crying Star and the tomb asterisms. Ancient texts associated it with weeping and mourning. The Emptiness Mansion itself was linked to death, funerals, and sacrifices, while Weeping represented sorrowful lamentation. It forms part of the northern Black Tortoise's imagery of mourning."
+    },
+    "CON chinese 170": {
+      "zh": "天稷属星宿，位于七星以南。《晋书》称稷为农正，取百谷之长为名，主百谷与农事。它象征掌管农业、谷物和耕作的官员，与农丈人等农耕星官呼应，但所属宿度不同，职司也各有侧重。",
+      "en": "Celestial Cereals belongs to the Star Mansion, south of the Seven Stars. The Jin Shu calls Ji the agricultural official, named after the foremost grain and governing crops. It symbolizes an official responsible for farming and harvests. It echoes Peasant and other agricultural asterisms but belongs to a different mansion and has its own role."
+    },
+    "CON chinese 171": {
+      "zh": "青丘属轸宿，位于轸宿东南。古文献将其解释为南方蛮夷之国号，以青丘作为远方部族或地域的象征。它并非单纯的山丘意象，而是古代星野、边地与外族观念在南方天区中的映射。",
+      "en": "Green Hill belongs to the Chariot Mansion, southeast of its principal stars. Ancient texts interpreted it as the name of a southern barbarian state, using Qingqiu to represent distant peoples or regions. Rather than merely a physical hill, it reflects ancient ideas of territorial divisions, frontier lands, and foreign peoples in the southern sky."
+    },
+    "CON chinese 172": {
+      "zh": "阙丘属井宿，位于南河以南。古文献称其为天子双阙、诸侯两观，象征宫门外的阙楼与悬挂法令的象魏。它把宫殿建筑和公布政令的制度映射到星空，与表示关梁、道路的邻近星官共同构成天门意象。",
+      "en": "Palace Gate belongs to the Well Mansion, south of the Southern River. Ancient texts described it as the emperor's twin watchtowers and the nobles' two viewing platforms, symbolizing palace gates and the display of laws. It maps palace architecture and public decrees onto the sky, joining nearby road and bridge asterisms in the image of a celestial gateway."
+    },
+    "CON chinese 173": {
+      "zh": "人属危宿，位于虚北、车府以东，古文献称其如人形，主万民，也有卧星之称。它象征普通民众、远方来归之人，或夜间警戒的人。其名称朴素，反映中国星官以人间社会与民生为象的传统。",
+      "en": "Humans belongs to the Danger Mansion, north of Emptiness and east of the Chariot House. Ancient sources described it as human-shaped and governing the people; it was also called the Sleeping Star. It symbolizes common people, distant visitors, or night watchmen, reflecting the Chinese tradition of mapping human society and daily life onto the stars."
+    },
+    "CON chinese 174": {
+      "zh": "「日」位于东方苍龙七宿的房宿，是房宿附属星官。古人以日为太阳之精，将其置于房宿天区，与月、阴阳等天象观念相联系；它不同于房宿本身，也不是泛指太阳。",
+      "en": "The Sun asterism belongs to the Room Mansion of the Eastern Azure Dragon. In Chinese astronomy, the sun was regarded as the essence of yang. This small asterism is associated with solar and yin-yang symbolism and should not be confused with the Room Mansion itself."
+    },
+    "CON chinese 175": {
+      "zh": "「三公」位于太微垣，象征古代朝廷中的三位最高辅政大臣。太微垣被视为天子朝廷与百官所在，因此三公星官置于其中，体现天上朝廷的职官体系；它与紫微垣同名的三公星官分属不同天区。",
+      "en": "The Three Excellencies in the Supreme Palace Enclosure represent the three highest ministers of the ancient court. The Supreme Palace Enclosure was conceived as the imperial court and the realm of officials. This asterism is distinct from the similarly named one in the Purple Forbidden Enclosure."
+    },
+    "CON chinese 176": {
+      "zh": "「三公」位于紫微垣，象征太尉、司徒、司空等最高辅政官员。紫微垣是以北极为中心的帝宫，三公星官位于其中，与帝王、后妃及近臣星官共同构成天上宫廷；它不同于太微垣中的三公。",
+      "en": "The Three Excellencies in the Purple Forbidden Enclosure represent the highest state ministers, traditionally identified with the Grand Commandant, Minister of Education, and Minister of Works. The Purple Forbidden Enclosure centers on the celestial pole and represents the imperial palace, unlike the Three Excellencies in the Supreme Palace Enclosure."
+    },
+    "CON chinese 177": {
+      "zh": "「三角形」位于近南极星区，是明末以后依西方星表增补的星官。名称来自其星群轮廓近似三角形，属于中国传统星官体系中较晚出现的南天星官，与古代三垣二十八宿的命名传统不同。",
+      "en": "The Triangle is a southern near-pole asterism added in the late Ming period after Western star catalogues were introduced. Its name refers to the triangular outline of its stars. It belongs to the later southern additions rather than the ancient Three Enclosures and Twenty-eight Mansions system."
+    },
+    "CON chinese 178": {
+      "zh": "「三师」位于紫微垣，象征太师、太傅、太保等帝王辅弼之官。紫微垣作为帝宫，将近侍、顾问和高级官员按人间朝廷的秩序排列；三师与三公同为重要辅臣，但职官名称和星官位置不同。",
+      "en": "The Three Top Instructors in the Purple Forbidden Enclosure represent the Grand Preceptor, Grand Tutor, and Grand Guardian, senior advisors to the ruler. The enclosure mirrors the imperial court, placing these high officials among the celestial attendants. They differ from the Three Excellencies in name and position."
+    },
+    "CON chinese 179": {
+      "zh": "「三台」位于太微垣，分上台、中台、下台，象征逐级排列的台阶或官阶。太微垣为天子朝廷，三台星官与三公、九卿等共同构成百官秩序；其名称强调层级与升降，而非单一官职。",
+      "en": "The Three Steps in the Supreme Palace Enclosure consist of the Upper, Middle, and Lower Steps. They symbolize successive ranks or terraces within the celestial court. Alongside the Three Excellencies and Nine Senior Officers, they reflect the ordered hierarchy of government rather than one specific office."
+    },
+    "CON chinese 180": {
+      "zh": "「尚书」位于紫微垣，象征古代掌管文书、诏令与政务的尚书官员。紫微垣是帝宫，尚书星官被安排在帝王近侧，体现文书行政与宫廷机要的天上映射；它与太微垣的朝廷星官各有归属。",
+      "en": "The Royal Secretary in the Purple Forbidden Enclosure represents officials responsible for documents, edicts, and administrative affairs. As part of the celestial imperial palace, this asterism reflects the importance of court paperwork and confidential administration. It is separate from the court asterisms of the Supreme Palace Enclosure."
+    },
+    "CON chinese 181": {
+      "zh": "「少微」位于太微垣，象征士大夫及较低层级的官员。《史记·天官书》称其为士大夫之象，置于太微廷之外，与三公、九卿等高级官星相配合，构成朝廷官员的等级序列。",
+      "en": "Junior Officers in the Supreme Palace Enclosure represent scholar-officials and lower-ranking civil servants. The Records of the Grand Historian describes them as the image of scholar-officials. Located outside the imperial court, they complement the higher officials such as the Three Excellencies and Nine Senior Officers."
+    },
+    "CON chinese 182": {
+      "zh": "「蛇腹」位于近南极星区，是明末以后据西方星表增补的南天星官。名称取蛇身腹部之意，与蛇首、蛇尾等星官共同组成蛇形分段；它属于后世新增的近南极星官，并非传统二十八宿中的古老星官。",
+      "en": "The Snake's Abdomen is a near-pole southern asterism added after Western star catalogues entered China in the late Ming period. Its name denotes the middle portion of a serpentine figure. Together with the Snake's Head and Snake's Tail, it forms a segmented celestial snake rather than an ancient mansion."
+    },
+    "CON chinese 183": {
+      "zh": "「蛇首」位于近南极星区，是明末以后增补的南天星官。名称指蛇的头部，与蛇腹、蛇尾相呼应，以星群排列模拟蛇的身体部位；其命名受西方南天星座影响，属于中国传统星图中较晚出现的星官。",
+      "en": "The Snake's Head is a southern near-pole asterism added during the late Ming period. Its name refers to the head of a snake, paired with the Snake's Abdomen and Snake's Tail. The grouping reflects a serpentine arrangement and was introduced through Western southern-sky star mapping."
+    },
+    "CON chinese 184": {
+      "zh": "「蛇尾」位于近南极星区，是明末以后增补的南天星官。名称指蛇的尾部，与蛇首、蛇腹连成一套分段形象。它出现在传统二十八宿体系之外，反映明清之际中西天文知识交流后对南天恒星的补录。",
+      "en": "The Snake's Tail is a near-pole southern asterism added in the late Ming period. It represents the tail of a serpent and forms part of a segmented figure with the Snake's Head and Snake's Abdomen. It lies outside the ancient Twenty-eight Mansions system and reflects later Sino-Western astronomical exchange."
+    },
+    "CON chinese 185": {
+      "zh": "「神宫」附属于尾宿，是尾宿中的附属星官。尾宿属东方苍龙七宿，古人以尾宿象征龙尾；神宫名称可理解为神灵或祭祀相关的宫室，其位置与尾宿的传统占星和龙象观念相连。",
+      "en": "The Changing Room is a subordinate asterism of the Tail Mansion. The Tail Mansion belongs to the Eastern Azure Dragon, and its stars were associated with the dragon's tail. The name suggests a sacred chamber or ritual space, reflecting the ancient Chinese association of this region with dragon imagery and divination."
+    },
+    "CON chinese 186": {
+      "zh": "「十二国」位于女宿，以十二颗星分别对应古代列国，是将政治地理格局投射到天上的星官。女宿属北方玄武七宿，十二国星官体现古人以列国分野和政治秩序观察天象的传统。",
+      "en": "The Twelve States belongs to the Girl Mansion and consists of stars named after ancient states. The Girl Mansion is part of the Northern Black Tortoise. This asterism maps political geography onto the sky, reflecting the Chinese tradition of linking celestial regions with states and terrestrial divisions."
+    },
+    "CON chinese 187": {
+      "zh": "「十字架」位于近南极星区，是明末以后依据西方星表增补的南天星官。其名称来自四星构成的十字形轮廓，与西方南天的南十字星座相对应；它不属于古代三垣二十八宿的传统星官体系。",
+      "en": "The Cross is a southern near-pole asterism added after Western star catalogues were introduced. Its name comes from the cross-shaped arrangement of four stars and corresponds to the Southern Cross. It is a later addition outside the ancient Three Enclosures and Twenty-eight Mansions system."
+    },
+    "CON chinese 188": {
+      "zh": "「屎」位于参宿，是参宿附属星官，与厕等星官相邻。参宿属西方白虎七宿，古人常以厕所、粪便等日常事物命名附近星群，体现星官体系对生活器物和人体排泄物的具象化命名。",
+      "en": "Excrement is a subordinate asterism of the Three Stars Mansion, near the Toilet asterism. The mansion belongs to the Western White Tiger. Its earthy name reflects the Chinese practice of naming nearby stars after everyday objects and bodily waste, showing how ordinary life was mapped onto the sky."
+    },
+    "CON chinese 189": {
+      "zh": "「市楼」位于天市垣，象征市场中的楼阁或管理市场的建筑。天市垣被视为天上的市集，市楼与列肆、车肆等星官共同表现商业与交易场所，反映古人将城市市场结构搬入天界的观念。",
+      "en": "The Municipal Office belongs to the Heavenly Market Enclosure and represents a building in the celestial marketplace. Together with the Jewel Market and Commodity Market, it depicts commercial activity. The enclosure mirrors an earthly city market, showing how trade and urban life were projected onto the sky."
+    },
+    "CON chinese 190": {
+      "zh": "「势」位于紫微垣，传统文献多释为宦官或内廷侍从之象。紫微垣是帝王宫室，势星官处于宫廷近侧，与内臣、侍从和宫廷权力结构相关；其名称和占验含义反映古代对宦官角色的观察。",
+      "en": "The Eunuch belongs to the Purple Forbidden Enclosure and was traditionally interpreted as an inner-court attendant. Since the enclosure represents the imperial palace, this asterism relates to court servants and palace power. Its naming and divinatory meaning reflect ancient views on eunuchs and inner-court personnel."
+    },
+    "CON chinese 191": {
+      "zh": "「水府」位于井宿，象征掌管水利、灌溉的官署或官员。井宿属南方朱雀七宿，水府与水位、四渎等星官共同构成水事相关的天象群，体现古人对河流、水利和农业灌溉的关注。",
+      "en": "The Official for Irrigation belongs to the Well Mansion and represents an office or official responsible for water management. The mansion is part of the Southern Vermilion Bird. Together with the Water Level and Four Channels, it forms a group of water-related asterisms reflecting concern for rivers, irrigation, and agriculture."
+    },
+    "CON chinese 192": {
+      "zh": "「水委」位于近南极星区，是明末以后增补的南天星官。名称可理解为曲折流动的水，与西方南天河流形象的星群相关；它属于新增的近南极星官，并非古代二十八宿中的传统水官。",
+      "en": "Crooked Running Water is a near-pole southern asterism added in the late Ming period. Its name suggests winding flowing water and relates to a river-like southern star group. It is a later addition rather than one of the ancient water officials of the Twenty-eight Mansions."
+    },
+    "CON chinese 193": {
+      "zh": "「水位」位于井宿，象征测量水位或管理水情的官署。井宿属南方朱雀七宿，水位与水府、四渎等星官相邻，共同构成古代天文体系中的水利与河流意象，用于观察水事和相关占候。",
+      "en": "The Water Level belongs to the Well Mansion and represents an office for measuring water levels or managing water conditions. It lies near the Official for Irrigation and Four Channels. These asterisms form a celestial water-management group, reflecting ancient concerns with rivers, flooding, and irrigation."
+    },
+    "CON chinese 194": {
+      "zh": "司非为中国古代星官，位于虚宿天区，名称取“掌管是非”之意，是古代星占体系中与善恶、是非判断相关的职官象征。它与其他同名星官分属不同天区，此处专指虚宿的司非。",
+      "en": "Sifei is a Chinese asterism in the Xu mansion. Its name means “judge of right and wrong,” representing an official concerned with distinguishing good and evil in ancient astrology. This entry refers specifically to the Sifei in Xu, distinct from other asterisms sharing the same name."
+    },
+    "CON chinese 195": {
+      "zh": "司怪是中国古代星官，位于觜宿天区，名称意为掌管怪异、妖异之事的官员。古人以其星象占验异常现象与灾祸征兆，是古代天文星占中象征监察怪异的星官。",
+      "en": "Siguai is a Chinese asterism in the Zi mansion. Its name means “official in charge of monsters or strange phenomena.” In ancient Chinese astrology, it was associated with omens, unusual events, and warnings of calamity, representing an official who watches over strange occurrences."
+    },
+    "CON chinese 196": {
+      "zh": "司禄为中国古代星官，位于虚宿天区，名称意为掌管俸禄、爵禄的职官，象征官吏的品级与禄位。古代星占以其明暗等现象联系朝廷俸禄、人事任用等事务；另有同名星官，需依所属天区区分。",
+      "en": "Silu is a Chinese asterism in the Xu mansion. Its name means “judge of rank and salary,” symbolizing official grades and emoluments. Ancient astrological texts linked its appearance to court appointments and rewards. Other asterisms share this name, so the Xu location distinguishes this one."
+    },
+    "CON chinese 197": {
+      "zh": "司命是中国古代星官，位于虚宿天区，名称意为掌管寿命、生死的神灵或职官。它在古代星占中与生命、寿数及祸福相关，是传统天界职官体系的一部分；同名星官另有所属天区。",
+      "en": "Siming is a Chinese asterism in the Xu mansion. Its name means “judge of life,” referring to a deity or official who governs lifespan and fate. In ancient astrology it was associated with longevity, life, death, and fortune. Other asterisms share the name, so its Xu location identifies this entry."
+    },
+    "CON chinese 198": {
+      "zh": "司危为中国古代星官，位于虚宿天区，名称意为掌管危厄、灾祥的职官。古人将其视为预示危险与吉凶变化的星官，纳入虚宿附近的天界官署体系；与其他同名星官应按天区加以区别。",
+      "en": "Siwei is a Chinese asterism in the Xu mansion. Its name means “judge of disaster and good fortune,” representing an official concerned with danger and omens. It was part of the celestial bureaucracy near Xu and was used in ancient divination. Other asterisms share the name and are distinguished by their mansions."
+    },
+    "CON chinese 199": {
+      "zh": "四渎为中国古代星官，位于井宿天区，名称源自江、河、淮、济四条古大河。古人以其象征天下主要水系，《晋书·天文志》称其为江河淮济之精，是古代水事与河川观念在星空中的反映。",
+      "en": "Sidu is a Chinese asterism in the Jing mansion. Its name refers to the four great ancient rivers: the Yangtze, Yellow, Huai, and Ji. The Jin Shu describes it as the essence of these waterways, reflecting ancient ideas about major rivers and water affairs in the celestial world."
+    },
+    "CON chinese 200": {
+      "zh": "四辅是中国古代星官，位于紫微垣天区，名称意为四位辅佐之臣。它象征帝王身边的辅弼大臣，是紫微垣中体现朝廷政治结构的星官之一，与古代天子、百官及辅佐制度的想象相联系。",
+      "en": "Sifu is a Chinese asterism in the Purple Forbidden Enclosure. Its name means “four advisors,” representing the ministers who assist the ruler. It forms part of the celestial court imagery in the Purple Forbidden Enclosure and reflects ancient ideas about imperial governance and ministerial support."
+    },
+    "CON chinese 201": {
+      "zh": "孙是中国古代星官，位于井宿天区，常与“丈人”并称，名称象征子孙、后辈或家族中的晚辈。古代星占将其与家庭亲属关系相联系，属于井宿附近模拟人间宗族与社会秩序的星官。",
+      "en": "Sun is a Chinese asterism in the Jing mansion, often paired with Zhangren, meaning “elder.” Its name represents descendants or younger family members. Ancient astrology associated it with kinship and family relations, forming part of the human-like social and familial order imagined around Jing."
+    },
+    "CON chinese 202": {
+      "zh": "太阳守是中国古代星官，位于紫微垣天区，名称意为守卫太阳的官员。它被置于北极附近的紫微垣中，象征护卫日象的天界职守，是古代将天体运行与宫廷警卫、职官制度相比附的星官。",
+      "en": "Taiyangshou is a Chinese asterism in the Purple Forbidden Enclosure. Its name means “guard of the sun,” representing an official who protects the solar image. Located near the celestial pole, it reflects the ancient practice of mapping court guards and official duties onto the sky."
+    },
+    "CON chinese 203": {
+      "zh": "太乙是中国古代星官，位于紫微垣天区，名称源自古代重要的神祇或天文术数概念“太一”。它象征至尊、本源或天帝所在的神位，在传统星占与祭祀文化中具有较高的神秘地位。",
+      "en": "Taiyi is a Chinese asterism in the Purple Forbidden Enclosure. Its name comes from Taiyi, an important deity and cosmological concept in ancient China. It symbolizes the supreme source or imperial divine presence and held a prominent place in traditional astrology and ritual culture."
+    },
+    "CON chinese 204": {
+      "zh": "太子是中国古代星官，位于太微垣天区，名称指皇位继承人。它象征储君，与太微垣中的天子、公卿等星官共同构成模拟朝廷的天界秩序，反映古代宗法与皇权继承观念。",
+      "en": "Taizi is a Chinese asterism in the Supreme Subtle Enclosure. Its name means “crown prince,” representing the heir to the throne. Together with other courtly asterisms in Taiwei, it forms a celestial model of the imperial court and reflects ancient ideas about succession and royal lineage."
+    },
+    "CON chinese 205": {
+      "zh": "太尊是中国古代星官，位于紫微垣天区，名称意为尊贵的长者或高位者。它象征地位崇高的人物，是紫微垣中体现古代等级秩序与贵族身份的星官之一，具体占验说法因文献而异。",
+      "en": "Taizun is a Chinese asterism in the Purple Forbidden Enclosure. Its name means “the honored one” or “royal person,” representing a high-ranking figure. It belongs to the celestial hierarchy of the Purple Forbidden Enclosure and reflects ancient ideas about nobility and social rank."
+    },
+    "CON chinese 206": {
+      "zh": "螣蛇是中国古代星官，位于室宿天区，名称指传说中能腾云飞行的神蛇。它以神兽形象出现，是古代星官体系中具有神话色彩的星群，与北方玄武及传统祥瑞、灾异观念相联系。",
+      "en": "Tengshe is a Chinese asterism in the Shi mansion. Its name refers to a mythical flying serpent. As a divine creature in the ancient star system, it carries mythological associations and is connected with the northern Black Tortoise tradition and ideas of auspicious or ominous signs."
+    },
+    "CON chinese 207": {
+      "zh": "天阿是中国古代星官，位于昴宿天区，名称含义在古文献中存在不同解释。《淮南子》已将其列为星名，后世星占称其主察山林妖变，是昴宿附近与观察异常现象相关的星官。",
+      "en": "Tian'e is a Chinese asterism in the Mao mansion. Its meaning has varied in ancient texts; it appears as a star name in the Huainanzi. Later astrological traditions associated it with observing strange changes in mountains and forests, making it a watchful asterism near Mao."
+    },
+    "CON chinese 208": {
+      "zh": "天棓是中国古代星官，位于紫微垣天区，名称中的“棓”指棍棒类器具。古人以其象征兵器或刑具，星占中常与兵事、刑罚等事务相联系，是紫微垣附近模拟宫廷武备的星官。",
+      "en": "Tianbang is a Chinese asterism in the Purple Forbidden Enclosure. Its name refers to a club or similar weapon. Ancient astrology linked it with military affairs and punishment, and it represented celestial armament within the court-like structure of the Purple Forbidden Enclosure."
+    },
+    "CON chinese 209": {
+      "zh": "天弁是中国古代星官，位于斗宿天区，名称意为市场中的官长。《晋书·天文志》称其为市官之长，主列肆、市籍与商贾赋税等事，是古代将市井商业制度映射到星空的星官。",
+      "en": "Tianbian is a Chinese asterism in the Dou mansion. Its name means “market officer.” The Jin Shu describes it as the chief market official, governing shops, market registers, trade, and taxes. It reflects the mapping of ancient commercial institutions onto the heavens."
+    },
+    "CON chinese 210": {
+      "zh": "天仓是中国古代星官，位于娄宿天区，名称意为天上的粮仓。古人以其象征储藏粮食的仓库，星占中常与年成、谷物丰歉及国家储备相联系，是农业社会观念在星空中的体现。",
+      "en": "Tiancang is a Chinese asterism in the Lou mansion. Its name means “celestial granary.” It represented a storehouse for grain, and ancient astrology associated it with harvests, crop abundance or scarcity, and national reserves, reflecting agricultural society’s worldview."
+    },
+    "CON chinese 211": {
+      "zh": "天谗是中国古代星官，位于昴宿天区，名称意为谗毁、诽谤。它常与卷舌等星官相邻，古代星占以其象征谗言、口舌与奸佞，是昴宿附近反映言语和政治纷争的星官。",
+      "en": "Tianchan is a Chinese asterism in the Mao mansion. Its name means “celestial slander.” It lies near the Rolled Tongue asterism and was associated with false accusations, disputes, and treacherous speech in ancient astrology, reflecting concerns about rhetoric and political conflict."
+    },
+    "CON chinese 212": {
+      "zh": "天厨是中国古代星官，位于紫微垣天区，名称意为天上的厨房。它象征帝王宫廷中的饮食机构，古代星占常将其与膳食、宴饮及食物供应相联系，是紫微垣宫廷生活图景的一部分。",
+      "en": "Tianchu is a Chinese asterism in the Purple Forbidden Enclosure. Its name means “celestial kitchen.” It represented the food service of the imperial court and was associated with meals, banquets, and provisions. It forms part of the imagined palace life within the Purple Forbidden Enclosure."
+    },
+    "CON chinese 213": {
+      "zh": "天船是中国古代星官，位于胃宿天区，名称意为天上的船只。古人以其象征舟船与水上交通，星占中常与水事、航运或兵船等观念相联系，是古代航海与河流生活在星空中的形象。",
+      "en": "Tianchuan is a Chinese asterism in the Wei mansion. Its name means “celestial boat.” It symbolized vessels and water transport, and ancient astrology linked it with water affairs, navigation, or military boats. It reflects the importance of rivers and boats in ancient life."
+    },
+    "CON chinese 214": {
+      "zh": "天床位于紫微垣南门外，古代星占以其象征天子寝舍、休憩宴息之所，也有备幸之处的说法。紫微垣被视为天帝居所与中枢，故该星官与宫廷起居、内宫事务相联系。它与女床等名称相近的星官分属不同天区，不可混淆。",
+      "en": "Celestial Bed lies outside the southern gate of the Purple Forbidden Enclosure. In Chinese astrology it represented the emperor's sleeping chamber and place of rest and banqueting, and was also interpreted as a place prepared for royal favor. The enclosure symbolized the celestial court, so this asterism was associated with palace life. It should not be confused with similarly named asterisms such as Nüchuang."
+    },
+    "CON chinese 215": {
+      "zh": "天大将军位于娄宿，象征天上的大将军，主武事、征伐与将帅之象。娄宿属西方白虎七宿，其星官体系常与军事、聚众等占候观念相连。此星官以将领命名，是古代将星观念的体现；它与其他以“将军”为名的星官所处天区不同。",
+      "en": "Great General of Heaven belongs to the Lou mansion and symbolizes a celestial military commander, associated with warfare, campaigns, and leadership. Lou is one of the seven mansions of the White Tiger in the west. The asterism reflects ancient beliefs about generals and military affairs. It is distinct from other asterisms bearing the word general, which occupy different celestial regions."
+    },
+    "CON chinese 216": {
+      "zh": "天桴位于牛宿，“桴”指鼓槌，星官以鼓槌为象，与鼓、号令和军旅节奏有关。牛宿属北方玄武七宿，古代星官常把天上的器物与人间职事对应。该星官与河鼓等鼓形星官名称相近，但所属宿度和象征对象不同，需依古星图区分。",
+      "en": "Celestial Drumstick belongs to the Niu mansion. The Chinese character fu denotes a drumstick, so the asterism was imagined as a drum beater, linked to drums, commands, and military rhythm. Niu is among the seven mansions of the Black Tortoise in the north. It is related in imagery to He Gu, the Drum of the River, but the two differ in mansion and symbolism and should be distinguished in historical star charts."
+    },
+    "CON chinese 217": {
+      "zh": "天辐位于氐宿，“辐”是车轮中连接轮轴与轮圈的木条，故以车辐为象，象征车辆、仪仗或运输相关事务。氐宿属东方苍龙七宿，古代星官常将车驾、道路与朝廷礼仪纳入天区。它与其他车类星官名称相近，但分属不同宿度，不能混为同一星官。",
+      "en": "Celestial Spokes belongs to the Di mansion. A fu is one of the wooden spokes connecting a wheel's hub to its rim, so the asterism represents wheel spokes and is associated with carriages, ceremonial processions, and transport. Di is one of the seven mansions of the Azure Dragon in the east. Although it resembles other carriage-related asterisms, it occupies a different mansion and should not be identified with them."
+    },
+    "CON chinese 218": {
+      "zh": "天纲位于室宿，古注多以其为帐幕、营帐的材料或纲维之具，象征营造、帐舍与维系结构。室宿属北方玄武七宿，古代星占中常与宫室、营造、土木之事相关。“纲”也有纲领、法度之意，但该星官的器物来源仍以帐材解释较稳妥。",
+      "en": "Materials for Making Tents belongs to the Shi mansion. Traditional explanations connect it with materials for a tent or canopy, suggesting construction, shelter, and supporting framework. Shi is one of the seven mansions of the Black Tortoise in the north and was associated with buildings and construction. Although gang can also mean guiding principle, the safer interpretation here is tent-making material."
+    },
+    "CON chinese 219": {
+      "zh": "天高位于毕宿，象征高敞的台观或高台，古代星占将其与望气、观察、登高和宫苑建筑等意象联系。毕宿属西方白虎七宿，其附近分布着众多与车驾、道路、苑囿有关的星官。“天高”之名重在天象中的高台，并非指现代天文意义上的天体高度。",
+      "en": "Celestial High Terrace belongs to the Bi mansion and represents a lofty terrace or viewing platform. It was associated with observing the sky, looking into the distance, and palace architecture. Bi is one of the seven mansions of the White Tiger in the west, surrounded by asterisms connected with carriages, roads, and parks. The name refers to a celestial terrace, not an astronomical altitude."
+    },
+    "CON chinese 220": {
+      "zh": "天钩位于危宿，以钩为象，可能与钩取、悬挂或器具结构有关。危宿属北方玄武七宿，古星官体系中常以宫室、营造和器物象征人间事务。天钩与天棓、天枪等兵器或工具类星官同处北方天区，但名称、形状和占候含义各有区别，不宜混同。",
+      "en": "Celestial Hook belongs to the Wei mansion and is named for a hook, suggesting grasping, hanging, or a tool-like structure. Wei is one of the seven mansions of the Black Tortoise in the north, where asterisms often represented buildings and human implements. It shares the northern sky with weapon-like stars such as Tian Bang and Tian Qiang, but their names, forms, and divinatory meanings differ."
+    },
+    "CON chinese 221": {
+      "zh": "天狗位于鬼宿，以犬为象，是古代星官中的动物形象，常与守卫、吠警等意象相联系。鬼宿属南方朱雀七宿，其附近还有天厨、外厨等星官。天狗与天狗食月的民间传说并非同一概念；作为星官，它是天区中的一组恒星，不应直接等同于月食神话。",
+      "en": "Celestial Dog belongs to the Gui mansion and depicts a dog, an animal image associated with guarding and warning. Gui is one of the seven mansions of the Vermilion Bird in the south, near kitchen-related asterisms. The star group should not be confused with the folk tale of a heavenly dog devouring the moon. As an asterism, it is a group of stars rather than the mythological creature said to cause eclipses."
+    },
+    "CON chinese 222": {
+      "zh": "天关位于毕宿，象征天界的关隘、门户或通道，古代星占常以关塞、交通和边界事务解释其意义。毕宿属西方白虎七宿，邻近天街等道路类星官。“天关”也被后世用于称呼特定亮星或天象，但本条目所指是中国传统星官，应与现代恒星专名区分。",
+      "en": "Celestial Pass belongs to the Bi mansion and represents a heavenly gate, barrier, or passage. It was interpreted in relation to frontier passes, travel, and boundaries. Bi is one of the seven mansions of the White Tiger in the west, near road-related asterisms such as Celestial Street. The name later also appears in connection with particular bright stars, but this entry concerns the traditional Chinese asterism rather than a modern star name."
+    },
+    "CON chinese 223": {
+      "zh": "天皇大帝位于紫微垣，是古代天帝崇拜在星官体系中的体现，象征至高无上的天帝或帝王。紫微垣被视为天子居所与中枢天区，因此该星官居于宫廷象征的核心位置。它与北极、勾陈等邻近星官关系密切，但各有名称和职能，不能视为同一星官。",
+      "en": "Great Emperor of Heaven belongs to the Purple Forbidden Enclosure and reflects ancient worship of the supreme celestial ruler. The enclosure represented the emperor's residence and the central court of the sky, so this asterism occupied a core symbolic position. It is closely related to nearby asterisms such as the Pole Star and Gou Chen, but each had its own name and function and should not be merged."
+    },
+    "CON chinese 224": {
+      "zh": "天潢位于毕宿，古注多称其在五车之中，象征河水、津梁或渡口，也有天河、水池一类解释。五车又称五帝车舍，是古代车驾与五谷、兵事占候的重要星群。天潢与天江、天津等水名星官意象相近，但所在宿度和具体占候不同，需依传统星图区分。",
+      "en": "Celestial Pier belongs to the Bi mansion. Ancient sources place it within the Five Chariots and interpret it as a river, bridge, or ford, with some readings also suggesting a celestial pool or river. The Five Chariots were also called the five emperors' carriage houses and were linked to grain and military divination. It resembles other water-related asterisms, but differs in mansion and interpretation."
+    },
+    "CON chinese 225": {
+      "zh": "天溷位于奎宿，“溷”指猪圈或厕所，星官以畜养场所为象，象征圈养、污秽或相关庶务。奎宿属西方白虎七宿，古代星官常以文运、库藏、沟渎和畜牧等意象构成天区。该星官名称朴素，反映了中国古代把日常生活场所搬入星空的命名方式。",
+      "en": "Celestial Pigsty belongs to the Kui mansion. Hun means a pigpen or latrine, so the asterism represents an enclosure for animals and everyday domestic affairs. Kui is one of the seven mansions of the White Tiger in the west, associated in traditional astrology with literature, storehouses, waterways, and livestock. Its plain name reflects the practice of placing ordinary human spaces in the sky."
+    },
+    "CON chinese 226": {
+      "zh": "天鸡位于斗宿，以鸡为象，是古代星官中的禽鸟形象，常与报晓、晨鸣等意象相联系。斗宿属北方玄武七宿，邻近天籥、天樽等器物类星官。古代文献中另有天鸡山、天鸡等神话地名或神鸟传说，但星官“天鸡”的主要含义仍应从其禽鸟象征和所在天区理解。",
+      "en": "Celestial Cock belongs to the Dou mansion and depicts a rooster, suggesting dawn crowing and the marking of time. Dou is one of the seven mansions of the Black Tortoise in the north, near vessel-like asterisms such as the Celestial Spoon and Celestial Wine Jar. Ancient texts also mention mythical heavenly chickens or places bearing the same name, but the asterism is best understood through its bird imagery and celestial location."
+    },
+    "CON chinese 227": {
+      "zh": "天记位于鬼宿，古注将其解释为负责辨别牲畜年龄、评估畜类状况的职官，因此英文名可译作 Judge for Estimating the Age of Animals。鬼宿属南方朱雀七宿，星官体系中包含许多与畜牧、厨膳和日常事务有关的名称。它与“天纪”等名称相近，但所属宿度和职能完全不同。",
+      "en": "Judge for Estimating the Age of Animals belongs to the Gui mansion. Ancient sources interpret it as an official responsible for determining the age and condition of livestock. Gui is one of the seven mansions of the Vermilion Bird in the south, whose asterisms include many names connected with animal husbandry, cooking, and daily affairs. It resembles Tian Ji in name, but the two belong to different mansions and have different functions."
+    },
+    "CON chinese 228": {
+      "zh": "天纪位于天市垣，古代星占以其为九卿之象，主万事纲纪、狱讼与条理秩序。天市垣象征天子的都市、市集和百官会聚之所，因此该星官带有制度、法令和治理的含义。它与天记等名称相近，但分属不同天区，职能也不同，不能因读音相近而混同。",
+      "en": "Celestial Discipline belongs to the Heavenly Market Enclosure. Traditional astrology regarded it as an image of the nine ministers, governing order, legal matters, and the organization of affairs. The enclosure represented the imperial market and gathering place of officials, so the asterism carried ideas of institutions and law. It resembles Tian Ji in sound, but differs in celestial region and function."
+    },
+    "CON chinese 229": {
+      "zh": "天江位于尾宿，以江河为象，象征天上的水流、河道或与水事相关的占候。尾宿属东方苍龙七宿，其附近分布着龟、鱼、江、河等与水和动物有关的星官。它与天潢、天津等水名星官意象相近，但位于不同宿度，古代占候也各有侧重。",
+      "en": "Celestial River belongs to the Wei mansion and represents a river or waterway in the sky, linked to water-related divination. Wei is one of the seven mansions of the Azure Dragon in the east, near asterisms named after turtles, fish, and rivers. It shares water imagery with Celestial Pier and Celestial Ford, but occupies a different mansion and had its own traditional interpretations."
+    },
+    "CON chinese 230": {
+      "zh": "天街位于毕宿，是古代星官中的天上道路，《史记·天官书》称昴、毕之间为天街，并以其南北两侧区分阴国、阳国。毕宿属西方白虎七宿，天街的名称与古代交通、边地和族群分野观念相关。它不是现代天文学中的街道或实际道路，而是传统星占中的分界意象。",
+      "en": "Celestial Street belongs to the Bi mansion. The Records of the Grand Historian describes the region between Mao and Bi as the Celestial Street, with the states of yin and yang on its two sides. Bi is one of the seven mansions of the White Tiger in the west. The name reflects ancient ideas about travel, frontiers, and regional divisions. It is a symbolic celestial boundary rather than a modern road."
+    },
+    "CON chinese 231": {
+      "zh": "天节位于毕宿，“节”可指符节、使节或节度，星官象征使臣所持的信物、节令或制度秩序。毕宿属西方白虎七宿，其附近多有与道路、关隘、车驾和边事有关的星官。该星官与“天纪”等强调纲纪的名称相近，但所在宿度不同，应按古星图和传统占候分别理解。",
+      "en": "Celestial Tally belongs to the Bi mansion. A jie can mean a ceremonial tally, envoy's credential, or regulated order, so the asterism symbolizes an envoy's token, seasonal order, or institutional discipline. Bi is one of the seven mansions of the White Tiger in the west, near asterisms associated with roads, passes, carriages, and frontier affairs. It differs from similar names such as Celestial Discipline in location and meaning."
+    },
+    "CON chinese 232": {
+      "zh": "天津位于女宿，象征银河上的渡口或桥梁，古代星占中常与渡河、津梁、交通和水患等事相联系。女宿属北方玄武七宿，天津是其中规模较大的星官。它与天潢、天江等水象星官名称相近，但天津的核心意象是河津渡口，且所属宿度不同，不能混为一谈。",
+      "en": "Celestial Ford belongs to the Nü mansion and represents a crossing or bridge over the Milky Way. Traditional divination connected it with river crossings, transport, bridges, and flooding. Nü is one of the seven mansions of the Black Tortoise in the north, and Tianjin was a large asterism within it. Although related to other water names, its central image is a river ford and its mansion differs."
+    },
+    "CON chinese 233": {
+      "zh": "天厩位于壁宿，“厩”指马厩，星官象征养马、牧马和车马管理之所。壁宿属北方玄武七宿，古代星官常把宫廷、官署、车马和牲畜管理等人间机构搬入天空。它与天仓、天溷等畜养或仓储类星官意象相近，但所在宿度和具体职能不同，需依传统星图区分。",
+      "en": "Celestial Stable belongs to the Bi mansion. A jiu is a horse stable, so the asterism represents a place for keeping horses and managing carriages. Bi is one of the seven mansions of the Black Tortoise in the north. The ancient star system placed earthly offices, stables, and storehouses in the sky. It resembles animal-keeping and storage asterisms, but differs in mansion and specific function."
+    },
+    "CON chinese 234": {
+      "zh": "天狼为中国古代星官，位于南方朱雀七宿的井宿，名称意为天上的狼。古星占中常与弧矢并提，以弓矢射狼，象征边患与武备；此星官不可与西方同名恒星混同。",
+      "en": "Celestial Wolf is a Chinese asterism in the Well Mansion of the Southern Vermilion Bird. Its name means the wolf of heaven. In traditional astrology it is often associated with the Bow and Arrow, which were imagined as shooting the wolf, symbolizing border threats and military preparedness. It should not be confused with the Western star of the same name."
+    },
+    "CON chinese 235": {
+      "zh": "天牢位于紫微垣，是古代帝王星区中的牢狱象征，主法律、禁暴强。古籍又将贯索称为天牢，因此须按所属天区区分：本条指紫微垣内的天牢，而非贯索所代表的牢狱。",
+      "en": "Celestial Prison lies in the Purple Forbidden Enclosure and represents a prison within the imperial celestial court. It was associated with law and the suppression of violence. The Coiled Thong asterism was also called Tianlao, so the mansion and enclosure must be used to distinguish the two. This entry refers to the one in the Purple Forbidden Enclosure."
+    },
+    "CON chinese 236": {
+      "zh": "天垒城位于北方玄武的虚宿，名称意为天上的营垒与城垣。古星占以其象征北方边地部族及防御设施，与哭泣、坟墓等星官相邻，是古代将人间城邑、军事防御映射到星空的例子。",
+      "en": "Celestial Ramparts lies in the Emptiness Mansion of the Northern Murky Warrior. Its name means a fortified city or ramparts in heaven. Traditional astrology linked it to northern frontier peoples and defensive structures. It appears near asterisms associated with mourning and tombs, reflecting the ancient practice of mapping earthly settlements and military defenses onto the sky."
+    },
+    "CON chinese 237": {
+      "zh": "天理位于紫微垣，是古代星官中的审判者形象，英文常译 Judge for Nobility。其名称与审理贵族、辨明是非的职能有关，体现紫微垣中以官署、刑政和宫廷制度组织星空的传统。",
+      "en": "Judge for Nobility lies in the Purple Forbidden Enclosure. Its name refers to a judge or legal authority associated with noble affairs. The asterism reflects the traditional Chinese arrangement of the northern sky as an imperial court, where officials, legal functions, and administrative institutions were represented by stars."
+    },
+    "CON chinese 238": {
+      "zh": "天廪位于西方白虎的胃宿，名称意为天上的粮仓或储粮之处。古籍称其主蓄黍稷、供祭祀，也可理解为御廪一类的皇家粮储设施；它与天囷、天仓等谷物储藏星官共同构成古代农业与祭祀观念的星空图景。",
+      "en": "Celestial Foodstuff lies in the Stomach Mansion of the Western White Tiger. Its name means a celestial granary or food store. Ancient texts associated it with storing grain for sacrificial offerings, comparable to an imperial granary. Together with other grain-storage asterisms such as Celestial Granary and Square Celestial Granary, it reflects agricultural and ritual ideas."
+    },
+    "CON chinese 239": {
+      "zh": "天门位于东方苍龙的角宿，名称意为天上的门户。古文献中以天门为朝聘、待客之所，也可象征天子出入的通道；它与库楼、南门、平星等星官相邻，体现古代对宫廷礼仪和门禁制度的天象比附。",
+      "en": "Celestial Gate lies in the Horn Mansion of the Eastern Azure Dragon. Its name means the gate of heaven. Ancient sources described it as a place for receiving envoys and guests, and it could symbolize an imperial entrance. It appears near the Arsenal, Southern Gate, and Judging asterisms, reflecting celestial analogies with court ceremony and gatekeeping."
+    },
+    "CON chinese 240": {
+      "zh": "天钱位于北方玄武的危宿，名称意为天上的钱币。它是古代以货币、财货命名的星官，反映人间经济活动与财富观念在星图中的投影；古籍对其具体占验解释不一，现代介绍宜采用名称与天区的通识表述。",
+      "en": "Celestial Money lies in the Rooftop Mansion of the Northern Murky Warrior. Its name means heavenly coins or money. It is an asterism named after currency, showing how earthly economic life and wealth were projected onto the sky. Ancient sources offer varying astrological interpretations, so a general account should emphasize its name and location rather than uncertain predictions."
+    },
+    "CON chinese 241": {
+      "zh": "天枪位于紫微垣，名称意为天上的长枪，也有天钺等别称。古籍将其视为天子武备、抵御非常之变的象征，常与玄戈、天棓等兵器星官并列，共同构成紫微垣中护卫帝王的军事意象。",
+      "en": "Celestial Spear lies in the Purple Forbidden Enclosure. Its name means a celestial spear, and it was also called Celestial Battle Axe. Ancient texts regarded it as part of imperial military preparedness and a symbol of defense against sudden danger. It appears with other weapon asterisms such as Sombre Lance and Celestial Flail."
+    },
+    "CON chinese 242": {
+      "zh": "天囷位于西方白虎的胃宿，名称中的“囷”指圆形粮仓。古籍称其为仓廪一类，主供给御粮，与天廪、天仓等储粮星官相近。它象征粮食储备和国家供给，是古代农业社会将仓储制度映射到星空的典型星官。",
+      "en": "Circular Celestial Granary lies in the Stomach Mansion of the Western White Tiger. A qun was a round granary. Ancient texts described it as a storehouse for imperial provisions, closely related to other grain-storage asterisms. It symbolized food reserves and state supply, reflecting the importance of granaries in an agricultural society."
+    },
+    "CON chinese 243": {
+      "zh": "天乳位于东方苍龙的氐宿，名称意为天上的乳汁。它是古代以人体或生育意象命名的星官，与氐宿所象征的天根、农桑等观念相邻。其具体占验说法较多，简介中宜只保留名称含义、所属天区及传统星官体系。",
+      "en": "Celestial Milk lies in the Root Mansion of the Eastern Azure Dragon. Its name means heavenly milk, using a bodily or nourishing image. It belongs to a star region associated with roots, agriculture, and sericulture. Because ancient astrological interpretations vary, a reliable introduction should focus on the name, mansion, and its place within the traditional Chinese asterism system."
+    },
+    "CON chinese 244": {
+      "zh": "天社位于南方朱雀的鬼宿，名称可理解为祭祀土地神的祠庙或社坛。古代社祭是重要的国家与民间礼仪，天社因此被赋予祭祀、土地和公共信仰方面的象征意义；它与外厨、天狗等星官同属鬼宿天区。",
+      "en": "Celestial Earth God's Temple lies in the Ghosts Mansion of the Southern Vermilion Bird. Its name refers to a temple or altar for the earth god. Earth sacrifices were important state and popular rituals, so the asterism came to symbolize worship, land, and communal belief. It shares the Ghosts Mansion with the Outer Kitchen and Celestial Dog."
+    },
+    "CON chinese 245": {
+      "zh": "角宿天田位于东方苍龙的角宿，名称意为天上的农田。它与进贤、天门等星官相邻，象征农业生产、田亩管理和天子劝农的理想秩序。中国星官中另有牛宿天田，介绍时须注明所属宿，以免混淆。",
+      "en": "Celestial Farmland in the Horn Mansion lies in the Eastern Azure Dragon region. Its name means heavenly farmland, and it appears near Recommending Virtuous Man and Celestial Gate. It symbolizes agriculture, field management, and the imperial ideal of encouraging farming. Another asterism of the same name occurs in the Ox Mansion, so the mansion must be specified."
+    },
+    "CON chinese 246": {
+      "zh": "牛宿天田位于北方玄武的牛宿，名称意为天上的农田。它与罗堰、九坎等水利、田畴相关星官相邻，反映古代对农耕、灌溉和土地治理的关注。此星官与角宿天田同名，须以牛宿天区加以区分。",
+      "en": "Celestial Farmland in the Ox Mansion lies in the Northern Murky Warrior region. Its name means heavenly farmland. It appears near asterisms associated with dikes and water wells, reflecting concern for farming, irrigation, and land management. It shares its name with the Celestial Farmland in the Horn Mansion, so the Ox Mansion is needed to identify it."
+    },
+    "CON chinese 247": {
+      "zh": "天相位于南方朱雀的星宿，名称意为天上的宰相或辅相。它是古代以朝廷官职命名的星官，象征辅佐君主、处理政务的高级官员。星宿附近还有天稷、轩辕等星官，共同构成古代帝王与官僚体系的星空图景。",
+      "en": "Celestial Premier lies in the Star Mansion of the Southern Vermilion Bird. Its name means a celestial prime minister or chief assistant. It was named after a high court office and represented the minister who assisted the ruler in governing. Nearby asterisms include Celestial Cereals and Xuanyuan, forming a celestial image of monarchy and bureaucracy."
+    },
+    "CON chinese 248": {
+      "zh": "天乙位于紫微垣，名称意为天上的太一或至尊之神，也常写作天一。它与太一、天一等星官关系密切，体现古代对天帝、北极与最高神格的崇拜。由于名称相近且历史记载有差异，介绍时应说明其位于紫微垣。",
+      "en": "Celestial Great One lies in the Purple Forbidden Enclosure. Its name refers to the supreme celestial deity or the Great One, and it is also written as Tianyi. It is closely related to the Taiyi asterism and reflects ancient worship of the emperor of heaven, the northern pole, and supreme divinity. Because similar names appear in early sources, its enclosure is an important identifying detail."
+    },
+    "CON chinese 249": {
+      "zh": "天阴位于西方白虎的昴宿，名称中的“阴”与阴阳、阴私或隐秘之事相关。古文献将其描述为与阴谋、隐秘和丧葬等观念有关的星官。其名称和占义存在不同解释，因此应稳妥表述为昴宿中的天阴，不强行确定单一典故。",
+      "en": "Celestial Yin Force lies in the Hairy Head Mansion of the Western White Tiger. The name refers to yin, secrecy, or hidden affairs. Ancient texts associated it with covert matters and funerary ideas, but interpretations varied. A cautious account should identify it as the Tianyin asterism in the Hairy Head Mansion rather than assign it a single fixed story."
+    },
+    "CON chinese 250": {
+      "zh": "天庾位于西方白虎的娄宿，名称意为堆积谷物的露天粮垛。古籍称其为“积厨粟之所”，即储存粮食、供给厨用的地方。它与天仓、天囷等仓储星官相近，反映古代粮食储备和饮食供给制度在星图中的象征。",
+      "en": "Ricks of Grain lies in the Bond Mansion of the Western White Tiger. Its name means open stacks of grain. Ancient texts described it as a place for storing millet for the kitchen. It is related to other granary asterisms such as Square Celestial Granary and Circular Celestial Granary, reflecting grain storage and food supply in the celestial map."
+    },
+    "CON chinese 251": {
+      "zh": "天渊位于北方玄武的斗宿，名称意为天上的深潭或泉源。它与天鸡、农丈人、鳖等星官同属斗宿，常被理解为与水、泉泽有关的天象。古代星占对其吉凶解释不一，现代简介宜侧重名称、所属天区和自然意象。",
+      "en": "Celestial Spring lies in the Dipper Mansion of the Northern Murky Warrior. Its name means a deep pool or spring in heaven. It appears with the Celestial Cock, Peasant, and River Turtle asterisms and was understood as a water-related image. Since ancient astrological interpretations differ, a general introduction should emphasize its name, mansion, and natural symbolism."
+    },
+    "CON chinese 252": {
+      "zh": "天园位于西方白虎的毕宿，名称意为天上的果园。古籍称其为种植果菜之所，与天苑的畜养禽兽、天廪的储藏谷物等星官相呼应，构成天子苑囿、农产和食物供给的天象体系。",
+      "en": "Celestial Orchard lies in the Net Mansion of the Western White Tiger. Its name means a heavenly orchard. Ancient sources described it as a place for growing fruit and vegetables. It complements Celestial Meadows, which represented animal husbandry, and Celestial Foodstuffs, which represented grain storage, forming a celestial image of imperial parks and food production."
+    },
+    "CON chinese 253": {
+      "zh": "天苑位于西方白虎的昴宿，名称意为天上的苑囿。古籍称其为天子养禽兽之所，主马牛羊等牲畜，是古代皇家牧猎与畜牧经济的星空象征。它与天园、刍藁等星官相邻，共同表现苑囿、饲料和物产。",
+      "en": "Celestial Meadows lies in the Hairy Head Mansion of the Western White Tiger. Its name means a celestial park or enclosure. Ancient texts described it as the emperor's place for raising animals, especially horses, cattle, and sheep. It represents imperial hunting and livestock management and appears near Celestial Orchard and Hay, which relate to produce and animal feed."
+    },
+    "CON chinese 254": {
+      "zh": "天籥属北方七宿之斗宿。籥本为古代管乐器，亦通“钥”，有锁钥之意，故星官或象征天帝的管乐，或喻天上的钥匙。它与其他同名星官需依所属天区区分，是古人将器物搬上星空的一例。",
+      "en": "Tianyue, the Celestial Keyhole, belongs to the Dou mansion of the Northern Seven Mansions. Yue was an ancient wind instrument and also a word for a key, so the asterism may represent a celestial instrument or a key. It should be distinguished from similarly named groups by its mansion, reflecting how ancient Chinese placed everyday objects in the sky."
+    },
+    "CON chinese 255": {
+      "zh": "天柱位于紫微垣，是象征支撑天庭的柱石之星官，古人以其喻天地间的支柱与政教所系。二十八宿中角宿亦有“天柱”之称，二者分属不同天区，需加以辨别。",
+      "en": "Tianzhu, the Celestial Pillar, lies in the Purple Forbidden Enclosure and represents pillars supporting the heavenly court, symbolizing the firm foundation of the world and governance. A different Tianzhu appears in the Jiao mansion, so the two must be distinguished by their celestial regions."
+    },
+    "CON chinese 256": {
+      "zh": "天樽属南方七宿之井宿。樽为古代盛酒的器皿，天樽即天上的酒樽，象征天帝宴饮所用的酒器。这一星官体现了古人把人间饮食器具与礼制生活投射到星空的命名方式。",
+      "en": "Tianzun, the Celestial Wine Cup, belongs to the Jing mansion of the Southern Seven Mansions. A zun is an ancient wine vessel, so the name means the celestial wine cup, representing the vessel used in the heavenly court's banquets. It reflects how ancient Chinese projected earthly dining and ritual objects onto the stars."
+    },
+    "CON chinese 257": {
+      "zh": "屠肆位于天市垣，即天上的屠宰与肉市。天市垣象征人间的集市与商贸，屠肆便是其中经营肉类的店铺，反映了古人以市井百业比拟星空的社会想象。",
+      "en": "Tusi, the Butcher's Shops, lies in the Heavenly Market Enclosure and means a butcher's shop or meat market. The enclosure represents the earthly marketplace and trade, and Tusi is the meat vendor within it, showing how ancient Chinese imagined the sky through the everyday trades of a city."
+    },
+    "CON chinese 258": {
+      "zh": "土公属北方七宿之壁宿，是掌管土工、营造的官员星官，象征负责土木建筑与工程事务的职官。它与室宿的“土公吏”、奎宿的“土司空”名称相近，需依所属宿次区分。",
+      "en": "Tugong, the Official for Earthworks and Buildings, belongs to the Bi mansion of the Northern Seven Mansions and represents an official in charge of construction. Its name resembles Tugongli in the Shi mansion and Tusikong in the Kui mansion, so the groups are distinguished by their respective mansions."
+    },
+    "CON chinese 259": {
+      "zh": "土公吏属北方七宿之室宿，是土公的属吏，象征协助掌管土木营造、备办物料的官吏。它与壁宿的“土公”为上下级关系，二者名称相近而分属不同宿，应据天区辨别。",
+      "en": "Tugongli, the Official for Materials Supply, belongs to the Shi mansion of the Northern Seven Mansions. It is the subordinate clerk of Tugong, representing an official who assists with construction and supplies materials. It forms a superior-subordinate pair with Tugong in the Bi mansion, and the two are separated by their mansions."
+    },
+    "CON chinese 260": {
+      "zh": "土司空属西方七宿之奎宿。司空为古代掌管工程、水利的高级官职，土司空即主掌土木营造与水利的星官。它与壁宿土公、室宿土公吏名称相关，需按所属宿次区分。",
+      "en": "Tusikong, the Master of Constructions, belongs to the Kui mansion of the Western Seven Mansions. Sikong was a high official responsible for engineering and water conservancy, so this asterism represents the master of construction and hydraulic works. It is related in name to Tugong and Tugongli but belongs to a different mansion."
+    },
+    "CON chinese 261": {
+      "zh": "外厨属南方七宿之鬼宿，意为宫外的厨房，象征天帝宫廷之外备办饮食、烹饪食物的处所。古人以宫廷机构比拟星官，外厨与天厨等名称共同构成天上的饮食服务体系。",
+      "en": "Waichu, the Outer Kitchen, belongs to the Gui mansion of the Southern Seven Mansions and means the kitchen outside the palace, representing a place for preparing food. Like the celestial kitchen, it forms part of a heavenly catering system, reflecting the court's organization projected onto the sky."
+    },
+    "CON chinese 262": {
+      "zh": "外屏属西方七宿之奎宿，意为奎宿外围的屏障，象征遮蔽、护卫的藩屏。古人常以屏、垣等建筑意象命名星官，外屏位于奎宿之外，与宿内星官共同构成奎宿的整体布局。",
+      "en": "Waiping, the Outer Fence, belongs to the Kui mansion of the Western Seven Mansions and means the outer screen or fence, symbolizing a protective barrier. Ancient Chinese often used architectural images such as screens and walls to name asterisms. It lies outside Kui and helps form the mansion's overall arrangement."
+    },
+    "CON chinese 263": {
+      "zh": "王良属西方七宿之奎宿。王良本为春秋时期以善御著称的人物，星官象征驾车御马、执掌车马的职官，古有“王良策马”之说。它与同宿的土司空等星官相邻，需依名称与位置辨别。",
+      "en": "Wang Liang belongs to the Kui mansion of the Western Seven Mansions. Wang Liang was a famous charioteer of the Spring and Autumn period, and the asterism represents the driver of horses and chariots; ancient texts speak of Wang Liang urging his horse. It is adjacent to Tusikong and other groups in Kui."
+    },
+    "CON chinese 264": {
+      "zh": "此条位于奎宿，名称同时涉及王良与土司空。王良为古代善御者，象征驾车御马；土司空为掌土木营造与水利之官。二者在奎宿体系中名称相近，本条未单列成员星，具体对应以历代星图为准。",
+      "en": "This entry in the Kui (Legs) mansion is labeled the Master of Constructions and relates to Wang Liang. Wang Liang was a skilled charioteer, while the Master of Constructions oversaw building and water works. The names are close within Kui; no separate member stars are listed, and exact correspondence follows traditional star charts."
+    },
+    "CON chinese 265": {
+      "zh": "文昌位于紫微垣，是象征天帝文府与文运的星官，古人视其为主掌文书、礼乐与科举文运之处。它与紫微垣内其他辅弼、官署星官并列，体现了朝廷文官体系在北天的投射。",
+      "en": "Wenchang, the Administrative Center, lies in the Purple Forbidden Enclosure and represents the heavenly literary office and the fortune of scholarship, governing documents, rites, and examination success. It stands alongside other assistants and offices in the enclosure, projecting the court's civil service onto the northern sky."
+    },
+    "CON chinese 266": {
+      "zh": "五车属西方七宿之毕宿，由五颗星组成，象征五辆战车或车马，古人以之主车驾、兵事与车马之备。它是毕宿中重要的星官，与毕宿其他星官共同构成西方白虎七宿的天象。",
+      "en": "Wuche, the Five Chariots, belongs to the Bi mansion of the Western Seven Mansions and consists of five stars, symbolizing five chariots. It was associated with carriages, military affairs, and the preparation of vehicles. As an important group in Bi, it helps form the imagery of the Western White Tiger mansions."
+    },
+    "CON chinese 267": {
+      "zh": "五帝内座位于紫微垣，是五方天帝在宫内的座位，象征天帝在中宫起居、临朝的内廷席位。它与太微垣的“五帝座”名称相近，却分属不同垣区，需依紫微、太微之别加以区分。",
+      "en": "Wudi Neizuo, the Interior Seats of the Five Emperors, lies in the Purple Forbidden Enclosure and represents the inner seats where the Five Emperors reside and hold audience. It resembles Wudi Zuo in the Supreme Subtle Enclosure but belongs to a different enclosure, so the two are distinguished by region."
+    },
+    "CON chinese 268": {
+      "zh": "五帝座位于太微垣，是五方天帝临朝议政的座位，象征天庭的朝堂与五帝的位次。它与紫微垣的“五帝内座”相对，一为外朝议政之所，一为内宫起居之座，二者分属不同天区。",
+      "en": "Wudi Zuo, the Seats of the Five Emperors, lies in the Supreme Subtle Enclosure and represents the seats where the Five Emperors hold court, symbolizing the heavenly audience hall. It contrasts with the Interior Seats in the Purple Forbidden Enclosure, one being an outer court and the other an inner palace."
+    },
+    "CON chinese 269": {
+      "zh": "五诸侯属南方七宿之井宿，象征五位诸侯，是古代分封诸侯在天上的对应。它与太微垣的“五诸侯”同名，却分属井宿与太微垣，需依所属天区辨别，体现了以诸侯、藩臣比拟星官的传统。",
+      "en": "Wuzhuhou, the Five Feudal Kings, belongs to the Jing mansion of the Southern Seven Mansions and represents five feudal lords, corresponding to the enfeoffed nobles of ancient China. A group of the same name appears in the Supreme Subtle Enclosure, so the two are distinguished by region, reflecting lords and vassals as celestial imagery."
+    },
+    "CON chinese 270": {
+      "zh": "五诸侯位于太微垣，象征朝廷中的五位诸侯或藩臣，是天帝朝堂上的封君与辅弼。它与井宿的“五诸侯”同名而分属不同天区，太微垣整体对应天庭的朝廷与百官议政之所。",
+      "en": "Wuzhuhou, the Five Lords, lies in the Supreme Subtle Enclosure and represents five lords or vassals in the heavenly court, the enfeoffed nobles and assistants attending the emperor. It shares its name with a group in the Jing mansion but belongs to a different region; the enclosure mirrors the court and its officials."
+    },
+    "CON chinese 271": {
+      "zh": "西咸属东方七宿之房宿，位于房宿西侧，“咸”有门户、通道之意，故象征西方的门阙或屏障。它与房宿东侧的“东咸”相对，共同构成房宿的门户意象，是古人以门阙命名星官的一例。",
+      "en": "Xixian, the Western Door, belongs to the Fang mansion of the Eastern Seven Mansions and lies to its west. Xian suggests a gate or passage, so the group represents a western gateway or barrier. It pairs with Dongxian to the east, forming the gate imagery of Fang, an example of naming asterisms after gates."
+    },
+    "CON chinese 272": {
+      "zh": "奚仲属北方七宿之女宿。奚仲是传说中夏代的车正，被视为造车的始祖，星官因而象征车服、造车与车马制度。古人以历史人物命名星官，将造车的功业与车驾礼仪搬上星空。",
+      "en": "Xizhong belongs to the Nü mansion of the Northern Seven Mansions. Xi Zhong was a legendary chariot official of the Xia dynasty and regarded as the founder of carriage making, so the asterism symbolizes carriages, their manufacture, and chariot rituals. It honors a historical figure by placing his craft in the sky."
+    },
+    "CON chinese 273": {
+      "zh": "咸池属西方七宿之毕宿。咸池在古代神话中是太阳沐浴的池沼，亦被视为天帝车驾所经之处，星官因此带有日御与天池的意象。它与其他以水、池命名的星官共同丰富了西方白虎七宿的天象。",
+      "en": "Xianchi, the Pool of Harmony, belongs to the Bi mansion of the Western Seven Mansions. In ancient myth, Xianchi was the pool where the sun bathed and a place where the heavenly emperor's chariot passed, giving the asterism imagery of the sun's driver and a celestial pool. It joins other water-named groups in the Western White Tiger mansions."
+    },
+    "CON chinese 274": {
+      "zh": "「相」是紫微垣中的星官，取宰相、辅弼之职的象征，对应古代朝廷中辅佐君主的重臣。紫微垣以北天极为中心，被视为天帝居所与宫廷，星官多以百官、宫室命名，体现天人相应的宇宙观。",
+      "en": "Xiang is an asterism in the Purple Forbidden Enclosure, representing a prime minister or chief minister who assists the ruler. The enclosure surrounds the north celestial pole and was regarded as the celestial palace. Its asterisms often bear official and court names, reflecting the ancient Chinese idea of correspondence between heaven and human society."
+    },
+    "CON chinese 275": {
+      "zh": "「小斗」是近南极星区的星官，因星群形状类似斗而得名，与北天的北斗、斗宿等“斗”类星官相区别。它是明末引入西方星图后增补的南极星官，传统三垣二十八宿体系原本未涵盖这一南天区域。",
+      "en": "Xiaodou, the Little Dipper, belongs to the Southern Asterisms near the south celestial pole. Its stars form a dipper-like shape, distinguishing it from northern dipper asterisms. It was added during the late Ming dynasty after Western star charts were introduced, since the traditional Three Enclosures and Twenty-Eight Mansions did not cover this southern region."
+    },
+    "CON chinese 276": {
+      "zh": "「幸臣」位于太微垣，名称指受君主宠信的近臣，古代星占中常被视为侍奉太子或帝座的亲近官员。太微垣是三垣中的上垣，被想象为天庭与朝廷，星官多对应帝王、诸侯、执法者和侍从等职官。",
+      "en": "Xingchen, the Officer of Honour, lies in the Supreme Subtlety Enclosure. Its name denotes a favored courtier or close attendant, traditionally associated with serving the crown prince or imperial seat. The enclosure was imagined as the celestial court, and its asterisms represented emperors, nobles, officials, and attendants."
+    },
+    "CON chinese 277": {
+      "zh": "「虚梁」属北方玄武七宿中的危宿，名称与古代丧葬、祭祀所用的虚设梁架或祭器意象有关。危宿在传统星占中关联宫室、架屋、祭祀与丧葬之事；虚梁作为附属星官，反映古人把人间建筑和礼仪制度映射到星空。",
+      "en": "Xuliang, the Temple, belongs to the Wei Mansion of the Northern Black Tortoise. Its name evokes a ceremonial or funerary structure associated with ritual and sacrifice. The Wei Mansion was linked to buildings, roofing, ancestral rites, and mourning. This asterism reflects the mapping of human architecture and ritual practice onto the heavens."
+    },
+    "CON chinese 278": {
+      "zh": "「轩辕」属南方朱雀七宿中的星宿，古文献常称其为黄龙之体，象征后妃、后宫及雷雨等自然现象。轩辕也与传说中的黄帝名号相关，是中国古代著名的大型星官；其星群位于星宿附近，并非现代西方星座体系中的单一星座。",
+      "en": "Xuanyuan belongs to the Xing Mansion of the Southern Vermilion Bird. Ancient texts described it as a yellow dragon, associated with empresses, the inner court, thunder, rain, and weather phenomena. Its name also recalls the legendary Yellow Emperor. It is a large traditional Chinese asterism near the Xing Mansion, not a single modern Western constellation."
+    },
+    "CON chinese 279": {
+      "zh": "「玄戈」位于紫微垣，名称可理解为黑色的戈或兵器，象征武备、征伐与护卫。紫微垣以北极为中心，被视为天帝宫廷，其中既有文官也有兵器、卫队类星官。玄戈与天枪、天棓等共同构成古代星占中的武事意象。",
+      "en": "Xuange, the Sombre Lance, is in the Purple Forbidden Enclosure. Its name means a dark spear or halberd and symbolizes military preparedness, warfare, and protection. The enclosure was the celestial palace around the north pole and included both civil officials and weapon-like asterisms. Xuange joins Tianqiang and Tianbei in representing martial affairs."
+    },
+    "CON chinese 280": {
+      "zh": "「钺」附属于井宿，名称指古代刑具或仪仗中的大斧，星占中象征对奢侈、违法者施行刑罚。井宿属南方朱雀七宿，被视为天之南门、水衡与法令之所；钺星位于井宿附近，与司法、兵刑和威严的意象相连。",
+      "en": "Yue, the Battle Axe, is attached to the Well Mansion. The name refers to an ancient execution weapon or ceremonial axe, symbolizing punishment of excess and wrongdoing. The Well Mansion was regarded as the southern gate of heaven and associated with water regulation and law. The axe asterism therefore evokes justice, military authority, and punishment."
+    },
+    "CON chinese 281": {
+      "zh": "「阳门」属东方苍龙七宿中的亢宿，名称意为阳气之门，也可理解为通向光明或阳和之气的门户。亢宿在传统体系中被比作天子内朝，总摄奏事、听讼与录功；阳门作为其附属星官，与天门、门户类星象共同构成朝廷空间的想象。",
+      "en": "Yangmen, the Gate of Yang, belongs to the Kang Mansion of the Eastern Azure Dragon. Its name means the gate of yang energy or brightness. The Kang Mansion was imagined as the emperor’s inner court, handling petitions, litigation, and records of merit. As an attached asterism, Yangmen joins other gate-like stars in the celestial court imagery."
+    },
+    "CON chinese 282": {
+      "zh": "「野鸡」位于井宿所统的军市星官之中，名称指野生的雉鸡，是中国古代以动物命名星官的例子。井宿属南方朱雀七宿，军市则被想象为军中交易或市场所在；野鸡作为其中的禽鸟意象，体现古人将动物、市井与军事组织一同置于星空。",
+      "en": "Yejii, the Wild Cockerel, lies within the Junshi asterism under the Well Mansion. Its name means a wild pheasant and is an example of an animal-named Chinese asterism. The Well Mansion belongs to the Southern Vermilion Bird, while Junshi was imagined as a military market. The pheasant adds a bird image to the celestial market and military organization."
+    },
+    "CON chinese 283": {
+      "zh": "「谒者」位于太微垣，是古代负责接待宾客、传达诏令和辨识疑问的官员。太微垣被视为天庭与朝廷，谒者位于左执法附近，承担礼仪接待和沟通内外的职责。其名称来自真实的宫廷职官，体现古代星官对官僚制度的模拟。",
+      "en": "Yezhe, the Usher to the Court, is in the Supreme Subtlety Enclosure. A yezhe was an official who received guests, conveyed edicts, and clarified questions. The enclosure represented the celestial court, and this asterism stood near the Left Law Enforcer. Its name derives from an actual court office, showing how ancient Chinese star names mirrored bureaucracy."
+    },
+    "CON chinese 284": {
+      "zh": "「异雀」属于近南极星区，名称意为奇异的鸟雀，是明末西方星图传入后，以中国传统风物习惯为南天恒星命名的星官。它对应西方天燕座等南天星座的部分星群；由于中原地区难以观测，传统三垣二十八宿体系中原本没有这一星区。",
+      "en": "Yique, the Exotic Bird, belongs to the Southern Asterisms near the south celestial pole. Its name means a strange or exotic bird and was created when Western star charts were introduced in the late Ming dynasty. It corresponds to parts of modern southern constellations such as Apus. The region was outside the traditional Three Enclosures and Twenty-Eight Mansions system."
+    },
+    "CON chinese 285": {
+      "zh": "「阴德」位于紫微垣，名称指隐秘的德行或阴德，《史记·天官书》将其与天一并列，描述为靠近斗口、若隐若现的星群。紫微垣是天帝居所与宫廷，阴德星官带有道德、福佑和隐秘行事的象征，反映古代天文与伦理观念的结合。",
+      "en": "Yinde, the Hidden Virtue, lies in the Purple Forbidden Enclosure. The Records of the Grand Historian associates it with Tianyi, describing faint stars near the Dipper’s mouth. The enclosure was the celestial palace, and Yinde symbolized hidden virtue, blessing, and quiet conduct. Its naming reflects the connection between astronomy and ethical ideas in ancient China."
+    },
+    "CON chinese 286": {
+      "zh": "「右更」属西方白虎七宿中的娄宿，名称来自古代爵位或职官，传统说法称其为牧师，主养牛马等牲畜。娄宿与苑牧、祭祀牺牲和聚众有关，右更与左更分列娄宿两侧，共同构成牧养、礼制和畜牧管理的星象体系。",
+      "en": "Yougeng, the Official in Charge of Pasturing, belongs to the Lou Mansion of the Western White Tiger. The name comes from an ancient rank or office; tradition identifies it as a pastor responsible for cattle and horses. Lou was linked to parks, sacrificial animals, and gatherings. Yougeng and Zuogeng flank Lou and represent animal husbandry and ritual management."
+    },
+    "CON chinese 287": {
+      "zh": "「右旗」属北方玄武七宿中的牛宿，位于河鼓附近，名称指右侧的旗帜。古代星占将左右旗视为天鼓之旗、旌表与军事仪仗的象征，用于警戒、设险和侦察敌情。牛宿与河鼓一带的星官，常和军旅、鼓乐及边防意象相联系。",
+      "en": "Youqi, the Right Flag, belongs to the Niu Mansion of the Northern Black Tortoise and lies near Hegu. Its name means the right-hand banner. Ancient texts described the left and right flags as celestial drum banners and military standards, associated with defense, vigilance, and intelligence. The Niu and Hegu region therefore carries martial and ceremonial imagery."
+    },
+    "CON chinese 288": {
+      "zh": "「右摄提」属东方苍龙七宿中的亢宿，与左摄提相对，位于大角两侧。摄提之名有提携、牵引之意，古文献称其与斗杓所指方向相关，用于确定时节；左右摄提也被视为辅佐帝座的大臣，是古代历法与星占结合的重要星官。",
+      "en": "You Sheti, the Right Conductor, belongs to the Kang Mansion of the Eastern Azure Dragon and faces the Left Conductor beside Arcturus. Sheti means guiding or leading. Ancient texts connected these stars with the direction of the Dipper’s handle and the determination of seasons. The two conductors were also seen as ministers supporting the imperial seat, linking calendar science with astrology."
+    },
+    "CON chinese 289": {
+      "zh": "「鱼」属东方苍龙七宿中的尾宿，位于银河附近，名称直接指鱼类。传统星占认为该星官与阴事、云雨和鱼类盛衰有关，若星象异常，可被解释为水患或鱼群变化。尾宿本身象征苍龙尾部、后宫与九子，鱼星则是其中以水生动物命名的附属星官。",
+      "en": "Yu, the Fish, belongs to the Wei Mansion of the Eastern Azure Dragon and lies near the Milky Way. Its name simply means fish. Traditional astrology associated it with hidden affairs, rain and clouds, and the abundance or decline of fish. Wei represented the dragon’s tail, the inner court, and nine children. The Fish is an attached asterism named after an aquatic animal."
+    },
+    "CON chinese 290": {
+      "zh": "「羽林军」属北方玄武七宿中的室宿，名称源自古代宫廷禁卫军队，象征护卫宫室与军粮府库的武装力量。室宿被视为天子之宫、太庙和军粮之府，羽林军则是守卫这些场所的众星。《史记》称其为羽林天军，体现汉代对皇家军队的天文映射。",
+      "en": "Yulinjun, the Palace Guard, belongs to the Shi Mansion of the Northern Black Tortoise. Its name recalls the imperial guard corps and symbolizes armed protection of the palace and military stores. Shi was regarded as the emperor’s palace, ancestral temple, and grain storehouse, while Yulinjun guarded it. The Records of the Grand Historian calls it the Feather Forest Army."
+    },
+    "CON chinese 291": {
+      "zh": "「玉井」属西方白虎七宿中的参宿，位于参星左足下，名称指美玉般的井，也可理解为井泉。古代文献称其主水浆、供给厨膳，是与饮食、水源和军旅补给相关的星官。参宿本身象征白虎、将军与刑罚，玉井则为这一军事星区提供水泉意象。",
+      "en": "Yujing, the Jade Well, belongs to the Shen Mansion of the Western White Tiger and lies beneath the left foot of Shen. Its name denotes a beautiful well or spring. Ancient texts associated it with water and food supplies for the kitchen, including military provisions. Shen represented the White Tiger, generals, and punishment, while Jade Well supplied a water-related image."
+    },
+    "CON chinese 292": {
+      "zh": "「御女」位于紫微垣，名称指侍奉帝王的宫女或御妻，传统星占将其视为后宫妃嫔、侍御人员的象征。紫微垣是天帝宫廷，御女与钩陈、帝座等星官共同构成后宫与侍从体系，反映古代宫廷等级和女性职官被搬上星空的命名方式。",
+      "en": "Yunü, the Maids-in-waiting, lies in the Purple Forbidden Enclosure. Its name refers to palace women or imperial concubines and attendants. The enclosure represented the celestial court, and Yunü joined stars such as Gouchen and the imperial seat in depicting the inner palace and service personnel. This naming reflects court hierarchy projected onto the sky."
+    },
+    "CON chinese 293": {
+      "zh": "「月」属西方白虎七宿中的昴宿，位于昴星官附近，名称直接对应月亮。古人认为月星官与月亮的精华或月象有关，是昴宿体系中的附属星官。昴宿在传统天文里又称旄头，与西方、狱事、边事等意象相连，月星则增添了天象与月神象征。",
+      "en": "Yue, the Lunar Star, belongs to the Mao Mansion of the Western White Tiger and lies near the Mao asterism. Its name directly means the moon. Ancient observers associated it with the lunar essence or moon imagery as an attached asterism of Mao. Mao was also called Maotou and was linked to the west, justice, and frontier affairs; the Lunar Star adds a celestial and lunar symbol."
+    },
+    "CON chinese 294": {
+      "zh": "附耳是毕宿中的附属星官，位于毕宿主体附近。其名取“贴近耳边”之意，古代星占常以之象征近侍、耳语或隐秘消息。它与其他宿中可能出现的“附”类星官不同，此处专指毕宿的附耳。",
+      "en": "Fuer, or Whisper, is an auxiliary asterism within the Net Mansion (Bi). Its name suggests being close to an ear, and traditional astrology associated it with attendants, whispered messages, or secret matters. It should not be confused with similarly named auxiliary stars in other mansions."
+    },
+    "CON chinese 295": {
+      "zh": "云雨是壁宿中的星官，名称指云与雨，象征气象变化。古代星官体系常以自然现象命名，用以观察天象和占候。它位于北方玄武七宿之一的壁宿，与其他宿中表示云雨或气象的星官在天区上相区别。",
+      "en": "Yunyu, or Cloud and Rain, belongs to the Wall Mansion (Bi). The name refers to clouds and rainfall and symbolizes weather changes. In traditional Chinese star lore, natural phenomena were often used as asterism names for observing the heavens and interpreting omens. It is distinct from related weather asterisms in other mansions."
+    },
+    "CON chinese 296": {
+      "zh": "造父位于危宿，名称来自古代传说中善于驾驭车马的造父。星官以人物命名，常与车驾、御者及出行等意象相联系。造父也是中国传统星官中较著名的人物星官，属于北方玄武七宿的危宿。",
+      "en": "Zaofu lies in the Rooftop Mansion (Wei). Its name comes from Zaofu, a legendary charioteer celebrated for skill in driving horses and chariots. Person-named asterisms often evoked chariots, drivers, and travel. Zaofu is a well-known Chinese star official within the northern Black Tortoise mansions."
+    },
+    "CON chinese 297": {
+      "zh": "长垣位于太微垣，名称意为长长的墙垣，可理解为宫苑或官署外围的屏障。太微垣是古代帝王与朝廷政治意象的象征天区，其中许多星官对应官吏、礼仪和宫阙。长垣在此表示护卫、分隔或边界性的建筑意象。",
+      "en": "Changyuan, or Long Wall, belongs to the Supreme Palace Enclosure (Taiwei Yuan). The name means a long wall or rampart, suggesting a boundary or protective barrier around a palace or official compound. The Taiwei Enclosure represented imperial government, so its asterisms often evoked officials, ceremonies, and court architecture."
+    },
+    "CON chinese 298": {
+      "zh": "丈人位于井宿，名称指年长的男子或长辈，常与家庭、辈分及长者形象相联系。它是南方朱雀七宿中井宿的星官，与同宿的子、孙等星官共同构成亲属称谓式的命名体系，不宜与其他天区的老人或长辈星官混淆。",
+      "en": "Zhangren, or Grandfather, is in the Well Mansion (Jing). The name denotes an elderly man or senior relative and evokes family hierarchy and elders. It belongs to the southern Vermilion Bird mansions and appears with the Son and Grandson asterisms in the same mansion, forming a kinship-based naming group."
+    },
+    "CON chinese 299": {
+      "zh": "招摇位于氐宿，名称可理解为摇动、招引或指示方向的星象。古代星占中，招摇常与兵事、旗幡或警示性的天象联系。它属于东方苍龙七宿的氐宿，是传统二十八宿体系中的单星官，不应与西方星座名称直接对应。",
+      "en": "Zhaoyao, or Twinkling Indicator, belongs to the Root Mansion (Di). Its name suggests waving, summoning, or indicating a direction. Traditional astrology associated it with military affairs, banners, or warning signs. It is a single-star asterism in the eastern Azure Dragon system and should not be identified directly with a Western constellation."
+    },
+    "CON chinese 300": {
+      "zh": "辅是北斗的附属星官，位于紫微垣，名称意为辅助、辅佐。它常被看作北斗旁的辅弼之臣，象征协助帝王或主星的角色。这里的“辅”专指依附北斗的星官，与其他天区表示辅佐官员的星官有所区别。",
+      "en": "Fu, or Assistant, is an auxiliary asterism attached to the Northern Dipper within the Purple Forbidden Enclosure (Ziwei Yuan). The name means assistance or support, and it was interpreted as a minister helping the ruler or principal star. This Fu specifically belongs to the Northern Dipper, unlike other assistant-named asterisms."
+    },
+    "CON chinese 301": {
+      "zh": "折威位于亢宿，名称可解释为折损、威慑或执行刑罚的意象。古代星官常以刑罚、武事和威严命名，用以象征审判、惩戒与军威。它属于东方苍龙七宿的亢宿，与同宿其他表示官署、兵器或天象的星官共同构成古代星空政治图景。",
+      "en": "Zhewei, or Executions, lies in the Neck Mansion (Kang). Its name evokes subduing, deterring, or carrying out punishment. Chinese asterisms often used terms for law, military power, and authority to symbolize judgment and discipline. It belongs to the eastern Azure Dragon mansions and joins other official and martial asterisms in the same region."
+    },
+    "CON chinese 302": {
+      "zh": "阵车位于氐宿，名称指排列成阵的战车，象征古代军队的车阵与军事部署。它属于东方苍龙七宿的氐宿，与同宿的车骑、骑阵将军等星官相呼应，反映中国古代以车马、军队和作战组织命名星空的传统。",
+      "en": "Zhenche, or Battle Chariots, belongs to the Root Mansion (Di). The name refers to chariots arranged in formation and symbolizes military deployment. It appears alongside other chariot and cavalry asterisms in the same mansion, reflecting the ancient Chinese practice of naming stars after armies, vehicles, and battle organization."
+    },
+    "CON chinese 303": {
+      "zh": "右辖是轸宿的附属星官，位于轸宿主体旁。“辖”本指车轴两端的销钉，古代以左右辖象征车驾的重要部件；轸宿又被比为车，因此右辖表示车的右侧关键构件。它与左辖成对出现，属于南方朱雀七宿。",
+      "en": "Youxia, or Right Linchpin, is an auxiliary asterism of the Chariot Mansion (Zhen). A linchpin secured the end of a wheel axle, and the right linchpin represented an essential part of the chariot. Since Zhen was compared to a carriage, the right and left linchpins formed a paired group in the southern Vermilion Bird mansions."
+    },
+    "CON chinese 304": {
+      "zh": "织女位于牛宿，名称指织布的女子。中国古代神话中，织女与牛郎隔银河相望，七夕相会的故事流传甚广。星官的天文归属与民间神话应分开理解：它属于北方玄武七宿的牛宿，并非西方星座体系中的同名人物。",
+      "en": "Zhinü, or Weaving Girl, belongs to the Ox Mansion (Niu). The name means a woman who weaves cloth. In Chinese folklore, the Weaving Girl and the Cowherd are separated by the Milky Way and meet at the Qixi Festival. The myth should be distinguished from the astronomical asterism, which belongs to the northern Black Tortoise mansions."
+    },
+    "CON chinese 305": {
+      "zh": "左辖是轸宿的附属星官，位于轸宿主体旁。“辖”为车轴两端的销钉，左辖象征车驾左侧的关键部件。轸宿在传统星占中被比作车，左辖与右辖相对，共同表现车马结构。它属于南方朱雀七宿的轸宿。",
+      "en": "Zuoxia, or Left Linchpin, is an auxiliary asterism of the Chariot Mansion (Zhen). A linchpin held the wheel axle in place, and the left linchpin represented an essential component of a carriage. The Chariot Mansion was compared to a vehicle, so the left and right linchpins formed a pair within the southern Vermilion Bird mansions."
+    },
+    "CON chinese 306": {
+      "zh": "周鼎位于角宿，名称指周代的鼎。鼎是古代重要礼器，也常象征国家政权、礼制与王权。周鼎作为星官，将人间王朝的礼器和政治象征移入星空。它属于东方苍龙七宿的角宿，与同宿的柱、平道等星官并列。",
+      "en": "Zhou Ding, or Tripod of the Zhou, belongs to the Horn Mansion (Jiao). The name refers to the bronze ding vessels of the Zhou dynasty. As important ritual objects, ding symbolized state power, ceremony, and royal authority. This asterism placed a dynastic ritual vessel in the sky and appears with other asterisms in the eastern Azure Dragon region."
+    },
+    "CON chinese 307": {
+      "zh": "诸王位于毕宿，名称指众多诸侯王，象征古代分封的贵族与地方统治者。毕宿属于西方白虎七宿，其星官体系包含大量官署、车马和诸侯意象。诸王与同宿的五车、柱等星官共同构成古代政治与社会结构的天空投影。",
+      "en": "Zhuwang, or Feudal Kings, lies in the Net Mansion (Bi). The name refers to many regional lords or princes and symbolizes the nobility and rulers of ancient feudal society. Bi belongs to the western White Tiger mansions, whose asterisms include officials, chariots, and lords. It forms part of a celestial projection of political organization."
+    },
+    "CON chinese 308": {
+      "zh": "柱是毕宿中的星官，名称意为柱子，可象征支撑建筑或车驾的立柱。毕宿中另有同名的“柱”，因此必须标明所属天区。此处专指毕宿之柱，与角宿的柱相区别，二者虽名称相同，却分属不同宿。",
+      "en": "Zhu, or Pillars, is an asterism in the Net Mansion (Bi). The name means pillars, suggesting supports for buildings or vehicles. Because another asterism also called Pillars occurs in the Horn Mansion, the mansion must be specified. This entry refers specifically to the Pillars of Bi, not the separate Pillars of Jiao."
+    },
+    "CON chinese 309": {
+      "zh": "柱是角宿中的星官，名称意为柱子，象征支撑、竖立的结构。角宿中另有同名的“柱”，因此需注明其所属天区。此处专指角宿之柱，与毕宿的柱相区别；二者名称相同，但位于不同的二十八宿区域。",
+      "en": "Zhu, or Pillars, belongs to the Horn Mansion (Jiao). The name means pillars and evokes upright supports or structural columns. Since another asterism with the same name appears in the Net Mansion, its mansion must be identified. This entry refers specifically to the Pillars of Jiao, distinct from the Pillars of Bi."
+    },
+    "CON chinese 310": {
+      "zh": "柱史位于紫微垣，名称指掌管文书、档案的官员。古代朝廷设有负责记录、保管典籍的职务，星官以其命名，表现紫微垣中的宫廷行政体系。它属于帝王所在的紫微垣，与其他表示尚书、女史等职官的星官相邻。",
+      "en": "Zhushi, or Official of Royal Archives, lies in the Purple Forbidden Enclosure (Ziwei Yuan). The name denotes an official responsible for documents and records. It reflects the court administration represented in the Ziwei Enclosure, where many asterisms were named after palace offices. It appears near other officials such as the Royal Secretary and Female Protocol."
+    },
+    "CON chinese 311": {
+      "zh": "子位于井宿，名称指儿子，是亲属称谓式星官。井宿中另有丈人、孙等星官，共同构成长辈与晚辈的家族意象。这里的“子”专指井宿中的子，不应与十二地支中的“子”或其他同名星官混淆。",
+      "en": "Zi, or Son, belongs to the Well Mansion (Jing). The name means son and is part of a kinship-based group of asterisms. In the same mansion, Grandfather and Grandson also appear, forming a family hierarchy. This Zi refers specifically to the Son of Jing, not the earthly branch Zi or other similarly named asterisms."
+    },
+    "CON chinese 312": {
+      "zh": "宗位于天市垣，名称指宗族、宗亲或家族群体。天市垣象征天上的市集与社会生活，其中许多星官对应宗族、官署和商业活动。宗可理解为家族组织的象征，与同垣的宗正、宗人等职官星官相关但并不相同。",
+      "en": "Zong, or Patriarchal Clan, belongs to the Heavenly Market Enclosure (Tianshi Yuan). The name refers to a lineage or kinship group. The enclosure represented a celestial market and social life, with asterisms for clans, offices, and commerce. Zong symbolizes family organization and differs from the related official asterisms Zongzheng and Zongren."
+    },
+    "CON chinese 313": {
+      "zh": "宗人位于天市垣，名称指掌管宗族礼仪、祭祀和谱系的官员。古代宗人负责王室宗族事务与典礼，星官以其职官命名，体现天市垣中的社会与礼制秩序。它与同垣表示宗族群体的“宗”及宗正等星官相互呼应。",
+      "en": "Zongren, or Official of Religious Ceremonies, lies in the Heavenly Market Enclosure (Tianshi Yuan). The name denotes an official in charge of clan rituals, sacrifices, and genealogical records. Such officials managed royal lineage affairs and ceremonies. The asterism reflects ritual order in the celestial market and relates to Zong and Zongzheng in the same enclosure."
+    },
+    "CON chinese 314": {
+      "zh": "「宗正」是中国古代星官，位于天市垣，象征掌管皇族亲属事务的职官。它与同垣的「宗人」「宗」等星官共同构成古代宗法与宫廷制度的天象映射，反映古人以人间官署、宗族秩序比附星空的传统。",
+      "en": "Zongzheng is a Chinese asterism in the Heavenly Market Enclosure, representing an official responsible for royal clan affairs. Together with Zongren and Zong in the same enclosure, it reflects the ancient practice of mapping court offices and clan organization onto the sky."
+    },
+    "CON chinese 315": {
+      "zh": "「左更」属西方白虎七宿中的娄宿，是古代星官，象征掌管山林、苑囿等事务的官员。它与娄宿内的「右更」相对，体现古人以左右分置职官的星象布局，是中国传统天官体系中人间官制的天上投影。",
+      "en": "Zuogeng belongs to the Lou mansion of the White Tiger of the West. It represents an official in charge of forests and parks. Paired with Yougeng in the same mansion, it illustrates the Chinese celestial system's use of left and right positions to represent earthly offices."
+    },
+    "CON chinese 316": {
+      "zh": "「左旗」位于北方玄武七宿的牛宿，是古代星官，象征左侧军旗或旗阵。它与同宿的「右旗」相对，常被理解为军队仪仗、旗帜排列的天象表现，与河鼓、织女等星官共同构成牛宿的星官群。",
+      "en": "Zuoqi lies in the Ox mansion of the Black Tortoise of the North. It represents a left-side military flag or banner formation. Together with Youqi in the same mansion, it evokes military banners and ceremonial arrays, forming part of the Ox mansion's asterisms."
+    },
+    "CON chinese 317": {
+      "zh": "「左摄提」属东方苍龙七宿中的亢宿，是古代星官，名称中的「摄提」有引领、提携之意，传统上被解释为辅助或导引的星官。它与同宿的「右摄提」相对，是亢宿星官群的组成部分，体现古代以星象象征职官与秩序。",
+      "en": "Zuosheti belongs to the Neck mansion of the Azure Dragon of the East. Sheti suggests guiding or assisting, and the asterism is traditionally interpreted as a conductor or helper. It pairs with Yousheti in the same mansion and forms part of the Neck mansion's star group."
+    },
+    "CON chinese 318": {
+      "zh": "「座旗」位于西方白虎七宿的觜宿，是古代星官，象征座前仪仗旗帜或相关仪卫陈设。它与觜宿的主星官及「司怪」等并列，反映古人将宫廷仪仗、职官和器物组织为星官的做法，是传统二十八宿体系的一部分。",
+      "en": "Zuoqi lies in the Turtle Beak mansion of the White Tiger of the West. It represents ceremonial flags before a seat or related guard furnishings. Alongside the main mansion and Siguai, it shows how ancient Chinese astronomy organized court rituals, officials, and objects into asterisms."
+    }
+  },
+  "regions": {
+    "紫微垣": {
+      "zh": "紫微垣是三垣中的中垣，位于北天极周围，传统上象征天帝所居的宫城与中枢朝廷。它以北极、北斗及众多官署星官构成，是中国古代星空体系的核心区域；与太微垣、天市垣及二十八宿共同组成三垣二十八宿。",
+      "en": "The Purple Forbidden Enclosure is the central enclosure of the Three Enclosures, surrounding the northern celestial pole. It symbolizes the heavenly emperor's palace and central court. With the Northern Dipper and many official asterisms, it forms the core of the traditional Chinese sky, alongside the other two enclosures and the twenty-eight mansions."
+    },
+    "太微垣": {
+      "zh": "太微垣是三垣中的上垣，位于紫微垣与张宿、翼宿之间，传统上象征天帝处理政务的朝廷与百官议事之所。垣内有五帝座、将相、执法等星官，体现宫廷官制；它与紫微垣、天市垣及二十八宿共同构成完整天区体系。",
+      "en": "The Supreme Palace Enclosure is the upper enclosure of the Three Enclosures, situated between the Purple Forbidden Enclosure and the Zhang and Yi mansions. It represents the heavenly court where the emperor governs and officials deliberate. Its seats of emperors, ministers, and law administrators reflect court organization."
+    },
+    "天市垣": {
+      "zh": "天市垣是三垣中的下垣，位于紫微垣与心宿、尾宿之间，传统上象征天上的集市、都城与商贸聚集之地。垣内有帝座、市楼、列肆、宗正等星官，兼有市场、官署和宗族制度的象征；它与三垣及二十八宿共同划分全天。",
+      "en": "The Heavenly Market Enclosure is the lower enclosure of the Three Enclosures, between the Purple Forbidden Enclosure and the Heart and Tail mansions. It symbolizes a celestial market, city, and commercial gathering. Its imperial seat, market tower, shops, and clan officials combine commerce and administration."
+    },
+    "角": {
+      "zh": "角宿是东方苍龙七宿的第一宿，位于东方苍龙形象的角部，传统上象征龙角，也是二十八宿的起始宿之一。它与亢、氐、房、心、尾、箕共同组成东方苍龙七宿，是古人观测日月五星运行和划分天区的重要标志。",
+      "en": "The Horn mansion is the first of the seven mansions of the Azure Dragon of the East, representing the dragon's horns. It begins the sequence of the twenty-eight mansions. Together with Neck, Root, Room, Heart, Tail, and Winnowing Basket, it forms the eastern dragon and serves as a key reference for celestial motion."
+    },
+    "亢": {
+      "zh": "亢宿是东方苍龙七宿的第二宿，位于苍龙形象的颈部，传统上象征龙颈。它与角、氐、房、心、尾、箕相连，构成东方苍龙的身体部分；作为二十八宿之一，它也是古代历法、星占和观测日月五星位置的重要天区。",
+      "en": "The Neck mansion is the second of the seven mansions of the Azure Dragon of the East, representing the dragon's neck. It connects Horn, Root, Room, Heart, Tail, and Winnowing Basket in the dragon's body. As one of the twenty-eight mansions, it was important for calendrical observation and astrology."
+    },
+    "氐": {
+      "zh": "氐宿是东方苍龙七宿的第三宿，传统上被视为苍龙的胸、足或根部，名称含根基、底部之意。它位于亢宿与房宿之间，与角、亢、房、心、尾、箕共同组成东方苍龙七宿，是二十八宿体系中用于观测和占候的天区。",
+      "en": "The Root mansion is the third of the seven mansions of the Azure Dragon of the East. It is traditionally associated with the dragon's chest, feet, or root, suggesting a foundation. Between Neck and Room, it joins the other six eastern mansions and forms part of the twenty-eight-mansion system."
+    },
+    "房": {
+      "zh": "房宿是东方苍龙七宿的第四宿，位于苍龙形象的腹部或房舍部位，传统上象征天驷、房舍与门户。它在氐宿与心宿之间，与角、亢、氐、心、尾、箕共同构成东方苍龙七宿，是古代观测日月五星和进行星占的重要宿区。",
+      "en": "The Room mansion is the fourth of the seven eastern Azure Dragon mansions. It is associated with the dragon's belly or a chamber, and traditionally with a celestial horse, house, or gateway. Between Root and Heart, it belongs to the eastern dragon group and was used for observing celestial bodies and divination."
+    },
+    "心": {
+      "zh": "心宿是东方苍龙七宿的第五宿，象征苍龙的心脏，其中的亮星古称“大火”，是古代观象授时的重要标志。它位于房宿与尾宿之间，与角、亢、氐、房、尾、箕共同组成东方苍龙七宿，在二十八宿体系中具有重要的历法意义。",
+      "en": "The Heart mansion is the fifth of the seven Azure Dragon mansions and represents the dragon's heart. Its bright star was anciently called Great Fire, an important marker for timekeeping. Between Room and Tail, it forms part of the eastern dragon and holds a significant calendrical role."
+    },
+    "尾": {
+      "zh": "尾宿是东方苍龙七宿的第六宿，象征苍龙的尾部，由多颗星组成弯曲的尾形。它位于心宿与箕宿之间，与角、亢、氐、房、心、箕共同构成东方苍龙七宿，是二十八宿中用于观测天体运行和传统星占的重要天区。",
+      "en": "The Tail mansion is the sixth of the seven eastern Azure Dragon mansions, representing the dragon's tail. Its stars form a curved tail shape. Between Heart and Winnowing Basket, it completes the eastern dragon group and serves as an important region for observing celestial motion and traditional astrology."
+    },
+    "箕": {
+      "zh": "箕宿是东方苍龙七宿的最后一宿，名称取自簸箕，传统上象征箕形器具或龙尾末端。它位于尾宿之后，与角、亢、氐、房、心、尾共同组成东方苍龙七宿。作为二十八宿之一，它是古代划分星空、观测日月五星运行的标志。",
+      "en": "The Winnowing Basket mansion is the final mansion of the Azure Dragon of the East. Its name refers to a winnowing basket and it may represent the end of the dragon's tail. Following Tail, it completes the seven eastern mansions and marks the sky for observing the Sun, Moon, and planets."
+    },
+    "斗": {
+      "zh": "斗宿是北方玄武七宿的第一宿，因星群形似斗而得名，常称南斗，与北天的北斗相区别。它位于北方玄武组中，与牛、女、虚、危、室、壁共同构成七宿，是二十八宿体系中观测天体运行和划分天区的重要部分。",
+      "en": "The Dipper mansion is the first of the seven mansions of the Black Tortoise of the North. Named for its dipper-like shape, it is often called the Southern Dipper to distinguish it from the Northern Dipper. With Ox, Girl, Emptiness, Rooftop, Encampment, and Wall, it forms the northern group."
+    },
+    "牛": {
+      "zh": "牛宿是北方玄武七宿的第二宿，名称与牛或牵牛有关，传统上象征牛、牵牛等形象。它位于斗宿与女宿之间，包含河鼓、织女、左旗、右旗等星官，与斗、女、虚、危、室、壁共同组成北方玄武七宿。",
+      "en": "The Ox mansion is the second of the seven Black Tortoise mansions of the North. Its name relates to an ox or the Cowherd. Between Dipper and Girl, it contains asterisms such as the Drum at the River, Weaving Girl, and Left and Right Flags. It belongs to the northern seven-mansion group."
+    },
+    "女": {
+      "zh": "女宿是北方玄武七宿的第三宿，传统上象征女子、女宿或相关礼仪形象。它位于牛宿与虚宿之间，包含天津、奚仲、扶筐等星官，与斗、牛、虚、危、室、壁共同构成北方玄武七宿，是二十八宿体系的重要组成部分。",
+      "en": "The Girl mansion is the third of the seven mansions of the Black Tortoise of the North. It traditionally represents a woman or feminine ceremonial imagery. Between Ox and Emptiness, it includes the Celestial Ford, Xizhong, and Mulberry Basket. It forms part of the northern seven-mansion system."
+    },
+    "虚": {
+      "zh": "虚宿是北方玄武七宿的第四宿，“虚”有空虚、虚位之意，传统上与祭祀、丧葬及吉凶占候相关。它位于女宿与危宿之间，包含司命、司禄、哭、泣等星官，与斗、牛、女、危、室、壁共同组成北方玄武七宿。",
+      "en": "The Emptiness mansion is the fourth of the seven northern Black Tortoise mansions. Its name suggests emptiness or an unoccupied place and is associated with rituals, mourning, and divination. Between Girl and Rooftop, it contains officials of life, rank, and weeping stars, forming part of the northern group."
+    },
+    "危": {
+      "zh": "危宿是北方玄武七宿的第五宿，名称有高、危耸之意，传统上象征屋顶、高台或危险之象。它位于虚宿与室宿之间，包含盖屋、坟墓、造父等星官，与斗、牛、女、虚、室、壁共同构成北方玄武七宿，是二十八宿之一。",
+      "en": "The Rooftop mansion is the fifth of the seven Black Tortoise mansions of the North. Its name suggests height or a lofty structure and traditionally evokes roofs, platforms, or danger. Between Emptiness and Encampment, it includes roofing, tomb, and Zaofu asterisms, forming part of the northern group."
+    },
+    "室": {
+      "zh": "室宿是二十八宿之一，属北方玄武七宿，位于北方天区，与壁宿相邻。其名取“营室”之意，象征营建宫室，是古代观测天象、划分星官的重要宿度，与三垣体系共同构成传统星空框架。",
+      "en": "Shi is one of the Twenty-Eight Mansions and belongs to the Northern Black Tortoise group. It lies in the northern sky beside Bi. Its name evokes a royal chamber or encampment, and it served as an important lunar mansion for astronomical observation within the traditional Chinese star system."
+    },
+    "壁": {
+      "zh": "壁宿是二十八宿之一，属北方玄武七宿，位于室宿之东，名称取“墙壁”之意。它是北方天区的重要宿度，古人以其星象对应图书、文事等意象，与三垣、二十八宿共同组成中国传统星官体系。",
+      "en": "Bi is one of the Twenty-Eight Mansions and belongs to the Northern Black Tortoise group. It lies east of Shi, and its name means wall. It was an important northern lunar mansion associated with books and learning, forming part of the traditional Chinese star official system alongside the Three Enclosures."
+    },
+    "奎": {
+      "zh": "奎宿是二十八宿之一，属西方白虎七宿，位于西方天区，名称本义与胯部、文曲相关。古人将其视为文运与文章的象征，在传统星占中地位显著，是三垣之外、二十八宿体系中的重要星区。",
+      "en": "Kui is one of the Twenty-Eight Mansions and belongs to the Western White Tiger group. Located in the western sky, its name relates to the hips and literary culture. It was regarded as a symbol of scholarship and was an important region in traditional astrology and the lunar-mansion system."
+    },
+    "娄": {
+      "zh": "娄宿是二十八宿之一，属西方白虎七宿，位于奎宿之后，名称有聚拢、拴系之意。传统星象中常与牧养、聚集等意象相联系，是西方白虎七宿的组成部分，参与古代对日月五星运行的宿度划分。",
+      "en": "Lou is one of the Twenty-Eight Mansions and belongs to the Western White Tiger group. It follows Kui and its name suggests gathering or tethering. In traditional imagery it is associated with herding and assembly. It forms part of the western mansions used to track the movements of the Sun, Moon, and planets."
+    },
+    "胃": {
+      "zh": "胃宿是二十八宿之一，属西方白虎七宿，位于娄宿与昴宿之间，名称取自胃腑。古人以其象征仓廪、储藏与饮食相关事务，是西方天区的重要宿度，与三垣及其他二十八宿共同构成传统星空划分。",
+      "en": "Wei is one of the Twenty-Eight Mansions and belongs to the Western White Tiger group. It lies between Lou and Mao, and its name refers to the stomach. It was associated with granaries, storage, and food. As a western lunar mansion, it helped organize the traditional Chinese sky together with the Three Enclosures."
+    },
+    "昴": {
+      "zh": "昴宿是二十八宿之一，属西方白虎七宿，位于胃宿与毕宿之间，名称源于昴星团。它是古代著名的星群，常与冬季天象、农事时令相联系，在传统星官体系中具有较高辨识度，是西方白虎七宿之一。",
+      "en": "Mao is one of the Twenty-Eight Mansions and belongs to the Western White Tiger group. It lies between Wei and Bi, and its name derives from the Pleiades cluster. This prominent star group was linked to winter skies and seasonal farming. It is a recognizable western mansion in the traditional Chinese system."
+    },
+    "毕": {
+      "zh": "毕宿是二十八宿之一，属西方白虎七宿，位于昴宿之后，名称本为捕兔的长柄网。古人以其象征网罗、狩猎与雨兆，是西方天区的重要宿度，与三垣、二十八宿共同构成中国古代天文观测体系。",
+      "en": "Bi is one of the Twenty-Eight Mansions and belongs to the Western White Tiger group. It follows Mao, and its name originally denotes a long-handled net for catching rabbits. It symbolized hunting, capture, and rain omens. It was an important western lunar mansion in ancient Chinese astronomy."
+    },
+    "觜": {
+      "zh": "觜宿是二十八宿之一，属西方白虎七宿，位于毕宿与参宿之间，名称指鸟兽的嘴或喙。传统星象中常与狩猎、口舌等意象相关，是西方白虎七宿中范围较小的一宿，参与古代星宿分区与天象占候。",
+      "en": "Zi is one of the Twenty-Eight Mansions and belongs to the Western White Tiger group. It lies between Bi and Shen, and its name means the beak or mouth of an animal. It was associated with hunting and speech. Although relatively small, it formed part of the western lunar mansions used in celestial observation and divination."
+    },
+    "参": {
+      "zh": "参宿是二十八宿之一，属西方白虎七宿，位于觜宿与井宿之间，名称取“三”之意，指三星并列。它是冬季夜空中醒目的星区，传统上与征伐、将帅等意象相联系，在二十八宿体系中占有重要位置。",
+      "en": "Shen is one of the Twenty-Eight Mansions and belongs to the Western White Tiger group. It lies between Zi and Jing, and its name refers to three stars. It is a striking winter region associated with warfare and generals. It holds an important place in the traditional lunar-mansion system."
+    },
+    "井": {
+      "zh": "井宿是二十八宿之一，属南方朱雀七宿，位于参宿之后，名称取水井之意。它是南方天区的重要宿度，传统星象中常与水事、井泉等意象相关，与三垣及其他宿共同构成古代对黄道附近星空的划分。",
+      "en": "Jing is one of the Twenty-Eight Mansions and belongs to the Southern Vermilion Bird group. It follows Shen, and its name means well. It was an important southern mansion associated with water and springs. Together with the Three Enclosures and other mansions, it organized the sky around the ecliptic."
+    },
+    "鬼": {
+      "zh": "鬼宿是二十八宿之一，属南方朱雀七宿，位于井宿与柳宿之间，名称与鬼星团及传统鬼神意象有关。古人以其象征祠祀、丧葬等事务，是南方朱雀七宿之一，在古代星占与宿度体系中具有特定意义。",
+      "en": "Gui is one of the Twenty-Eight Mansions and belongs to the Southern Vermilion Bird group. It lies between Jing and Liu, and its name relates to the Beehive Cluster and traditional spirits. It was associated with rituals and funerary matters. It forms part of the southern mansions used in ancient astrology."
+    },
+    "柳": {
+      "zh": "柳宿是二十八宿之一，属南方朱雀七宿，位于鬼宿与星宿之间，名称取柳树之意。传统星象中常与草木、园林等意象相联系，是南方朱雀七宿的组成部分，参与古代对恒星位置、季节变化和天象的记录。",
+      "en": "Liu is one of the Twenty-Eight Mansions and belongs to the Southern Vermilion Bird group. It lies between Gui and Xing, and its name means willow. It was associated with plants and gardens. As part of the southern mansions, it helped record stellar positions, seasonal changes, and celestial phenomena."
+    },
+    "星": {
+      "zh": "星宿是二十八宿之一，属南方朱雀七宿，位于柳宿与张宿之间，名称泛指星辰。它是南方天区的重要宿度，传统上与朱雀的头颈、鸟喙等形象相联系，在古代天文观测和星占体系中具有明确位置。",
+      "en": "Xing is one of the Twenty-Eight Mansions and belongs to the Southern Vermilion Bird group. It lies between Liu and Zhang, and its name generally means stars. It was linked to the head and beak of the Vermilion Bird. It occupied a defined place in ancient Chinese observation and astrology."
+    },
+    "张": {
+      "zh": "张宿是二十八宿之一，属南方朱雀七宿，位于星宿与翼宿之间，名称取张开、张网之意。传统星象常将其与朱雀的嗉囊或张弓等意象联系，是南方朱雀七宿之一，参与古代星宿分区与天象占候。",
+      "en": "Zhang is one of the Twenty-Eight Mansions and belongs to the Southern Vermilion Bird group. It lies between Xing and Yi, and its name means to spread or stretch a net. It was associated with the bird's crop or drawing a bow. It formed part of the southern lunar mansions."
+    },
+    "翼": {
+      "zh": "翼宿是二十八宿之一，属南方朱雀七宿，位于张宿与轸宿之间，名称指鸟翼。古人将其视为朱雀翅膀的象征，星官数量较多，是南方天区的重要宿度，与三垣、二十八宿共同构成传统星空体系。",
+      "en": "Yi is one of the Twenty-Eight Mansions and belongs to the Southern Vermilion Bird group. It lies between Zhang and Zhen, and its name means wings. It represented the wings of the Vermilion Bird and contained many star officials. It was an important southern mansion in the traditional system."
+    },
+    "轸": {
+      "zh": "轸宿是二十八宿之一，属南方朱雀七宿，位于翼宿之后，名称指古代车箱底部的横木，也可代指车。它是南方朱雀七宿的末宿，传统上与车驾、出行等意象相关，是二十八宿体系中重要的收尾宿度。",
+      "en": "Zhen is one of the Twenty-Eight Mansions and belongs to the Southern Vermilion Bird group. It follows Yi, and its name refers to a crossbar at the bottom of an ancient carriage, also standing for the carriage itself. It was associated with travel and chariots and served as the final southern mansion."
+    }
+  },
+  "constellations": {
+    "Tri": {
+      "zh": "三角座是现代八十八星座之一，位于北天，邻近仙女座与英仙座。其名称来自三角形的形状，古希腊神话中常被解释为与西西里岛或早期天文图形有关。它面积不大，主要由三颗较亮恒星构成清晰的三角形。",
+      "en": "Triangulum is one of the 88 modern constellations, located in the northern sky near Andromeda and Perseus. Its name refers to its triangular shape. In Greek tradition it has been linked to Sicily or early astronomical figures. Though small, it is recognizable through three brighter stars forming a triangle."
+    },
+    "Crv": {
+      "zh": "乌鸦座是现代八十八星座之一，位于南天，靠近室女座与长蛇座。其名称源自希腊神话中的乌鸦，传说它因撒谎而被阿波罗惩罚，化为星座。它由数颗恒星组成四边形，在春季夜空中较易辨认。",
+      "en": "Corvus is one of the 88 modern constellations, in the southern sky near Virgo and Hydra. Its name comes from a crow in Greek myth, said to have been punished by Apollo for lying and transformed into a constellation. Its stars form a quadrilateral visible in spring skies."
+    },
+    "Sgr": {
+      "zh": "人马座是现代八十八星座之一，位于黄道附近的南天区域，是夏季夜空中的显著星座。希腊神话中常被描绘为半人半马的弓箭手，其亮星组成的星群形似茶壶，银河中心也位于这一天区。",
+      "en": "Sagittarius is one of the 88 modern constellations, near the ecliptic in the southern sky and prominent in summer. Greek myth depicts it as a centaur archer. Its bright stars form a teapot-like pattern, and the center of the Milky Way lies within this region."
+    },
+    "Cas": {
+      "zh": "仙后座是现代八十八星座之一，位于北天，靠近北极星所在的天区。其名称来自希腊神话中的埃塞俄比亚王后卡西奥佩娅，因夸耀女儿而受罚。它的主要亮星组成醒目的 W 形或 M 形，是秋季夜空的重要标志。",
+      "en": "Cassiopeia is one of the 88 modern constellations in the northern sky, near the north celestial pole. It is named after Cassiopeia, the Ethiopian queen in Greek myth who was punished for boasting about her daughter. Its bright stars form a distinctive W or M shape, marking autumn skies."
+    },
+    "And": {
+      "zh": "仙女座位于北天，邻近飞马座与英仙座。其名源自希腊神话中的公主安德洛墨达，她被缚于岩石，后由珀尔修斯解救。星座中的亮星连成蜿蜒的星链，附近可见著名的仙女座星系。",
+      "en": "Andromeda lies in the northern sky near Pegasus and Perseus. It is named after the Greek princess Andromeda, who was chained to a rock and rescued by Perseus. Its bright stars form a long chain, and the famous Andromeda Galaxy lies nearby."
+    },
+    "Cep": {
+      "zh": "仙王座位于北天，环绕北极附近，与仙后座、天鹅座等相邻。名称来自希腊神话中的埃塞俄比亚国王刻甫斯，他是安德洛墨达的父亲。星座轮廓近似房屋或王冠，亮星构成不规则的五边形。",
+      "en": "Cepheus is a northern constellation near the celestial pole, bordering Cassiopeia and Cygnus. It is named after Cepheus, king of Ethiopia and father of Andromeda in Greek myth. Its stars form an irregular pentagon resembling a house or crown."
+    },
+    "Sex": {
+      "zh": "六分仪座位于南天偏赤道区域，靠近长蛇座与狮子座。它是十七世纪设立的南天星座，名称来自测量天体位置的六分仪。星座面积较小、亮星不多，没有醒目的神话形象，主要由较暗恒星组成。",
+      "en": "Sextans lies near the celestial equator in the southern sky, beside Hydra and Leo. It was established in the seventeenth century and named after the sextant used to measure celestial positions. It is a small, faint constellation without a striking mythological figure."
+    },
+    "Phe": {
+      "zh": "凤凰座位于南天，邻近天鹤座、杜鹃座与水蛇座。它是十七世纪设立的星座，名称来自神话中浴火重生的凤凰。星座没有古希腊神话背景，亮星组成舒展的鸟形轮廓，在南半球较容易辨认。",
+      "en": "Phoenix is a southern constellation near Grus, Tucana, and Hydrus. It was introduced in the seventeenth century and named after the mythical phoenix that rises from its ashes. Unlike ancient Greek figures, it has no classical myth; its bright stars suggest a bird."
+    },
+    "Dor": {
+      "zh": "剑鱼座位于南天，靠近天鹤座、山案座与绘架座。它是十七世纪设立的星座，名称指剑鱼或旗鱼。星座亮星不多，但包含著名的大麦哲伦云，是南半球天空中引人注目的河外星系。",
+      "en": "Dorado is a southern constellation near Grus, Mensa, and Pictor. Introduced in the seventeenth century, its name refers to the swordfish or dorado. Although its stars are not especially bright, it contains the Large Magellanic Cloud, a notable nearby galaxy."
+    },
+    "CrB": {
+      "zh": "北冕座位于北天，处于武仙座与牧夫座之间。名称来自希腊神话中阿里阿德涅的冠冕，她的王冠被置于天上。星座由一组亮星排列成半圆弧，像一顶小巧的王冠，是北天较易识别的星群。",
+      "en": "Corona Borealis lies in the northern sky between Hercules and Boötes. Its name refers to the crown of Ariadne in Greek mythology, placed among the stars. A curved chain of bright stars forms a small crown, making it easy to recognize."
+    },
+    "Cen": {
+      "zh": "半人马座位于南天，横跨赤道附近，邻近南十字座与船帆座。名称来自希腊神话中的半人马，常被理解为半人半马的智慧生物。星座拥有明亮的恒星，其轮廓可由一组醒目的亮星勾勒。",
+      "en": "Centaurus lies in the southern sky near the celestial equator, beside Crux and Vela. It is named after the centaur of Greek mythology, a being with a human upper body and horse body. Its bright stars help outline this large and recognizable constellation."
+    },
+    "TrA": {
+      "zh": "南三角座位于南天，靠近天燕座、圆规座与南冕座。它是十七世纪设立的星座，名称意为“南方的三角形”，用以区别北天的三角座。三颗较亮恒星构成清晰的三角形，是南半球常见的几何星群。",
+      "en": "Triangulum Australe is a southern constellation near Apus, Circinus, and Corona Australis. Introduced in the seventeenth century, its name means the southern triangle, distinguishing it from Triangulum in the north. Three bright stars form a clear triangle."
+    },
+    "CrA": {
+      "zh": "南冕座位于南天，邻近人马座、天蝎座与望远镜座。名称意为“南方的冠冕”，与北冕座相对，源自古代天文学家对王冠的想象。星座由数颗恒星组成弧形，形似小巧的花冠，在南半球可见。",
+      "en": "Corona Australis lies in the southern sky near Sagittarius, Scorpius, and Telescopium. Its name means the southern crown, contrasting with Corona Borealis. Ancient observers imagined its curved stars as a small wreath or crown."
+    },
+    "Cru": {
+      "zh": "南十字座位于南天，靠近半人马座与苍蝇座，是南半球最著名的星座之一。它由四颗主要亮星组成十字形，常被用于辨别南天方向。其名称意为“十字架”，与古希腊神话人物没有直接关联。",
+      "en": "Crux lies in the southern sky near Centaurus and Musca. It is one of the best-known southern constellations, with four principal stars forming a cross used to find the south celestial pole. Its name means cross and is not tied to a Greek myth."
+    },
+    "Oct": {
+      "zh": "南极座位于南天，包围南天极，邻近天鹤座、山案座与蝘蜓座。它是十七世纪设立的星座，名称来自测量纬度的八分体。星座恒星较暗，没有鲜明轮廓，但南天极附近的位置使其具有导航意义。",
+      "en": "Octans surrounds the south celestial pole and borders Grus, Mensa, and Chamaeleon. It was introduced in the seventeenth century and named after the octant, an instrument for measuring latitude. Its stars are faint, but its position near the pole has navigational importance."
+    },
+    "PsA": {
+      "zh": "南鱼座位于南天，靠近宝瓶座、摩羯座与天鹤座。名称意为“南方的鱼”，与双鱼座相对，古代常将其视为从宝瓶座流出的水所滋养的鱼。星座中最亮的恒星是北落师门，在南半球秋季天空十分醒目。",
+      "en": "Piscis Austrinus lies in the southern sky near Aquarius, Capricornus, and Grus. Its name means the southern fish, contrasting with Pisces. Ancient tradition associated it with a fish nourished by water flowing from Aquarius. Its brightest star is Fomalhaut."
+    },
+    "Ind": {
+      "zh": "印第安座位于南天，邻近天鹤座、杜鹃座与显微镜座。它是十七世纪设立的星座，名称指美洲原住民，表现为手持箭的人物形象。星座没有古希腊神话来源，亮星不多，轮廓较为朴素，主要见于南半球。",
+      "en": "Indus is a southern constellation near Grus, Tucana, and Microscopium. Introduced in the seventeenth century, its name refers to an Indigenous person, depicted holding arrows. It has no Greek mythological origin and is relatively faint and unobtrusive."
+    },
+    "Gem": {
+      "zh": "双子座位于黄道附近，是黄道十二宫之一，邻近金牛座、巨蟹座与猎户座。名称来自希腊神话中的双胞胎卡斯托耳和波鲁克斯，二人被置于天上。两颗明亮恒星分别代表双胞胎，构成易于辨认的星群。",
+      "en": "Gemini lies near the ecliptic and is one of the zodiac constellations, beside Taurus, Cancer, and Orion. It is named after the twin brothers Castor and Pollux in Greek mythology. Two bright stars represent the twins and make the constellation recognizable."
+    },
+    "Psc": {
+      "zh": "双鱼座位于黄道附近，是黄道十二宫之一，邻近宝瓶座、白羊座与鲸鱼座。名称来自希腊神话中的阿佛洛狄忒与厄洛斯，二人化身为鱼躲避怪物。星座由两条鱼和连接它们的星带组成，恒星整体较暗。",
+      "en": "Pisces lies near the ecliptic and is one of the zodiac constellations, bordering Aquarius, Aries, and Cetus. Its name comes from Greek myth, in which Aphrodite and Eros became fish to escape a monster. Two fish are connected by a faint band of stars."
+    },
+    "Com": {
+      "zh": "后发座位于北天，处于狮子座与猎犬座之间。名称意为“贝伦妮斯的头发”，源自埃及王后贝伦妮斯为丈夫祈福而献出头发的传说。星座由密集的暗星组成，呈蓬松发束状，也包含著名的后发座星系团。",
+      "en": "Coma Berenices lies in the northern sky between Leo and Canes Venatici. Its name means Berenice's hair, from the legend of an Egyptian queen who offered her hair for her husband's safety. It appears as a dense, fluffy cluster of faint stars and contains a famous galaxy cluster."
+    },
+    "Ant": {
+      "zh": "唧筒座位于南天偏赤道区域，靠近长蛇座、船帆座与罗盘座。它是十八世纪设立的星座，名称来自测量恒星位置的唧筒或气压计。星座没有古代神话背景，亮星较少，轮廓不突出，是较难辨认的南天星座。",
+      "en": "Antlia lies near the celestial equator in the southern sky, beside Hydra, Vela, and Pyxis. It was introduced in the eighteenth century and named after the air pump or barometer used in astronomical measurement. It has no ancient myth and is a faint, inconspicuous constellation."
+    },
+    "Cir": {
+      "zh": "圆规座位于南天，邻近半人马座、南三角座与苍蝇座。它是十八世纪设立的星座，名称来自绘图和测量所用的圆规。星座没有古希腊神话背景，恒星亮度中等，轮廓较小，在南半球的银河附近可见。",
+      "en": "Circinus is a southern constellation near Centaurus, Triangulum Australe, and Musca. It was introduced in the eighteenth century and named after the drafting compass. It has no Greek mythological origin and is a small constellation of moderate stars near the Milky Way."
+    },
+    "UMa": {
+      "zh": "大熊座位于北天，是北半球最著名的星座之一。名称来自希腊神话中的卡利斯托，她被变成大熊并置于天上。星座中的北斗七星由七颗亮星组成，呈勺子形状，常被用于寻找北极星和辨别方向。",
+      "en": "Ursa Major is a northern constellation and one of the best known in the Northern Hemisphere. Its name comes from Callisto, who was transformed into a bear and placed among the stars. The Big Dipper, formed by seven bright stars, resembles a ladle and helps locate Polaris."
+    },
+    "CMa": {
+      "zh": "大犬座位于南天偏赤道区域，紧邻猎户座。名称来自希腊神话中猎户的猎犬，常被描绘为追随猎户的犬。星座拥有全天最亮的恒星天狼星，整体轮廓像一只奔跑的犬，是冬季夜空的重要标志。",
+      "en": "Canis Major lies near the celestial equator in the southern sky, adjacent to Orion. Its name refers to the hunter's dog in Greek mythology, depicted following Orion. It contains Sirius, the brightest star in the night sky, and its outline resembles a running dog."
+    },
+    "Lep": {
+      "zh": "天兔座位于天球赤道以南、猎户座脚下，是古代星座之一。名称意为兔子，常被描绘为追逐猎户的猎犬所追的野兔，星群呈较宽的四边形，邻近猎户座与大犬座。",
+      "en": "Lepus lies south of the celestial equator, beneath Orion, and is an ancient constellation. Its name means hare; it is often shown as the rabbit pursued by Orion's hunting dogs. The stars form a broad quadrilateral near Orion and Canis Major."
+    },
+    "Ara": {
+      "zh": "天坛座位于南天，靠近天蝎座与南冕座，是古希腊星座之一。名称意为祭坛，通常被解释为众神献祭所用的祭坛，星群排列成近似梯形，适合在南半球观测。",
+      "en": "Ara is a southern constellation near Scorpius and Corona Australis. Its name means altar, traditionally associated with the altar where the gods offered sacrifices. Its stars form a rough trapezoid and are best seen from the Southern Hemisphere."
+    },
+    "For": {
+      "zh": "天炉座位于天球赤道以南，在波江座与雕具座之间，由拉卡伊于十八世纪命名。名称意为熔炉或化学炉，代表天文仪器与科学工具，星群较暗，轮廓并不醒目。",
+      "en": "Fornax lies south of the celestial equator between Eridanus and Caelum. It was named by Lacaille in the 18th century. Its name means furnace, representing a chemical furnace or scientific instrument. The constellation is faint and its outline is not prominent."
+    },
+    "Aps": {
+      "zh": "天燕座位于南天极附近，是十六世纪末由荷兰航海者命名的星座。名称意为无足鸟，通常指极乐鸟，象征新几内亚的奇异鸟类，星群形状较松散，主要见于南半球。",
+      "en": "Apus lies near the south celestial pole and was named by Dutch navigators in the late 16th century. Its name means bird without feet, usually interpreted as a bird of paradise from New Guinea. The stars form a loose pattern and are mainly visible in the Southern Hemisphere."
+    },
+    "Lyn": {
+      "zh": "天猫座位于北天，在大熊座与双子座之间，由赫维留命名。名称意为猞猁，因星点暗淡、不易辨认而得名，传说只有目光敏锐如猞猁的人才能看清它的轮廓。",
+      "en": "Lynx is a northern constellation between Ursa Major and Gemini, named by Hevelius. Its name means lynx, chosen because its stars are faint and hard to distinguish. Tradition says only someone with keen lynx-like eyesight can recognize its outline."
+    },
+    "Lyr": {
+      "zh": "天琴座位于北天银河附近，是古希腊星座之一。名称意为里拉琴，源自俄耳甫斯的神奇竖琴，星群由明亮的织女星与周围几颗星组成，呈小竖琴或平行四边形形状。",
+      "en": "Lyra lies near the Milky Way in the northern sky and is an ancient Greek constellation. Its name means lyre, linked to Orpheus's magical instrument. It contains bright Vega and surrounding stars forming a small harp or parallelogram."
+    },
+    "Lib": {
+      "zh": "天秤座位于黄道带，在室女座与天蝎座之间，是黄道十二星座之一。名称意为天平，象征公正与称量；古代曾与天蝎座的螯足联系在一起，星群呈简单的天平形。",
+      "en": "Libra is a zodiac constellation between Virgo and Scorpius. Its name means scales, symbolizing justice and weighing. In ancient times it was associated with the claws of Scorpius. Its stars form a simple balance-like pattern."
+    },
+    "Sge": {
+      "zh": "天箭座位于北天银河中，在天琴座与天鹅座之间，是古代星座之一。名称意为箭，常被视为阿波罗的箭或与赫拉克勒斯相关的箭矢，星群细小，呈短而直的箭形。",
+      "en": "Sagitta lies in the northern Milky Way between Lyra and Cygnus and is an ancient constellation. Its name means arrow, often connected with Apollo's arrow or an arrow associated with Heracles. Its small stars form a short, straight arrow-like shape."
+    },
+    "Sco": {
+      "zh": "天蝎座位于黄道带，是黄道十二星座之一，在南天银河附近。名称意为蝎子，源于希腊神话中蛰死猎户的巨蝎；星群呈弯曲的蝎身与尾钩，红色亮星十分醒目。",
+      "en": "Scorpius is a zodiac constellation near the southern Milky Way. Its name means scorpion, from the giant scorpion that killed Orion in Greek myth. Its stars trace a curved body and hooked tail, with a striking reddish bright star."
+    },
+    "Col": {
+      "zh": "天鸽座位于南天，在大犬座与天兔座附近，是古代星座之一。名称意为鸽子，常与诺亚方舟或寻找陆地的白鸽传说相联系，星群较紧凑，轮廓像展翅的鸽子。",
+      "en": "Columba is a southern constellation near Canis Major and Lepus. Its name means dove, often associated with the story of a white dove seeking land after the flood. Its stars are relatively compact and suggest a dove with spread wings."
+    },
+    "Cyg": {
+      "zh": "天鹅座位于北天银河中，是古代星座之一。名称意为天鹅，常被解释为宙斯化身的天鹅，或与勒达的神话有关；明亮星群组成十字形，因此也常被称为北十字。",
+      "en": "Cygnus lies in the northern Milky Way and is an ancient constellation. Its name means swan, often linked to Zeus in swan form or the myth of Leda. Its bright stars form a cross, commonly called the Northern Cross."
+    },
+    "Gru": {
+      "zh": "天鹤座位于南天，在南鱼座与杜鹃座之间，是十六世纪末由荷兰航海者命名的星座。名称意为鹤，象征南方天空中的大型涉禽，星群呈修长的鸟形，适合南半球观测。",
+      "en": "Grus is a southern constellation between Piscis Austrinus and Tucana, named by Dutch navigators in the late 16th century. Its name means crane, representing a large wading bird of the southern sky. Its stars form an elongated bird shape."
+    },
+    "Aql": {
+      "zh": "天鹰座位于天球赤道附近，横跨银河，是古代星座之一。名称意为鹰，常与宙斯的神鹰或为其携带雷电的鹰有关；明亮的河鼓二与两侧星组成近似扁担的形状。",
+      "en": "Aquila lies near the celestial equator and crosses the Milky Way. It is an ancient constellation whose name means eagle, often associated with Zeus's divine eagle carrying thunderbolts. Bright Altair and neighboring stars form a bar-like pattern."
+    },
+    "Dra": {
+      "zh": "天龙座位于北天，环绕北极附近，是古代星座之一。名称意为龙，希腊神话中常指守护金苹果园的巨龙拉冬；星群蜿蜒细长，在大熊座与小熊座之间曲折延伸。",
+      "en": "Draco is a northern constellation winding around the north celestial pole. Its name means dragon, often identified with Ladon, the dragon guarding the golden apples in Greek myth. Its long stars curve between Ursa Major and Ursa Minor."
+    },
+    "Pav": {
+      "zh": "孔雀座位于南天，靠近南极区域，是十六世纪末由荷兰航海者命名的星座。名称意为孔雀，源自希腊神话中赫拉的圣鸟；星群较明亮，呈展开尾羽的鸟形。",
+      "en": "Pavo is a southern constellation near the south celestial pole, named by Dutch navigators in the late 16th century. Its name means peacock, the sacred bird of Hera in Greek myth. Its relatively bright stars suggest a bird with spread tail feathers."
+    },
+    "Aqr": {
+      "zh": "宝瓶座位于黄道带，在摩羯座与双鱼座之间，是黄道十二星座之一。名称意为持水者，常被解释为倾倒水瓶的少年伽倪墨得斯，星群中可见水瓶与水流的意象。",
+      "en": "Aquarius is a zodiac constellation between Capricornus and Pisces. Its name means water bearer, often identified with Ganymede pouring water from a jar. The star pattern evokes a water vessel and flowing water."
+    },
+    "Vir": {
+      "zh": "室女座位于黄道带，在狮子座与天秤座之间，是黄道十二星座之一。名称意为处女，常与丰收女神或正义女神的形象相联系；星群较分散，其中明亮的角宿一易于辨认。",
+      "en": "Virgo is a zodiac constellation between Leo and Libra. Its name means virgin, often associated with a harvest goddess or goddess of justice. Its stars are spread out, and bright Spica is easy to recognize."
+    },
+    "UMi": {
+      "zh": "小熊座位于北天极附近，是古代星座之一。名称意为小熊，希腊神话中与卡利斯托之子阿卡斯有关；星群呈小斗形，末端的北极星是北半球辨识方向的重要标志。",
+      "en": "Ursa Minor lies near the north celestial pole and is an ancient constellation. Its name means little bear, linked in Greek myth to Arcas, son of Callisto. Its stars form a small dipper, with Polaris at the end serving as a key northern navigation marker."
+    },
+    "CMi": {
+      "zh": "小犬座位于天球赤道附近，在猎户座与双子座之间，是古代星座之一。名称意为小狗，常被视为猎户座猎犬中的一只；星群较小，明亮的南河三是其最显著的标志。",
+      "en": "Canis Minor lies near the celestial equator between Orion and Gemini and is an ancient constellation. Its name means little dog, often regarded as one of Orion's hunting hounds. The small pattern is marked by bright Procyon."
+    },
+    "LMi": {
+      "zh": "小狮座位于北天，在狮子座与大熊座之间，由赫维留命名。名称意为小狮子，是狮子座旁较小的对应星座；星群暗淡且范围不大，轮廓并不十分醒目。",
+      "en": "Leo Minor is a northern constellation between Leo and Ursa Major, named by Hevelius. Its name means little lion, a smaller counterpart beside Leo. Its stars are faint and cover a modest area, so its outline is not very conspicuous."
+    },
+    "Equ": {
+      "zh": "小马座位于天赤道以北、飞马座与海豚座之间，是面积较小的星座。名称意为“小马”，古希腊传统将其视作一匹小马，常与飞马珀伽索斯的故事相联系。其星群较暗淡，主要由几颗星组成，没有特别醒目的亮星。",
+      "en": "Equuleus lies north of the celestial equator, between Pegasus and Delphinus, and is one of the smaller constellations. Its name means “little horse,” and Greek tradition associated it with a foal linked to the winged horse Pegasus. The stars are relatively faint, and the constellation lacks a particularly prominent bright star."
+    },
+    "Men": {
+      "zh": "山案座位于南天，靠近南天极，是南天的小型星座。名称意为“桌子”，由法国天文学家拉卡伊命名，以纪念南非的桌山。它没有明亮的主星，星点较暗，需在南半球晴朗夜空下辨认。",
+      "en": "Mensa is a small southern constellation near the south celestial pole. Its name means “table,” and it was introduced by the French astronomer Lacaille to honor Table Mountain in South Africa. It has no bright leading star, and its faint stars are best seen from clear southern skies."
+    },
+    "Crt": {
+      "zh": "巨爵座位于天赤道附近，在长蛇座与乌鸦座之间。名称意为“杯子”或“巨爵”，古希腊人将其看作一只酒杯，常与阿波罗的神鸟乌鸦及饮水故事相联系。星座呈浅杯状，亮星不多。",
+      "en": "Crater lies near the celestial equator, between Hydra and Corvus. Its name means “cup” or “mixing bowl,” and the Greeks saw it as a goblet associated with the raven of Apollo and a myth about drinking water. The constellation forms a shallow cup and contains few bright stars."
+    },
+    "Ser": {
+      "zh": "巨蛇座横跨天赤道，是少数被蛇夫座分成蛇头与蛇尾两段的星座。名称意为“蛇”，古希腊神话常将它与医神阿斯克勒庇俄斯及其治疗、复活的故事联系起来。蛇头与蛇尾之间的星群各有辨识特征。",
+      "en": "Serpens straddles the celestial equator and is unusual because Ophiuchus divides it into a head and tail. Its name means “serpent,” and Greek mythology connects it with Asclepius, the god of medicine, healing, and revival. The head and tail sections each have recognizable star patterns."
+    },
+    "Cnc": {
+      "zh": "巨蟹座位于黄道带，在双子座与狮子座之间。名称意为“螃蟹”，古希腊神话中，它是赫拉派去干扰赫拉克勒斯与九头蛇战斗的螃蟹，被踩碎后升入天空。星座较暗，星群不显眼，常被看作一个模糊的小区域。",
+      "en": "Cancer lies in the zodiac between Gemini and Leo. Its name means “crab,” and Greek myth tells of the crab sent by Hera to hinder Heracles during his battle with the Hydra; it was crushed and placed in the sky. The constellation is faint and its stars form an unremarkable pattern."
+    },
+    "Aur": {
+      "zh": "御夫座位于北天，在金牛座与英仙座之间，是冬季夜空的显著星座。名称意为“驾车者”，古希腊传统将其与驾车的英雄或太阳神的战车联系起来。其主要星群呈五边形，亮星较多，容易辨认。",
+      "en": "Auriga is a northern constellation between Taurus and Perseus, prominent in winter skies. Its name means “charioteer,” and Greek tradition associated it with a heroic driver or the chariot of the Sun. Its main stars form a pentagon, and several bright stars make it easy to recognize."
+    },
+    "Cap": {
+      "zh": "摩羯座位于黄道带，在宝瓶座与人马座之间。名称意为“山羊角”，常被描绘为羊头鱼尾的海山羊。古希腊神话中，它与牧神潘及宙斯的传说有关。星座星点较暗，轮廓像一个不规则的三角形。",
+      "en": "Capricornus lies in the zodiac between Aquarius and Sagittarius. Its name means “goat horn,” and it is traditionally depicted as a sea-goat with a goat’s head and fish’s tail. Greek myth connects it with Pan and stories of Zeus. Its stars are relatively faint and form an irregular triangular outline."
+    },
+    "Hor": {
+      "zh": "时钟座位于南天，在波江座与剑鱼座之间。名称意为“时钟”，由拉卡伊命名，用以纪念精密计时仪器。它没有显著亮星，星群暗淡，主要在南半球观测，形态并不容易辨认。",
+      "en": "Horologium is a southern constellation between Eridanus and Dorado. Its name means “clock,” and it was named by Lacaille in honor of precise timekeeping instruments. It has no conspicuous bright stars, and its faint pattern is mainly visible from the Southern Hemisphere."
+    },
+    "Mic": {
+      "zh": "显微镜座位于南天，在人马座与南鱼座之间。名称意为“显微镜”，由拉卡伊命名，纪念科学仪器。它的星群较暗，没有突出的亮星，轮廓并不鲜明，适合在南半球的晴朗夜空中寻找。",
+      "en": "Microscopium is a southern constellation between Sagittarius and Piscis Austrinus. Its name means “microscope,” and it was introduced by Lacaille to honor scientific instruments. Its stars are faint, with no striking bright star or clear outline, and it is best observed from southern skies."
+    },
+    "Tel": {
+      "zh": "望远镜座位于南天，在人马座与南冕座之间。名称意为“望远镜”，由拉卡伊命名，纪念天文观测工具。星座星点较暗，没有特别醒目的亮星，形状不明显，主要在南半球夜空可见。",
+      "en": "Telescopium is a southern constellation between Sagittarius and Corona Australis. Its name means “telescope,” and it was named by Lacaille to commemorate astronomical instruments. Its stars are faint and lack a striking bright star or obvious shape; it is chiefly visible from the Southern Hemisphere."
+    },
+    "Tuc": {
+      "zh": "杜鹃座位于南天，靠近南天极，在水蛇座与南鱼座之间。名称意为“杜鹃”，由拉卡伊命名，象征这种鸟类。它包含明亮的小麦哲伦云，是南天重要的深空天体，星群整体较暗淡。",
+      "en": "Tucana is a southern constellation near the south celestial pole, between Hydrus and Piscis Austrinus. Its name means “toucan,” and Lacaille used it to represent the bird. It contains the bright Small Magellanic Cloud, an important deep-sky object, while its stars are generally faint."
+    },
+    "Her": {
+      "zh": "武仙座位于北天，在天琴座与北冕座之间，是夏季夜空的星座。名称来自希腊神话中的英雄赫拉克勒斯，常被描绘为跪地的巨人。其主要星群呈梯形，没有特别耀眼的亮星，但包含著名的球状星团。",
+      "en": "Hercules is a northern constellation between Lyra and Corona Borealis, visible in summer. It is named after the Greek hero Heracles and is often depicted as a kneeling giant. Its main stars form a trapezoid, and although it lacks a dazzling star, it contains a famous globular cluster."
+    },
+    "Hyi": {
+      "zh": "水蛇座位于南天，环绕南天极附近，是面积较大的南天星座。名称意为“水蛇”，由拉卡伊命名，以区别于北半球的长蛇座。它的星群较暗，没有非常明亮的主星，主要在南半球观测。",
+      "en": "Hydrus is a large southern constellation surrounding the south celestial pole. Its name means “water snake,” and Lacaille introduced it to distinguish it from the northern Hydra. Its stars are relatively faint, with no very bright leading star, and it is mainly seen from the Southern Hemisphere."
+    },
+    "Eri": {
+      "zh": "波江座横跨天赤道，从猎户座附近向南延伸，是一条漫长的河流状星座。名称意为“河流”，古希腊神话中与法厄同驾驶太阳车坠落的故事有关。它的星群沿河道分布，南端有明亮的亮星。",
+      "en": "Eridanus crosses the celestial equator and stretches southward from near Orion as a long river-like constellation. Its name means “river,” and Greek myth links it to Phaethon’s fall after driving the Sun’s chariot. Its stars follow the river’s course, with a bright star at its southern end."
+    },
+    "Del": {
+      "zh": "海豚座位于天赤道以北，在天琴座与飞马座之间，是小型但易认的星座。名称意为“海豚”，古希腊神话中，它与海神波塞冬及歌者阿里翁的故事有关。主要星群形成小菱形，常被称作“海豚”。",
+      "en": "Delphinus lies north of the celestial equator between Lyra and Pegasus. It is small but recognizable. Its name means “dolphin,” and Greek myth connects it with Poseidon and the singer Arion. Its main stars form a small diamond, commonly identified as the dolphin."
+    },
+    "Boo": {
+      "zh": "牧夫座位于北天，在大熊座与室女座之间，是春季和夏季的显著星座。名称意为“牧牛人”，古希腊神话常将其视为驱赶大熊的牧者。它的主要星群呈风筝形，并有一颗非常明亮的橙色亮星。",
+      "en": "Boötes is a northern constellation between Ursa Major and Virgo, prominent in spring and summer. Its name means “herdsman,” and Greek myth often depicts it as the keeper chasing the Great Bear. Its main stars form a kite shape and include a very bright orange star."
+    },
+    "Vul": {
+      "zh": "狐狸座位于北天，在天鹅座与天琴座之间，是夏季银河中的小型星座。名称意为“狐狸”，由波兰天文学家赫维留斯命名，常与附近的天鹅、天琴等动物形象相伴。星群较暗，没有特别耀眼的亮星。",
+      "en": "Vulpecula is a small northern constellation in the summer Milky Way, between Cygnus and Lyra. Its name means “fox,” and it was introduced by Hevelius, joining nearby animal figures such as the swan and lyre. Its stars are faint and lack a particularly dazzling bright star."
+    },
+    "Leo": {
+      "zh": "狮子座位于黄道带，在巨蟹座与室女座之间，是春季夜空的代表星座。名称意为“狮子”，古希腊神话中对应赫拉克勒斯杀死的涅墨亚狮子。其星群形似镰刀，并有一颗明亮的蓝白色主星。",
+      "en": "Leo lies in the zodiac between Cancer and Virgo and is a signature spring constellation. Its name means “lion,” and Greek myth identifies it with the Nemean Lion slain by Heracles. Its stars form a sickle shape and include a bright blue-white leading star."
+    },
+    "Ori": {
+      "zh": "猎户座横跨天赤道，是冬季夜空最醒目的星座之一。名称来自希腊神话中的猎人俄里翁。其标志性特征是三颗排成一线的腰带星，周围有明亮的参宿四与参宿七，以及著名的猎户座大星云。",
+      "en": "Orion straddles the celestial equator and is one of the most striking winter constellations. It is named after the Greek hunter Orion. Its signature feature is the three stars of the Belt, surrounded by bright Betelgeuse and Rigel, as well as the famous Orion Nebula."
+    },
+    "CVn": {
+      "zh": "猎犬座位于北天，在大熊座与牧夫座之间，是小型星座。名称意为“猎犬”，古希腊传统将其看作跟随牧夫座追逐大熊的两只猎犬。星群较暗，没有很亮的主星，但包含著名的旋涡星系。",
+      "en": "Canes Venatici is a small northern constellation between Ursa Major and Boötes. Its name means “hunting dogs,” and Greek tradition sees them as two hounds following the herdsman in pursuit of the Great Bear. Its stars are faint, but it contains the famous Whirlpool Galaxy."
+    },
+    "Scl": {
+      "zh": "玉夫座位于南天，靠近南银极，是一片较暗的星座。名称意为雕刻家，由拉卡伊在十八世纪命名，象征雕刻工具与工匠；其恒星分布松散，没有特别醒目的亮星，需借助周边星座辨认。",
+      "en": "Sculptor lies in the southern sky near the south galactic pole and is a relatively faint constellation. Its name means sculptor and was introduced by Lacaille in the 18th century to represent a sculptor’s tools. Its stars are scattered, with no especially prominent bright star."
+    },
+    "Ari": {
+      "zh": "白羊座位于黄道附近，是黄道十二宫之一。其名称源自希腊神话中的金羊毛公羊，传说它载着弗里克索斯逃离危难。星座由数颗恒星组成，轮廓并不十分醒目，其中较亮的星可作为辨认标志。",
+      "en": "Aries lies near the ecliptic and is one of the zodiacal constellations. Its name comes from the golden-fleeced ram of Greek myth, which carried Phrixus to safety. The constellation consists of several stars whose outline is not very striking, though its brighter stars help identify it."
+    },
+    "Sct": {
+      "zh": "盾牌座位于天赤道附近，处于银河明亮区域，是一个面积较小的星座。它由波兰天文学家赫维留命名，象征波兰国王的盾牌；恒星排列成近似盾牌的形状，整体亮度不高，常借助银河和邻近星座寻找。",
+      "en": "Scutum lies near the celestial equator within the bright Milky Way and is a small constellation. It was named by Hevelius to represent the shield of the Polish king. Its stars form a shield-like pattern, but the constellation is not very bright and is often found using the Milky Way and neighboring stars."
+    },
+    "Nor": {
+      "zh": "矩尺座位于南天银河附近，是拉卡伊设立的南天星座之一。名称意为木工的直角尺，象征测量与绘图工具。星座范围较小，恒星分布较为平淡，没有强烈的神话形象，通常依靠周围南天星座定位。",
+      "en": "Norma lies near the Milky Way in the southern sky and was introduced by Lacaille. Its name means a carpenter’s square, representing a measuring and drawing tool. The constellation is small and its stars are unremarkable, with no strong mythological figure; it is usually located through neighboring southern constellations."
+    },
+    "Pic": {
+      "zh": "绘架座位于南天，靠近剑鱼座与船底座，是拉卡伊命名的星座。名称意为画家的画架，象征绘画工具。它没有古老的希腊神话来源，恒星较暗，轮廓也不突出，适合在南天星图中与邻近星座一起辨认。",
+      "en": "Pictor lies in the southern sky near Dorado and Carina and was named by Lacaille. Its name means painter’s easel, representing an artist’s tool. It has no ancient Greek mythological origin. Its stars are faint and its outline is not prominent, so it is best recognized with neighboring southern constellations."
+    },
+    "Ret": {
+      "zh": "网罟座位于南天，靠近剑鱼座与水蛇座，由拉卡伊命名。名称意为小网，可能指天文观测中使用的网状装置或测量工具。星座面积不大，恒星亮度有限，没有古老神话故事，常通过邻近的南天星座来寻找。",
+      "en": "Reticulum lies in the southern sky near Dorado and Hydrus and was named by Lacaille. Its name means small net, possibly referring to a mesh-like instrument used in astronomical observation. It is a small constellation with limited brightness and no ancient myth; it is usually found through nearby southern constellations."
+    },
+    "Pyx": {
+      "zh": "罗盘座位于南天，靠近船尾座与长蛇座，是古代南船座拆分后的一部分。名称意为航海罗盘，象征导航工具。它的恒星组成较简洁的形状，没有古老的独立神话，可借助船尾座等邻近星座辨认。",
+      "en": "Pyxis lies in the southern sky near Puppis and Hydra and was part of the ancient Argo Navis. Its name means mariner’s compass, symbolizing navigation. Its stars form a simple pattern and it has no separate ancient myth. It can be identified using nearby constellations such as Puppis."
+    },
+    "Pup": {
+      "zh": "船尾座位于南天，是古代南船座拆分出的一部分，代表阿耳戈号的船尾。它位于银河附近，恒星较多，轮廓较长，包含若干明亮恒星。希腊神话中，南船座与伊阿宋寻找金羊毛的远航故事相关。",
+      "en": "Puppis lies in the southern sky and was part of the ancient Argo Navis, representing the stern of the Argo. It is near the Milky Way and contains many stars, with an elongated outline and several bright stars. In Greek myth, Argo Navis was linked to Jason’s voyage for the Golden Fleece."
+    },
+    "Vel": {
+      "zh": "船帆座位于南天，是古代南船座拆分后的一部分，象征阿耳戈号的船帆。它处在银河附近，恒星分布丰富，形状较宽，包含明亮的恒星与疏散星团。南船座的神话背景与伊阿宋和阿尔戈英雄的远航有关。",
+      "en": "Vela lies in the southern sky and was part of the ancient Argo Navis, representing the sails of the Argo. It is near the Milky Way and has many stars, a broad shape, bright stars and open clusters. The myth of Argo Navis concerns Jason and the Argonauts’ voyage."
+    },
+    "Car": {
+      "zh": "船底座位于南天，是古代南船座拆分后的一部分，代表阿耳戈号的船底与龙骨。它靠近银河，拥有南天最明亮的恒星之一，恒星排列较宽。南船座的神话与伊阿宋率阿尔戈英雄远航寻找金羊毛的故事相连。",
+      "en": "Carina lies in the southern sky and was part of the ancient Argo Navis, representing the hull and keel of the Argo. It is near the Milky Way and contains one of the brightest stars in the southern sky, with a broad arrangement of stars. Its myth is linked to Jason and the Argonauts’ quest for the Golden Fleece."
+    },
+    "Mus": {
+      "zh": "苍蝇座位于南天，靠近南十字座与半人马座，是拉卡伊命名的星座。名称意为苍蝇，象征小型昆虫。它没有古老的希腊神话来源，面积较小，恒星亮度一般，常借助南十字座等显著南天标志辨认。",
+      "en": "Musca lies in the southern sky near Crux and Centaurus and was named by Lacaille. Its name means fly, representing a small insect. It has no ancient Greek mythological origin. It is a small constellation with modestly bright stars and is often recognized using prominent southern landmarks such as Crux."
+    },
+    "Per": {
+      "zh": "英仙座位于北天，靠近仙后座与仙女座，是古老的星座之一。它以希腊神话中的珀尔修斯命名，传说他斩杀美杜莎并救下安德洛墨达。星座中的恒星形成较明显的带状结构，还包含著名的双星与疏散星团。",
+      "en": "Perseus lies in the northern sky near Cassiopeia and Andromeda and is an ancient constellation. It is named after Perseus, who in Greek myth slew Medusa and rescued Andromeda. Its stars form a recognizable band and include notable binary stars and open clusters."
+    },
+    "Oph": {
+      "zh": "蛇夫座位于天赤道附近，横跨黄道，是古老的黄道相关星座。名称意为持蛇者，通常与希腊神话中的医神阿斯克勒庇俄斯联系起来。它的恒星分布较广，没有特别规整的几何轮廓，可借助附近的天蝎座和武仙座寻找。",
+      "en": "Ophiuchus lies near the celestial equator and crosses the ecliptic, making it an ancient zodiac-related constellation. Its name means serpent bearer and is commonly associated with Asclepius, the Greek god of medicine. Its stars are spread widely without a regular shape; it can be found near Scorpius and Hercules."
+    },
+    "Lac": {
+      "zh": "蝎虎座位于北天，靠近天鹅座、仙女座与飞马座，是十七世纪由赫维留设立的星座。名称意为蜥蜴，象征小型爬行动物。它没有古老的希腊神话背景，恒星较暗，形状细长，常借助天鹅座等明亮星座辨认。",
+      "en": "Lacerta lies in the northern sky near Cygnus, Andromeda and Pegasus and was introduced by Hevelius in the 17th century. Its name means lizard, representing a small reptile. It has no ancient Greek myth. Its stars are faint and form an elongated shape, often recognized through brighter neighbors such as Cygnus."
+    },
+    "Cha": {
+      "zh": "蝘蜓座位于南天，靠近南极，是拉卡伊命名的星座。名称意为变色龙，象征会改变体色的爬行动物。它没有古老神话来源，恒星普遍较暗，轮廓也不醒目，通常依靠邻近的南十字座、船底座等星座定位。",
+      "en": "Chamaeleon lies in the southern sky near the south celestial pole and was named by Lacaille. Its name means chameleon, a reptile known for changing color. It has no ancient mythological origin. Its stars are generally faint and its outline is inconspicuous; it is usually located through neighbors such as Crux and Carina."
+    },
+    "Lup": {
+      "zh": "豺狼座位于南天，靠近天蝎座与半人马座，是古老的星座之一。名称意为狼，象征野兽；古代星图中常将其描绘为被半人马座持矛追赶的动物。它的恒星较多，形状并不规整，可借助银河及邻近星座辨认。",
+      "en": "Lupus lies in the southern sky near Scorpius and Centaurus and is an ancient constellation. Its name means wolf, representing a wild animal. In old star charts it was often shown as an animal pursued by the spear-bearing Centaurus. It contains many stars but has an irregular shape."
+    },
+    "Tau": {
+      "zh": "金牛座位于黄道附近，是黄道十二宫之一。其名称来自希腊神话中的公牛，常与宙斯化身为公牛、带走欧罗巴的故事相联系。星座中有醒目的红色亮星和著名的昴星团，是冬季夜空中容易辨认的星座。",
+      "en": "Taurus lies near the ecliptic and is one of the zodiacal constellations. Its name comes from the bull of Greek myth, often linked to Zeus taking the form of a bull and carrying away Europa. It contains a prominent reddish star and the famous Pleiades cluster, making it easy to recognize in winter."
+    },
+    "Hya": {
+      "zh": "长蛇座横跨天赤道，是面积最大的现代星座之一。它源自古老的希腊神话，常被视为赫拉克勒斯所杀的九头蛇。星座呈细长蜿蜒的形态，恒星沿蛇身分布，其中有一颗较亮的橙色恒星，可借助邻近星座寻找。",
+      "en": "Hydra spans the celestial equator and is one of the largest modern constellations. It derives from ancient Greek myth and is often identified with the many-headed serpent slain by Heracles. Its stars form a long winding shape, including a bright orange star, and it can be located through neighboring constellations."
+    },
+    "Cae": {
+      "zh": "雕具座位于南天，靠近天炉座与剑鱼座，由拉卡伊命名。名称意为雕刻刀或凿子，象征雕刻工具。它没有古老的希腊神话背景，恒星十分暗淡，轮廓也不明显，通常需要借助附近较亮的星座和南天星图辨认。",
+      "en": "Caelum lies in the southern sky near Fornax and Dorado and was named by Lacaille. Its name means chisel, representing a carving tool. It has no ancient Greek mythological origin. Its stars are very faint and its outline is unclear, so it usually requires brighter neighboring constellations and southern star charts."
+    },
+    "Peg": {
+      "zh": "飞马座位于北天，是古老的星座之一。名称来自希腊神话中的飞马珀伽索斯，传说它从美杜莎的血中诞生。星座最著名的标志是由四颗亮星组成的大方框，称为飞马座四边形，是秋季夜空重要的定位标志。",
+      "en": "Pegasus lies in the northern sky and is an ancient constellation. Its name comes from the winged horse Pegasus of Greek myth, said to have been born from Medusa’s blood. Its best-known feature is the Great Square, formed by four bright stars, an important landmark in the autumn sky."
+    },
+    "Vol": {
+      "zh": "飞鱼座是南天星座，位于船底座与山案座之间，靠近南天极。名称意为“会飞的鱼”，由荷兰航海家在十七世纪命名，以海上常见的飞鱼为形象，星座面积较小，没有特别明亮的恒星。",
+      "en": "Volans is a southern constellation between Carina and Mensa, near the south celestial pole. Its name means “flying fish,” given by Dutch navigators in the seventeenth century after the familiar marine animal. It is a small constellation without especially bright stars."
+    },
+    "Cet": {
+      "zh": "鲸鱼座位于天赤道附近，横跨赤道南北，邻近白羊座与双鱼座。它源自古希腊神话中的海怪刻托，传说被珀尔修斯斩杀，后被置于天上。星座范围较大，包含著名的变星蒭藁增二。",
+      "en": "Cetus lies near the celestial equator, straddling the northern and southern sky beside Aries and Pisces. It represents the sea monster Cetus from Greek mythology, slain by Perseus and placed among the stars. The large constellation contains the famous variable star Mira."
+    },
+    "Cam": {
+      "zh": "鹿豹座位于北天，环绕北极附近的天区，介于大熊座、仙后座与御夫座之间。名称源自长颈鹿，是十七世纪荷兰天文学家设立的星座，象征这种长脖子动物。它范围广阔但恒星较暗，轮廓并不醒目。",
+      "en": "Camelopardalis is a northern constellation near the celestial pole, between Ursa Major, Cassiopeia, and Auriga. Its name refers to the giraffe and was introduced by Dutch astronomers in the seventeenth century. It covers a broad area but has relatively faint stars and a less distinctive outline."
+    },
+    "Mon": {
+      "zh": "麒麟座位于天赤道附近，紧邻猎户座，是一个面积较大的赤道星座。名称意为“独角兽”，由十七世纪的天文学家命名，传说中的独角神兽象征纯洁与神奇。它的恒星整体较暗，包含许多星云和星团。",
+      "en": "Monoceros lies near the celestial equator beside Orion. Its name means “unicorn,” and the constellation was introduced in the seventeenth century. The mythical one-horned creature symbolizes purity and wonder. Although its stars are generally faint, the region contains many nebulae and star clusters."
+    }
+  }
+}

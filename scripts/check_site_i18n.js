@@ -222,6 +222,23 @@ const CAST_FRAG = JSON.parse(fs.readFileSync('site/data/details-objects.json', '
 ok(CAST_FRAG.includes('data-en="Chinese Region">古天区</th><td data-en="Well">井宿')
    && CAST_FRAG.includes('data-en="Chinese Asterism">星官</th><td data-en="North River">北河'),
    '详情弹窗显示古天区 + 星官（中英双语）');
+const INTROS = JSON.parse(fs.readFileSync('docs/data/sky-intros.json', 'utf8'));
+ok(CAST_FRAG.includes('class="obj-intro-block"')
+   && CAST_FRAG.includes(INTROS.asterisms[beiheAst.id].zh),
+   '精档弹窗含中国星官背景简介');
+const CAT_MF = JSON.parse(fs.readFileSync('site/data/details-manifest.json', 'utf8')).files;
+const SANSHI_FRAG = JSON.parse(fs.readFileSync('site/' + CAT_MF['hip_44390'], 'utf8')).items.hip_44390;
+ok(SANSHI_FRAG.includes('class="obj-intro-block"') && SANSHI_FRAG.includes('三师一属紫微垣'),
+   '目录星弹窗含星官归属句 + 背景简介');
+const I = boot('site/index.html');
+const ih = I.doc.createElement('div');
+ih.className = 'md-typeset';
+ih.innerHTML = CAST_FRAG;
+I.doc.body.appendChild(ih);
+I.window.setSiteLang('en');
+const introPs = [...ih.querySelectorAll('.obj-intro-block p')];
+ok(introPs.length >= 2 && introPs.every(p => !CJK.test(p.textContent)),
+   '英文模式背景简介无中文残留', introPs.map(p => p.textContent.slice(0, 40)).join(' | '));
 
 // 切回中文：可逆性
 langBtn.dispatchEvent(new A.window.Event('click'));
