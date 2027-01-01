@@ -65,7 +65,7 @@ def fen(oid, field):
     return (FIELD_EN.get("objects", {}).get(oid) or {}).get(field)
 
 # 页面版本戳：每次数据/贴图/页面布局批量更新时递增，用于访客（和自己）判断浏览器是否缓存了旧版
-VERSION = "2.15"
+VERSION = "2.16"
 # 首页每页卡片数：首屏只预渲染第一页，其余由 cards.json 索引 + 分片按需注入 DOM
 PAGE_SIZE = 48
 CARD_CHUNK_SIZE = 300
@@ -1456,14 +1456,21 @@ def build_data_page(data, objs):
              'asterisms (Xingguan) nested inside them, and individual stars. Region assignment follows the '
              'Wikipedia / Hong Kong Space Museum table based on Dan Yuanzi\'s Bu Tian Ge and Yi Xiang Cheng; '
              'near-southern asterisms added in the late Ming are listed separately and do not belong to the 31 '
-             'regions. Galaxies, nebulae and large-scale structures belong to no Chinese region (Unassigned). '
-             'Zui uses the popular naming (λ Ori = Zui 1, φ1 Ori = Zui 2); the NADC Shi catalogue instead '
-             'lists φ1 Ori as the determinative star.">'
+             'regions. Asterism membership combines Stellarium 318 asterism line vertices with the full Chinese '
+             'star-name tables from d3-celestial (3,056 names) and Stellarium star_names.zh_CN.fab (3,230 names, '
+             'including additional stars), matched strictly by HIP; ambiguous names are disambiguated by mansion '
+             'or enclosure. Entries absent from the upstream authorities (e.g. "三师二") and members fainter than '
+             'the HYG V=6.5 limit are not fabricated. Galaxies, nebulae and large-scale structures belong to no '
+             'Chinese region (Unassigned). Zui uses the popular naming (λ Ori = Zui 1, φ1 Ori = Zui 2); the NADC '
+             'Shi catalogue instead lists φ1 Ori as the determinative star.">'
              '筛选口径：星座采用 IAU 88（HYG con），铺满全天；中国传统分三层——31 个大天区（三垣 + 二十八宿）、'
              '区内嵌套的星官（星组）、以及单颗恒星。古天区归属依《步天歌》/《仪象考成》口径（维基《中西星名對照表》'
              '与香港太空馆英译），恒星经所属星官继承古天区；明代后期增补的近南极星官单列，不混入 31 大区。'
-             '星系、星云、大尺度结构不属任何古天区，归入「无归属」。觜宿采用通行星名（λ Ori = 觜宿一、'
-             'φ1 Ori = 觜宿二），NADC 石氏星经则以 φ1 Ori 为距星。</p>')
+             '星官成员 = Stellarium 318 星官连线顶点 ∪ d3-celestial 全量中文星名（3,056 条）∪ Stellarium '
+             'star_names.zh_CN.fab（3,230 条，含增星），按 HIP 精确匹配、同名以宿或垣消歧；上游权威源未收者'
+             '（如「三师二」）及暗于 HYG V=6.5 上限的成员不补造。星系、星云、大尺度结构不属任何古天区，'
+             '归入「无归属」。觜宿采用通行星名（λ Ori = 觜宿一、φ1 Ori = 觜宿二），NADC 石氏星经则以 '
+             'φ1 Ori 为距星。</p>')
     L.append("")
     L.append("## 待补充")
     L.append("")
@@ -1723,7 +1730,7 @@ def build_csv(objs):
 
 # ---- 纯静态站点外壳（替代 MkDocs Material） ----
 SITE_URL = "https://astro-blog-eqt.pages.dev/"
-ASSET_VERSION = "6.2"
+ASSET_VERSION = "6.3"
 SITE_TITLE = "天体数据库"
 
 PAGE_TEMPLATE = """<!doctype html>

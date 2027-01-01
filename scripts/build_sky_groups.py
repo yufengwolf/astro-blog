@@ -8,8 +8,9 @@
      星官按《步天歌》/《仪象考成》归区（维基《中西星名對照表》权威清单），
      恒星经所属星官继承古天区；星系、星云、大尺度结构等不入古天区，归「无归属」。
      近南极 23 星官为明代后期据欧洲星表补，单列 near_south_pole，不混入 31 区。
-  3. 中国星官 318 座：Stellarium skycultures/chinese 权威连线表 + 站内 asterism_zh.json
-     中文星名精确补员；同名星官带天区限定（如「柱 (角宿)」「柱 (毕宿)」）消歧。
+  3. 中国星官 318 座：Stellarium skycultures/chinese 权威连线顶点 + 全量中文星名表
+     （d3-celestial starnames.cn.json 3056 条 ∪ Stellarium star_names.zh_CN.fab 3230 条）
+     按 HIP 精确补员；同名星官带天区限定（如「柱 (角宿)」「柱 (毕宿)」）消歧。
 
 用法：python scripts/build_sky_groups.py [--check]
 """
@@ -183,40 +184,64 @@ def build():
         a["display"] = a["zh"] if (a["attach"] or core_count[a["core"]] == 1) \
             else f'{a["core"]} ({a["region"]})'
 
-    # --- 2) 从 asterism_zh / proper_zh 精确补充中文星名的 HIP ---
-    # 仅当星官名在 318 座中唯一时按「星官名+序号/增N」补员，避免「柱一」等重名误配。
+    # --- 2) 从全量 asterism_zh / proper_zh 精确补充中文星名的 HIP ---
+    # 优先用 asterism_zh.json 的「asterism + bracket/section」定位 318 星官；
+    # 同名星官（柱、三公、积尸等）靠括注/天区消歧，不按裸名盲配；
+    # 最后对 proper_zh 等无星官元数据的条目用「星官名+序号/增N」正则兜底。
     unique_core = {c for c, n in core_count.items() if n == 1}
-    hip_names = defaultdict(set)
+    ast_by_core = defaultdict(list)
+    for a in asterisms:
+        ast_by_core[a["core"]].append(a)
+    unique_ast_by_core = {c: g for c, g in ast_by_core.items() if len(g) == 1}
+
+    def resolve_asterism(core, tag):
+        cands = ast_by_core.get(core, [])
+        if not cands:
+            return None
+        if tag:
+            tk = tag[:-1] if tag.endswith("宿") else tag
+            for a in cands:
+                atag = tag_of(a["zh"])
+                ak = atag[:-1] if atag.endswith("宿") else atag
+                if atag == tag or ak == tk or a["region"] == tk:
+                    return a
+            return None
+        return cands[0] if len(cands) == 1 else None
+
     for hip_s, val in az.items():
         try:
             hip = int(hip_s)
         except ValueError:
             continue
-        n = (val or {}).get("name", "")
-        hip_names[hip].add(n)
+        val = val or {}
+        core = (val.get("asterism") or "").strip()
+        tag = (val.get("bracket") or "").strip()
+        m = re.search(r"[（(\[]([^）)\]]+)[）)\]]", core)
+        if m:
+            tag = tag or m.group(1)
+            core = core[:m.start()].strip()
+        a = resolve_asterism(core, tag)
+        if a is not None:
+            a["hips"].append(hip)
+            continue
+        n = val.get("name", "")
+        for c, group in unique_ast_by_core.items():
+            if re.fullmatch(re.escape(c) + r"(?:[一二三四五六七八九十百]+|增[一二三四五六七八九十百]+)", n):
+                group[0]["hips"].append(hip)
+                break
+
     for hip_s, val in pz_hip.items():
         try:
             hip = int(hip_s)
         except ValueError:
             continue
         n = val if isinstance(val, str) else (val or {}).get("name", "")
-        if n:
-            hip_names[hip].add(n)
-
-    ast_by_core = defaultdict(list)
-    for a in asterisms:
-        if a["core"] in unique_core:
-            ast_by_core[a["core"]].append(a)
-
-    for hip, names in hip_names.items():
-        for n in names:
-            for core, group in ast_by_core.items():
-                if len(group) != 1:
-                    continue
-                m = re.fullmatch(re.escape(core) + r"(?:[一二三四五六七八九十百]+|增[一二三四五六七八九十百]+)", n)
-                if m:
-                    group[0]["hips"].append(hip)
-                    break
+        if not n:
+            continue
+        for c, group in unique_ast_by_core.items():
+            if re.fullmatch(re.escape(c) + r"(?:[一二三四五六七八九十百]+|增[一二三四五六七八九十百]+)", n):
+                group[0]["hips"].append(hip)
+                break
     for a in asterisms:
         a["hips"] = sorted(set(a["hips"]))
 
@@ -340,16 +365,18 @@ def build():
     return {
         "meta": {
             "title": "总览筛选分组：IAU 88 星座 / 中国传统 31 古天区（三垣 + 二十八宿）/ 318 星官",
-            "version": "2.15",
+            "version": "2.16",
             "constellation_source": "IAU 88 星座（Stellarium skycultures/modern_iau 中英对照）；"
                                     "恒星按 HYG v3.7 con 归属，精档非星天体按 constellation 字段；"
                                     "无天球坐标天体（行星/卫星/深空/结构等）为「无归属」。",
             "region_source": "中文维基百科《中西星名對照表》（丹元子《步天歌》283 星官 / "
                              "《仪象考成》星数与香港太空馆英译）；三垣 + 二十八宿共 31 大区，"
                              "恒星经所属星官继承古天区；星系、星云、大尺度结构不入古天区。",
-            "asterism_source": "Stellarium skycultures/chinese 318 星官（CC BY-SA）∪ "
-                               "站内 asterism_zh.json / proper_zh.json 中文星名按 HIP 精确补员；"
-                               "同名星官带天区限定消歧（如「柱 (角宿)」「柱 (毕宿)」）。",
+            "asterism_source": "Stellarium skycultures/chinese 318 星官连线（CC BY-SA）∪ "
+                               "d3-celestial starnames.cn.json（3056 条）∪ Stellarium star_names.zh_CN.fab"
+                               "（3230 条，按四象/三垣与星官分组）∪ 站内 proper_zh.json，均按 HIP 精确补员；"
+                               "同名星官以 d3 括注与 Stellarium 星官分组消歧，带天区限定显示"
+                               "（如「柱 (角宿)」「柱 (毕宿)」）。",
             "near_south_pole_note": "近南极 23 星官见于《仪象考成续编》，为明代后期据欧洲星表补入，"
                                     "不属于传统三垣二十八宿 31 大区，单列于 near_south_pole。",
             "zui_note": "觜宿采用通行中文星名口径：λ Ori (HIP 26207) = 觜宿一、"
