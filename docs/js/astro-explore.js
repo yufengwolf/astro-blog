@@ -54,18 +54,19 @@
   var catSel = document.getElementById('astro-cat');
   var conSel = document.getElementById('astro-con');
   var xiuSel = document.getElementById('astro-xiu');
+  var xingguanSel = document.getElementById('astro-xingguan');
   var sortSel = document.getElementById('astro-sort');
   var countEl = document.getElementById('astro-count');
   var emptyEl = document.getElementById('astro-empty');
   var pagerEl = document.getElementById('astro-pager');
-  var state = { cat: 'all', con: 'all', xiu: 'all', sort: 'radius', page: 1, pageSize: 48 };
+  var state = { cat: 'all', con: 'all', xiu: 'all', xingguan: 'all', sort: 'radius', page: 1, pageSize: 48 };
   var cards = [];       // data/cards.json 全量卡片元数据（含 chunk 号，不含 HTML）
   var htmlCache = window.ASTRO_CARD_HTML || {}; // 已加载分片的 id → HTML
   var pendingChunks = {};
   var renderSeq = 0;    // 避免异步分片返回覆盖更新的筛选/翻页结果
   var useIndex = false; // cards.json 是否加载完成并接管渲染
 
-  // 三个筛选下拉（分类 × 星座 × 星宿，AND 组合）：文案随语言切换重建，计数保留在 data-count。
+  // 四个筛选下拉（分类 × 星座 × 古天区 × 星官，AND 组合）：文案随语言切换重建，计数保留在 data-count。
   var picks = [];
   function initPick(sel, field, labelFn) {
     if (!sel) return;
@@ -79,6 +80,7 @@
   initPick(catSel, 'cat', function (k) { return window.siteCat ? window.siteCat(k) : k; });
   initPick(conSel, 'con', function (k) { return window.siteCon ? window.siteCon(k) : k; });
   initPick(xiuSel, 'xiu', function (k) { return window.siteXiu ? window.siteXiu(k) : k; });
+  initPick(xingguanSel, 'xingguan', function (k) { return window.siteAsterism ? window.siteAsterism(k) : k; });
   function fillCatOptions() {
     picks.forEach(function (p) {
       p.sel.innerHTML = '';
@@ -117,7 +119,8 @@
     var shown = cards.filter(function (c) {
       return matchFilter(state.cat, c.cat)
           && matchFilter(state.con, c.con)
-          && matchFilter(state.xiu, c.xiu);
+          && matchFilter(state.xiu, c.xiu)
+          && matchFilter(state.xingguan, c.xingguan);
     });
     if (state.sort === 'name') {
       shown.sort(function (a, b) {

@@ -114,15 +114,21 @@ catSel.value = 'all';
 catSel.dispatchEvent(new A.window.Event('change'));
 c0 = cardNodes(); // 重渲染后重新取节点
 
-// 星座 / 二十八宿筛选（与分类同一级，AND 组合，均有「无归属」）
+// 星座 / 31 古天区 / 星官筛选（与分类同一级，AND 组合，均有「无归属」）
 const SG = JSON.parse(fs.readFileSync('site/data/sky-groups.json', 'utf8'));
-const conSel = A.$('#astro-con'), xiuSel = A.$('#astro-xiu');
-ok(SG.constellations.length === 88 && SG.xiu.length === 28,
-   '分组表 88 星座 / 28 宿');
+const conSel = A.$('#astro-con'), xiuSel = A.$('#astro-xiu'), astSel = A.$('#astro-xingguan');
+ok(SG.constellations.length === 88 && SG.regions.length === 31 && SG.asterisms.length === 315
+   && SG.near_south_pole.asterisms.length === 23,
+   '分组表 88 星座 / 31 古天区 / 315 星官 / 近南极 23');
 ok(conSel && conSel.options.length === 90 && A.$('#astro-con option[value="__none__"]'),
    '星座下拉 88 座 + 全部 + 无归属');
-ok(xiuSel && xiuSel.options.length === 30 && A.$('#astro-xiu option[value="__none__"]'),
-   '星宿下拉 28 宿 + 全部 + 无归属');
+ok(xiuSel && xiuSel.options.length === 33 && A.$('#astro-xiu option[value="__none__"]'),
+   '古天区下拉 31 区 + 全部 + 无归属');
+ok(['紫微垣', '太微垣', '天市垣'].every(k => Number(A.$(`#astro-xiu option[value="${k}"]`)?.getAttribute('data-count')) > 0),
+   '三垣均有成员星');
+const astOptCount = SG.asterisms.filter(a => CARDS.cards.some(c => c.xingguan === a.id)).length;
+ok(astSel && astSel.options.length === astOptCount + 2 && A.$('#astro-xingguan option[value="__none__"]'),
+   '星官下拉（有成员星官 + 全部 + 无归属）', `${astSel?.options.length} / ${astOptCount + 2}`);
 const scoCount = A.$('#astro-con option[value="Sco"]').getAttribute('data-count');
 conSel.value = 'Sco';
 conSel.dispatchEvent(new A.window.Event('change'));
@@ -155,6 +161,32 @@ ok(A.$('#astro-count').textContent.trim() === `显示 ${noneCon} / ${OBJ_COUNT} 
 conSel.value = 'all';
 xiuSel.value = 'all';
 conSel.dispatchEvent(new A.window.Event('change'));
+// 星官筛选（A+B 双层）：北河（井宿）、柱 (角宿) / 柱 (毕宿) 同名消歧、三垣区
+const beiheOpt = [...astSel.options].find(o => o.textContent.includes('北河 '));
+ok(!!beiheOpt, '星官下拉含「北河」');
+if (beiheOpt) {
+  astSel.value = beiheOpt.value;
+  astSel.dispatchEvent(new A.window.Event('change'));
+  const beiheCount = beiheOpt.getAttribute('data-count');
+  ok(A.$('#astro-count').textContent.trim() === `显示 ${beiheCount} / ${OBJ_COUNT} 个天体`,
+     '按星官「北河」筛选生效', A.$('#astro-count').textContent);
+  ok(A.$$('.astro-card').every(c => c.getAttribute('data-xingguan') === beiheOpt.value),
+     '星官筛选结果 data-xingguan 一致');
+  ok(A.$$('.astro-card').some(c => c.getAttribute('data-id') === 'castor')
+     && A.$$('.astro-card').some(c => c.getAttribute('data-id') === 'pollux'),
+     '北河二 / 北河三（精档 castor / pollux）命中星官「北河」');
+  astSel.value = 'all';
+  astSel.dispatchEvent(new A.window.Event('change'));
+}
+const zhuOpts = [...astSel.options].filter(o => /· 柱 \(/.test(o.textContent));
+ok(zhuOpts.length === 2, '同名「柱」星官双条目带天区限定', zhuOpts.map(o => o.textContent).join(' | '));
+const ziweiCount = A.$('#astro-xiu option[value="紫微垣"]').getAttribute('data-count');
+xiuSel.value = '紫微垣';
+xiuSel.dispatchEvent(new A.window.Event('change'));
+ok(A.$('#astro-count').textContent.trim() === `显示 ${ziweiCount} / ${OBJ_COUNT} 个天体`,
+   '按古天区「紫微垣」筛选生效', A.$('#astro-count').textContent);
+xiuSel.value = 'all';
+xiuSel.dispatchEvent(new A.window.Event('change'));
 c0 = cardNodes();
 
 // 切到英文
@@ -176,12 +208,20 @@ ok(A.$('#astro-con option[value="all"]').textContent.trim() === `All ${OBJ_COUNT
    '英文星座下拉（含无归属）', A.$('#astro-con option[value="Sco"]').textContent);
 ok(A.$('#astro-xiu option[value="参"]').textContent.includes('Three Stars')
    && A.$('#astro-xiu option[value="__none__"]').textContent.includes('Unassigned'),
-   '英文星宿下拉（含无归属）', A.$('#astro-xiu option[value="参"]').textContent);
+   '英文古天区下拉（含无归属）', A.$('#astro-xiu option[value="参"]').textContent);
+const beiheAst = SG.asterisms.find(a => a.display === '北河');
+ok(beiheAst && !CJK.test(A.$('#astro-xingguan option[value="' + beiheAst.id + '"]').textContent)
+   && A.$('#astro-xingguan option[value="__none__"]').textContent.includes('Unassigned'),
+   '英文星官下拉（含无归属）', beiheAst && A.$('#astro-xingguan option[value="' + beiheAst.id + '"]').textContent);
 ok(A.$('#site-search-input').getAttribute('placeholder') === 'Search objects, categories or descriptions…',
    '顶栏搜索框占位符转英文');
 ok(/Showing \d+ of \d+ objects/.test(A.$('#astro-count').textContent), '计数文案转英文',
    A.$('#astro-count').textContent);
 ok(/HYG v3\.7/.test(A.$('.md-copyright').textContent), '页脚统一来源声明');
+const CAST_FRAG = JSON.parse(fs.readFileSync('site/data/details-objects.json', 'utf8')).items.castor;
+ok(CAST_FRAG.includes('data-en="Chinese Region">古天区</th><td data-en="Well">井宿')
+   && CAST_FRAG.includes('data-en="Chinese Asterism">星官</th><td data-en="North River">北河'),
+   '详情弹窗显示古天区 + 星官（中英双语）');
 
 // 切回中文：可逆性
 langBtn.dispatchEvent(new A.window.Event('click'));

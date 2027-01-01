@@ -661,6 +661,11 @@
     var p = (D.xiu || {})[key];
     return p ? p[lang === 'en' ? 1 : 0] : key;
   };
+  window.siteAsterism = function (key) {
+    if (key === '__none__') return siteT('unassigned');
+    var p = (D.asterisms || {})[key];
+    return p ? p[lang === 'en' ? 1 : 0] : key;
+  };
   window.siteName = function (id) {
     var p = (D.names || {})[id];
     return p ? p[lang === 'en' ? 1 : 0] : id;
