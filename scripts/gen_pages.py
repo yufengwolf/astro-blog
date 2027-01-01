@@ -65,7 +65,7 @@ def fen(oid, field):
     return (FIELD_EN.get("objects", {}).get(oid) or {}).get(field)
 
 # 页面版本戳：每次数据/贴图/页面布局批量更新时递增，用于访客（和自己）判断浏览器是否缓存了旧版
-VERSION = "2.13"
+VERSION = "2.14"
 # 首页每页卡片数：首屏只预渲染第一页，其余由 cards.json 索引 + 分片按需注入 DOM
 PAGE_SIZE = 48
 CARD_CHUNK_SIZE = 300
@@ -92,6 +92,47 @@ BAYER_GREEK = {
     "Tau": "τ", "Ups": "υ", "Phi": "φ", "Chi": "χ", "Psi": "ψ", "Ome": "ω",
 }
 BAYER_SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹"
+
+# ---- 总览筛选分组：IAU 88 星座 + 传统二十八宿（由 build_sky_groups.py 生成）----
+SKY_GROUPS_FILE = Path(__file__).resolve().parent.parent / "docs/data/sky-groups.json"
+SKY_GROUPS = json.loads(SKY_GROUPS_FILE.read_text(encoding="utf-8")) if SKY_GROUPS_FILE.exists() else {"constellations": [], "xiu": []}
+CON_CONSTS = {c["abbr"]: c for c in SKY_GROUPS["constellations"]}
+XIU_ROWS = SKY_GROUPS["xiu"]
+XIU_META = {r["key"]: r for r in XIU_ROWS}
+XIU_OF_HIP = {}
+XIU_OF_OBJ = {}
+for _r in XIU_ROWS:
+    for _h in _r["hips"]:
+        XIU_OF_HIP.setdefault(_h, _r["key"])
+    for _sid in _r["star_ids"]:
+        XIU_OF_OBJ.setdefault(_sid, _r["key"])
+XIU_ORDER_KEYS = [r["key"] for r in XIU_ROWS]
+
+
+def sky_of_object(o):
+    """精档天体 → (星座 abbr 或 None, 宿 key 或 None)。"""
+    con = o.get("constellation")
+    abbr = None
+    if con:
+        for k, c in CON_CONSTS.items():
+            if c["zh"] == con:
+                abbr = k
+                break
+    xiu = XIU_OF_OBJ.get(o["id"])
+    if not xiu:
+        for x in XIU_ORDER_KEYS:
+            if (o.get("name") or "").startswith(x + "宿"):
+                xiu = x
+                break
+    return abbr, xiu
+
+
+
+def sky_of_star(s):
+    """目录星（HYG）→ (星座 abbr 或 None, 宿 key 或 None)。"""
+    abbr = s.get("con") if s.get("con") in CON_CONSTS else None
+    xiu = XIU_OF_HIP.get(int(s["hip"])) if s.get("hip") is not None else None
+    return abbr, xiu
 
 
 def bayer_label(bayer):
@@ -581,8 +622,10 @@ def _bright_card(o, dedup_ids):
     stats_html = f'        <div class="astro-card-stats">{"".join(stats)}</div>' if stats else ''
     photo_cls, photo_style = card_photo_attrs(s["id"], "star", "cosmic")
     name_full = f'{name} {name_en}'
+    con, xiu = sky_of_star(s)
     L = [
         f'  <article class="astro-card astro-card--estimated{card_sky_class(s["id"], cls)}{photo_cls}"{photo_style} data-id="{s["id"]}" data-category="{cls}"'
+        f' data-constellation="{con or ""}" data-xiu="{xiu or ""}"'
         f' data-name="{html_escape(name, quote=True)} {html_escape(name_en, quote=True)}"'
         f' data-mass="{m_kg if m_kg is not None else ""}"'
         f' data-radius="{r_km if r_km is not None else ""}"'
@@ -604,7 +647,7 @@ def _bright_card(o, dedup_ids):
         '  </article>',
     ]
     return ({
-        "id": s["id"], "cat": cls, "name": name_full,
+        "id": s["id"], "cat": cls, "con": con, "xiu": xiu, "name": name_full,
         "mass": m_kg, "radius": r_km, "density": None,
         "temp": t_c, "period": None, "moons": None,
     }, "\n".join(L))
@@ -640,8 +683,10 @@ def _catalog_card(s):
     est_flag = (' <span class="est-flag" title="物理量均为估算值" data-en="est.">估算</span>'
                 if (r_km is not None or m_kg is not None) else '')
     est_cls = " astro-card--estimated" if est_flag else ""
+    con, xiu = sky_of_star(s)
     L = [
         f'  <article class="astro-card astro-card--catalog{est_cls}{card_sky_class(s["id"], cls)}" data-id="{s["id"]}" data-category="{cls}"'
+        f' data-constellation="{con or ""}" data-xiu="{xiu or ""}"'
         f' data-name="{html_escape(name, quote=True)} {html_escape(name_en, quote=True)}"'
         f' data-mass="{m_kg if m_kg is not None else ""}"'
         f' data-radius="{r_km if r_km is not None else ""}"'
@@ -662,7 +707,7 @@ def _catalog_card(s):
         '  </article>',
     ]
     return ({
-        "id": s["id"], "cat": cls, "name": f"{name} {name_en}",
+        "id": s["id"], "cat": cls, "con": con, "xiu": xiu, "name": f"{name} {name_en}",
         "mass": m_kg, "radius": r_km, "density": None,
         "temp": t_c, "period": None, "moons": None,
     }, "\n".join(L))
@@ -678,6 +723,7 @@ def _object_card(o):
     stats_html = "".join(f"<span>{s}</span>" for s in stats)
     cls = SC.class_of_object(o)
     cls_zh, cls_en = SC.names(cls)
+    con, xiu = sky_of_object(o)
     sky_cls = card_sky_class(o["id"], cls)
     photo_cls, photo_style = card_photo_attrs(o["id"], cat, o.get("image_source"))
     dens = ph.get("density_g_cm3")
@@ -686,6 +732,7 @@ def _object_card(o):
     moons = (o.get("moons") or {}).get("count")
     L = [
         f'  <article class="astro-card{sky_cls}{photo_cls}"{photo_style} data-id="{o["id"]}" data-category="{cls}"'
+        f' data-constellation="{con or ""}" data-xiu="{xiu or ""}"'
         f' data-name="{o["name"]} {o["name_en"]}"'
         f' data-mass="{m if m is not None else ""}"'
         f' data-radius="{r if r is not None else ""}"'
@@ -705,7 +752,8 @@ def _object_card(o):
         '  </article>',
     ]
     return ({
-        "id": o["id"], "cat": cls, "name": f'{o["name"]} {o["name_en"]}',
+        "id": o["id"], "cat": cls, "con": con, "xiu": xiu,
+        "name": f'{o["name"]} {o["name_en"]}',
         "mass": m, "radius": r, "density": dens,
         "temp": temp, "period": period, "moons": moons,
     }, "\n".join(L))
@@ -745,18 +793,25 @@ def build_index(data, bright=None, dedup_ids=None, cards=None, hyg=None):
         cats[c] = cats.get(c, 0) + 1
     if cards is None:
         cards = build_cards(data, bright, dedup_ids, hyg)
+    # 星座 / 二十八宿计数从卡片元数据直接汇总，保证下拉与 cards.json 严格一致
+    con_counts, xiu_counts = {}, {}
+    for meta, _ in cards:
+        ck = meta.get("con") or "__none__"
+        xk = meta.get("xiu") or "__none__"
+        con_counts[ck] = con_counts.get(ck, 0) + 1
+        xiu_counts[xk] = xiu_counts.get(xk, 0) + 1
     # 首屏只预渲染默认排序（直径 ↓）第一页，其余卡片由 cards.json 索引 + 分片按需注入
     first = sorted(cards, key=lambda c: (c[0]["radius"] is None,
                                          -(c[0]["radius"] if c[0]["radius"] is not None else 0)))[:PAGE_SIZE]
     L = []
     L.append("---")
     L.append('description: "收录 %d 个天体的结构化数据：质量、直径、密度、表面温度、'
-             '轨道周期与卫星数量，以及 HYG 肉眼亮星全表（含推算参数与依据）；支持按分类筛选、按数值排序、分页浏览。"' % n)
+             '轨道周期与卫星数量，以及 HYG 肉眼亮星全表（含推算参数与依据）；支持按分类、星座、二十八宿筛选、按数值排序、分页浏览。"' % n)
     L.append("---")
     L.append("")
     L.append('<div class="astro-toolbar">')
     L.append('  <label class="astro-pick">')
-    L.append('    <span class="astro-pick-label">分类</span>')
+    L.append('    <span class="astro-pick-label" data-en="Category">分类</span>')
     L.append('    <select id="astro-cat" class="astro-select" aria-label="按分类筛选">')
     L.append(f'      <option value="all" data-count="{n}">全部 {n}</option>')
     for key in CAT_ORDER:
@@ -765,7 +820,33 @@ def build_index(data, bright=None, dedup_ids=None, cards=None, hyg=None):
     L.append("    </select>")
     L.append("  </label>")
     L.append('  <label class="astro-pick">')
-    L.append('    <span class="astro-pick-label">排序</span>')
+    L.append('    <span class="astro-pick-label" data-en="Constellation">星座</span>')
+    L.append('    <select id="astro-con" class="astro-select" aria-label="按星座筛选">')
+    L.append(f'      <option value="all" data-count="{n}">全部 {n}</option>')
+    for c in CON_CONSTS.values():
+        k, cnt = c["abbr"], con_counts.get(c["abbr"], 0)
+        if cnt:
+            L.append(f'      <option value="{k}" data-count="{cnt}">{c["zh"]} {cnt}</option>')
+    if con_counts.get("__none__"):
+        L.append(f'      <option value="__none__" data-count="{con_counts["__none__"]}">'
+                 f'无归属 {con_counts["__none__"]}</option>')
+    L.append("    </select>")
+    L.append("  </label>")
+    L.append('  <label class="astro-pick">')
+    L.append('    <span class="astro-pick-label" data-en="Mansion">星宿</span>')
+    L.append('    <select id="astro-xiu" class="astro-select" aria-label="按星宿筛选">')
+    L.append(f'      <option value="all" data-count="{n}">全部 {n}</option>')
+    for r in XIU_ROWS:
+        cnt = xiu_counts.get(r["key"], 0)
+        if cnt:
+            L.append(f'      <option value="{r["key"]}" data-count="{cnt}">{r["zh"]} {cnt}</option>')
+    if xiu_counts.get("__none__"):
+        L.append(f'      <option value="__none__" data-count="{xiu_counts["__none__"]}">'
+                 f'无归属 {xiu_counts["__none__"]}</option>')
+    L.append("    </select>")
+    L.append("  </label>")
+    L.append('  <label class="astro-pick">')
+    L.append('    <span class="astro-pick-label" data-en="Sort">排序</span>')
     L.append('    <select id="astro-sort" class="astro-select" aria-label="排序方式">')
     L.append('      <option value="name">名称</option>')
     L.append('      <option value="mass">质量 ↓</option>')
@@ -783,7 +864,8 @@ def build_index(data, bright=None, dedup_ids=None, cards=None, hyg=None):
     for _, html in first:
         L.append(html)
     L.append("</div>")
-    L.append('<p class="astro-empty" id="astro-empty" hidden>没有匹配的天体，换个分类试试。</p>')
+    L.append('<p class="astro-empty" id="astro-empty" hidden'
+             ' data-en="No matching objects. Try another filter.">没有匹配的天体，换个条件试试。</p>')
     L.append('<nav class="astro-pager" id="astro-pager" aria-label="分页导航" hidden></nav>')
     L.append("")
     meta = data["meta"]
@@ -1334,7 +1416,17 @@ def build_data_page(data, objs):
     L.append('    <b>nadc_caafrc.json</b><span data-en="Chinese Ancient Astronomical Fundamental Reference Star '
              'Catalog · 15,537 stars · J2000.0">中国古天文基础参考星表（15,537 星 · J2000.0）</span>')
     L.append("  </a>")
+    L.append('  <a class="dl-card" href="../data/sky-groups.json" download>')
+    L.append('    <b>sky-groups.json</b><span data-en="Explorer filter groups: IAU 88 constellations + 28 Chinese '
+             'lunar mansions and their member HIP / site star ids">总览筛选分组：IAU 88 星座 + 二十八宿成员 HIP / 站内 id</span>')
+    L.append("  </a>")
     L.append("</div>")
+    L.append('<p data-en="Filtering convention: constellations follow IAU 88 (HYG con); lunar mansions combine '
+             'Stellarium 28 mansion asterisms + attached asterisms + conventional Chinese star names beginning '
+             'with the mansion name. Zui uses the popular naming (λ Ori = Zui 1, φ1 Ori = Zui 2); the NADC Shi '
+             'catalogue instead lists φ1 Ori as the determinative star.">'
+             '筛选口径：星座采用 IAU 88（HYG con）；二十八宿成员 = Stellarium 28 宿星官 + 附座 + 站内「X宿」前缀通行中文名；'
+             '觜宿采用通行星名（λ Ori = 觜宿一、φ1 Ori = 觜宿二），NADC 石氏星经则以 φ1 Ori 为距星。</p>')
     L.append("")
     L.append("## 待补充")
     L.append("")
@@ -1383,6 +1475,8 @@ def build_i18n_data(data):
     payload = {
         "names": {o["id"]: [o["name"], o["name_en"]] for o in objs},
         "cats": {k: [CAT_ZH[k], CAT_EN[k]] for k in CAT_ZH},
+        "cons": {c["abbr"]: [c["zh"], c["en"]] for c in CON_CONSTS.values()},
+        "xiu": {r["key"]: [r["zh"], r["en"]] for r in XIU_ROWS},
         "taglines": {o["id"]: [o["tagline"], o.get("tagline_en") or None]
                      for o in objs if o.get("tagline")},
         "fields": fields,
@@ -1573,7 +1667,7 @@ def build_csv(objs):
 
 # ---- 纯静态站点外壳（替代 MkDocs Material） ----
 SITE_URL = "https://astro-blog-eqt.pages.dev/"
-ASSET_VERSION = "6.0"
+ASSET_VERSION = "6.1"
 SITE_TITLE = "天体数据库"
 
 PAGE_TEMPLATE = """<!doctype html>

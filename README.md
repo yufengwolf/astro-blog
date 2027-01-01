@@ -9,7 +9,7 @@
 ## 一、它是什么
 
 - **数据站为主、内容附属**：以 `docs/data/astro.json` 为唯一事实源，所有页面/CSV/贴图从它生成。
-- **统一总览（v2.2）**：首页一张网格同时展示 287 精档 + 8,870 HYG 肉眼亮星（去重后 **9,130 卡片**），按**天文分类**（恒星按一维演化阶段分 9 类：主序星/亚巨星/巨星/超巨星/白矮星/中子星/沃尔夫-拉叶星/高光度蓝变星/变星 + 行星/卫星/星系等大类；颜色只在详情作副标）筛选，**默认按直径降序**（等价于从大尺度结构到小天体由大到小），无直径数据的目录星排末尾，工具栏用与对比页一致的下拉选择器切换分类与排序，名称搜索统一使用顶栏全站搜索，点击卡片打开详情弹窗。首页只预渲染首屏 48 张卡片，其余由 `data/cards.json`（元数据索引）+ `data/cards-chunk-XX.json`（HTML 分片，每片 300 张）前端按需注入，筛选/排序/分页均在内存完成（v2.10）。8,870 颗 HYG 星的物理量统一按同一套公式推算，带「估算」徽章与公式依据并参与对比（v2.11）；v2.12 起恒星分类收成一维演化阶段；v2.13 数据集页新增中国传统星表（二十八宿 / 石氏星经 / 星官 / 古天文参考星表）下载。
+- **统一总览（v2.2）**：首页一张网格同时展示 287 精档 + 8,870 HYG 肉眼亮星（去重后 **9,130 卡片**），按**天文分类**（恒星按一维演化阶段分 9 类：主序星/亚巨星/巨星/超巨星/白矮星/中子星/沃尔夫-拉叶星/高光度蓝变星/变星 + 行星/卫星/星系等大类；颜色只在详情作副标）筛选，**默认按直径降序**（等价于从大尺度结构到小天体由大到小），无直径数据的目录星排末尾，工具栏用与对比页一致的下拉选择器切换分类与排序，名称搜索统一使用顶栏全站搜索，点击卡片打开详情弹窗。首页只预渲染首屏 48 张卡片，其余由 `data/cards.json`（元数据索引）+ `data/cards-chunk-XX.json`（HTML 分片，每片 300 张）前端按需注入，筛选/排序/分页均在内存完成（v2.10）。8,870 颗 HYG 星的物理量统一按同一套公式推算，带「估算」徽章与公式依据并参与对比（v2.11）；v2.12 起恒星分类收成一维演化阶段；v2.13 数据集页新增中国传统星表（二十八宿 / 石氏星经 / 星官 / 古天文参考星表）下载；v2.14 总览新增与分类同级的「星座（IAU 88）」「星宿（二十八宿）」两个筛选下拉，均默认全部并带「无归属」，可任意组合筛选。
 - **可追溯**：每个对象带 `data_source` / `data_verified` / `image_source` / `image_locked`，可一条命令筛出"AI 吐的数据""未校验的数据""程序化占位图""真实照片"。
 - **AI 编排录入**：只给一个名字，`add_object.py` 让豆包自动定位类型、抽数据、写库，并**自动出图 + 自动生成页面/构建**。
 - **主界面整卡星空背景**：总览页所有类圆规则球体（恒星含 1,539 亮星、行星、卫星、矮行星、黑洞、聚星系统）铺满整卡背景（含标题/简介/参数），按类型分 6 组专属深空底图（同组内按 id 稳定施加 3 种细微色调差）；星云/星系/星团/大尺度结构/小行星/彗星与详情弹窗、对比页保持原样。球体仍用原透明贴图，无光晕；背景默认常显。详见[维护指南](维护指南.md)。
@@ -38,10 +38,11 @@
 │  ├─ fetch_astro_data.py# 太阳系权威核查: status/--propose/--apply
 │  ├─ nasa_image.py      # NASA 真实影像: <id> <url> 手动安装 / --search / --auto-batch
 │  ├─ lint_data.py       # 数据 lint: 结构+派生量校验（不过则阻断）
-│  ├─ gen_pages.py       # 纯静态站点生成器 v2.13（输出 4 个页面 + cards.json 索引与 cards-chunk-XX.json 分片 + 按需详情分片 JSON / data/sizecompare.json / i18n-data.js / search-index.json / sitemap.xml；--check 校验同步；物理参数分核心直显/进阶折叠；直径口径统一唯一实现；弹窗详情 3D 块按 viz-manifest 条件嵌入）
+│  ├─ gen_pages.py       # 纯静态站点生成器 v2.14（输出 4 个页面 + cards.json 索引与 cards-chunk-XX.json 分片 + 按需详情分片 JSON / data/sizecompare.json / i18n-data.js / search-index.json / sitemap.xml；--check 校验同步；物理参数分核心直显/进阶折叠；直径口径统一唯一实现；弹窗详情 3D 块按 viz-manifest 条件嵌入）
 │  ├─ import_hyg.py      # 【目录级数据】HYG v3.7 → docs/data/catalog-hyg.json（mag≤6.5 + 唯一 HIP；--check 校验同步）
 │  ├─ estimate_stellar.py # 【物理量推算】catalog-hyg.json → catalog-hyg-estimated.json（8870 全表）+ catalog-bright.json（1539 命名子集）；--check 校验同步
 │  ├─ import_chinese_catalogs.py # 【中国传统星表】astro-catalog-db v4 → docs/data/xiu28.json / shi_star_catalog.json / stellarium_chinese_asterisms.json / nadc_caafrc.json；--check 校验同步
+│  ├─ build_sky_groups.py # 【总览分组】→ docs/data/sky-groups.json（IAU 88 星座 + 28 宿成员 HIP/站内 id，--check 校验同步）
 │  ├─ import_moons.py    # 【卫星扩充】NASA NSSDC 卫星事实表 → astro.json（默认平均半径≥10km，跳过临时编号；--dry-run/--min-radius）
 │  ├─ gen_catalog_images.py # 【目录级图片】9 张光谱型模板 → docs/assets/catalog/*.webp（需 .venv 的 numpy/Pillow）
 │  ├─ gen_viz_manifest.py # 生成 viz-manifest.json（消费 scripts/solar3d_links.json 快照；go.html?body=<id>&embed=1 透传；--sync 刷新快照；size-of-space 待接入）
@@ -189,6 +190,14 @@ python dev.py --no-build      # 只启动已有的 site/（秒开，跳过构建
   - `nadc_caafrc.json`：中国古天文基础参考星表 15,537 星（HIP / RA / Dec / Vmag / pmRA / pmDE / Plx / RV，J2000.0，Vmag < 7；NADC DOI 10.12149/100877，CC BY 4.0）。
 - **许可与署名**：NADC 数据 CC BY 4.0（何勃亮 / 国家天文科学数据中心）；Stellarium 文字与连线 CC BY-SA。四份文件随 `docs/data/` 复制到 `site/data/`，数据集页 `/data/` 提供下载。
 - **与星表对应**：只按 HIP 精确匹配（`hip_<HIP>`，与 `import_hyg.py` 同口径），不做名称模糊匹配；无匹配写 `null`。二十八宿距星「胃宿一（HIP 12719，35 Ari）」原缺中文名，v2.13 在 `proper_zh.json` 的 `hip` 表补 `"12719": "胃宿一"`，28 宿距星中文名现全齐。
+- **觜宿口径（v2.14 定案）**：采用通行中文星名（λ Ori HIP 26207 = 觜宿一、φ1 Ori HIP 26176 = 觜宿二、φ2 Ori HIP 26366 = 觜宿三）；NADC 石氏星经以西南星 φ1 Ori (HIP 26176) 为距星，两套宿序号不一致，`xiu28.json` 的觜宿 `notes` 与数据集页均保留另一说法备注。
+
+### 5.4 总览星座 / 星宿筛选（v2.14，`docs/data/sky-groups.json`）
+
+- `scripts/build_sky_groups.py` 生成 88 星座（IAU 中英对照）+ 28 宿成员表，卡片元数据 `cards.json` 带 `con`（abbr）与 `xiu`（宿名单字），HTML 带 `data-constellation` / `data-xiu`。
+- 总部览工具栏三个同级下拉「分类 / 星座 / 星宿」默认全部，AND 组合筛选；星座与星宿各有「无归属」（无天球坐标或不属于任何宿的天体，如可观测宇宙）。88 星座均有卡（无归属 115），28 宿均有卡（成员 224，无归属 8906）。
+- 星宿成员口径 = Stellarium 28 宿星官 HIP 连线 + 附座（括号标注「附X宿」）+ 站内 `proper_zh.json` / `asterism_zh.json` 中「X宿」前缀通行中文名（含增星），精档 9 颗按中文名精确对应。
+- 中英双语：`i18n-data.js` 的 `cons` / `xiu` 词表 + `i18n.js` 的 `siteCon()` / `siteXiu()`，切换语言时下拉选项与计数文案同步重建。
 
 ---
 

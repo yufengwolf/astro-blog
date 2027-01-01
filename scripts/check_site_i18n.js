@@ -114,6 +114,49 @@ catSel.value = 'all';
 catSel.dispatchEvent(new A.window.Event('change'));
 c0 = cardNodes(); // 重渲染后重新取节点
 
+// 星座 / 二十八宿筛选（与分类同一级，AND 组合，均有「无归属」）
+const SG = JSON.parse(fs.readFileSync('site/data/sky-groups.json', 'utf8'));
+const conSel = A.$('#astro-con'), xiuSel = A.$('#astro-xiu');
+ok(SG.constellations.length === 88 && SG.xiu.length === 28,
+   '分组表 88 星座 / 28 宿');
+ok(conSel && conSel.options.length === 90 && A.$('#astro-con option[value="__none__"]'),
+   '星座下拉 88 座 + 全部 + 无归属');
+ok(xiuSel && xiuSel.options.length === 30 && A.$('#astro-xiu option[value="__none__"]'),
+   '星宿下拉 28 宿 + 全部 + 无归属');
+const scoCount = A.$('#astro-con option[value="Sco"]').getAttribute('data-count');
+conSel.value = 'Sco';
+conSel.dispatchEvent(new A.window.Event('change'));
+ok(A.$('#astro-count').textContent.trim() === `显示 ${scoCount} / ${OBJ_COUNT} 个天体`,
+   '按星座筛选生效', A.$('#astro-count').textContent);
+ok(A.$$('.astro-card').every(c => c.getAttribute('data-constellation') === 'Sco'),
+   '星座筛选结果全部属于天蝎座');
+conSel.value = 'all';
+conSel.dispatchEvent(new A.window.Event('change'));
+const shenCount = A.$('#astro-xiu option[value="参"]').getAttribute('data-count');
+xiuSel.value = '参';
+xiuSel.dispatchEvent(new A.window.Event('change'));
+ok(A.$('#astro-count').textContent.trim() === `显示 ${shenCount} / ${OBJ_COUNT} 个天体`,
+   '按星宿筛选生效（参宿）', A.$('#astro-count').textContent);
+ok(A.$$('.astro-card').every(c => c.getAttribute('data-xiu') === '参'),
+   '星宿筛选结果全部属于参宿');
+const bothCount = CARDS.cards.filter(c => c.con === 'Sco' && c.xiu === '参').length;
+conSel.value = 'Sco';
+conSel.dispatchEvent(new A.window.Event('change'));
+ok(A.$('#astro-count').textContent.trim() === `显示 ${bothCount} / ${OBJ_COUNT} 个天体`,
+   '星座 × 星宿组合筛选生效', A.$('#astro-count').textContent);
+xiuSel.value = 'all';
+xiuSel.dispatchEvent(new A.window.Event('change'));
+const noneCon = A.$('#astro-con option[value="__none__"]').getAttribute('data-count');
+conSel.value = '__none__';
+xiuSel.value = 'all';
+conSel.dispatchEvent(new A.window.Event('change'));
+ok(A.$('#astro-count').textContent.trim() === `显示 ${noneCon} / ${OBJ_COUNT} 个天体`,
+   '星座「无归属」生效', A.$('#astro-count').textContent);
+conSel.value = 'all';
+xiuSel.value = 'all';
+conSel.dispatchEvent(new A.window.Event('change'));
+c0 = cardNodes();
+
 // 切到英文
 langBtn.dispatchEvent(new A.window.Event('click'));
 ok(A.window.SITE_LANG === 'en', '点击按钮切换为英文');
@@ -127,6 +170,13 @@ ok(!CJK.test(c0.title.textContent), '英文模式卡片名不含中文');
 ok(c0.badge.textContent === enBadge, '英文分类徽章');
 ok(!CJK.test(c0.tag.textContent), '英文简介不含中文', c0.tag.textContent.slice(0, 60));
 ok(A.$('#astro-cat option').textContent.trim() === `All ${OBJ_COUNT}`, '英文分类下拉首项');
+ok(A.$('#astro-con option[value="all"]').textContent.trim() === `All ${OBJ_COUNT}`
+   && A.$('#astro-con option[value="Sco"]').textContent.includes('Scorpius')
+   && A.$('#astro-con option[value="__none__"]').textContent.includes('Unassigned'),
+   '英文星座下拉（含无归属）', A.$('#astro-con option[value="Sco"]').textContent);
+ok(A.$('#astro-xiu option[value="参"]').textContent.includes('Three Stars')
+   && A.$('#astro-xiu option[value="__none__"]').textContent.includes('Unassigned'),
+   '英文星宿下拉（含无归属）', A.$('#astro-xiu option[value="参"]').textContent);
 ok(A.$('#site-search-input').getAttribute('placeholder') === 'Search objects, categories or descriptions…',
    '顶栏搜索框占位符转英文');
 ok(/Showing \d+ of \d+ objects/.test(A.$('#astro-count').textContent), '计数文案转英文',

@@ -1,0 +1,1332 @@
+{
+  "meta": {
+    "title": "总览筛选分组：IAU 88 星座 / 中国传统二十八宿",
+    "version": "2.14",
+    "constellation_source": "IAU 88 星座（Stellarium skycultures/modern_iau 中英对照）；恒星按 HYG v3.7 con 归属，精档非星天体按 constellation 字段；无天球坐标天体（行星/卫星/深空/结构等）为「无归属」。",
+    "xiu_source": "Stellarium skycultures/chinese 318 星官（28 宿主星官 + 附座）∪ 站内 proper_zh.json / asterism_zh.json 中「X宿」前缀中文名（含增星）；按 HIP 精确对应 hip_<HIP>，精档星按中文名精确对应。",
+    "zui_note": "觜宿采用通行中文星名口径：λ Ori (HIP 26207) = 觜宿一、φ1 Ori (HIP 26176) = 觜宿二；NADC 石氏星经以西南星 φ1 Ori 为距星，见 xiu28.json。",
+    "license": "Stellarium CC BY-SA；NADC CC BY 4.0；HYG CC BY-SA 4.0"
+  },
+  "constellations": [
+    {
+      "abbr": "Tri",
+      "zh": "三角座",
+      "en": "Triangulum"
+    },
+    {
+      "abbr": "Crv",
+      "zh": "乌鸦座",
+      "en": "Corvus"
+    },
+    {
+      "abbr": "Sgr",
+      "zh": "人马座",
+      "en": "Sagittarius"
+    },
+    {
+      "abbr": "Cas",
+      "zh": "仙后座",
+      "en": "Cassiopeia"
+    },
+    {
+      "abbr": "And",
+      "zh": "仙女座",
+      "en": "Andromeda"
+    },
+    {
+      "abbr": "Cep",
+      "zh": "仙王座",
+      "en": "Cepheus"
+    },
+    {
+      "abbr": "Sex",
+      "zh": "六分仪座",
+      "en": "Sextans"
+    },
+    {
+      "abbr": "Phe",
+      "zh": "凤凰座",
+      "en": "Phoenix"
+    },
+    {
+      "abbr": "Dor",
+      "zh": "剑鱼座",
+      "en": "Dorado"
+    },
+    {
+      "abbr": "CrB",
+      "zh": "北冕座",
+      "en": "Corona Borealis"
+    },
+    {
+      "abbr": "Cen",
+      "zh": "半人马座",
+      "en": "Centaurus"
+    },
+    {
+      "abbr": "TrA",
+      "zh": "南三角座",
+      "en": "Triangulum Australe"
+    },
+    {
+      "abbr": "CrA",
+      "zh": "南冕座",
+      "en": "Corona Australis"
+    },
+    {
+      "abbr": "Cru",
+      "zh": "南十字座",
+      "en": "Crux"
+    },
+    {
+      "abbr": "Oct",
+      "zh": "南极座",
+      "en": "Octans"
+    },
+    {
+      "abbr": "PsA",
+      "zh": "南鱼座",
+      "en": "Piscis Austrinus"
+    },
+    {
+      "abbr": "Ind",
+      "zh": "印第安座",
+      "en": "Indus"
+    },
+    {
+      "abbr": "Gem",
+      "zh": "双子座",
+      "en": "Gemini"
+    },
+    {
+      "abbr": "Psc",
+      "zh": "双鱼座",
+      "en": "Pisces"
+    },
+    {
+      "abbr": "Com",
+      "zh": "后发座",
+      "en": "Coma Berenices"
+    },
+    {
+      "abbr": "Ant",
+      "zh": "唧筒座",
+      "en": "Antlia"
+    },
+    {
+      "abbr": "Cir",
+      "zh": "圆规座",
+      "en": "Circinus"
+    },
+    {
+      "abbr": "UMa",
+      "zh": "大熊座",
+      "en": "Ursa Major"
+    },
+    {
+      "abbr": "CMa",
+      "zh": "大犬座",
+      "en": "Canis Major"
+    },
+    {
+      "abbr": "Lep",
+      "zh": "天兔座",
+      "en": "Lepus"
+    },
+    {
+      "abbr": "Ara",
+      "zh": "天坛座",
+      "en": "Ara"
+    },
+    {
+      "abbr": "For",
+      "zh": "天炉座",
+      "en": "Fornax"
+    },
+    {
+      "abbr": "Aps",
+      "zh": "天燕座",
+      "en": "Apus"
+    },
+    {
+      "abbr": "Lyn",
+      "zh": "天猫座",
+      "en": "Lynx"
+    },
+    {
+      "abbr": "Lyr",
+      "zh": "天琴座",
+      "en": "Lyra"
+    },
+    {
+      "abbr": "Lib",
+      "zh": "天秤座",
+      "en": "Libra"
+    },
+    {
+      "abbr": "Sge",
+      "zh": "天箭座",
+      "en": "Sagitta"
+    },
+    {
+      "abbr": "Sco",
+      "zh": "天蝎座",
+      "en": "Scorpius"
+    },
+    {
+      "abbr": "Col",
+      "zh": "天鸽座",
+      "en": "Columba"
+    },
+    {
+      "abbr": "Cyg",
+      "zh": "天鹅座",
+      "en": "Cygnus"
+    },
+    {
+      "abbr": "Gru",
+      "zh": "天鹤座",
+      "en": "Grus"
+    },
+    {
+      "abbr": "Aql",
+      "zh": "天鹰座",
+      "en": "Aquila"
+    },
+    {
+      "abbr": "Dra",
+      "zh": "天龙座",
+      "en": "Draco"
+    },
+    {
+      "abbr": "Pav",
+      "zh": "孔雀座",
+      "en": "Pavo"
+    },
+    {
+      "abbr": "Aqr",
+      "zh": "宝瓶座",
+      "en": "Aquarius"
+    },
+    {
+      "abbr": "Vir",
+      "zh": "室女座",
+      "en": "Virgo"
+    },
+    {
+      "abbr": "UMi",
+      "zh": "小熊座",
+      "en": "Ursa Minor"
+    },
+    {
+      "abbr": "CMi",
+      "zh": "小犬座",
+      "en": "Canis Minor"
+    },
+    {
+      "abbr": "LMi",
+      "zh": "小狮座",
+      "en": "Leo Minor"
+    },
+    {
+      "abbr": "Equ",
+      "zh": "小马座",
+      "en": "Equuleus"
+    },
+    {
+      "abbr": "Men",
+      "zh": "山案座",
+      "en": "Mensa"
+    },
+    {
+      "abbr": "Crt",
+      "zh": "巨爵座",
+      "en": "Crater"
+    },
+    {
+      "abbr": "Ser",
+      "zh": "巨蛇座",
+      "en": "Serpens"
+    },
+    {
+      "abbr": "Cnc",
+      "zh": "巨蟹座",
+      "en": "Cancer"
+    },
+    {
+      "abbr": "Aur",
+      "zh": "御夫座",
+      "en": "Auriga"
+    },
+    {
+      "abbr": "Cap",
+      "zh": "摩羯座",
+      "en": "Capricornus"
+    },
+    {
+      "abbr": "Hor",
+      "zh": "时钟座",
+      "en": "Horologium"
+    },
+    {
+      "abbr": "Mic",
+      "zh": "显微镜座",
+      "en": "Microscopium"
+    },
+    {
+      "abbr": "Tel",
+      "zh": "望远镜座",
+      "en": "Telescopium"
+    },
+    {
+      "abbr": "Tuc",
+      "zh": "杜鹃座",
+      "en": "Tucana"
+    },
+    {
+      "abbr": "Her",
+      "zh": "武仙座",
+      "en": "Hercules"
+    },
+    {
+      "abbr": "Hyi",
+      "zh": "水蛇座",
+      "en": "Hydrus"
+    },
+    {
+      "abbr": "Eri",
+      "zh": "波江座",
+      "en": "Eridanus"
+    },
+    {
+      "abbr": "Del",
+      "zh": "海豚座",
+      "en": "Delphinus"
+    },
+    {
+      "abbr": "Boo",
+      "zh": "牧夫座",
+      "en": "Boötes"
+    },
+    {
+      "abbr": "Vul",
+      "zh": "狐狸座",
+      "en": "Vulpecula"
+    },
+    {
+      "abbr": "Leo",
+      "zh": "狮子座",
+      "en": "Leo"
+    },
+    {
+      "abbr": "Ori",
+      "zh": "猎户座",
+      "en": "Orion"
+    },
+    {
+      "abbr": "CVn",
+      "zh": "猎犬座",
+      "en": "Canes Venatici"
+    },
+    {
+      "abbr": "Scl",
+      "zh": "玉夫座",
+      "en": "Sculptor"
+    },
+    {
+      "abbr": "Ari",
+      "zh": "白羊座",
+      "en": "Aries"
+    },
+    {
+      "abbr": "Sct",
+      "zh": "盾牌座",
+      "en": "Scutum"
+    },
+    {
+      "abbr": "Nor",
+      "zh": "矩尺座",
+      "en": "Norma"
+    },
+    {
+      "abbr": "Pic",
+      "zh": "绘架座",
+      "en": "Pictor"
+    },
+    {
+      "abbr": "Ret",
+      "zh": "网罟座",
+      "en": "Reticulum"
+    },
+    {
+      "abbr": "Pyx",
+      "zh": "罗盘座",
+      "en": "Pyxis"
+    },
+    {
+      "abbr": "Pup",
+      "zh": "船尾座",
+      "en": "Puppis"
+    },
+    {
+      "abbr": "Vel",
+      "zh": "船帆座",
+      "en": "Vela"
+    },
+    {
+      "abbr": "Car",
+      "zh": "船底座",
+      "en": "Carina"
+    },
+    {
+      "abbr": "Mus",
+      "zh": "苍蝇座",
+      "en": "Musca"
+    },
+    {
+      "abbr": "Per",
+      "zh": "英仙座",
+      "en": "Perseus"
+    },
+    {
+      "abbr": "Oph",
+      "zh": "蛇夫座",
+      "en": "Ophiuchus"
+    },
+    {
+      "abbr": "Lac",
+      "zh": "蝎虎座",
+      "en": "Lacerta"
+    },
+    {
+      "abbr": "Cha",
+      "zh": "蝘蜓座",
+      "en": "Chamaeleon"
+    },
+    {
+      "abbr": "Lup",
+      "zh": "豺狼座",
+      "en": "Lupus"
+    },
+    {
+      "abbr": "Tau",
+      "zh": "金牛座",
+      "en": "Taurus"
+    },
+    {
+      "abbr": "Hya",
+      "zh": "长蛇座",
+      "en": "Hydra"
+    },
+    {
+      "abbr": "Cae",
+      "zh": "雕具座",
+      "en": "Caelum"
+    },
+    {
+      "abbr": "Peg",
+      "zh": "飞马座",
+      "en": "Pegasus"
+    },
+    {
+      "abbr": "Vol",
+      "zh": "飞鱼座",
+      "en": "Volans"
+    },
+    {
+      "abbr": "Cet",
+      "zh": "鲸鱼座",
+      "en": "Cetus"
+    },
+    {
+      "abbr": "Cam",
+      "zh": "鹿豹座",
+      "en": "Camelopardalis"
+    },
+    {
+      "abbr": "Mon",
+      "zh": "麒麟座",
+      "en": "Monoceros"
+    }
+  ],
+  "xiu": [
+    {
+      "order": 1,
+      "key": "角",
+      "zh": "角宿",
+      "en": "Horn",
+      "pinyin": "Jiǎoxiù",
+      "sishu": "东方苍龙",
+      "sishu_en": "Azure Dragon of the East",
+      "determinative_hip": 65474,
+      "hips": [
+        65474,
+        66249
+      ],
+      "star_ids": [
+        "hip_65474",
+        "hip_66249",
+        "spica"
+      ],
+      "count": 3
+    },
+    {
+      "order": 2,
+      "key": "亢",
+      "zh": "亢宿",
+      "en": "Neck",
+      "pinyin": "Kàngxiù",
+      "sishu": "东方苍龙",
+      "sishu_en": "Azure Dragon of the East",
+      "determinative_hip": 69427,
+      "hips": [
+        69427,
+        69701,
+        69974,
+        70012,
+        70755,
+        71957
+      ],
+      "star_ids": [
+        "hip_69427",
+        "hip_69701",
+        "hip_69974",
+        "hip_70012",
+        "hip_70755",
+        "hip_71957"
+      ],
+      "count": 6
+    },
+    {
+      "order": 3,
+      "key": "氐",
+      "zh": "氐宿",
+      "en": "Root",
+      "pinyin": "Dīxiù",
+      "sishu": "东方苍龙",
+      "sishu_en": "Azure Dragon of the East",
+      "determinative_hip": 72622,
+      "hips": [
+        72489,
+        72603,
+        72622,
+        72934,
+        73133,
+        73473,
+        73945,
+        74392,
+        74493,
+        74785,
+        75118,
+        75379,
+        75730,
+        75944,
+        76126,
+        76333
+      ],
+      "star_ids": [
+        "hip_72489",
+        "hip_72603",
+        "hip_72622",
+        "hip_72934",
+        "hip_73133",
+        "hip_73473",
+        "hip_73945",
+        "hip_74392",
+        "hip_74493",
+        "hip_74785",
+        "hip_75118",
+        "hip_75379",
+        "hip_75730",
+        "hip_75944",
+        "hip_76126",
+        "hip_76333"
+      ],
+      "count": 16
+    },
+    {
+      "order": 4,
+      "key": "房",
+      "zh": "房宿",
+      "en": "Room",
+      "pinyin": "Fángxiù",
+      "sishu": "东方苍龙",
+      "sishu_en": "Azure Dragon of the East",
+      "determinative_hip": 78265,
+      "hips": [
+        77811,
+        78104,
+        78265,
+        78401,
+        78820
+      ],
+      "star_ids": [
+        "hip_77811",
+        "hip_78104",
+        "hip_78265",
+        "hip_78401",
+        "hip_78820"
+      ],
+      "count": 5
+    },
+    {
+      "order": 5,
+      "key": "心",
+      "zh": "心宿",
+      "en": "Heart",
+      "pinyin": "Xīnxiù",
+      "sishu": "东方苍龙",
+      "sishu_en": "Azure Dragon of the East",
+      "determinative_hip": 80112,
+      "hips": [
+        80079,
+        80112,
+        80473,
+        80763,
+        81266
+      ],
+      "star_ids": [
+        "antares",
+        "hip_80079",
+        "hip_80112",
+        "hip_80473",
+        "hip_80763",
+        "hip_81266"
+      ],
+      "count": 6
+    },
+    {
+      "order": 6,
+      "key": "尾",
+      "zh": "尾宿",
+      "en": "Tail",
+      "pinyin": "Wěixiù",
+      "sishu": "东方苍龙",
+      "sishu_en": "Azure Dragon of the East",
+      "determinative_hip": 82514,
+      "hips": [
+        79374,
+        82396,
+        82514,
+        82545,
+        82671,
+        84143,
+        85696,
+        85927,
+        86228,
+        86670,
+        87073
+      ],
+      "star_ids": [
+        "hip_79374",
+        "hip_82396",
+        "hip_82514",
+        "hip_82545",
+        "hip_82671",
+        "hip_84143",
+        "hip_85696",
+        "hip_85927",
+        "hip_86228",
+        "hip_86670",
+        "hip_87073"
+      ],
+      "count": 11
+    },
+    {
+      "order": 7,
+      "key": "箕",
+      "zh": "箕宿",
+      "en": "Winnowing Basket",
+      "pinyin": "Jīxiù",
+      "sishu": "东方苍龙",
+      "sishu_en": "Azure Dragon of the East",
+      "determinative_hip": 88635,
+      "hips": [
+        88635,
+        89642,
+        89931,
+        90185
+      ],
+      "star_ids": [
+        "hip_88635",
+        "hip_89642",
+        "hip_89931",
+        "hip_90185"
+      ],
+      "count": 4
+    },
+    {
+      "order": 8,
+      "key": "斗",
+      "zh": "斗宿",
+      "en": "Dipper",
+      "pinyin": "Dǒuxiù",
+      "sishu": "北方玄武",
+      "sishu_en": "Black Tortoise of the North",
+      "determinative_hip": 92041,
+      "hips": [
+        89341,
+        90496,
+        92041,
+        92855,
+        93506,
+        93864
+      ],
+      "star_ids": [
+        "hip_89341",
+        "hip_90496",
+        "hip_92041",
+        "hip_92855",
+        "hip_93506",
+        "hip_93864"
+      ],
+      "count": 6
+    },
+    {
+      "order": 9,
+      "key": "牛",
+      "zh": "牛宿",
+      "en": "Ox",
+      "pinyin": "Niúxiù",
+      "sishu": "北方玄武",
+      "sishu_en": "Black Tortoise of the North",
+      "determinative_hip": 100345,
+      "hips": [
+        99529,
+        99572,
+        100027,
+        100064,
+        100195,
+        100310,
+        100345,
+        100881,
+        101027,
+        101123
+      ],
+      "star_ids": [
+        "hip_100027",
+        "hip_100064",
+        "hip_100195",
+        "hip_100310",
+        "hip_100345",
+        "hip_100881",
+        "hip_101027",
+        "hip_101123",
+        "hip_99529",
+        "hip_99572"
+      ],
+      "count": 10
+    },
+    {
+      "order": 10,
+      "key": "女",
+      "zh": "女宿",
+      "en": "Girl",
+      "pinyin": "Nǚxiù",
+      "sishu": "北方玄武",
+      "sishu_en": "Black Tortoise of the North",
+      "determinative_hip": 102618,
+      "hips": [
+        102618,
+        102624,
+        102945,
+        103045
+      ],
+      "star_ids": [
+        "hip_102618",
+        "hip_102624",
+        "hip_102945",
+        "hip_103045"
+      ],
+      "count": 4
+    },
+    {
+      "order": 11,
+      "key": "虚",
+      "zh": "虚宿",
+      "en": "Emptiness",
+      "pinyin": "Xūxiù",
+      "sishu": "北方玄武",
+      "sishu_en": "Black Tortoise of the North",
+      "determinative_hip": 106278,
+      "hips": [
+        103569,
+        104987,
+        106278
+      ],
+      "star_ids": [
+        "hip_103569",
+        "hip_104987",
+        "hip_106278"
+      ],
+      "count": 3
+    },
+    {
+      "order": 12,
+      "key": "危",
+      "zh": "危宿",
+      "en": "Rooftop",
+      "pinyin": "Wēixiù",
+      "sishu": "北方玄武",
+      "sishu_en": "Black Tortoise of the North",
+      "determinative_hip": 109074,
+      "hips": [
+        107315,
+        109068,
+        109074,
+        109427
+      ],
+      "star_ids": [
+        "hip_107315",
+        "hip_109068",
+        "hip_109074",
+        "hip_109427"
+      ],
+      "count": 4
+    },
+    {
+      "order": 13,
+      "key": "室",
+      "zh": "室宿",
+      "en": "Encampment",
+      "pinyin": "Shìxiù",
+      "sishu": "北方玄武",
+      "sishu_en": "Black Tortoise of the North",
+      "determinative_hip": 113963,
+      "hips": [
+        113357,
+        113881,
+        113963
+      ],
+      "star_ids": [
+        "hip_113357",
+        "hip_113881",
+        "hip_113963",
+        "markab"
+      ],
+      "count": 4
+    },
+    {
+      "order": 14,
+      "key": "壁",
+      "zh": "壁宿",
+      "en": "Wall",
+      "pinyin": "Bìxiù",
+      "sishu": "北方玄武",
+      "sishu_en": "Black Tortoise of the North",
+      "determinative_hip": 1067,
+      "hips": [
+        677,
+        1067,
+        1168,
+        117718,
+        118131
+      ],
+      "star_ids": [
+        "alpheratz",
+        "hip_1067",
+        "hip_1168",
+        "hip_117718",
+        "hip_118131",
+        "hip_677"
+      ],
+      "count": 6
+    },
+    {
+      "order": 15,
+      "key": "奎",
+      "zh": "奎宿",
+      "en": "Legs",
+      "pinyin": "Kuíxiù",
+      "sishu": "西方白虎",
+      "sishu_en": "White Tiger of the West",
+      "determinative_hip": 3693,
+      "hips": [
+        2912,
+        3031,
+        3092,
+        3693,
+        3881,
+        3885,
+        4436,
+        4463,
+        4889,
+        5131,
+        5175,
+        5310,
+        5447,
+        5454,
+        5571,
+        5586,
+        5742,
+        6193,
+        6315
+      ],
+      "star_ids": [
+        "hip_2912",
+        "hip_3031",
+        "hip_3092",
+        "hip_3693",
+        "hip_3881",
+        "hip_3885",
+        "hip_4436",
+        "hip_4463",
+        "hip_4889",
+        "hip_5131",
+        "hip_5175",
+        "hip_5310",
+        "hip_5447",
+        "hip_5454",
+        "hip_5571",
+        "hip_5586",
+        "hip_5742",
+        "hip_6193",
+        "hip_6315",
+        "mirach"
+      ],
+      "count": 20
+    },
+    {
+      "order": 16,
+      "key": "娄",
+      "zh": "娄宿",
+      "en": "Bond",
+      "pinyin": "Loúxiù",
+      "sishu": "西方白虎",
+      "sishu_en": "White Tiger of the West",
+      "determinative_hip": 8903,
+      "hips": [
+        8796,
+        8832,
+        8903,
+        9110,
+        9153,
+        9836,
+        9884,
+        10306,
+        10732
+      ],
+      "star_ids": [
+        "hamal",
+        "hip_10306",
+        "hip_10732",
+        "hip_8796",
+        "hip_8832",
+        "hip_8903",
+        "hip_9110",
+        "hip_9153",
+        "hip_9836",
+        "hip_9884"
+      ],
+      "count": 10
+    },
+    {
+      "order": 17,
+      "key": "胃",
+      "zh": "胃宿",
+      "en": "Stomach",
+      "pinyin": "Wèixiù",
+      "sishu": "西方白虎",
+      "sishu_en": "White Tiger of the West",
+      "determinative_hip": 12719,
+      "hips": [
+        12719,
+        13061,
+        13209
+      ],
+      "star_ids": [
+        "hip_12719",
+        "hip_13061",
+        "hip_13209"
+      ],
+      "count": 3
+    },
+    {
+      "order": 18,
+      "key": "昴",
+      "zh": "昴宿",
+      "en": "Hairy Head",
+      "pinyin": "Mǎoxiù",
+      "sishu": "西方白虎",
+      "sishu_en": "White Tiger of the West",
+      "determinative_hip": 17499,
+      "hips": [
+        17489,
+        17499,
+        17531,
+        17573,
+        17579,
+        17608,
+        17702,
+        17847,
+        17851
+      ],
+      "star_ids": [
+        "hip_17489",
+        "hip_17499",
+        "hip_17531",
+        "hip_17573",
+        "hip_17579",
+        "hip_17608",
+        "hip_17702",
+        "hip_17847",
+        "hip_17851"
+      ],
+      "count": 9
+    },
+    {
+      "order": 19,
+      "key": "毕",
+      "zh": "毕宿",
+      "en": "Net",
+      "pinyin": "Bìxiù",
+      "sishu": "西方白虎",
+      "sishu_en": "White Tiger of the West",
+      "determinative_hip": 20889,
+      "hips": [
+        18724,
+        18907,
+        19860,
+        20205,
+        20455,
+        20542,
+        20648,
+        20713,
+        20885,
+        20889,
+        20894,
+        21421,
+        21683
+      ],
+      "star_ids": [
+        "aldebaran",
+        "hip_18724",
+        "hip_18907",
+        "hip_19860",
+        "hip_20205",
+        "hip_20455",
+        "hip_20542",
+        "hip_20648",
+        "hip_20713",
+        "hip_20885",
+        "hip_20889",
+        "hip_20894",
+        "hip_21421",
+        "hip_21683"
+      ],
+      "count": 14
+    },
+    {
+      "order": 20,
+      "key": "觜",
+      "zh": "觜宿",
+      "en": "Turtle Beak",
+      "pinyin": "Zīxiù",
+      "sishu": "西方白虎",
+      "sishu_en": "White Tiger of the West",
+      "determinative_hip": 26176,
+      "hips": [
+        26176,
+        26207,
+        26366
+      ],
+      "star_ids": [
+        "hip_26176",
+        "hip_26207",
+        "hip_26366"
+      ],
+      "count": 3
+    },
+    {
+      "order": 21,
+      "key": "参",
+      "zh": "参宿",
+      "en": "Three Stars",
+      "pinyin": "Shēnxiù",
+      "sishu": "西方白虎",
+      "sishu_en": "White Tiger of the West",
+      "determinative_hip": 25930,
+      "hips": [
+        24331,
+        24436,
+        24674,
+        25281,
+        25302,
+        25336,
+        25473,
+        25923,
+        25930,
+        26311,
+        26549,
+        26594,
+        26727,
+        27366,
+        27989,
+        28614,
+        29651,
+        30867
+      ],
+      "star_ids": [
+        "betelgeuse",
+        "hip_24331",
+        "hip_24436",
+        "hip_24674",
+        "hip_25281",
+        "hip_25302",
+        "hip_25336",
+        "hip_25473",
+        "hip_25923",
+        "hip_25930",
+        "hip_26311",
+        "hip_26549",
+        "hip_26594",
+        "hip_26727",
+        "hip_27366",
+        "hip_27989",
+        "hip_28614",
+        "hip_29651",
+        "hip_30867",
+        "rigel"
+      ],
+      "count": 20
+    },
+    {
+      "order": 22,
+      "key": "井",
+      "zh": "井宿",
+      "en": "Well",
+      "pinyin": "Jǐngxiù",
+      "sishu": "南方朱雀",
+      "sishu_en": "Vermilion Bird of the South",
+      "determinative_hip": 30343,
+      "hips": [
+        29655,
+        29696,
+        30343,
+        30883,
+        31681,
+        32246,
+        32362,
+        32921,
+        34088,
+        35350
+      ],
+      "star_ids": [
+        "hip_29655",
+        "hip_29696",
+        "hip_30343",
+        "hip_30883",
+        "hip_31681",
+        "hip_32246",
+        "hip_32362",
+        "hip_32921",
+        "hip_34088",
+        "hip_35350"
+      ],
+      "count": 10
+    },
+    {
+      "order": 23,
+      "key": "鬼",
+      "zh": "鬼宿",
+      "en": "Ghosts",
+      "pinyin": "Guǐxiù",
+      "sishu": "南方朱雀",
+      "sishu_en": "Vermilion Bird of the South",
+      "determinative_hip": 41822,
+      "hips": [
+        41822,
+        41909,
+        42806,
+        42911,
+        43970,
+        44001,
+        45170,
+        45410
+      ],
+      "star_ids": [
+        "hip_41822",
+        "hip_41909",
+        "hip_42806",
+        "hip_42911",
+        "hip_43970",
+        "hip_44001",
+        "hip_45170",
+        "hip_45410"
+      ],
+      "count": 8
+    },
+    {
+      "order": 24,
+      "key": "柳",
+      "zh": "柳宿",
+      "en": "Willow",
+      "pinyin": "Liǔxiù",
+      "sishu": "南方朱雀",
+      "sishu_en": "Vermilion Bird of the South",
+      "determinative_hip": 42313,
+      "hips": [
+        40526,
+        42313,
+        42402,
+        42799,
+        43109,
+        43234,
+        43813,
+        44066,
+        44659,
+        44798,
+        45336
+      ],
+      "star_ids": [
+        "hip_40526",
+        "hip_42313",
+        "hip_42402",
+        "hip_42799",
+        "hip_43109",
+        "hip_43234",
+        "hip_43813",
+        "hip_44066",
+        "hip_44659",
+        "hip_44798",
+        "hip_45336"
+      ],
+      "count": 11
+    },
+    {
+      "order": 25,
+      "key": "星",
+      "zh": "星宿",
+      "en": "Star",
+      "pinyin": "Xing Xiu",
+      "sishu": "南方朱雀",
+      "sishu_en": "Vermilion Bird of the South",
+      "determinative_hip": 46390,
+      "hips": [
+        45751,
+        45811,
+        46390,
+        46509,
+        46744,
+        46776,
+        47431,
+        48437
+      ],
+      "star_ids": [
+        "hip_45751",
+        "hip_45811",
+        "hip_46390",
+        "hip_46509",
+        "hip_46744",
+        "hip_46776",
+        "hip_47431",
+        "hip_48437"
+      ],
+      "count": 8
+    },
+    {
+      "order": 26,
+      "key": "张",
+      "zh": "张宿",
+      "en": "Extended Net",
+      "pinyin": "Zhāngxiù",
+      "sishu": "南方朱雀",
+      "sishu_en": "Vermilion Bird of the South",
+      "determinative_hip": 48356,
+      "hips": [
+        47452,
+        48356,
+        49321,
+        49402,
+        49841,
+        51069,
+        51905,
+        52085
+      ],
+      "star_ids": [
+        "hip_47452",
+        "hip_48356",
+        "hip_49321",
+        "hip_49402",
+        "hip_49841",
+        "hip_51069",
+        "hip_51905",
+        "hip_52085"
+      ],
+      "count": 8
+    },
+    {
+      "order": 27,
+      "key": "翼",
+      "zh": "翼宿",
+      "en": "Wings",
+      "pinyin": "Yìxiù",
+      "sishu": "南方朱雀",
+      "sishu_en": "Vermilion Bird of the South",
+      "determinative_hip": 53740,
+      "hips": [
+        52943,
+        53740,
+        53975,
+        54204,
+        54682,
+        55282,
+        55598,
+        55687,
+        55705,
+        55874,
+        56633,
+        56802,
+        57283,
+        57587,
+        58188
+      ],
+      "star_ids": [
+        "hip_52943",
+        "hip_53740",
+        "hip_54204",
+        "hip_54682",
+        "hip_55282",
+        "hip_55598",
+        "hip_55687",
+        "hip_55705",
+        "hip_55874",
+        "hip_56633",
+        "hip_56802",
+        "hip_57283",
+        "hip_57587",
+        "hip_58188"
+      ],
+      "count": 14
+    },
+    {
+      "order": 28,
+      "key": "轸",
+      "zh": "轸宿",
+      "en": "Chariot",
+      "pinyin": "Zhěnxiù",
+      "sishu": "南方朱雀",
+      "sishu_en": "Vermilion Bird of the South",
+      "determinative_hip": 59803,
+      "hips": [
+        59199,
+        59316,
+        59803,
+        60189,
+        60965,
+        61174,
+        61359
+      ],
+      "star_ids": [
+        "hip_59199",
+        "hip_59316",
+        "hip_59803",
+        "hip_60189",
+        "hip_60965",
+        "hip_61174",
+        "hip_61359"
+      ],
+      "count": 7
+    }
+  ]
+}

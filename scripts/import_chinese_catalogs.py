@@ -114,6 +114,11 @@ def build_xiu28(src, hyg, zh):
         det["star_id"] = f"hip_{hip}" if star else None
         det["star_name"] = _display_name(star, hip_zh, proper_zh, asterism_zh,
                                          det.get("bayer")) if star else None
+        if row["xiu"] == "觜":
+            row["notes"] = list(row.get("notes") or []) + [
+                "口径说明：本站采用通行中文星名（λ Ori HIP 26207 = 觜宿一、φ1 Ori HIP 26176 = 觜宿二）；"
+                "NADC 石氏星经以西南星 φ1 Ori 为觜宿距星，两套管用名不一致，距星仍按石氏星经原文保留。"
+            ]
         rows.append(row)
     meta = dict(data["meta"])
     meta.update({

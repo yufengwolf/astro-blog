@@ -32,6 +32,12 @@
     searchLoading: ['搜索中…', 'Searching…'],
     searchEmpty: ['没有匹配结果', 'No matching results'],
     searchError: ['搜索索引加载失败', 'Failed to load search index'],
+    all: ['全部', 'All'],
+    unassigned: ['无归属', 'Unassigned'],
+    filterCategory: ['分类', 'Category'],
+    filterConstellation: ['星座', 'Constellation'],
+    filterMansion: ['星宿', 'Mansion'],
+    filterSort: ['排序', 'Sort'],
     prev: ['上一页', 'Previous'],
     next: ['下一页', 'Next'],
     paletteLight: ['切换浅色模式', 'Switch to light mode'],
@@ -180,6 +186,8 @@
   var ZH2EN = {};
   Object.keys(UI).forEach(function (k) { ZH2EN[UI[k][0]] = UI[k][1]; });
   Object.keys(CATS).forEach(function (k) { ZH2EN[CATS[k][0]] = CATS[k][1]; });
+  Object.keys(D.cons || {}).forEach(function (k) { ZH2EN[D.cons[k][0]] = D.cons[k][1]; });
+  Object.keys(D.xiu || {}).forEach(function (k) { ZH2EN[D.xiu[k][0]] = D.xiu[k][1]; });
   Object.keys(D.names || {}).forEach(function (id) {
     var pair = D.names[id];
     if (pair && pair[0] && pair[1] && pair[0] !== pair[1]) ZH2EN[pair[0]] = pair[1];
@@ -643,6 +651,16 @@
   window.SITE_LANG = lang;
   window.siteT = siteT;
   window.siteCat = function (key) { return CATS[key] ? CATS[key][lang === 'en' ? 1 : 0] : key; };
+  window.siteCon = function (key) {
+    if (key === '__none__') return siteT('unassigned');
+    var p = (D.cons || {})[key];
+    return p ? p[lang === 'en' ? 1 : 0] : key;
+  };
+  window.siteXiu = function (key) {
+    if (key === '__none__') return siteT('unassigned');
+    var p = (D.xiu || {})[key];
+    return p ? p[lang === 'en' ? 1 : 0] : key;
+  };
   window.siteName = function (id) {
     var p = (D.names || {})[id];
     return p ? p[lang === 'en' ? 1 : 0] : id;

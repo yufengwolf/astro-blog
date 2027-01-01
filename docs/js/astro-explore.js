@@ -52,39 +52,51 @@
   }
 
   var catSel = document.getElementById('astro-cat');
+  var conSel = document.getElementById('astro-con');
+  var xiuSel = document.getElementById('astro-xiu');
   var sortSel = document.getElementById('astro-sort');
   var countEl = document.getElementById('astro-count');
   var emptyEl = document.getElementById('astro-empty');
   var pagerEl = document.getElementById('astro-pager');
-  var state = { cat: 'all', sort: 'radius', page: 1, pageSize: 48 };
+  var state = { cat: 'all', con: 'all', xiu: 'all', sort: 'radius', page: 1, pageSize: 48 };
   var cards = [];       // data/cards.json 全量卡片元数据（含 chunk 号，不含 HTML）
   var htmlCache = window.ASTRO_CARD_HTML || {}; // 已加载分片的 id → HTML
   var pendingChunks = {};
   var renderSeq = 0;    // 避免异步分片返回覆盖更新的筛选/翻页结果
   var useIndex = false; // cards.json 是否加载完成并接管渲染
 
-  // 分类选项的显示文案随全站语言切换重建，计数保留在 data-count。
-  var catDefs = [];
-  if (catSel) {
-    catDefs = Array.prototype.slice.call(catSel.options).map(function (op) {
-      return { value: op.value, count: op.getAttribute('data-count') || '' };
+  // 三个筛选下拉（分类 × 星座 × 星宿，AND 组合）：文案随语言切换重建，计数保留在 data-count。
+  var picks = [];
+  function initPick(sel, field, labelFn) {
+    if (!sel) return;
+    picks.push({
+      sel: sel, field: field, labelFn: labelFn,
+      defs: Array.prototype.slice.call(sel.options).map(function (op) {
+        return { value: op.value, count: op.getAttribute('data-count') || '' };
+      })
     });
   }
-  function catLabel(key, count) {
-    var label = key === 'all' ? t('all', '全部') : (window.siteCat ? window.siteCat(key) : key);
-    return count ? label + ' ' + count : label;
-  }
+  initPick(catSel, 'cat', function (k) { return window.siteCat ? window.siteCat(k) : k; });
+  initPick(conSel, 'con', function (k) { return window.siteCon ? window.siteCon(k) : k; });
+  initPick(xiuSel, 'xiu', function (k) { return window.siteXiu ? window.siteXiu(k) : k; });
   function fillCatOptions() {
-    if (!catSel) return;
-    catSel.innerHTML = '';
-    catDefs.forEach(function (d) {
-      var op = document.createElement('option');
-      op.value = d.value;
-      if (d.count) op.setAttribute('data-count', d.count);
-      op.textContent = catLabel(d.value, d.count);
-      catSel.appendChild(op);
+    picks.forEach(function (p) {
+      p.sel.innerHTML = '';
+      p.defs.forEach(function (d) {
+        var op = document.createElement('option');
+        op.value = d.value;
+        if (d.count) op.setAttribute('data-count', d.count);
+        var label = d.value === 'all' ? t('all', '全部') : p.labelFn(d.value);
+        op.textContent = d.count ? label + ' ' + d.count : label;
+        p.sel.appendChild(op);
+      });
+      p.sel.value = state[p.field];
     });
-    catSel.value = state.cat;
+  }
+  function matchFilter(stateVal, cardVal) {
+    if (stateVal === 'all') return true;
+    if (stateVal === '__none__') return !cardVal;
+    return stateVal === cardVal;
   }
 
   function numVal(v) {
@@ -103,7 +115,9 @@
 
   function sortedCards() {
     var shown = cards.filter(function (c) {
-      return state.cat === 'all' || c.cat === state.cat;
+      return matchFilter(state.cat, c.cat)
+          && matchFilter(state.con, c.con)
+          && matchFilter(state.xiu, c.xiu);
     });
     if (state.sort === 'name') {
       shown.sort(function (a, b) {
@@ -218,7 +232,9 @@
     // cards.json 尚未到达：仅按首屏预渲染卡片筛选，不显示分页
     var domCards = Array.prototype.slice.call(grid.querySelectorAll('.astro-card'));
     var shownDom = domCards.filter(function (c) {
-      return state.cat === 'all' || c.getAttribute('data-category') === state.cat;
+      return matchFilter(state.cat, c.getAttribute('data-category'))
+          && matchFilter(state.con, c.getAttribute('data-constellation'))
+          && matchFilter(state.xiu, c.getAttribute('data-xiu'));
     });
     shownDom.sort(function (a, b) {
       if (state.sort === 'name') {
@@ -257,8 +273,10 @@
   // 顶栏切换语言后重建分类选项并重算计数/分页文案（i18n.js 派发 site:langchange）
   if (window.onSiteLang) window.onSiteLang(function () { fillCatOptions(); apply(); });
 
-  if (catSel) catSel.addEventListener('change', function () {
-    state.cat = catSel.value; state.page = 1; apply();
+  picks.forEach(function (p) {
+    p.sel.addEventListener('change', function () {
+      state[p.field] = p.sel.value; state.page = 1; apply();
+    });
   });
   if (sortSel) sortSel.addEventListener('change', function () {
     state.sort = sortSel.value; state.page = 1; apply();
