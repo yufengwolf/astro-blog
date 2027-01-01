@@ -65,7 +65,7 @@ def fen(oid, field):
     return (FIELD_EN.get("objects", {}).get(oid) or {}).get(field)
 
 # 页面版本戳：每次数据/贴图/页面布局批量更新时递增，用于访客（和自己）判断浏览器是否缓存了旧版
-VERSION = "2.12"
+VERSION = "2.13"
 # 首页每页卡片数：首屏只预渲染第一页，其余由 cards.json 索引 + 分片按需注入 DOM
 PAGE_SIZE = 48
 CARD_CHUNK_SIZE = 300
@@ -1308,6 +1308,33 @@ def build_data_page(data, objs):
     L.append("")
     for s in meta.get("primary_sources", []):
         L.append(f"- {s}")
+    L.append("")
+    # 中国传统星表（v2.13 导入）：NADC 石氏星经 + Stellarium 中国星空 + 古天文基础参考星表
+    L.append('<h2 data-en="Chinese Traditional Star Catalogues">中国传统星表</h2>')
+    L.append('<p data-en="Ancient Chinese star catalogues and the 28 lunar mansions, from NADC and Stellarium '
+             '(CC BY 4.0 / CC BY-SA). The 28-mansion file links each determinative star to its site star id '
+             '(hip_&lt;HIP&gt;), so it can be cross-referenced with the object data above by HIP.">'
+             '中国古代星表与二十八宿数据，来自国家天文科学数据中心（NADC）与 Stellarium 中国星空'
+             '（CC BY 4.0 / CC BY-SA）；二十八宿表中每颗距星都带站内恒星 id（hip_&lt;HIP&gt;），'
+             '可与上方天体数据按 HIP 对应。</p>')
+    L.append('<div class="dl-cards">')
+    L.append('  <a class="dl-card" href="../data/xiu28.json" download>')
+    L.append('    <b>xiu28.json</b><span data-en="28 lunar mansions: determinative star, HIP, ascension degree, '
+             'epoch identifications (125 CE / 355 BCE)">二十八宿距星对照表（28 宿 · HIP · 去极度 · 断代证认）</span>')
+    L.append("  </a>")
+    L.append('  <a class="dl-card" href="../data/shi_star_catalog.json" download>')
+    L.append('    <b>shi_star_catalog.json</b><span data-en="Shi\'s Star Catalogue main table · 120 rows">'
+             '石氏星经主表（120 行）</span>')
+    L.append("  </a>")
+    L.append('  <a class="dl-card" href="../data/stellarium_chinese_asterisms.json" download>')
+    L.append('    <b>stellarium_chinese_asterisms.json</b><span data-en="318 Chinese asterisms with bilingual names '
+             'and HIP stick-figure lines">318 星官（中英文名 + HIP 连线）</span>')
+    L.append("  </a>")
+    L.append('  <a class="dl-card" href="../data/nadc_caafrc.json" download>')
+    L.append('    <b>nadc_caafrc.json</b><span data-en="Chinese Ancient Astronomical Fundamental Reference Star '
+             'Catalog · 15,537 stars · J2000.0">中国古天文基础参考星表（15,537 星 · J2000.0）</span>')
+    L.append("  </a>")
+    L.append("</div>")
     L.append("")
     L.append("## 待补充")
     L.append("")
